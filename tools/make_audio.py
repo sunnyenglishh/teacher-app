@@ -68,9 +68,20 @@ def wav_duration_sec(wav_path: Path) -> float:
         return round(frames / float(rate), 3) if rate else 0.0
 
 
-def synthesize_piper_wav(voice, text: str, wav_path: Path):
-    with wave.open(str(wav_path), "wb") as wf:
-        voice.synthesize_wav(text, wf)
+def synthesize_piper_wav(voice, text: str, wav_path: Path, mood: str = "normal"):
+    try:
+        from piper.config import SynthesisConfig
+
+        cfg = (
+            SynthesisConfig(length_scale=1.28, noise_scale=0.5, noise_w_scale=0.6)
+            if mood == "count"
+            else SynthesisConfig(length_scale=1.05)
+        )
+        with wave.open(str(wav_path), "wb") as wf:
+            voice.synthesize_wav(text, wf, syn_config=cfg)
+    except Exception:
+        with wave.open(str(wav_path), "wb") as wf:
+            voice.synthesize_wav(text, wf)
 
 
 def convert_to_cartoon_mp3(ffmpeg_bin: str, wav_path: Path, mp3_path: Path, mood: str) -> float:
@@ -78,9 +89,9 @@ def convert_to_cartoon_mp3(ffmpeg_bin: str, wav_path: Path, mp3_path: Path, mood
     with wave.open(str(wav_path), "rb") as wf:
         sr = wf.getframerate()
 
-    # Clean audio processing: keep counting 100% natural (zero pitch distortion!)
+    # Clean audio processing: keep counting 100% natural with lead-in & trail silence (zero clipping!)
     if mood == "count":
-        af = "aresample=44100,volume=1.35,apad=pad_dur=0.12"
+        af = "aresample=44100,adelay=80|80,volume=1.35,apad=pad_dur=0.18"
     elif mood == "angry":
         new_sr = int(sr * 1.12)
         af = f"asetrate={new_sr},aresample=44100,atempo=0.95,volume=1.25"
@@ -201,7 +212,7 @@ def main():
         did = item["id"]
         text = item["text"]
         mood = item.get("mood", "normal")
-        sig = hashlib.sha256(f"v3|{did}|{mood}|{text}|{VOICE_NAME}".encode("utf-8")).hexdigest()[:16]
+        sig = hashlib.sha256(f"v4|{did}|{mood}|{text}|{VOICE_NAME}".encode("utf-8")).hexdigest()[:16] if mood == "count" else hashlib.sha256(f"v3|{did}|{mood}|{text}|{VOICE_NAME}".encode("utf-8")).hexdigest()[:16]
         new_hashes[did] = sig
 
         mp3_name = f"{did}.mp3"
@@ -212,7 +223,7 @@ def main():
             continue
 
         tmp_wav = CACHE_DIR / f"{did}.wav"
-        synthesize_piper_wav(voice, text, tmp_wav)
+        synthesize_piper_wav(voice, text, tmp_wav, mood)
         dur = convert_to_cartoon_mp3(ffmpeg_bin, tmp_wav, mp3_path, mood)
         tmp_wav.unlink(missing_ok=True)
 

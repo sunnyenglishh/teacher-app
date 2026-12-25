@@ -66,9 +66,11 @@ interface GameState {
 
   voiceMuted: boolean;
   bgmMuted: boolean;
+  characterLoaded: boolean;
 
   setCharacterId: (id: CharacterId) => void;
   setCategory: (cat: SubjectCategory) => void;
+  setCharacterLoaded: (loaded: boolean) => void;
   startGame: () => Promise<void>;
   exitToMenu: () => void;
   restartRound: () => Promise<void>;
@@ -142,6 +144,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   voiceMuted: false,
   bgmMuted: false,
+  characterLoaded: false,
 
   setCharacterId: (id) => set({ characterId: id }),
 
@@ -151,11 +154,14 @@ export const useGameStore = create<GameState>((set, get) => ({
       roundQuestions: pickRoundQuestions(cat),
     }),
 
+  setCharacterLoaded: (loaded) => set({ characterLoaded: loaded }),
+
   startGame: async () => {
     const myToken = ++timelineToken;
     const round = pickRoundQuestions(get().category);
     set({
       started: true,
+      characterLoaded: false,
       roundQuestions: round,
       currentIdx: 0,
       score: 0,
@@ -169,12 +175,24 @@ export const useGameStore = create<GameState>((set, get) => ({
       superStreakBanner: false,
       tally: EMPTY_TALLY,
       rareEvent: "none",
-      clip: "talking",
+      clip: "idle",
       faceMood: "happy",
+      subtitle: "टीचर जी आ रहे हैं...",
     });
 
     await audioEngine.unlockAndStartBgm();
     if (timelineToken !== myToken) return;
+
+    // Wait until the 3D character model is actually mounted & visible (up to 3s max)
+    const waitStart = Date.now();
+    while (!get().characterLoaded && Date.now() - waitStart < 3000) {
+      await sleep(80);
+      if (timelineToken !== myToken) return;
+    }
+    await sleep(250);
+    if (timelineToken !== myToken) return;
+
+    set({ clip: "talking" });
 
     const introId =
       get().characterId === "aryabhata" ? "intro_aryabhata" : "intro";

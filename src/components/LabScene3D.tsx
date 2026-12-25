@@ -39,6 +39,12 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   const faceMood = useGameStore((s) => s.faceMood);
   const rareEvent = useGameStore((s) => s.rareEvent);
   const triggerNoseTap = useGameStore((s) => s.triggerNoseTap);
+  const setCharacterLoaded = useGameStore((s) => s.setCharacterLoaded);
+
+  useEffect(() => {
+    setCharacterLoaded(true);
+    return () => setCharacterLoaded(false);
+  }, [setCharacterLoaded, modelUrl]);
 
   const morphMeshRef = useRef<THREE.SkinnedMesh | THREE.Mesh | null>(null);
   const skinMatRef = useRef<THREE.MeshStandardMaterial | null>(null);

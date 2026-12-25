@@ -26,61 +26,61 @@
   "count_1": {
     "file": "/audio/count_1.mp3",
     "text": "एक।",
-    "duration": 0.759,
+    "duration": 1.061,
     "mood": "count"
   },
   "count_2": {
     "file": "/audio/count_2.mp3",
     "text": "दो।",
-    "duration": 0.921,
+    "duration": 1.282,
     "mood": "count"
   },
   "count_3": {
     "file": "/audio/count_3.mp3",
     "text": "तीन।",
-    "duration": 0.805,
+    "duration": 1.073,
     "mood": "count"
   },
   "count_4": {
     "file": "/audio/count_4.mp3",
     "text": "चार।",
-    "duration": 0.944,
+    "duration": 1.282,
     "mood": "count"
   },
   "count_5": {
     "file": "/audio/count_5.mp3",
     "text": "पाँच।",
-    "duration": 0.828,
+    "duration": 1.166,
     "mood": "count"
   },
   "count_6": {
     "file": "/audio/count_6.mp3",
     "text": "छह।",
-    "duration": 0.84,
+    "duration": 1.142,
     "mood": "count"
   },
   "count_7": {
     "file": "/audio/count_7.mp3",
     "text": "सात।",
-    "duration": 0.933,
+    "duration": 1.282,
     "mood": "count"
   },
   "count_8": {
     "file": "/audio/count_8.mp3",
     "text": "आठ।",
-    "duration": 0.84,
+    "duration": 1.142,
     "mood": "count"
   },
   "count_9": {
     "file": "/audio/count_9.mp3",
     "text": "नौ।",
-    "duration": 0.875,
+    "duration": 1.258,
     "mood": "count"
   },
   "count_10": {
     "file": "/audio/count_10.mp3",
     "text": "दस।",
-    "duration": 0.909,
+    "duration": 1.224,
     "mood": "count"
   },
   "angry_1": {
