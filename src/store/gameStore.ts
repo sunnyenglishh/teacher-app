@@ -484,8 +484,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const angryEntry = audioEngine.getEntry(angryId);
 
-    // Step 1: Escalated comedic reaction + screen-shake + funny kids giggle SFX in background!
-    audioEngine.playSfx("/audio/kids_laugh.mp3", 0.42);
+    // Step 1: Escalated comedic reaction + screen-shake + funny line
     set({
       isBusy: true,
       hadWrongOnCurrent: true,

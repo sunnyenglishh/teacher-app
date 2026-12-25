@@ -110,7 +110,10 @@ def build_aryabhata():
     m_iris = make_mat("Iris", (0.20, 0.12, 0.06, 1.0), roughness=0.12, coat=0.7)
     m_pupil = make_mat("Pupil", (0.02, 0.02, 0.04, 1.0), roughness=0.05, coat=0.8)
     m_catchlight = make_mat("Catchlight", (1.0, 1.0, 1.0, 1.0), roughness=0.0, emission=(1, 1, 1, 1))
-    m_mouth = make_mat("Mouth", (0.72, 0.16, 0.24, 1.0), roughness=0.28, coat=0.3)
+    m_mouth = make_mat("MouthCavity", (0.22, 0.03, 0.06, 1.0), roughness=0.4)
+    m_lip = make_mat("Lips", (0.82, 0.34, 0.36, 1.0), roughness=0.25, coat=0.35)
+    m_teeth = make_mat("Teeth", (0.99, 0.99, 1.0, 1.0), roughness=0.12, coat=0.5)
+    m_tongue = make_mat("Tongue", (0.95, 0.38, 0.48, 1.0), roughness=0.28, coat=0.4)
     m_palm = make_mat("Tadpatra", (0.86, 0.76, 0.50, 1.0), roughness=0.62)
 
     parts = []
@@ -172,8 +175,12 @@ def build_aryabhata():
         reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Sparkle_{side}", loc=(ex + 0.016, -0.302, 1.858), scale=(0.011, 0.008, 0.011), mat=m_catchlight, subsurf=0, segments=8, ring_count=6), "Head")
         reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Brow_{side}", loc=(ex, -0.275, 1.945), scale=(0.08, 0.026, 0.024), mat=m_hair, subsurf=1, segments=12, ring_count=8), "Head")
 
-    # Smooth Expressive Mouth
-    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "Mouth", loc=(0, -0.268, 1.60), scale=(0.072, 0.035, 0.028), mat=m_mouth, subsurf=1, segments=16, ring_count=10), "Head")
+    # Real 3D Layered Cartoon Mouth: Dark Cavity + White Upper Teeth + Pink Tongue + Upper & Lower Lips!
+    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "MouthCavity", loc=(0, -0.268, 1.598), scale=(0.084, 0.04, 0.044), mat=m_mouth, subsurf=1, segments=16, ring_count=10), "Head")
+    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "UpperTeeth", loc=(0, -0.292, 1.620), scale=(0.064, 0.02, 0.016), mat=m_teeth, subsurf=1, segments=14, ring_count=8), "Head")
+    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "Tongue", loc=(0, -0.292, 1.578), scale=(0.052, 0.026, 0.016), mat=m_tongue, subsurf=1, segments=14, ring_count=8), "Head")
+    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "UpperLip", loc=(0, -0.302, 1.632), scale=(0.084, 0.02, 0.015), mat=m_lip, subsurf=1, segments=16, ring_count=8), "Head")
+    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "LowerLip", loc=(0, -0.302, 1.564), scale=(0.08, 0.022, 0.016), mat=m_lip, subsurf=1, segments=16, ring_count=8), "Head")
 
     # Exact clean bone vertex groups (zero tearing!)
     for obj, bone_name in part_bones:
@@ -195,29 +202,38 @@ def build_aryabhata():
         sk = mesh_obj.shape_key_add(name=sk_name, from_mix=False)
         for v_idx, v in enumerate(mesh_obj.data.vertices):
             co = v.co.copy()
-            in_mouth = co.y < -0.20 and 1.53 < co.z < 1.66 and abs(co.x) < 0.13
+            in_mouth = co.y < -0.20 and 1.525 < co.z < 1.655 and abs(co.x) < 0.13
+            in_lower_mouth = in_mouth and co.z < 1.60
             in_eye = co.y < -0.20 and 1.77 < co.z < 1.91 and 0.03 < abs(co.x) < 0.18
             in_brow = co.y < -0.22 and 1.91 < co.z < 2.00 and abs(co.x) < 0.20
 
             if sk_name == "mouth_closed" and in_mouth:
-                co.z = 1.60 + (co.z - 1.60) * 0.25
+                co.z = 1.60 + (co.z - 1.60) * 0.18
             elif sk_name == "mouth_aa" and in_mouth:
-                co.z = 1.59 + (co.z - 1.60) * 2.4
-                co.x *= 1.15
+                if in_lower_mouth:
+                    co.z -= 0.048
+                else:
+                    co.z += 0.012
+                co.x *= 1.12
             elif sk_name == "mouth_ee" and in_mouth:
-                co.x *= 1.45
-                co.z = 1.60 + (co.z - 1.60) * 0.85
+                co.x *= 1.38
+                if in_lower_mouth:
+                    co.z -= 0.018
             elif sk_name == "mouth_oo" and in_mouth:
-                co.x *= 0.65
-                co.z = 1.59 + (co.z - 1.60) * 2.1
-                co.y -= 0.025
+                co.x *= 0.68
+                if in_lower_mouth:
+                    co.z -= 0.042
+                else:
+                    co.z += 0.01
+                co.y -= 0.022
             elif sk_name == "mouth_uu" and in_mouth:
-                co.x *= 0.55
-                co.z = 1.60 + (co.z - 1.60) * 1.45
-                co.y -= 0.035
+                co.x *= 0.58
+                if in_lower_mouth:
+                    co.z -= 0.028
+                co.y -= 0.028
             elif sk_name == "mouth_m" and in_mouth:
-                co.z = 1.605 + (co.z - 1.60) * 0.2
-                co.y += 0.015
+                co.z = 1.602 + (co.z - 1.60) * 0.14
+                co.y += 0.012
             elif sk_name == "blink" and in_eye:
                 co.z = 1.84 + (co.z - 1.84) * 0.12
             elif sk_name == "angry":
