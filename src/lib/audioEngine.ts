@@ -144,6 +144,16 @@ class LabAudioEngine {
     }
   }
 
+  async preloadClips(ids: string[]): Promise<void> {
+    await this.loadManifest();
+    await Promise.all(
+      ids.map((id) => {
+        const entry = this.manifest[id];
+        return entry ? this.fetchBuffer(entry.file) : Promise.resolve(null);
+      })
+    );
+  }
+
   async playClip(id: string): Promise<void> {
     await this.loadManifest();
     this.stopVoice();

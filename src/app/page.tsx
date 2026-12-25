@@ -46,6 +46,7 @@ export default function VaigyanikUnclePage() {
     streak,
     selectedOption,
     lastWrongOption,
+    highlightedOptionIdx,
     isBusy,
     isFinished,
     superStreakBanner,
@@ -290,31 +291,42 @@ export default function VaigyanikUnclePage() {
                   const isCorrectPicked =
                     selectedOption === opt && opt === currentQ.answer;
                   const isWrongPicked = lastWrongOption === opt;
+                  const isSpokenHighlight = highlightedOptionIdx === idx;
 
                   return (
-                    <motion.button
+                    <div
                       key={`${currentQ.id}-${opt}`}
-                      type="button"
-                      disabled={isBusy}
-                      whileTap={{ scale: 0.93 }}
-                      animate={
-                        isWrongPicked
-                          ? { x: [0, -8, 8, -5, 5, 0] }
-                          : isCorrectPicked
-                            ? { scale: [1, 1.08, 1] }
-                            : {}
-                      }
-                      onClick={() => selectOption(opt)}
-                      className={`rounded-2xl py-3.5 sm:py-4 px-2 text-xl sm:text-2xl font-black text-white shadow-xl transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
-                        isCorrectPicked
-                          ? "bg-gradient-to-b from-emerald-400 to-green-600 border-b-4 border-green-800 ring-4 ring-emerald-300/60"
-                          : isWrongPicked
-                            ? "bg-gradient-to-b from-red-600 to-rose-800 border-b-4 border-red-950 ring-4 ring-red-400/60"
-                            : OPTION_COLORS[idx % OPTION_COLORS.length]
-                      }`}
+                      className="relative rounded-2xl p-[3px]"
                     >
-                      {opt}
-                    </motion.button>
+                      {/* Spinning glowing cartoon spotlight ring while teacher reads this option! */}
+                      {isSpokenHighlight && (
+                        <div className="option-spotlight-ring pointer-events-none" />
+                      )}
+                      <motion.button
+                        type="button"
+                        disabled={isBusy}
+                        whileTap={{ scale: 0.93 }}
+                        animate={
+                          isWrongPicked
+                            ? { x: [0, -8, 8, -5, 5, 0] }
+                            : isCorrectPicked
+                              ? { scale: [1, 1.08, 1] }
+                              : isSpokenHighlight
+                                ? { scale: 1.05 }
+                                : { scale: 1 }
+                        }
+                        onClick={() => selectOption(opt)}
+                        className={`relative z-10 w-full rounded-2xl py-3.5 sm:py-4 px-2 text-xl sm:text-2xl font-black text-white shadow-xl transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
+                          isCorrectPicked
+                            ? "bg-gradient-to-b from-emerald-400 to-green-600 border-b-4 border-green-800 ring-4 ring-emerald-300/60"
+                            : isWrongPicked
+                              ? "bg-gradient-to-b from-red-600 to-rose-800 border-b-4 border-red-950 ring-4 ring-red-400/60"
+                              : OPTION_COLORS[idx % OPTION_COLORS.length]
+                        }`}
+                      >
+                        {opt}
+                      </motion.button>
+                    </div>
                   );
                 })}
               </div>

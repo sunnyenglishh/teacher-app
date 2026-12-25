@@ -976,5 +976,761 @@
     "text": "आग बहुत गरम होती है, इसलिए उससे दूर रहना चाहिए!",
     "duration": 3.604,
     "mood": "normal"
+  },
+  "opt_60c7b7c7": {
+    "file": "/audio/opt_60c7b7c7.mp3",
+    "text": "डी",
+    "duration": 0.819,
+    "mood": "normal"
+  },
+  "opt_90f9deb0": {
+    "file": "/audio/opt_90f9deb0.mp3",
+    "text": "एफ़",
+    "duration": 0.728,
+    "mood": "normal"
+  },
+  "opt_39604866": {
+    "file": "/audio/opt_39604866.mp3",
+    "text": "ज़ेड",
+    "duration": 0.84,
+    "mood": "normal"
+  },
+  "opt_1dbf2930": {
+    "file": "/audio/opt_1dbf2930.mp3",
+    "text": "एम",
+    "duration": 0.735,
+    "mood": "normal"
+  },
+  "opt_0a54d474": {
+    "file": "/audio/opt_0a54d474.mp3",
+    "text": "एप्पल",
+    "duration": 0.851,
+    "mood": "normal"
+  },
+  "opt_ea2d6db3": {
+    "file": "/audio/opt_ea2d6db3.mp3",
+    "text": "बॉल",
+    "duration": 0.834,
+    "mood": "normal"
+  },
+  "opt_4edaa36f": {
+    "file": "/audio/opt_4edaa36f.mp3",
+    "text": "कैट",
+    "duration": 0.655,
+    "mood": "normal"
+  },
+  "opt_c956d822": {
+    "file": "/audio/opt_c956d822.mp3",
+    "text": "डॉग",
+    "duration": 0.84,
+    "mood": "normal"
+  },
+  "opt_89b0c4f4": {
+    "file": "/audio/opt_89b0c4f4.mp3",
+    "text": "फ़िश",
+    "duration": 0.701,
+    "mood": "normal"
+  },
+  "opt_aaf3f2a6": {
+    "file": "/audio/opt_aaf3f2a6.mp3",
+    "text": "सन",
+    "duration": 0.759,
+    "mood": "normal"
+  },
+  "opt_48866249": {
+    "file": "/audio/opt_48866249.mp3",
+    "text": "के",
+    "duration": 0.647,
+    "mood": "normal"
+  },
+  "opt_627afbe1": {
+    "file": "/audio/opt_627afbe1.mp3",
+    "text": "एच",
+    "duration": 0.701,
+    "mood": "normal"
+  },
+  "opt_4027bc7b": {
+    "file": "/audio/opt_4027bc7b.mp3",
+    "text": "पी",
+    "duration": 0.656,
+    "mood": "normal"
+  },
+  "opt_92d917fe": {
+    "file": "/audio/opt_92d917fe.mp3",
+    "text": "टी",
+    "duration": 0.819,
+    "mood": "normal"
+  },
+  "opt_3ab12328": {
+    "file": "/audio/opt_3ab12328.mp3",
+    "text": "एग",
+    "duration": 0.77,
+    "mood": "normal"
+  },
+  "opt_df1cd874": {
+    "file": "/audio/opt_df1cd874.mp3",
+    "text": "हैट",
+    "duration": 0.666,
+    "mood": "normal"
+  },
+  "opt_b891741e": {
+    "file": "/audio/opt_b891741e.mp3",
+    "text": "कार",
+    "duration": 0.77,
+    "mood": "normal"
+  },
+  "opt_a43a8e7f": {
+    "file": "/audio/opt_a43a8e7f.mp3",
+    "text": "स्टार",
+    "duration": 0.863,
+    "mood": "normal"
+  },
+  "opt_a0e2ab22": {
+    "file": "/audio/opt_a0e2ab22.mp3",
+    "text": "एलीफ़ेंट",
+    "duration": 1.001,
+    "mood": "normal"
+  },
+  "opt_c02725a4": {
+    "file": "/audio/opt_c02725a4.mp3",
+    "text": "लायन",
+    "duration": 0.965,
+    "mood": "normal"
+  },
+  "opt_fa736603": {
+    "file": "/audio/opt_fa736603.mp3",
+    "text": "डक",
+    "duration": 0.816,
+    "mood": "normal"
+  },
+  "opt_21759106": {
+    "file": "/audio/opt_21759106.mp3",
+    "text": "गोट",
+    "duration": 0.804,
+    "mood": "normal"
+  },
+  "opt_9a3916d8": {
+    "file": "/audio/opt_9a3916d8.mp3",
+    "text": "बर्ड",
+    "duration": 0.781,
+    "mood": "normal"
+  },
+  "opt_9995edc6": {
+    "file": "/audio/opt_9995edc6.mp3",
+    "text": "कप",
+    "duration": 0.734,
+    "mood": "normal"
+  },
+  "opt_d9ca9748": {
+    "file": "/audio/opt_d9ca9748.mp3",
+    "text": "ग्रेप्स",
+    "duration": 0.815,
+    "mood": "normal"
+  },
+  "opt_11a36a10": {
+    "file": "/audio/opt_11a36a10.mp3",
+    "text": "मैंगो",
+    "duration": 0.897,
+    "mood": "normal"
+  },
+  "opt_a6af11ad": {
+    "file": "/audio/opt_a6af11ad.mp3",
+    "text": "ट्री",
+    "duration": 0.856,
+    "mood": "normal"
+  },
+  "opt_4a08ab2b": {
+    "file": "/audio/opt_4a08ab2b.mp3",
+    "text": "हाउस",
+    "duration": 0.874,
+    "mood": "normal"
+  },
+  "opt_f02c03c6": {
+    "file": "/audio/opt_f02c03c6.mp3",
+    "text": "बुक",
+    "duration": 0.77,
+    "mood": "normal"
+  },
+  "opt_69da3c29": {
+    "file": "/audio/opt_69da3c29.mp3",
+    "text": "पेन",
+    "duration": 0.613,
+    "mood": "normal"
+  },
+  "opt_3850040e": {
+    "file": "/audio/opt_3850040e.mp3",
+    "text": "एल",
+    "duration": 0.758,
+    "mood": "normal"
+  },
+  "opt_29558119": {
+    "file": "/audio/opt_29558119.mp3",
+    "text": "एन",
+    "duration": 0.679,
+    "mood": "normal"
+  },
+  "opt_3d38b20a": {
+    "file": "/audio/opt_3d38b20a.mp3",
+    "text": "क्यू",
+    "duration": 0.781,
+    "mood": "normal"
+  },
+  "opt_7373b3a8": {
+    "file": "/audio/opt_7373b3a8.mp3",
+    "text": "आर",
+    "duration": 0.782,
+    "mood": "normal"
+  },
+  "opt_7c489852": {
+    "file": "/audio/opt_7c489852.mp3",
+    "text": "बेयर",
+    "duration": 0.897,
+    "mood": "normal"
+  },
+  "opt_e53dc68c": {
+    "file": "/audio/opt_e53dc68c.mp3",
+    "text": "फ़्रॉग",
+    "duration": 0.712,
+    "mood": "normal"
+  },
+  "opt_a54ecd27": {
+    "file": "/audio/opt_a54ecd27.mp3",
+    "text": "ऑरेंज",
+    "duration": 0.955,
+    "mood": "normal"
+  },
+  "opt_86aee09c": {
+    "file": "/audio/opt_86aee09c.mp3",
+    "text": "बनाना",
+    "duration": 1.104,
+    "mood": "normal"
+  },
+  "opt_6763e3c0": {
+    "file": "/audio/opt_6763e3c0.mp3",
+    "text": "मून",
+    "duration": 0.71,
+    "mood": "normal"
+  },
+  "opt_22c3b3d7": {
+    "file": "/audio/opt_22c3b3d7.mp3",
+    "text": "क्लाउड",
+    "duration": 0.886,
+    "mood": "normal"
+  },
+  "opt_fc6b1574": {
+    "file": "/audio/opt_fc6b1574.mp3",
+    "text": "रेन",
+    "duration": 0.667,
+    "mood": "normal"
+  },
+  "opt_4e27314e": {
+    "file": "/audio/opt_4e27314e.mp3",
+    "text": "डब्ल्यू",
+    "duration": 0.989,
+    "mood": "normal"
+  },
+  "opt_ed46c654": {
+    "file": "/audio/opt_ed46c654.mp3",
+    "text": "वी",
+    "duration": 0.739,
+    "mood": "normal"
+  },
+  "opt_331287e3": {
+    "file": "/audio/opt_331287e3.mp3",
+    "text": "यू",
+    "duration": 0.781,
+    "mood": "normal"
+  },
+  "opt_06655f4c": {
+    "file": "/audio/opt_06655f4c.mp3",
+    "text": "ई",
+    "duration": 0.565,
+    "mood": "normal"
+  },
+  "opt_fcce4891": {
+    "file": "/audio/opt_fcce4891.mp3",
+    "text": "उ",
+    "duration": 0.555,
+    "mood": "normal"
+  },
+  "opt_241cc838": {
+    "file": "/audio/opt_241cc838.mp3",
+    "text": "क",
+    "duration": 0.624,
+    "mood": "normal"
+  },
+  "opt_f7ba234a": {
+    "file": "/audio/opt_f7ba234a.mp3",
+    "text": "म",
+    "duration": 0.659,
+    "mood": "normal"
+  },
+  "opt_289387bd": {
+    "file": "/audio/opt_289387bd.mp3",
+    "text": "कमल",
+    "duration": 0.834,
+    "mood": "normal"
+  },
+  "opt_ddaf51a4": {
+    "file": "/audio/opt_ddaf51a4.mp3",
+    "text": "आम",
+    "duration": 0.747,
+    "mood": "normal"
+  },
+  "opt_9635bf03": {
+    "file": "/audio/opt_9635bf03.mp3",
+    "text": "मछली",
+    "duration": 0.933,
+    "mood": "normal"
+  },
+  "opt_dc7fbfeb": {
+    "file": "/audio/opt_dc7fbfeb.mp3",
+    "text": "नल",
+    "duration": 0.827,
+    "mood": "normal"
+  },
+  "opt_30922e5c": {
+    "file": "/audio/opt_30922e5c.mp3",
+    "text": "पीला",
+    "duration": 0.909,
+    "mood": "normal"
+  },
+  "opt_f736e3d2": {
+    "file": "/audio/opt_f736e3d2.mp3",
+    "text": "नीला",
+    "duration": 0.968,
+    "mood": "normal"
+  },
+  "opt_1c2f91f4": {
+    "file": "/audio/opt_1c2f91f4.mp3",
+    "text": "काला",
+    "duration": 0.84,
+    "mood": "normal"
+  },
+  "opt_6ed392c8": {
+    "file": "/audio/opt_6ed392c8.mp3",
+    "text": "सफ़ेद",
+    "duration": 1.012,
+    "mood": "normal"
+  },
+  "opt_506b947f": {
+    "file": "/audio/opt_506b947f.mp3",
+    "text": "ग",
+    "duration": 0.762,
+    "mood": "normal"
+  },
+  "opt_cb837d86": {
+    "file": "/audio/opt_cb837d86.mp3",
+    "text": "च",
+    "duration": 0.724,
+    "mood": "normal"
+  },
+  "opt_dcd0dc96": {
+    "file": "/audio/opt_dcd0dc96.mp3",
+    "text": "प",
+    "duration": 0.654,
+    "mood": "normal"
+  },
+  "opt_1f70efde": {
+    "file": "/audio/opt_1f70efde.mp3",
+    "text": "र",
+    "duration": 0.694,
+    "mood": "normal"
+  },
+  "opt_51a6de05": {
+    "file": "/audio/opt_51a6de05.mp3",
+    "text": "घर",
+    "duration": 0.844,
+    "mood": "normal"
+  },
+  "opt_cc2d4586": {
+    "file": "/audio/opt_cc2d4586.mp3",
+    "text": "फल",
+    "duration": 0.712,
+    "mood": "normal"
+  },
+  "opt_8b0b9e31": {
+    "file": "/audio/opt_8b0b9e31.mp3",
+    "text": "अनार",
+    "duration": 0.84,
+    "mood": "normal"
+  },
+  "opt_15f378a6": {
+    "file": "/audio/opt_15f378a6.mp3",
+    "text": "इमली",
+    "duration": 0.813,
+    "mood": "normal"
+  },
+  "opt_8f7fffc9": {
+    "file": "/audio/opt_8f7fffc9.mp3",
+    "text": "ऊँट",
+    "duration": 0.747,
+    "mood": "normal"
+  },
+  "opt_9369ea61": {
+    "file": "/audio/opt_9369ea61.mp3",
+    "text": "चम्मच",
+    "duration": 0.918,
+    "mood": "normal"
+  },
+  "opt_904bc7c6": {
+    "file": "/audio/opt_904bc7c6.mp3",
+    "text": "गमला",
+    "duration": 1.027,
+    "mood": "normal"
+  },
+  "opt_86bb1da9": {
+    "file": "/audio/opt_86bb1da9.mp3",
+    "text": "घड़ी",
+    "duration": 0.922,
+    "mood": "normal"
+  },
+  "opt_caf7545f": {
+    "file": "/audio/opt_caf7545f.mp3",
+    "text": "चश्मा",
+    "duration": 1.083,
+    "mood": "normal"
+  },
+  "opt_03ef9acf": {
+    "file": "/audio/opt_03ef9acf.mp3",
+    "text": "छाता",
+    "duration": 1.013,
+    "mood": "normal"
+  },
+  "opt_bfef93cb": {
+    "file": "/audio/opt_bfef93cb.mp3",
+    "text": "बकरी",
+    "duration": 1.036,
+    "mood": "normal"
+  },
+  "opt_ed582633": {
+    "file": "/audio/opt_ed582633.mp3",
+    "text": "रथ",
+    "duration": 0.822,
+    "mood": "normal"
+  },
+  "opt_50a36553": {
+    "file": "/audio/opt_50a36553.mp3",
+    "text": "जहाज़",
+    "duration": 1.008,
+    "mood": "normal"
+  },
+  "opt_145adbf7": {
+    "file": "/audio/opt_145adbf7.mp3",
+    "text": "टमाटर",
+    "duration": 0.989,
+    "mood": "normal"
+  },
+  "opt_64d0d81b": {
+    "file": "/audio/opt_64d0d81b.mp3",
+    "text": "तितली",
+    "duration": 0.911,
+    "mood": "normal"
+  },
+  "opt_a40739f1": {
+    "file": "/audio/opt_a40739f1.mp3",
+    "text": "झंडा",
+    "duration": 1.058,
+    "mood": "normal"
+  },
+  "opt_8aa977df": {
+    "file": "/audio/opt_8aa977df.mp3",
+    "text": "डमरू",
+    "duration": 1.093,
+    "mood": "normal"
+  },
+  "opt_21e73870": {
+    "file": "/audio/opt_21e73870.mp3",
+    "text": "पतंग",
+    "duration": 0.88,
+    "mood": "normal"
+  },
+  "opt_4797fe69": {
+    "file": "/audio/opt_4797fe69.mp3",
+    "text": "लड्डू",
+    "duration": 1.001,
+    "mood": "normal"
+  },
+  "opt_36377472": {
+    "file": "/audio/opt_36377472.mp3",
+    "text": "हाथी",
+    "duration": 0.863,
+    "mood": "normal"
+  },
+  "opt_f75ea1e3": {
+    "file": "/audio/opt_f75ea1e3.mp3",
+    "text": "शेर",
+    "duration": 0.816,
+    "mood": "normal"
+  },
+  "opt_95d93e09": {
+    "file": "/audio/opt_95d93e09.mp3",
+    "text": "केला",
+    "duration": 0.84,
+    "mood": "normal"
+  },
+  "opt_dc8352f4": {
+    "file": "/audio/opt_dc8352f4.mp3",
+    "text": "संतरा",
+    "duration": 1.058,
+    "mood": "normal"
+  },
+  "opt_1d43c65e": {
+    "file": "/audio/opt_1d43c65e.mp3",
+    "text": "अंगूर",
+    "duration": 0.909,
+    "mood": "normal"
+  },
+  "opt_ee329445": {
+    "file": "/audio/opt_ee329445.mp3",
+    "text": "नाव",
+    "duration": 0.887,
+    "mood": "normal"
+  },
+  "opt_6fe386e9": {
+    "file": "/audio/opt_6fe386e9.mp3",
+    "text": "गुलाब",
+    "duration": 0.955,
+    "mood": "normal"
+  },
+  "opt_8eee32d7": {
+    "file": "/audio/opt_8eee32d7.mp3",
+    "text": "ताला",
+    "duration": 0.897,
+    "mood": "normal"
+  },
+  "opt_60fb5bb6": {
+    "file": "/audio/opt_60fb5bb6.mp3",
+    "text": "जंगल",
+    "duration": 1.058,
+    "mood": "normal"
+  },
+  "opt_c2422af7": {
+    "file": "/audio/opt_c2422af7.mp3",
+    "text": "चंदा",
+    "duration": 0.971,
+    "mood": "normal"
+  },
+  "opt_e984e345": {
+    "file": "/audio/opt_e984e345.mp3",
+    "text": "सूरज",
+    "duration": 0.92,
+    "mood": "normal"
+  },
+  "opt_92e20d87": {
+    "file": "/audio/opt_92e20d87.mp3",
+    "text": "हरा",
+    "duration": 0.787,
+    "mood": "normal"
+  },
+  "opt_4e9b43d1": {
+    "file": "/audio/opt_4e9b43d1.mp3",
+    "text": "लाल",
+    "duration": 0.763,
+    "mood": "normal"
+  },
+  "opt_42935be6": {
+    "file": "/audio/opt_42935be6.mp3",
+    "text": "सूर्य",
+    "duration": 0.989,
+    "mood": "normal"
+  },
+  "opt_47f29049": {
+    "file": "/audio/opt_47f29049.mp3",
+    "text": "चाँद",
+    "duration": 0.907,
+    "mood": "normal"
+  },
+  "opt_48eb48b8": {
+    "file": "/audio/opt_48eb48b8.mp3",
+    "text": "बादल",
+    "duration": 0.967,
+    "mood": "normal"
+  },
+  "opt_d904d382": {
+    "file": "/audio/opt_d904d382.mp3",
+    "text": "पेड़",
+    "duration": 0.701,
+    "mood": "normal"
+  },
+  "opt_85490957": {
+    "file": "/audio/opt_85490957.mp3",
+    "text": "ऑक्सीजन",
+    "duration": 1.16,
+    "mood": "normal"
+  },
+  "opt_8eebb0cd": {
+    "file": "/audio/opt_8eebb0cd.mp3",
+    "text": "धुआँ",
+    "duration": 0.943,
+    "mood": "normal"
+  },
+  "opt_2b36a79c": {
+    "file": "/audio/opt_2b36a79c.mp3",
+    "text": "रेत",
+    "duration": 0.78,
+    "mood": "normal"
+  },
+  "opt_ab50bc8a": {
+    "file": "/audio/opt_ab50bc8a.mp3",
+    "text": "बर्फ़",
+    "duration": 0.793,
+    "mood": "normal"
+  },
+  "opt_41c7a416": {
+    "file": "/audio/opt_41c7a416.mp3",
+    "text": "चाँद और तारे",
+    "duration": 1.738,
+    "mood": "normal"
+  },
+  "opt_debd5fa9": {
+    "file": "/audio/opt_debd5fa9.mp3",
+    "text": "इंद्रधनुष",
+    "duration": 1.184,
+    "mood": "normal"
+  },
+  "opt_bd1a1784": {
+    "file": "/audio/opt_bd1a1784.mp3",
+    "text": "पानी में",
+    "duration": 0.966,
+    "mood": "normal"
+  },
+  "opt_80fb9d33": {
+    "file": "/audio/opt_80fb9d33.mp3",
+    "text": "पेड़ पर",
+    "duration": 0.99,
+    "mood": "normal"
+  },
+  "opt_50d36ecf": {
+    "file": "/audio/opt_50d36ecf.mp3",
+    "text": "आसमान में",
+    "duration": 1.322,
+    "mood": "normal"
+  },
+  "opt_bf908f9b": {
+    "file": "/audio/opt_bf908f9b.mp3",
+    "text": "रेत में",
+    "duration": 1.127,
+    "mood": "normal"
+  },
+  "opt_573538cb": {
+    "file": "/audio/opt_573538cb.mp3",
+    "text": "गुलाबी",
+    "duration": 1.017,
+    "mood": "normal"
+  },
+  "opt_1c2e4659": {
+    "file": "/audio/opt_1c2e4659.mp3",
+    "text": "बैंगनी",
+    "duration": 1.129,
+    "mood": "normal"
+  },
+  "opt_06f66ffb": {
+    "file": "/audio/opt_06f66ffb.mp3",
+    "text": "गाय",
+    "duration": 0.828,
+    "mood": "normal"
+  },
+  "opt_bca27e31": {
+    "file": "/audio/opt_bca27e31.mp3",
+    "text": "कौआ",
+    "duration": 0.759,
+    "mood": "normal"
+  },
+  "opt_27c3c5bf": {
+    "file": "/audio/opt_27c3c5bf.mp3",
+    "text": "ठंडी",
+    "duration": 0.805,
+    "mood": "normal"
+  },
+  "opt_4a99a858": {
+    "file": "/audio/opt_4a99a858.mp3",
+    "text": "गरम",
+    "duration": 0.875,
+    "mood": "normal"
+  },
+  "opt_3f6c5813": {
+    "file": "/audio/opt_3f6c5813.mp3",
+    "text": "मीठी",
+    "duration": 1.001,
+    "mood": "normal"
+  },
+  "opt_f2959f65": {
+    "file": "/audio/opt_f2959f65.mp3",
+    "text": "तीखी",
+    "duration": 0.851,
+    "mood": "normal"
+  },
+  "opt_2a352cbb": {
+    "file": "/audio/opt_2a352cbb.mp3",
+    "text": "बादलों से",
+    "duration": 1.334,
+    "mood": "normal"
+  },
+  "opt_6adbf237": {
+    "file": "/audio/opt_6adbf237.mp3",
+    "text": "पहाड़ों से",
+    "duration": 1.219,
+    "mood": "normal"
+  },
+  "opt_9b65bfd5": {
+    "file": "/audio/opt_9b65bfd5.mp3",
+    "text": "पेड़ों से",
+    "duration": 1.093,
+    "mood": "normal"
+  },
+  "opt_6731d97c": {
+    "file": "/audio/opt_6731d97c.mp3",
+    "text": "सड़क से",
+    "duration": 1.122,
+    "mood": "normal"
+  },
+  "opt_4bbfffeb": {
+    "file": "/audio/opt_4bbfffeb.mp3",
+    "text": "आँखें",
+    "duration": 0.978,
+    "mood": "normal"
+  },
+  "opt_7b06d17d": {
+    "file": "/audio/opt_7b06d17d.mp3",
+    "text": "कान",
+    "duration": 0.754,
+    "mood": "normal"
+  },
+  "opt_b1d13c9c": {
+    "file": "/audio/opt_b1d13c9c.mp3",
+    "text": "हाथ",
+    "duration": 0.828,
+    "mood": "normal"
+  },
+  "opt_83c2216b": {
+    "file": "/audio/opt_83c2216b.mp3",
+    "text": "पैर",
+    "duration": 0.77,
+    "mood": "normal"
+  },
+  "opt_a58c6234": {
+    "file": "/audio/opt_a58c6234.mp3",
+    "text": "नाक",
+    "duration": 0.828,
+    "mood": "normal"
+  },
+  "opt_1fd03adc": {
+    "file": "/audio/opt_1fd03adc.mp3",
+    "text": "बिल्ली",
+    "duration": 0.826,
+    "mood": "normal"
+  },
+  "opt_69eeb78a": {
+    "file": "/audio/opt_69eeb78a.mp3",
+    "text": "खरगोश",
+    "duration": 1.035,
+    "mood": "normal"
+  },
+  "opt_e504f400": {
+    "file": "/audio/opt_e504f400.mp3",
+    "text": "गीली",
+    "duration": 0.918,
+    "mood": "normal"
   }
 }

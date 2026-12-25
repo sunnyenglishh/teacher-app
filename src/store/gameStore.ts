@@ -1,7 +1,10 @@
 import { create } from "zustand";
 import confetti from "canvas-confetti";
 import allQuestions from "../../data/questions.json";
+import optionAudioMap from "../../data/option_audio_map.json";
 import { audioEngine } from "@/lib/audioEngine";
+
+const OPT_AUDIO_MAP = optionAudioMap as Record<string, string>;
 
 export type SubjectCategory = "all" | "math" | "english" | "hindi" | "science";
 
@@ -53,6 +56,7 @@ interface GameState {
   hadWrongOnCurrent: boolean;
   selectedOption: string | null;
   lastWrongOption: string | null;
+  highlightedOptionIdx: number | null;
   isBusy: boolean;
   isFinished: boolean;
   superStreakBanner: boolean;
@@ -142,6 +146,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   hadWrongOnCurrent: false,
   selectedOption: null,
   lastWrongOption: null,
+  highlightedOptionIdx: null,
   isBusy: false,
   isFinished: false,
   superStreakBanner: false,
@@ -194,6 +199,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     await audioEngine.unlockAndStartBgm();
     if (timelineToken !== myToken) return;
 
+    // Preload counting clips (1..10) into Web Audio memory buffer -> zero gap while counting!
+    void audioEngine.preloadClips(
+      Array.from({ length: 10 }, (_, i) => `count_${i + 1}`)
+    );
+
     // Wait until the 3D character model is actually mounted & visible (up to 3s max)
     const waitStart = Date.now();
     while (!get().characterLoaded && Date.now() - waitStart < 3000) {
@@ -224,12 +234,28 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       clip: "talking",
       faceMood: "thinking",
+      highlightedOptionIdx: null,
       subtitle: qEntry?.text ?? q.prompt,
     });
     await audioEngine.playClip(qId);
     if (timelineToken !== myToken) return;
 
-    set({ clip: "idle", faceMood: "neutral", isBusy: false });
+    // Allow kids to tap immediately while options are read aloud & highlighted one-by-one!
+    set({ isBusy: false });
+    for (let i = 0; i < q.options.length; i++) {
+      if (timelineToken !== myToken) return;
+      const optText = q.options[i];
+      const optClip = OPT_AUDIO_MAP[optText];
+      set({ clip: "talking", highlightedOptionIdx: i });
+      if (optClip) {
+        await audioEngine.playClip(optClip);
+      } else {
+        await sleep(600);
+      }
+      if (timelineToken !== myToken) return;
+      await sleep(160);
+    }
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   exitToMenu: () => {
@@ -241,6 +267,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       isFinished: false,
       selectedOption: null,
       lastWrongOption: null,
+      highlightedOptionIdx: null,
       superStreakBanner: false,
       tally: EMPTY_TALLY,
       rareEvent: "none",
@@ -281,13 +308,25 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     await audioEngine.playClip(qId);
     if (timelineToken !== myToken) return;
-    set({ clip: "idle", faceMood: "neutral", isBusy: false });
+
+    set({ isBusy: false });
+    for (let i = 0; i < first.options.length; i++) {
+      if (timelineToken !== myToken) return;
+      const optClip = OPT_AUDIO_MAP[first.options[i]];
+      set({ clip: "talking", highlightedOptionIdx: i });
+      if (optClip) await audioEngine.playClip(optClip);
+      if (timelineToken !== myToken) return;
+      await sleep(160);
+    }
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   replayQuestion: async () => {
     const state = get();
     if (!state.started || state.isBusy || state.isFinished) return;
     const myToken = ++timelineToken;
+    audioEngine.stopVoice();
+    set({ highlightedOptionIdx: null });
     const q = state.roundQuestions[state.currentIdx];
     const qId = `q_${q.id}`;
     const qEntry = audioEngine.getEntry(qId);
@@ -296,11 +335,22 @@ export const useGameStore = create<GameState>((set, get) => ({
       isBusy: true,
       clip: "talking",
       faceMood: "thinking",
-      subtitle: qEntry?.text ?? `बेटा, बताओ ${q.a} और ${q.b} कितने होते हैं?`,
+      highlightedOptionIdx: null,
+      subtitle: qEntry?.text ?? q.prompt,
     });
     await audioEngine.playClip(qId);
     if (timelineToken !== myToken) return;
-    set({ clip: "idle", faceMood: "neutral", isBusy: false });
+
+    set({ isBusy: false });
+    for (let i = 0; i < q.options.length; i++) {
+      if (timelineToken !== myToken) return;
+      const optClip = OPT_AUDIO_MAP[q.options[i]];
+      set({ clip: "talking", highlightedOptionIdx: i });
+      if (optClip) await audioEngine.playClip(optClip);
+      if (timelineToken !== myToken) return;
+      await sleep(160);
+    }
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   skipToNext: async () => {
@@ -336,6 +386,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       hadWrongOnCurrent: false,
       selectedOption: null,
       lastWrongOption: null,
+      highlightedOptionIdx: null,
       superStreakBanner: false,
       tally: EMPTY_TALLY,
       rareEvent: "none",
@@ -343,13 +394,21 @@ export const useGameStore = create<GameState>((set, get) => ({
       isBusy: true,
       clip: "talking",
       faceMood: "thinking",
-      subtitle:
-        nextQEntry?.text ??
-        `बेटा, बताओ ${nextQ.a} और ${nextQ.b} कितने होते हैं?`,
+      subtitle: nextQEntry?.text ?? nextQ.prompt,
     });
     await audioEngine.playClip(nextQId);
     if (timelineToken !== myToken) return;
-    set({ clip: "idle", faceMood: "neutral", isBusy: false });
+
+    set({ isBusy: false });
+    for (let i = 0; i < nextQ.options.length; i++) {
+      if (timelineToken !== myToken) return;
+      const optClip = OPT_AUDIO_MAP[nextQ.options[i]];
+      set({ clip: "talking", highlightedOptionIdx: i });
+      if (optClip) await audioEngine.playClip(optClip);
+      if (timelineToken !== myToken) return;
+      await sleep(160);
+    }
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   triggerNoseTap: async () => {
@@ -380,6 +439,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     if (!state.started || state.isBusy || state.isFinished) return;
 
     const myToken = ++timelineToken;
+    audioEngine.stopVoice();
+    set({ highlightedOptionIdx: null });
     const q = state.roundQuestions[state.currentIdx];
 
     // ==================== CORRECT ANSWER FLOW ====================
