@@ -389,13 +389,16 @@ def build_scientist():
 
     def anim_counting():
         key_all(1)
-        pose_bone("Spine", (0, 0, 8))
-        pose_bone("Head", (-4, 12, 0))
-        pose_bone("Arm_R", (-45, 0, 48))
+        pose_bone("Spine", (0, 0, -6))
+        pose_bone("Head", (-8, -10, 0))
+        pose_bone("Arm_R", (-38, 0, -42))
+        pose_bone("Arm_L", (-12, 0, 12))
         key_all(10)
-        pose_bone("Arm_R", (-62, 0, 58))
+        pose_bone("Head", (-12, -14, 0))
+        pose_bone("Arm_R", (-54, 0, -56))
         key_all(20)
-        pose_bone("Arm_R", (-45, 0, 48))
+        pose_bone("Head", (-8, -10, 0))
+        pose_bone("Arm_R", (-38, 0, -42))
         key_all(30)
 
     def anim_facepalm():
