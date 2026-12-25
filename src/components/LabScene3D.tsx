@@ -6,6 +6,7 @@ import { ContactShadows, Environment, useAnimations, useGLTF } from "@react-thre
 import * as THREE from "three";
 import { audioEngine } from "@/lib/audioEngine";
 import { useGameStore } from "@/store/gameStore";
+import { SceneProps3D } from "./SceneProps3D";
 
 // Simple ErrorBoundary so if GLB fails to load, a clean placeholder appears
 class ModelErrorBoundary extends Component<
@@ -38,6 +39,7 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   const clip = useGameStore((s) => s.clip);
   const faceMood = useGameStore((s) => s.faceMood);
   const rareEvent = useGameStore((s) => s.rareEvent);
+  const charFx = useGameStore((s) => s.charFx);
   const tally = useGameStore((s) => s.tally);
   const triggerNoseTap = useGameStore((s) => s.triggerNoseTap);
   const setCharacterLoaded = useGameStore((s) => s.setCharacterLoaded);
@@ -124,10 +126,36 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
           ? Math.min(1, (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b))
           : 0;
       const targetZ = clip === "angry" ? 0.65 : clip === "counting" ? -0.1 : 0.0;
-      const targetX = clip === "counting" ? -0.55 + countProgress * 0.55 : 0;
-      const targetRotY = clip === "counting" ? 0.25 - countProgress * 0.45 : 0;
+      const targetX =
+        charFx === "fall"
+          ? -0.35
+          : clip === "counting"
+            ? -0.55 + countProgress * 0.55
+            : charFx === "steam"
+              ? Math.sin(t * 36) * 0.04
+              : 0;
+      const targetY =
+        charFx === "fall"
+          ? -0.36 + Math.abs(Math.sin(t * 7)) * 0.05
+          : charFx === "hop"
+            ? Math.abs(Math.sin(t * 10)) * 0.22
+            : 0;
+      const targetRotY =
+        charFx === "dizzy"
+          ? Math.sin(t * 3.8) * 0.42
+          : clip === "counting"
+            ? 0.25 - countProgress * 0.45
+            : 0;
+      const targetRotX =
+        charFx === "dizzy" ? Math.cos(t * 6.5) * 0.14 : 0;
       const targetRotZ =
-        rareEvent === "chair_tip" ? Math.sin(t * 14) * 0.28 : 0;
+        charFx === "fall"
+          ? -1.22 + Math.sin(t * 8) * 0.08
+          : charFx === "dizzy"
+            ? Math.sin(t * 6.5) * 0.26
+            : rareEvent === "chair_tip"
+              ? Math.sin(t * 14) * 0.28
+              : 0;
 
       groupRef.current.position.z = THREE.MathUtils.lerp(
         groupRef.current.position.z,
@@ -137,12 +165,22 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       groupRef.current.position.x = THREE.MathUtils.lerp(
         groupRef.current.position.x,
         targetX,
-        Math.min(delta * 5, 1)
+        Math.min(delta * 6, 1)
+      );
+      groupRef.current.position.y = THREE.MathUtils.lerp(
+        groupRef.current.position.y,
+        targetY,
+        Math.min(delta * 7, 1)
       );
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
         targetRotY,
         Math.min(delta * 6, 1)
+      );
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(
+        groupRef.current.rotation.x,
+        targetRotX,
+        Math.min(delta * 7, 1)
       );
       groupRef.current.rotation.z = THREE.MathUtils.lerp(
         groupRef.current.rotation.z,
@@ -758,6 +796,7 @@ export function LabScene3D() {
           <Suspense fallback={<PlaceholderCharacter />}>
             {isAryabhata ? <ForestGurukulProps /> : <LabRoomProps />}
             <DynamicSceneEffects />
+            <SceneProps3D />
             <CharacterGLB key={modelUrl} modelUrl={modelUrl} />
           </Suspense>
         </ModelErrorBoundary>

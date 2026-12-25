@@ -94,13 +94,13 @@ class LabAudioEngine {
       );
 
       this.voiceGain = this.ctx.createGain();
-      this.voiceGain.gain.value = this.voiceMuted ? 0 : 3.2;
+      this.voiceGain.gain.value = this.voiceMuted ? 0 : 4.5;
 
       // Soft limiter so boosted Maya 2 Native voice is loud & punchy without ever clipping
       const compressor = this.ctx.createDynamicsCompressor();
-      compressor.threshold.value = -10;
-      compressor.knee.value = 12;
-      compressor.ratio.value = 6;
+      compressor.threshold.value = -8;
+      compressor.knee.value = 10;
+      compressor.ratio.value = 8;
       compressor.attack.value = 0.003;
       compressor.release.value = 0.15;
 

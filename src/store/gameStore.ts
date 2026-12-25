@@ -42,6 +42,33 @@ export type SceneEnvFx =
   | "sun"
   | "dizzy";
 
+export type CharReactionFx = "none" | "dizzy" | "fall" | "steam" | "hop";
+
+export type SceneProp3D =
+  | "cow"
+  | "hand"
+  | "lion"
+  | "elephant"
+  | "fish"
+  | "dog"
+  | "cat"
+  | "apple"
+  | "mango"
+  | "tomato"
+  | "pomegranate"
+  | "ball"
+  | "grapes"
+  | "house"
+  | "lotus"
+  | "pot"
+  | "umbrella"
+  | "ship"
+  | "kite"
+  | "sun"
+  | "eye"
+  | "notes"
+  | null;
+
 export interface TopicProp {
   emoji: string;
   label: string;
@@ -49,63 +76,104 @@ export interface TopicProp {
 
 function detectSceneContext(text: string): {
   envFx: SceneEnvFx;
+  charFx: CharReactionFx;
+  prop3D: SceneProp3D;
   topicProp: TopicProp | null;
 } {
-  if (text.includes("सिर चकरा") || text.includes("चक्कर")) {
-    return { envFx: "dizzy", topicProp: { emoji: "💫", label: "चक्कर आ गए!" } };
+  if (text.includes("धड़ाम") || text.includes("गिर गया") || text.includes("डोल गया")) {
+    return { envFx: "dizzy", charFx: "fall", prop3D: null, topicProp: { emoji: "💥", label: "धड़ाम से गिर गए!" } };
+  }
+  if (text.includes("सिर चकरा") || text.includes("चक्कर") || text.includes("होश उड़")) {
+    return { envFx: "dizzy", charFx: "dizzy", prop3D: null, topicProp: { emoji: "💫", label: "सिर चकरा गया!" } };
+  }
+  if (text.includes("धुआँ") || text.includes("भाप")) {
+    return { envFx: "fire", charFx: "steam", prop3D: null, topicProp: { emoji: "💨", label: "कानों से भाप!" } };
+  }
+  if (text.includes("नोट्स हवा")) {
+    return { envFx: "default", charFx: "hop", prop3D: "notes", topicProp: { emoji: "📄", label: "नोट्स उड़ गए!" } };
+  }
+  if (text.includes("बाल और खड़े") || text.includes("घंटी") || text.includes("उल्टे") || text.includes("जादू") || text.includes("बूम")) {
+    return { envFx: "default", charFx: "hop", prop3D: null, topicProp: null };
   }
   if (text.includes("रात") || text.includes("चाँद")) {
-    return { envFx: "night", topicProp: { emoji: "🌙", label: "चाँद और तारे" } };
+    return { envFx: "night", charFx: "none", prop3D: null, topicProp: { emoji: "🌙", label: "चाँद और तारे" } };
   }
   if (text.includes("बर्फ़") || text.includes("ठंडी")) {
-    return { envFx: "snow", topicProp: { emoji: "❄️", label: "ठंडी बर्फ़" } };
+    return { envFx: "snow", charFx: "none", prop3D: null, topicProp: { emoji: "❄️", label: "ठंडी बर्फ़" } };
   }
-  if (text.includes("बारिश") || text.includes("बादल") || text.includes("छाता")) {
-    return { envFx: "rain", topicProp: { emoji: "🌧️", label: "बारिश" } };
+  if (text.includes("छाता")) {
+    return { envFx: "rain", charFx: "none", prop3D: "umbrella", topicProp: { emoji: "☂️", label: "बारिश और छाता" } };
+  }
+  if (text.includes("बारिश") || text.includes("बादल")) {
+    return { envFx: "rain", charFx: "none", prop3D: null, topicProp: { emoji: "🌧️", label: "रिमझिम बारिश" } };
   }
   if (text.includes("आग") || text.includes("गरम")) {
-    return { envFx: "fire", topicProp: { emoji: "🔥", label: "गरम आग" } };
+    return { envFx: "fire", charFx: "none", prop3D: null, topicProp: { emoji: "🔥", label: "गरम आग" } };
   }
   if (text.includes("इंद्रधनुष") || text.includes("रेनबो") || text.includes("Rainbow")) {
-    return { envFx: "rainbow", topicProp: { emoji: "🌈", label: "7 रंगों का इंद्रधनुष" } };
-  }
-  if (text.includes("सूर्य") || text.includes("सूरज") || text.includes("आसमान") || text.includes("Sun")) {
-    return { envFx: "sun", topicProp: { emoji: "☀️", label: "चमकता सूरज" } };
-  }
-  if (text.includes("गाय") || text.includes("दूध")) {
-    return { envFx: "default", topicProp: { emoji: "🐄", label: "प्यारी गाय (मू-मू!)" } };
-  }
-  if (text.includes("शेर") || text.includes("Lion")) {
-    return { envFx: "default", topicProp: { emoji: "🦁", label: "जंगल का राजा शेर" } };
-  }
-  if (text.includes("हाथी") || text.includes("Elephant")) {
-    return { envFx: "default", topicProp: { emoji: "🐘", label: "बड़ा हाथी" } };
-  }
-  if (text.includes("मछली") || text.includes("Fish")) {
-    return { envFx: "default", topicProp: { emoji: "🐟", label: "जल की रानी मछली" } };
-  }
-  if (text.includes("डॉग") || text.includes("भौंकता") || text.includes("Dog")) {
-    return { envFx: "default", topicProp: { emoji: "🐶", label: "प्यारा डॉग" } };
-  }
-  if (text.includes("बिल्ली") || text.includes("म्याऊँ") || text.includes("Cat")) {
-    return { envFx: "default", topicProp: { emoji: "🐱", label: "प्यारी बिल्ली" } };
-  }
-  if (text.includes("आम") || text.includes("Mango")) {
-    return { envFx: "default", topicProp: { emoji: "🥭", label: "मीठा आम" } };
-  }
-  if (text.includes("एप्पल") || text.includes("Apple") || text.includes("सेब")) {
-    return { envFx: "default", topicProp: { emoji: "🍎", label: "लाल एप्पल" } };
-  }
-  if (text.includes("कमल")) {
-    return { envFx: "default", topicProp: { emoji: "🌸", label: "सुंदर कमल" } };
+    return { envFx: "rainbow", charFx: "none", prop3D: null, topicProp: { emoji: "🌈", label: "7 रंगों का इंद्रधनुष" } };
   }
   if (text.includes("पतंग")) {
-    return { envFx: "sun", topicProp: { emoji: "🪁", label: "उड़ती पतंग" } };
+    return { envFx: "sun", charFx: "none", prop3D: "kite", topicProp: { emoji: "🪁", label: "उड़ती पतंग" } };
   }
-  if (text.includes("उंगलियाँ") || text.includes("हाथ")) {
-    return { envFx: "default", topicProp: { emoji: "🖐️", label: "5 उंगलियाँ" } };
+  if (text.includes("सूर्य") || text.includes("सूरज") || text.includes("रोशनी") || text.includes("आसमान") || text.includes("Sun")) {
+    return { envFx: "sun", charFx: "none", prop3D: "sun", topicProp: { emoji: "☀️", label: "चमकता सूरज" } };
   }
-  return { envFx: "default", topicProp: null };
+  if (text.includes("गाय") || text.includes("भैंस") || text.includes("दूध")) {
+    return { envFx: "default", charFx: "none", prop3D: "cow", topicProp: { emoji: "🐄", label: "प्यारी गाय (मू-मू!)" } };
+  }
+  if (text.includes("शेर") || text.includes("Lion")) {
+    return { envFx: "default", charFx: "none", prop3D: "lion", topicProp: { emoji: "🦁", label: "जंगल का राजा शेर" } };
+  }
+  if (text.includes("हाथी") || text.includes("सूँड") || text.includes("Elephant")) {
+    return { envFx: "default", charFx: "none", prop3D: "elephant", topicProp: { emoji: "🐘", label: "बड़ा हाथी" } };
+  }
+  if (text.includes("मछली") || text.includes("तैरती") || text.includes("Fish")) {
+    return { envFx: "default", charFx: "none", prop3D: "fish", topicProp: { emoji: "🐟", label: "जल की रानी मछली" } };
+  }
+  if (text.includes("डॉग") || text.includes("भौंकता") || text.includes("Dog")) {
+    return { envFx: "default", charFx: "none", prop3D: "dog", topicProp: { emoji: "🐶", label: "प्यारा डॉग" } };
+  }
+  if (text.includes("बिल्ली") || text.includes("म्याऊँ") || text.includes("Cat")) {
+    return { envFx: "default", charFx: "none", prop3D: "cat", topicProp: { emoji: "🐱", label: "प्यारी बिल्ली" } };
+  }
+  if (text.includes("आम") || text.includes("फलों का राजा") || text.includes("गर्मियों का मीठा फल") || text.includes("Mango")) {
+    return { envFx: "default", charFx: "none", prop3D: "mango", topicProp: { emoji: "🥭", label: "मीठा आम" } };
+  }
+  if (text.includes("एप्पल") || text.includes("Apple") || text.includes("सेब") || text.includes("लाल और मीठा")) {
+    return { envFx: "default", charFx: "none", prop3D: "apple", topicProp: { emoji: "🍎", label: "लाल एप्पल" } };
+  }
+  if (text.includes("टमाटर") || text.includes("लाल गोल सब्ज़ी")) {
+    return { envFx: "default", charFx: "none", prop3D: "tomato", topicProp: { emoji: "🍅", label: "लाल टमाटर" } };
+  }
+  if (text.includes("अनार") || text.includes("लाल दानों")) {
+    return { envFx: "default", charFx: "none", prop3D: "pomegranate", topicProp: { emoji: "🍎", label: "लाल अनार" } };
+  }
+  if (text.includes("अंगूर") || text.includes("खट्टा-मीठा")) {
+    return { envFx: "default", charFx: "none", prop3D: "grapes", topicProp: { emoji: "🍇", label: "मीठे अंगूर" } };
+  }
+  if (text.includes("खेलते हैं") || text.includes("बॉल") || text.includes("Ball")) {
+    return { envFx: "default", charFx: "none", prop3D: "ball", topicProp: { emoji: "⚽", label: "बॉल" } };
+  }
+  if (text.includes("घर") || text.includes("परिवार") || text.includes("रहते हैं") || text.includes("House")) {
+    return { envFx: "default", charFx: "none", prop3D: "house", topicProp: { emoji: "🏠", label: "प्यारा घर" } };
+  }
+  if (text.includes("कमल") || text.includes("सुंदर फूल")) {
+    return { envFx: "default", charFx: "none", prop3D: "lotus", topicProp: { emoji: "🌸", label: "सुंदर कमल" } };
+  }
+  if (text.includes("पौधा") || text.includes("पौधे") || text.includes("पत्तों")) {
+    return { envFx: "default", charFx: "none", prop3D: "pot", topicProp: { emoji: "🪴", label: "हरा पौधा" } };
+  }
+  if (text.includes("जहाज़") || text.includes("समुद्र")) {
+    return { envFx: "default", charFx: "none", prop3D: "ship", topicProp: { emoji: "⛵", label: "समुद्री जहाज़" } };
+  }
+  if (text.includes("देखते हैं") || text.includes("आँख")) {
+    return { envFx: "default", charFx: "none", prop3D: "eye", topicProp: { emoji: "👀", label: "हमारी आँखें" } };
+  }
+  if (text.includes("उंगलियाँ") || text.includes("उंगलियों") || text.includes("हाथ")) {
+    return { envFx: "default", charFx: "none", prop3D: "hand", topicProp: { emoji: "🖐️", label: "हाथ और उंगलियाँ" } };
+  }
+  return { envFx: "default", charFx: "none", prop3D: null, topicProp: null };
 }
 
 export interface TallyState {
@@ -142,6 +210,8 @@ interface GameState {
   screenShake: boolean;
   rareEvent: RareEvent;
   sceneEnvFx: SceneEnvFx;
+  charFx: CharReactionFx;
+  sceneProp3D: SceneProp3D;
   topicProp: TopicProp | null;
   tally: TallyState;
 
@@ -234,6 +304,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   screenShake: false,
   rareEvent: "none",
   sceneEnvFx: "default",
+  charFx: "none",
+  sceneProp3D: null,
   topicProp: null,
   tally: EMPTY_TALLY,
 
@@ -317,6 +389,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       faceMood: "thinking",
       highlightedOptionIdx: null,
       sceneEnvFx: fx.envFx,
+      charFx: "none",
+      sceneProp3D: fx.prop3D,
       topicProp: fx.topicProp,
       subtitle: qText,
     });
@@ -355,6 +429,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       tally: EMPTY_TALLY,
       rareEvent: "none",
       sceneEnvFx: "default",
+      charFx: "none",
+      sceneProp3D: null,
       topicProp: null,
       screenShake: false,
       clip: "idle",
@@ -388,6 +464,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       tally: EMPTY_TALLY,
       rareEvent: "none",
       sceneEnvFx: fx.envFx,
+      charFx: "none",
+      sceneProp3D: fx.prop3D,
       topicProp: fx.topicProp,
       screenShake: false,
       clip: "talking",
@@ -482,6 +560,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       tally: EMPTY_TALLY,
       rareEvent: "none",
       sceneEnvFx: nextFx.envFx,
+      charFx: "none",
+      sceneProp3D: nextFx.prop3D,
       topicProp: nextFx.topicProp,
       screenShake: false,
       isBusy: true,
@@ -607,6 +687,8 @@ export const useGameStore = create<GameState>((set, get) => ({
         highlightedOptionIdx: null,
         superStreakBanner: false,
         sceneEnvFx: nextFx.envFx,
+        charFx: "none",
+        sceneProp3D: nextFx.prop3D,
         topicProp: nextFx.topicProp,
         clip: "talking",
         faceMood: "thinking",
@@ -665,7 +747,9 @@ export const useGameStore = create<GameState>((set, get) => ({
       faceMood: reactionMood,
       screenShake: true,
       rareEvent,
-      sceneEnvFx: angryFx.envFx === "dizzy" ? "dizzy" : s.sceneEnvFx,
+      charFx: angryFx.charFx !== "none" ? angryFx.charFx : rareEvent === "chair_tip" ? "fall" : "none",
+      sceneEnvFx: angryFx.envFx !== "default" ? angryFx.envFx : s.sceneEnvFx,
+      sceneProp3D: angryFx.prop3D ?? s.sceneProp3D,
       subtitle: angryText,
     }));
 
@@ -749,6 +833,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       clip: "idle",
       faceMood: "neutral",
+      charFx: "none",
       isBusy: false,
       lastWrongOption: null,
     });

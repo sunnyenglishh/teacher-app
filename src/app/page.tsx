@@ -93,12 +93,34 @@ export default function VaigyanikUnclePage() {
                   : "bg-white/5 border-white/15 text-slate-300 hover:bg-white/10"
               }`}
             >
-              <span className="text-5xl sm:text-6xl">🧪</span>
+              <svg
+                viewBox="0 0 80 80"
+                className="h-16 w-16 sm:h-20 sm:w-20 drop-shadow-md"
+                aria-label="वैज्ञानिक अंकल"
+              >
+                {/* Lab Coat */}
+                <path d="M18 76 C18 58 28 52 40 52 C52 52 62 58 62 76 Z" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
+                <path d="M36 54 L40 68 L44 54 Z" fill="#38bdf8" />
+                {/* Spiky White Hair */}
+                <path d="M18 34 L12 22 L24 24 L26 10 L36 18 L44 8 L50 18 L62 12 L58 24 L68 24 L62 34 Z" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="1.5" />
+                {/* Face */}
+                <circle cx="40" cy="36" r="18" fill="#fdba74" />
+                {/* Round Glasses */}
+                <circle cx="33" cy="35" r="6" fill="#e0f2fe" stroke="#1e293b" strokeWidth="2.5" />
+                <circle cx="47" cy="35" r="6" fill="#e0f2fe" stroke="#1e293b" strokeWidth="2.5" />
+                <line x1="39" y1="35" x2="41" y2="35" stroke="#1e293b" strokeWidth="2.5" />
+                {/* Eyes */}
+                <circle cx="33" cy="35" r="2.2" fill="#0f172a" />
+                <circle cx="47" cy="35" r="2.2" fill="#0f172a" />
+                {/* Mustache & Smile */}
+                <path d="M31 44 Q40 40 49 44 Q40 48 31 44 Z" fill="#f8fafc" />
+                <path d="M35 47 Q40 51 45 47" fill="none" stroke="#9a3412" strokeWidth="2" strokeLinecap="round" />
+              </svg>
               <span className="text-lg sm:text-xl font-black">
                 वैज्ञानिक अंकल
               </span>
               <span className="text-xs font-semibold text-slate-300">
-                साइंस लैब में जोड़ सीखें
+                साइंस लैब में मज़ेदार पढ़ाई
               </span>
             </button>
 
@@ -111,10 +133,32 @@ export default function VaigyanikUnclePage() {
                   : "bg-white/5 border-white/15 text-slate-300 hover:bg-white/10"
               }`}
             >
-              <span className="text-5xl sm:text-6xl">🌳</span>
+              <svg
+                viewBox="0 0 80 80"
+                className="h-16 w-16 sm:h-20 sm:w-20 drop-shadow-md"
+                aria-label="आर्यभट्ट जी"
+              >
+                {/* Saffron Robe */}
+                <path d="M18 76 C18 58 28 52 40 52 C52 52 62 58 62 76 Z" fill="#f97316" stroke="#c2410c" strokeWidth="2" />
+                <path d="M26 54 L54 76" stroke="#fde047" strokeWidth="3.5" strokeLinecap="round" />
+                {/* Top Hair Bun (Shikha) */}
+                <circle cx="40" cy="14" r="7" fill="#1e293b" />
+                <path d="M22 34 C22 20 30 16 40 16 C50 16 58 20 58 34 Z" fill="#1e293b" />
+                {/* Face */}
+                <circle cx="40" cy="36" r="17" fill="#d99b66" />
+                {/* Tilak */}
+                <path d="M40 25 L40 31" stroke="#fef08a" strokeWidth="2.8" strokeLinecap="round" />
+                <circle cx="40" cy="28" r="1.8" fill="#dc2626" />
+                {/* Eyes */}
+                <circle cx="33" cy="35" r="2.2" fill="#0f172a" />
+                <circle cx="47" cy="35" r="2.2" fill="#0f172a" />
+                {/* Beard & Warm Smile */}
+                <path d="M26 42 Q40 58 54 42 Q40 48 26 42 Z" fill="#1e293b" />
+                <path d="M35 44 Q40 48 45 44" fill="none" stroke="#fef3c7" strokeWidth="2" strokeLinecap="round" />
+              </svg>
               <span className="text-lg sm:text-xl font-black">आर्यभट्ट जी</span>
               <span className="text-xs font-semibold text-slate-300">
-                गुरुकुल जंगल में गणित सीखें
+                गुरुकुल में मज़ेदार पढ़ाई
               </span>
             </button>
           </div>
