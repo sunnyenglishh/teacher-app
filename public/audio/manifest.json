@@ -25,62 +25,62 @@
   },
   "count_1": {
     "file": "/audio/count_1.mp3",
-    "text": "एक।",
-    "duration": 1.061,
+    "text": "नंबर एक।",
+    "duration": 1.804,
     "mood": "count"
   },
   "count_2": {
     "file": "/audio/count_2.mp3",
-    "text": "दो।",
-    "duration": 1.282,
+    "text": "नंबर दो।",
+    "duration": 1.758,
     "mood": "count"
   },
   "count_3": {
     "file": "/audio/count_3.mp3",
-    "text": "तीन।",
-    "duration": 1.073,
+    "text": "नंबर तीन।",
+    "duration": 1.897,
     "mood": "count"
   },
   "count_4": {
     "file": "/audio/count_4.mp3",
-    "text": "चार।",
-    "duration": 1.282,
+    "text": "नंबर चार।",
+    "duration": 1.851,
     "mood": "count"
   },
   "count_5": {
     "file": "/audio/count_5.mp3",
-    "text": "पाँच।",
-    "duration": 1.166,
+    "text": "नंबर पाँच।",
+    "duration": 1.862,
     "mood": "count"
   },
   "count_6": {
     "file": "/audio/count_6.mp3",
-    "text": "छह।",
-    "duration": 1.142,
+    "text": "नंबर छह।",
+    "duration": 1.909,
     "mood": "count"
   },
   "count_7": {
     "file": "/audio/count_7.mp3",
-    "text": "सात।",
-    "duration": 1.282,
+    "text": "नंबर सात।",
+    "duration": 1.827,
     "mood": "count"
   },
   "count_8": {
     "file": "/audio/count_8.mp3",
-    "text": "आठ।",
-    "duration": 1.142,
+    "text": "नंबर आठ।",
+    "duration": 1.99,
     "mood": "count"
   },
   "count_9": {
     "file": "/audio/count_9.mp3",
-    "text": "नौ।",
-    "duration": 1.258,
+    "text": "नंबर नौ।",
+    "duration": 1.711,
     "mood": "count"
   },
   "count_10": {
     "file": "/audio/count_10.mp3",
-    "text": "दस।",
-    "duration": 1.224,
+    "text": "नंबर दस।",
+    "duration": 1.758,
     "mood": "count"
   },
   "angry_1": {
@@ -97,32 +97,122 @@
   },
   "angry_3": {
     "file": "/audio/angry_3.mp3",
-    "text": "अरे दादा रे! थोड़ा ध्यान से सोचो बेटा!",
-    "duration": 2.988,
+    "text": "अरे दादा रे! मेरी मूँछें घूम गईं! चलो सही उत्तर देखते हैं!",
+    "duration": 4.896,
     "mood": "angry"
   },
   "angry_4": {
     "file": "/audio/angry_4.mp3",
-    "text": "हे भगवान! चलो मिलकर सही जवाब पता करते हैं!",
-    "duration": 3.611,
+    "text": "हे भगवान! मेरा चश्मा नाक से फिसल गया! चलो साथ सीखें!",
+    "duration": 5.049,
     "mood": "angry"
   },
   "angry_5": {
     "file": "/audio/angry_5.mp3",
-    "text": "अरे नहीं! कोई बात नहीं, मैं आराम से समझाता हूँ!",
-    "duration": 3.838,
+    "text": "अरे नहीं! मेरे दिमाग़ से धुआँ निकलने लगा! रुको मैं बताता हूँ!",
+    "duration": 5.103,
+    "mood": "angry"
+  },
+  "angry_6": {
+    "file": "/audio/angry_6.mp3",
+    "text": "हाय रब्बा! मेरे जूते उल्टे हो गए! चलो फिर से गिनें!",
+    "duration": 4.743,
+    "mood": "angry"
+  },
+  "angry_7": {
+    "file": "/audio/angry_7.mp3",
+    "text": "अरे मम्मी रे! यह कौन सा जादू कर दिया तुमने? चलो सीखते हैं!",
+    "duration": 4.983,
+    "mood": "angry"
+  },
+  "angry_8": {
+    "file": "/audio/angry_8.mp3",
+    "text": "उफ़्फ़! मेरी तो घंटी ही बज गई! आओ सही जवाब देखें!",
+    "duration": 4.339,
+    "mood": "angry"
+  },
+  "angry_9": {
+    "file": "/audio/angry_9.mp3",
+    "text": "अरे बाप रे! मेरे कानों से भाप निकल रही है! ध्यान से देखो!",
+    "duration": 4.889,
+    "mood": "angry"
+  },
+  "angry_10": {
+    "file": "/audio/angry_10.mp3",
+    "text": "ओ तेरी! यह जवाब सुनकर तो ग्लोब भी उल्टा घूमने लगा!",
+    "duration": 4.154,
+    "mood": "angry"
+  },
+  "angry_11": {
+    "file": "/audio/angry_11.mp3",
+    "text": "अरे रे रे! तुमने तो मुझे चक्कर ही दिला दिए! चलो समझाता हूँ!",
+    "duration": 4.634,
+    "mood": "angry"
+  },
+  "angry_12": {
+    "file": "/audio/angry_12.mp3",
+    "text": "हे प्रभु! मेरे नोट्स हवा में उड़ गए! आओ मिलकर सीखें!",
+    "duration": 4.9,
+    "mood": "angry"
+  },
+  "angry_13": {
+    "file": "/audio/angry_13.mp3",
+    "text": "अरे चाचा! यह बटन तो शरारती निकला! सही वाला देखते हैं!",
+    "duration": 4.809,
+    "mood": "angry"
+  },
+  "angry_14": {
+    "file": "/audio/angry_14.mp3",
+    "text": "ओहो हो! मेरा सिर चकरा गया बेटा! चलो आराम से समझें!",
+    "duration": 4.755,
+    "mood": "angry"
+  },
+  "angry_15": {
+    "file": "/audio/angry_15.mp3",
+    "text": "अरे वाह रे शरारती बच्चे! तुम तो मेरी परीक्षा ले रहे हो!",
+    "duration": 4.897,
+    "mood": "angry"
+  },
+  "angry_16": {
+    "file": "/audio/angry_16.mp3",
+    "text": "हैं?! यह क्या दबा दिया? मेरे तो होश उड़ गए!",
+    "duration": 3.98,
+    "mood": "angry"
+  },
+  "angry_17": {
+    "file": "/audio/angry_17.mp3",
+    "text": "अरे बाप रे! मेरी पॉइंटर छड़ी भी हैरान रह गई!",
+    "duration": 3.674,
+    "mood": "angry"
+  },
+  "angry_18": {
+    "file": "/audio/angry_18.mp3",
+    "text": "ओ नो! यह तो गोलमाल हो गया! चलो सीधा तरीका देखते हैं!",
+    "duration": 4.797,
+    "mood": "angry"
+  },
+  "angry_19": {
+    "file": "/audio/angry_19.mp3",
+    "text": "अरे बाबा! मेरी चाय ठंडी हो गई सोचते-सोचते! चलो सीखें!",
+    "duration": 5.43,
+    "mood": "angry"
+  },
+  "angry_20": {
+    "file": "/audio/angry_20.mp3",
+    "text": "अरे छोटे उस्ताद! थोड़ा सा चूक गए, अब पक्का समझ आएगा!",
+    "duration": 4.612,
     "mood": "angry"
   },
   "rare_flask": {
     "file": "/audio/rare_flask.mp3",
-    "text": "बूम! अरे बाप रे! जादुई धमाका हो गया! चलो सही जवाब समझते हैं!",
-    "duration": 5.752,
+    "text": "बूम! अरे बाप रे! जादुई फ्लास्क में बुलबुले फूट गए! चलो सही जवाब समझते हैं!",
+    "duration": 6.859,
     "mood": "angry"
   },
   "rare_chair": {
     "file": "/audio/rare_chair.mp3",
-    "text": "धड़ाम! मैं तो हैरान रह गया! रुको मैं संभल के समझाता हूँ!",
-    "duration": 4.722,
+    "text": "धड़ाम! मैं तो हँसते-हँसते डोल गया! रुको मैं संभल के समझाता हूँ!",
+    "duration": 5.268,
     "mood": "angry"
   },
   "happy_1": {

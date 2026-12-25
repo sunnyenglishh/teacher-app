@@ -93,12 +93,23 @@ const EMPTY_TALLY: TallyState = {
   answer: 0,
 };
 
-const ANGRY_IDS = ["angry_1", "angry_2", "angry_3", "angry_4", "angry_5"];
+const ANGRY_IDS = Array.from({ length: 20 }, (_, i) => `angry_${i + 1}`);
 const HAPPY_IDS = ["happy_1", "happy_2", "happy_3", "happy_4", "happy_5"];
 
-let lastAngryIdx = -1;
+let angryDeck: string[] = [];
 let lastHappyIdx = -1;
 let timelineToken = 0;
+
+function nextUniqueAngryId(): string {
+  if (angryDeck.length === 0) {
+    angryDeck = [...ANGRY_IDS, "rare_flask", "rare_chair"];
+    for (let i = angryDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [angryDeck[i], angryDeck[j]] = [angryDeck[j], angryDeck[i]];
+    }
+  }
+  return angryDeck.pop()!;
+}
 
 function pickRoundQuestions(category: SubjectCategory): MathQuestion[] {
   const all = allQuestions as MathQuestion[];
@@ -451,30 +462,22 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     // ==================== WRONG ANSWER VIRAL COMEDY LOOP ====================
-    // Escalates across consecutive wrong attempts:
-    // 1st wrong -> Comedy annoyance (angry)
-    // 2nd wrong -> Dramatic surprise + wobbly chair gag
-    // 3rd+ wrong -> Over-the-top lab flask boom eruption!
+    // Uses a 22-reaction shuffle-bag so the character NEVER repeats the same line back-to-back!
     const nextConsecutiveWrongs = state.consecutiveWrongs + 1;
+    const angryId = nextUniqueAngryId();
     let rareEvent: RareEvent = "none";
-    let angryId: string;
     let reactionClip: ScientistClip = "angry";
     let reactionMood: FaceMood = "angry";
 
-    if (nextConsecutiveWrongs % 3 === 0) {
+    if (angryId === "rare_flask" || nextConsecutiveWrongs % 4 === 0) {
       rareEvent = "flask_boom";
-      angryId = "rare_flask";
       reactionClip = "angry";
       reactionMood = "surprised";
-    } else if (nextConsecutiveWrongs % 3 === 2) {
+    } else if (angryId === "rare_chair" || nextConsecutiveWrongs % 3 === 2) {
       rareEvent = "chair_tip";
-      angryId = "rare_chair";
       reactionClip = "facepalm";
       reactionMood = "surprised";
     } else {
-      const [picked, idx] = pickRandomDistinct(ANGRY_IDS, lastAngryIdx);
-      lastAngryIdx = idx;
-      angryId = picked;
       reactionClip = "angry";
       reactionMood = "angry";
     }
