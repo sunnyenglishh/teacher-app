@@ -61,6 +61,7 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
 
   useEffect(() => {
     const collectedMorphMeshes: (THREE.SkinnedMesh | THREE.Mesh)[] = [];
+    const discoveredKeys = new Set<string>();
     scene.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
@@ -68,6 +69,9 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
         mesh.receiveShadow = true;
         if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) {
           collectedMorphMeshes.push(mesh);
+          for (const k of Object.keys(mesh.morphTargetDictionary)) {
+            discoveredKeys.add(k);
+          }
         }
         const mats = Array.isArray(mesh.material)
           ? mesh.material
@@ -80,7 +84,13 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       }
     });
     morphMeshesRef.current = collectedMorphMeshes;
-  }, [scene]);
+    if (process.env.NODE_ENV !== "production") {
+      console.info(
+        `[LipSync] Loaded ${modelUrl} | morphMeshes=${collectedMorphMeshes.length} | keys=`,
+        Array.from(discoveredKeys)
+      );
+    }
+  }, [scene, modelUrl]);
 
   const prevActionRef = useRef<THREE.AnimationAction | null>(null);
 
@@ -149,68 +159,71 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       );
     }
 
-    // Shape Keys: Apply to ALL morph-target primitives (Mouth, Eyes, Brows, Hair, Head!)
+    // Shape Keys: Mutually-exclusive Visemes + Frame-Rate-Independent Damping (THREE.MathUtils.damp)
     const morphMeshes = morphMeshesRef.current;
     if (morphMeshes.length > 0) {
-      const setKey = (name: string, targetVal: number, speed = 16) => {
+      // Maps both custom Blender keys & standard ARKit/Oculus keys seamlessly
+      const dampKey = (names: string[], targetVal: number, lambda = 16) => {
         for (const mesh of morphMeshes) {
           const dict = mesh.morphTargetDictionary;
           const inf = mesh.morphTargetInfluences;
           if (!dict || !inf) continue;
-          const idx = dict[name];
-          if (idx !== undefined) {
-            inf[idx] = THREE.MathUtils.lerp(
-              inf[idx],
-              targetVal,
-              Math.min(delta * speed, 1)
-            );
+          for (const name of names) {
+            const idx = dict[name];
+            if (idx !== undefined) {
+              inf[idx] = THREE.MathUtils.damp(inf[idx], targetVal, lambda, delta);
+            }
           }
         }
       };
 
-      // Lip-Sync: prefers offline Rhubarb JSON visemes if present, else Web Audio AnalyserNode
-      const viseme = audioEngine.getActiveRhubarbViseme();
-      if (viseme) {
-        setKey("mouth_closed", viseme === "X" || viseme === "A" ? 0.9 : 0, 22);
-        setKey("mouth_m", viseme === "A" ? 0.9 : 0, 22);
-        setKey("mouth_aa", viseme === "D" || viseme === "C" ? 1.0 : 0, 22);
-        setKey("mouth_ee", viseme === "B" || viseme === "G" ? 0.9 : 0, 22);
-        setKey("mouth_oo", viseme === "E" ? 1.0 : 0, 22);
-        setKey("mouth_uu", viseme === "F" || viseme === "H" ? 0.9 : 0, 22);
-      } else {
-        const amp = audioEngine.getMouthAmplitude();
-        if (amp > 0.05) {
-          const openAmt = Math.min(1, amp * 1.9);
-          const wave = Math.sin(t * 20);
-          setKey("mouth_closed", Math.max(0, 1 - openAmt * 1.4), 32);
-          setKey("mouth_aa", openAmt * (wave > 0 ? 1.1 : 0.35), 32);
-          setKey("mouth_oo", openAmt * (wave <= 0 ? 1.0 : 0.25), 32);
-          setKey("mouth_ee", openAmt * Math.abs(Math.cos(t * 14)) * 0.5, 28);
-          setKey("mouth_uu", openAmt * 0.2, 24);
-          setKey("mouth_m", 0, 32);
-        } else {
-          // Completely close lips (1.0) whenever silent or between words!
-          setKey("mouth_closed", 1.0, 28);
-          setKey("mouth_aa", 0, 28);
-          setKey("mouth_oo", 0, 28);
-          setKey("mouth_ee", 0, 28);
-          setKey("mouth_uu", 0, 28);
-          setKey("mouth_m", 0.3, 24);
-        }
-      }
+      const lip = audioEngine.getLipSyncFrame();
 
-      // Crisp, clearly visible natural blinking every 2.2 - 3.5 seconds!
+      // Only ONE dominant mouth viseme is active at a time (all others smoothly damp to 0 -> zero overlap!)
+      dampKey(
+        ["mouth_closed"],
+        lip.isSpeaking ? 0 : 1.0,
+        lip.isSpeaking ? 22 : 14
+      );
+      dampKey(
+        ["mouth_aa", "viseme_aa", "mouthOpen"],
+        lip.viseme === "aa" ? lip.weight : 0,
+        18
+      );
+      dampKey(
+        ["mouth_ee", "viseme_E", "viseme_I"],
+        lip.viseme === "ee" ? lip.weight : 0,
+        18
+      );
+      dampKey(
+        ["mouth_oo", "viseme_O"],
+        lip.viseme === "oo" ? lip.weight : 0,
+        18
+      );
+      dampKey(
+        ["mouth_uu", "viseme_U"],
+        lip.viseme === "uu" ? lip.weight : 0,
+        18
+      );
+      dampKey(
+        ["mouth_m", "viseme_PP"],
+        lip.viseme === "m" ? lip.weight : 0,
+        20
+      );
+
+      // Natural blinking blended independently (never overrides lip-sync)
       blinkTimerRef.current -= delta;
-      if (blinkTimerRef.current <= -0.22) {
-        blinkTimerRef.current = 2.2 + Math.random() * 1.3;
+      if (blinkTimerRef.current <= -0.2) {
+        blinkTimerRef.current = 2.6 + Math.random() * 1.8;
       }
       const isBlinking = blinkTimerRef.current < 0;
-      setKey("blink", isBlinking ? 1.0 : 0.0, isBlinking ? 48 : 34);
+      dampKey(["blink", "eyeBlinkLeft", "eyeBlinkRight"], isBlinking ? 1.0 : 0.0, isBlinking ? 36 : 22);
 
-      // Facial mood shape keys (Angry brows + hair, Happy smile, Surprised wide eyes/mouth)
-      setKey("angry", faceMood === "angry" ? 1.15 : 0, 12);
-      setKey("happy", faceMood === "happy" ? 1.1 : 0, 12);
-      setKey("surprised", faceMood === "surprised" ? 1.1 : 0, 12);
+      // Facial expressions softly attenuated while speaking so they never distort/overlap active lips!
+      const exprScale = lip.isSpeaking ? 0.45 : 0.85;
+      dampKey(["angry"], faceMood === "angry" ? exprScale : 0, 8);
+      dampKey(["happy"], faceMood === "happy" ? exprScale : 0, 8);
+      dampKey(["surprised"], faceMood === "surprised" ? exprScale : 0, 8);
     }
   });
 
@@ -480,22 +493,174 @@ function PlaceholderCharacter() {
   );
 }
 
+/**
+ * Dynamic 3D Environmental & Reaction Effects driven by dialogue/question context:
+ * - dizzy: spinning golden stars around the character's head!
+ * - snow: falling 3D snowflakes!
+ * - rain: falling 3D raindrops!
+ * - night: glowing crescent moon + twinkling 3D stars!
+ * - rainbow: bright 7-band 3D rainbow arc!
+ * - fire: rising glowing warm embers!
+ */
+function DynamicSceneEffects() {
+  const sceneEnvFx = useGameStore((s) => s.sceneEnvFx);
+  const particlesRef = useRef<THREE.Group>(null);
+  const dizzyRef = useRef<THREE.Group>(null);
+
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime();
+    if (dizzyRef.current && sceneEnvFx === "dizzy") {
+      dizzyRef.current.rotation.y = t * 4.5;
+    }
+    if (particlesRef.current) {
+      if (sceneEnvFx === "snow") {
+        particlesRef.current.children.forEach((child, i) => {
+          const y = 3.2 - ((t * 0.65 + i * 0.27) % 3.4);
+          child.position.y = y;
+          child.position.x = ((i * 1.37) % 4.6) - 2.3 + Math.sin(t + i) * 0.15;
+          child.position.z = ((i * 0.73) % 2.2) - 0.8;
+        });
+      } else if (sceneEnvFx === "rain") {
+        particlesRef.current.children.forEach((child, i) => {
+          const y = 3.3 - ((t * 3.4 + i * 0.23) % 3.5);
+          child.position.y = y;
+          child.position.x = ((i * 1.19) % 4.4) - 2.2;
+          child.position.z = ((i * 0.61) % 2.0) - 0.7;
+        });
+      } else if (sceneEnvFx === "fire") {
+        particlesRef.current.children.forEach((child, i) => {
+          const y = ((t * 1.4 + i * 0.31) % 2.6) + 0.15;
+          child.position.y = y;
+          child.position.x = ((i * 1.13) % 3.6) - 1.8 + Math.sin(t * 4 + i) * 0.12;
+          child.position.z = ((i * 0.5) % 1.4) - 0.4;
+        });
+      }
+    }
+  });
+
+  if (sceneEnvFx === "dizzy") {
+    return (
+      <group ref={dizzyRef} position={[0, 2.28, 0]}>
+        {[0, 1, 2, 3, 4].map((i) => {
+          const a = (i / 5) * Math.PI * 2;
+          return (
+            <mesh key={i} position={[Math.cos(a) * 0.48, Math.sin(i) * 0.06, Math.sin(a) * 0.48]}>
+              <octahedronGeometry args={[0.075, 0]} />
+              <meshStandardMaterial color="#fde047" emissive="#facc15" emissiveIntensity={1.2} />
+            </mesh>
+          );
+        })}
+      </group>
+    );
+  }
+
+  if (sceneEnvFx === "snow") {
+    return (
+      <group ref={particlesRef}>
+        {Array.from({ length: 36 }).map((_, i) => (
+          <mesh key={i}>
+            <sphereGeometry args={[0.045, 8, 8]} />
+            <meshStandardMaterial color="#ffffff" emissive="#e0f2fe" emissiveIntensity={0.6} />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+
+  if (sceneEnvFx === "rain") {
+    return (
+      <group ref={particlesRef}>
+        {Array.from({ length: 36 }).map((_, i) => (
+          <mesh key={i}>
+            <cylinderGeometry args={[0.008, 0.008, 0.24, 6]} />
+            <meshStandardMaterial color="#38bdf8" emissive="#0ea5e9" emissiveIntensity={0.7} />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+
+  if (sceneEnvFx === "fire") {
+    return (
+      <group ref={particlesRef}>
+        {Array.from({ length: 24 }).map((_, i) => (
+          <mesh key={i}>
+            <sphereGeometry args={[0.05, 8, 8]} />
+            <meshStandardMaterial color="#fb923c" emissive="#f97316" emissiveIntensity={1.4} />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+
+  if (sceneEnvFx === "night") {
+    return (
+      <group>
+        {/* Glowing Night Moon */}
+        <mesh position={[1.55, 2.45, -1.4]}>
+          <sphereGeometry args={[0.28, 20, 20]} />
+          <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={1.1} />
+        </mesh>
+        {/* Twinkling Stars */}
+        {[-1.8, -1.1, -0.4, 0.5, 1.1, 2.0, -1.5, 0.8].map((sx, i) => (
+          <mesh key={i} position={[sx, 2.2 + (i % 3) * 0.28, -1.45]}>
+            <octahedronGeometry args={[0.045, 0]} />
+            <meshStandardMaterial color="#ffffff" emissive="#fef08a" emissiveIntensity={1.4} />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+
+  if (sceneEnvFx === "rainbow") {
+    const colors = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#3b82f6", "#6366f1", "#a855f7"];
+    return (
+      <group position={[0, 0.65, -1.35]}>
+        {colors.map((c, i) => (
+          <mesh key={c}>
+            <torusGeometry args={[1.95 - i * 0.085, 0.042, 10, 48, Math.PI]} />
+            <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.45} />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+
+  return null;
+}
+
 export function LabScene3D() {
   const faceMood = useGameStore((s) => s.faceMood);
   const characterId = useGameStore((s) => s.characterId);
+  const sceneEnvFx = useGameStore((s) => s.sceneEnvFx);
   const isAngry = faceMood === "angry";
   const isAryabhata = characterId === "aryabhata";
   const modelUrl = isAryabhata
     ? "/models/aryabhata.glb"
     : "/models/scientist.glb";
 
-  const bgColor = isAngry
-    ? "#fde2e4"
-    : isAryabhata
-      ? "#bae6fd"
-      : "#e0f2fe";
-  const wallColor = isAngry ? "#fecdd3" : "#fef3c7";
-  const floorColor = isAryabhata ? "#4ade80" : "#92400e";
+  const bgColor =
+    sceneEnvFx === "night"
+      ? "#0f172a"
+      : sceneEnvFx === "snow"
+        ? "#dbeafe"
+        : sceneEnvFx === "fire"
+          ? "#ffedd5"
+          : isAngry
+            ? "#fde2e4"
+            : isAryabhata
+              ? "#bae6fd"
+              : "#e0f2fe";
+  const wallColor =
+    sceneEnvFx === "night"
+      ? "#1e293b"
+      : sceneEnvFx === "snow"
+        ? "#e0f2fe"
+        : isAngry
+          ? "#fecdd3"
+          : "#fef3c7";
+  const floorColor =
+    sceneEnvFx === "snow" ? "#e2e8f0" : isAryabhata ? "#4ade80" : "#92400e";
 
   return (
     <div
@@ -592,6 +757,7 @@ export function LabScene3D() {
         <ModelErrorBoundary fallback={<PlaceholderCharacter />}>
           <Suspense fallback={<PlaceholderCharacter />}>
             {isAryabhata ? <ForestGurukulProps /> : <LabRoomProps />}
+            <DynamicSceneEffects />
             <CharacterGLB key={modelUrl} modelUrl={modelUrl} />
           </Suspense>
         </ModelErrorBoundary>

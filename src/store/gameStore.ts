@@ -32,6 +32,81 @@ export type ScientistClip =
 
 export type FaceMood = "neutral" | "happy" | "angry" | "surprised" | "thinking";
 export type RareEvent = "none" | "flask_boom" | "chair_tip";
+export type SceneEnvFx =
+  | "default"
+  | "night"
+  | "snow"
+  | "rain"
+  | "fire"
+  | "rainbow"
+  | "sun"
+  | "dizzy";
+
+export interface TopicProp {
+  emoji: string;
+  label: string;
+}
+
+function detectSceneContext(text: string): {
+  envFx: SceneEnvFx;
+  topicProp: TopicProp | null;
+} {
+  if (text.includes("सिर चकरा") || text.includes("चक्कर")) {
+    return { envFx: "dizzy", topicProp: { emoji: "💫", label: "चक्कर आ गए!" } };
+  }
+  if (text.includes("रात") || text.includes("चाँद")) {
+    return { envFx: "night", topicProp: { emoji: "🌙", label: "चाँद और तारे" } };
+  }
+  if (text.includes("बर्फ़") || text.includes("ठंडी")) {
+    return { envFx: "snow", topicProp: { emoji: "❄️", label: "ठंडी बर्फ़" } };
+  }
+  if (text.includes("बारिश") || text.includes("बादल") || text.includes("छाता")) {
+    return { envFx: "rain", topicProp: { emoji: "🌧️", label: "बारिश" } };
+  }
+  if (text.includes("आग") || text.includes("गरम")) {
+    return { envFx: "fire", topicProp: { emoji: "🔥", label: "गरम आग" } };
+  }
+  if (text.includes("इंद्रधनुष") || text.includes("रेनबो") || text.includes("Rainbow")) {
+    return { envFx: "rainbow", topicProp: { emoji: "🌈", label: "7 रंगों का इंद्रधनुष" } };
+  }
+  if (text.includes("सूर्य") || text.includes("सूरज") || text.includes("आसमान") || text.includes("Sun")) {
+    return { envFx: "sun", topicProp: { emoji: "☀️", label: "चमकता सूरज" } };
+  }
+  if (text.includes("गाय") || text.includes("दूध")) {
+    return { envFx: "default", topicProp: { emoji: "🐄", label: "प्यारी गाय (मू-मू!)" } };
+  }
+  if (text.includes("शेर") || text.includes("Lion")) {
+    return { envFx: "default", topicProp: { emoji: "🦁", label: "जंगल का राजा शेर" } };
+  }
+  if (text.includes("हाथी") || text.includes("Elephant")) {
+    return { envFx: "default", topicProp: { emoji: "🐘", label: "बड़ा हाथी" } };
+  }
+  if (text.includes("मछली") || text.includes("Fish")) {
+    return { envFx: "default", topicProp: { emoji: "🐟", label: "जल की रानी मछली" } };
+  }
+  if (text.includes("डॉग") || text.includes("भौंकता") || text.includes("Dog")) {
+    return { envFx: "default", topicProp: { emoji: "🐶", label: "प्यारा डॉग" } };
+  }
+  if (text.includes("बिल्ली") || text.includes("म्याऊँ") || text.includes("Cat")) {
+    return { envFx: "default", topicProp: { emoji: "🐱", label: "प्यारी बिल्ली" } };
+  }
+  if (text.includes("आम") || text.includes("Mango")) {
+    return { envFx: "default", topicProp: { emoji: "🥭", label: "मीठा आम" } };
+  }
+  if (text.includes("एप्पल") || text.includes("Apple") || text.includes("सेब")) {
+    return { envFx: "default", topicProp: { emoji: "🍎", label: "लाल एप्पल" } };
+  }
+  if (text.includes("कमल")) {
+    return { envFx: "default", topicProp: { emoji: "🌸", label: "सुंदर कमल" } };
+  }
+  if (text.includes("पतंग")) {
+    return { envFx: "sun", topicProp: { emoji: "🪁", label: "उड़ती पतंग" } };
+  }
+  if (text.includes("उंगलियाँ") || text.includes("हाथ")) {
+    return { envFx: "default", topicProp: { emoji: "🖐️", label: "5 उंगलियाँ" } };
+  }
+  return { envFx: "default", topicProp: null };
+}
 
 export interface TallyState {
   visible: boolean;
@@ -66,6 +141,8 @@ interface GameState {
   subtitle: string;
   screenShake: boolean;
   rareEvent: RareEvent;
+  sceneEnvFx: SceneEnvFx;
+  topicProp: TopicProp | null;
   tally: TallyState;
 
   voiceMuted: boolean;
@@ -156,6 +233,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   subtitle: "नमस्ते बच्चों! शुरू करो बटन दबाओ!",
   screenShake: false,
   rareEvent: "none",
+  sceneEnvFx: "default",
+  topicProp: null,
   tally: EMPTY_TALLY,
 
   voiceMuted: false,
@@ -231,11 +310,15 @@ export const useGameStore = create<GameState>((set, get) => ({
     const q = get().roundQuestions[0];
     const qId = `q_${q.id}`;
     const qEntry = audioEngine.getEntry(qId);
+    const qText = qEntry?.text ?? q.prompt;
+    const fx = detectSceneContext(`${q.prompt} ${qText}`);
     set({
       clip: "talking",
       faceMood: "thinking",
       highlightedOptionIdx: null,
-      subtitle: qEntry?.text ?? q.prompt,
+      sceneEnvFx: fx.envFx,
+      topicProp: fx.topicProp,
+      subtitle: qText,
     });
     await audioEngine.playClip(qId);
     if (timelineToken !== myToken) return;
@@ -271,6 +354,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       superStreakBanner: false,
       tally: EMPTY_TALLY,
       rareEvent: "none",
+      sceneEnvFx: "default",
+      topicProp: null,
       screenShake: false,
       clip: "idle",
       faceMood: "happy",
@@ -285,6 +370,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     const first = round[0];
     const qId = `q_${first.id}`;
     const qEntry = audioEngine.getEntry(qId);
+    const qText = qEntry?.text ?? first.prompt;
+    const fx = detectSceneContext(`${first.prompt} ${qText}`);
 
     set({
       roundQuestions: round,
@@ -300,10 +387,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       superStreakBanner: false,
       tally: EMPTY_TALLY,
       rareEvent: "none",
+      sceneEnvFx: fx.envFx,
+      topicProp: fx.topicProp,
       screenShake: false,
       clip: "talking",
       faceMood: "happy",
-      subtitle: qEntry?.text ?? first.prompt,
+      subtitle: qText,
     });
 
     await audioEngine.playClip(qId);
@@ -381,6 +470,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     const nextQ = state.roundQuestions[nextIdx];
     const nextQId = `q_${nextQ.id}`;
     const nextQEntry = audioEngine.getEntry(nextQId);
+    const nextQText = nextQEntry?.text ?? nextQ.prompt;
+    const nextFx = detectSceneContext(`${nextQ.prompt} ${nextQText}`);
     set({
       currentIdx: nextIdx,
       hadWrongOnCurrent: false,
@@ -390,11 +481,13 @@ export const useGameStore = create<GameState>((set, get) => ({
       superStreakBanner: false,
       tally: EMPTY_TALLY,
       rareEvent: "none",
+      sceneEnvFx: nextFx.envFx,
+      topicProp: nextFx.topicProp,
       screenShake: false,
       isBusy: true,
       clip: "talking",
       faceMood: "thinking",
-      subtitle: nextQEntry?.text ?? nextQ.prompt,
+      subtitle: nextQText,
     });
     await audioEngine.playClip(nextQId);
     if (timelineToken !== myToken) return;
@@ -503,22 +596,35 @@ export const useGameStore = create<GameState>((set, get) => ({
       const nextQ = state.roundQuestions[nextQuestionIdx];
       const nextQId = `q_${nextQ.id}`;
       const nextQEntry = audioEngine.getEntry(nextQId);
+      const nextQText = nextQEntry?.text ?? nextQ.prompt;
+      const nextFx = detectSceneContext(`${nextQ.prompt} ${nextQText}`);
 
       set({
         currentIdx: nextQuestionIdx,
         hadWrongOnCurrent: false,
         selectedOption: null,
         lastWrongOption: null,
+        highlightedOptionIdx: null,
         superStreakBanner: false,
+        sceneEnvFx: nextFx.envFx,
+        topicProp: nextFx.topicProp,
         clip: "talking",
         faceMood: "thinking",
-        subtitle:
-          nextQEntry?.text ??
-          `बेटा, बताओ ${nextQ.a} और ${nextQ.b} कितने होते हैं?`,
+        subtitle: nextQText,
       });
       await audioEngine.playClip(nextQId);
       if (timelineToken !== myToken) return;
-      set({ clip: "idle", faceMood: "neutral", isBusy: false });
+
+      set({ isBusy: false });
+      for (let i = 0; i < nextQ.options.length; i++) {
+        if (timelineToken !== myToken) return;
+        const optClip = OPT_AUDIO_MAP[nextQ.options[i]];
+        set({ clip: "talking", highlightedOptionIdx: i });
+        if (optClip) await audioEngine.playClip(optClip);
+        if (timelineToken !== myToken) return;
+        await sleep(160);
+      }
+      set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
       return;
     }
 
@@ -544,9 +650,12 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     const angryEntry = audioEngine.getEntry(angryId);
+    const angryText =
+      angryEntry?.text ?? "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!";
+    const angryFx = detectSceneContext(angryText);
 
-    // Step 1: Escalated comedic reaction + screen-shake + funny line
-    set({
+    // Step 1: Escalated comedic reaction + screen-shake + dizzy/context FX!
+    set((s) => ({
       isBusy: true,
       hadWrongOnCurrent: true,
       streak: 0,
@@ -556,9 +665,9 @@ export const useGameStore = create<GameState>((set, get) => ({
       faceMood: reactionMood,
       screenShake: true,
       rareEvent,
-      subtitle:
-        angryEntry?.text ?? "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!",
-    });
+      sceneEnvFx: angryFx.envFx === "dizzy" ? "dizzy" : s.sceneEnvFx,
+      subtitle: angryText,
+    }));
 
     setTimeout(() => {
       if (timelineToken === myToken) set({ screenShake: false });

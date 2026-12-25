@@ -51,6 +51,7 @@ export default function VaigyanikUnclePage() {
     isFinished,
     superStreakBanner,
     subtitle,
+    topicProp,
     screenShake,
     voiceMuted,
     bgmMuted,
@@ -246,6 +247,25 @@ export default function VaigyanikUnclePage() {
             </AnimatePresence>
           </div>
 
+          {/* Side Contextual Prop Badge (Cow, Lion, Snow, Rainbow, Moon, etc.) */}
+          <AnimatePresence>
+            {topicProp && (
+              <motion.div
+                key={topicProp.label}
+                initial={{ scale: 0, x: 24, opacity: 0 }}
+                animate={{ scale: 1, x: 0, opacity: 1 }}
+                exit={{ scale: 0.6, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 280, damping: 18 }}
+                className="pointer-events-none absolute right-3 bottom-16 z-10 flex flex-col items-center rounded-2xl border-2 border-amber-300/70 bg-slate-950/80 px-3.5 py-2.5 text-center shadow-2xl backdrop-blur-md"
+              >
+                <span className="text-4xl sm:text-5xl">{topicProp.emoji}</span>
+                <span className="mt-1 text-[11px] sm:text-xs font-black text-amber-200">
+                  {topicProp.label}
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Subtitle Speech Pill */}
           <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex justify-center">
             <motion.div
@@ -296,7 +316,7 @@ export default function VaigyanikUnclePage() {
                   return (
                     <div
                       key={`${currentQ.id}-${opt}`}
-                      className="relative rounded-2xl p-[3px]"
+                      className="relative overflow-hidden rounded-2xl p-[4px]"
                     >
                       {/* Spinning glowing cartoon spotlight ring while teacher reads this option! */}
                       {isSpokenHighlight && (
@@ -310,9 +330,9 @@ export default function VaigyanikUnclePage() {
                           isWrongPicked
                             ? { x: [0, -8, 8, -5, 5, 0] }
                             : isCorrectPicked
-                              ? { scale: [1, 1.08, 1] }
+                              ? { scale: [1, 1.06, 1] }
                               : isSpokenHighlight
-                                ? { scale: 1.05 }
+                                ? { scale: 1.025 }
                                 : { scale: 1 }
                         }
                         onClick={() => selectOption(opt)}

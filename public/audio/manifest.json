@@ -2,49 +2,49 @@
   "intro": {
     "file": "/audio/intro.mp3",
     "text": "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो मेरी लैब में मज़ेदार खेल खेलते हैं!",
-    "duration": 6.583,
+    "duration": 6.4,
     "mood": "happy"
   },
   "intro_aryabhata": {
     "file": "/audio/intro_aryabhata.mp3",
     "text": "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में मज़ेदार पढ़ाई और खेल शुरू करते हैं!",
-    "duration": 7.398,
+    "duration": 7.68,
     "mood": "happy"
   },
   "outro_high": {
     "file": "/audio/outro_high.mp3",
     "text": "वाह! कमाल कर दिया बेटा! तुम तो छोटे चैंपियन बन गए! चलो फिर खेलें!",
-    "duration": 5.825,
+    "duration": 6.08,
     "mood": "happy"
   },
   "outro_mid": {
     "file": "/audio/outro_mid.mp3",
     "text": "बहुत बढ़िया कोशिश की बेटा! एक बार और खेलोगे तो पूरे नंबर आएंगे!",
-    "duration": 5.366,
+    "duration": 5.76,
     "mood": "normal"
   },
   "count_1": {
     "file": "/audio/count_1.mp3",
     "text": "एक",
-    "duration": 1.026,
+    "duration": 1.04,
     "mood": "count"
   },
   "count_2": {
     "file": "/audio/count_2.mp3",
     "text": "दो",
-    "duration": 1.258,
+    "duration": 1.04,
     "mood": "count"
   },
   "count_3": {
     "file": "/audio/count_3.mp3",
     "text": "तीन",
-    "duration": 1.108,
+    "duration": 0.88,
     "mood": "count"
   },
   "count_4": {
     "file": "/audio/count_4.mp3",
     "text": "चार",
-    "duration": 1.235,
+    "duration": 0.96,
     "mood": "count"
   },
   "count_5": {
@@ -56,1681 +56,1681 @@
   "count_6": {
     "file": "/audio/count_6.mp3",
     "text": "छह",
-    "duration": 1.212,
+    "duration": 0.88,
     "mood": "count"
   },
   "count_7": {
     "file": "/audio/count_7.mp3",
     "text": "सात",
-    "duration": 1.305,
+    "duration": 1.12,
     "mood": "count"
   },
   "count_8": {
     "file": "/audio/count_8.mp3",
     "text": "आठ",
-    "duration": 1.119,
+    "duration": 1.04,
     "mood": "count"
   },
   "count_9": {
     "file": "/audio/count_9.mp3",
     "text": "नौ",
-    "duration": 1.2,
+    "duration": 0.96,
     "mood": "count"
   },
   "count_10": {
     "file": "/audio/count_10.mp3",
     "text": "दस",
-    "duration": 1.235,
+    "duration": 1.04,
     "mood": "count"
   },
   "angry_1": {
     "file": "/audio/angry_1.mp3",
     "text": "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो ध्यान से समझते हैं!",
-    "duration": 5.191,
+    "duration": 5.84,
     "mood": "angry"
   },
   "angry_2": {
     "file": "/audio/angry_2.mp3",
     "text": "ओहो! गलत बटन दब गया रे! रुको मैं समझाता हूँ!",
-    "duration": 4.219,
+    "duration": 4.8,
     "mood": "angry"
   },
   "angry_3": {
     "file": "/audio/angry_3.mp3",
     "text": "अरे दादा रे! मेरी मूँछें घूम गईं! चलो सही उत्तर देखते हैं!",
-    "duration": 4.896,
+    "duration": 5.28,
     "mood": "angry"
   },
   "angry_4": {
     "file": "/audio/angry_4.mp3",
     "text": "हे भगवान! मेरा चश्मा नाक से फिसल गया! चलो साथ सीखें!",
-    "duration": 5.049,
+    "duration": 5.6,
     "mood": "angry"
   },
   "angry_5": {
     "file": "/audio/angry_5.mp3",
     "text": "अरे नहीं! मेरे दिमाग़ से धुआँ निकलने लगा! रुको मैं बताता हूँ!",
-    "duration": 5.103,
+    "duration": 5.44,
     "mood": "angry"
   },
   "angry_6": {
     "file": "/audio/angry_6.mp3",
     "text": "हाय रब्बा! मेरे जूते उल्टे हो गए! चलो फिर से गिनें!",
-    "duration": 4.743,
+    "duration": 4.56,
     "mood": "angry"
   },
   "angry_7": {
     "file": "/audio/angry_7.mp3",
     "text": "अरे मम्मी रे! यह कौन सा जादू कर दिया तुमने? चलो सीखते हैं!",
-    "duration": 4.983,
+    "duration": 4.96,
     "mood": "angry"
   },
   "angry_8": {
     "file": "/audio/angry_8.mp3",
     "text": "उफ़्फ़! मेरी तो घंटी ही बज गई! आओ सही जवाब देखें!",
-    "duration": 4.339,
+    "duration": 4.96,
     "mood": "angry"
   },
   "angry_9": {
     "file": "/audio/angry_9.mp3",
     "text": "अरे बाप रे! मेरे कानों से भाप निकल रही है! ध्यान से देखो!",
-    "duration": 4.889,
+    "duration": 5.44,
     "mood": "angry"
   },
   "angry_10": {
     "file": "/audio/angry_10.mp3",
     "text": "ओ तेरी! यह जवाब सुनकर तो ग्लोब भी उल्टा घूमने लगा!",
-    "duration": 4.154,
+    "duration": 5.44,
     "mood": "angry"
   },
   "angry_11": {
     "file": "/audio/angry_11.mp3",
     "text": "अरे रे रे! तुमने तो मुझे चक्कर ही दिला दिए! चलो समझाता हूँ!",
-    "duration": 4.634,
+    "duration": 4.88,
     "mood": "angry"
   },
   "angry_12": {
     "file": "/audio/angry_12.mp3",
     "text": "हे प्रभु! मेरे नोट्स हवा में उड़ गए! आओ मिलकर सीखें!",
-    "duration": 4.9,
+    "duration": 6.0,
     "mood": "angry"
   },
   "angry_13": {
     "file": "/audio/angry_13.mp3",
     "text": "अरे चाचा! यह बटन तो शरारती निकला! सही वाला देखते हैं!",
-    "duration": 4.809,
+    "duration": 5.36,
     "mood": "angry"
   },
   "angry_14": {
     "file": "/audio/angry_14.mp3",
     "text": "ओहो हो! मेरा सिर चकरा गया बेटा! चलो आराम से समझें!",
-    "duration": 4.755,
+    "duration": 4.96,
     "mood": "angry"
   },
   "angry_15": {
     "file": "/audio/angry_15.mp3",
     "text": "अरे वाह रे शरारती बच्चे! तुम तो मेरी परीक्षा ले रहे हो!",
-    "duration": 4.897,
+    "duration": 4.88,
     "mood": "angry"
   },
   "angry_16": {
     "file": "/audio/angry_16.mp3",
     "text": "हैं?! यह क्या दबा दिया? मेरे तो होश उड़ गए!",
-    "duration": 3.98,
+    "duration": 4.8,
     "mood": "angry"
   },
   "angry_17": {
     "file": "/audio/angry_17.mp3",
     "text": "अरे बाप रे! मेरी पॉइंटर छड़ी भी हैरान रह गई!",
-    "duration": 3.674,
+    "duration": 4.24,
     "mood": "angry"
   },
   "angry_18": {
     "file": "/audio/angry_18.mp3",
     "text": "ओ नो! यह तो गोलमाल हो गया! चलो सीधा तरीका देखते हैं!",
-    "duration": 4.797,
+    "duration": 5.2,
     "mood": "angry"
   },
   "angry_19": {
     "file": "/audio/angry_19.mp3",
     "text": "अरे बाबा! मेरी चाय ठंडी हो गई सोचते-सोचते! चलो सीखें!",
-    "duration": 5.43,
+    "duration": 5.92,
     "mood": "angry"
   },
   "angry_20": {
     "file": "/audio/angry_20.mp3",
     "text": "अरे छोटे उस्ताद! थोड़ा सा चूक गए, अब पक्का समझ आएगा!",
-    "duration": 4.612,
+    "duration": 5.44,
     "mood": "angry"
   },
   "rare_flask": {
     "file": "/audio/rare_flask.mp3",
     "text": "बूम! अरे बाप रे! जादुई फ्लास्क में बुलबुले फूट गए! चलो सही जवाब समझते हैं!",
-    "duration": 6.859,
+    "duration": 8.0,
     "mood": "angry"
   },
   "rare_chair": {
     "file": "/audio/rare_chair.mp3",
     "text": "धड़ाम! मैं तो हँसते-हँसते डोल गया! रुको मैं संभल के समझाता हूँ!",
-    "duration": 5.268,
+    "duration": 6.48,
     "mood": "angry"
   },
   "happy_1": {
     "file": "/audio/happy_1.mp3",
     "text": "शाबाश बेटा! बिल्कुल सही जवाब!",
-    "duration": 3.098,
+    "duration": 3.52,
     "mood": "happy"
   },
   "happy_2": {
     "file": "/audio/happy_2.mp3",
     "text": "वाह वाह! तुम तो बहुत होशियार हो!",
-    "duration": 2.929,
+    "duration": 3.12,
     "mood": "happy"
   },
   "happy_3": {
     "file": "/audio/happy_3.mp3",
     "text": "कमाल कर दिया! खुशी से नाचने का मन कर रहा है!",
-    "duration": 3.358,
+    "duration": 4.24,
     "mood": "happy"
   },
   "happy_4": {
     "file": "/audio/happy_4.mp3",
     "text": "एकदम सटीक! तुम्हें मिलता है गोल्ड स्टार!",
-    "duration": 3.607,
+    "duration": 4.16,
     "mood": "happy"
   },
   "happy_5": {
     "file": "/audio/happy_5.mp3",
     "text": "बहुत बढ़िया! तुम तो छोटे जीनियस हो!",
-    "duration": 2.997,
+    "duration": 3.52,
     "mood": "happy"
   },
   "streak_3": {
     "file": "/audio/streak_3.mp3",
     "text": "सुपर स्ट्रीक! लगातार तीन सही जवाब! वाह भाई वाह!",
-    "duration": 4.633,
+    "duration": 5.36,
     "mood": "happy"
   },
   "sneeze": {
     "file": "/audio/sneeze.mp3",
     "text": "आछीं! अरे बेटा, मेरी नाक पर गुदगुदी मत करो!",
-    "duration": 4.042,
+    "duration": 4.4,
     "mood": "normal"
   },
   "q_1": {
     "file": "/audio/q_1.mp3",
     "text": "बेटा, बताओ 2 और 2 मिलकर कितने होते हैं?",
-    "duration": 3.592,
+    "duration": 4.72,
     "mood": "normal"
   },
   "q_2": {
     "file": "/audio/q_2.mp3",
     "text": "सोचकर बताओ, 3 में 1 जोड़ने पर क्या मिलेगा?",
-    "duration": 3.5,
+    "duration": 4.56,
     "mood": "normal"
   },
   "q_3": {
     "file": "/audio/q_3.mp3",
     "text": "जल्दी गिनो, 4 और 2 कितने होते हैं?",
-    "duration": 3.097,
+    "duration": 3.84,
     "mood": "normal"
   },
   "q_4": {
     "file": "/audio/q_4.mp3",
     "text": "चलो हिसाब लगाओ, 5 और 3 कितने होते हैं?",
-    "duration": 3.477,
+    "duration": 4.16,
     "mood": "normal"
   },
   "q_5": {
     "file": "/audio/q_5.mp3",
     "text": "अपने दोनों हाथ गिनो, 5 और 5 कितने होते हैं?",
-    "duration": 3.799,
+    "duration": 4.88,
     "mood": "normal"
   },
   "q_6": {
     "file": "/audio/q_6.mp3",
     "text": "सबसे आसान सवाल! 1 और 1 कितने होते हैं?",
-    "duration": 3.952,
+    "duration": 4.32,
     "mood": "normal"
   },
   "q_7": {
     "file": "/audio/q_7.mp3",
     "text": "बेटा, 1 और 2 को जोड़ोगे तो क्या आएगा?",
-    "duration": 3.292,
+    "duration": 4.08,
     "mood": "normal"
   },
   "q_8": {
     "file": "/audio/q_8.mp3",
     "text": "उंगलियों पर गिनो, 2 और 3 कितने होते हैं?",
-    "duration": 3.258,
+    "duration": 3.76,
     "mood": "normal"
   },
   "q_9": {
     "file": "/audio/q_9.mp3",
     "text": "बताओ छोटे दोस्त, 3 और 3 कितने होते हैं?",
-    "duration": 3.73,
+    "duration": 4.32,
     "mood": "normal"
   },
   "q_10": {
     "file": "/audio/q_10.mp3",
     "text": "ध्यान से गिनो, 4 और 3 मिलकर कितने बनते हैं?",
-    "duration": 3.776,
+    "duration": 4.88,
     "mood": "normal"
   },
   "q_11": {
     "file": "/audio/q_11.mp3",
     "text": "बेटा, 5 और 2 कितने होते हैं?",
-    "duration": 2.901,
+    "duration": 3.12,
     "mood": "normal"
   },
   "q_12": {
     "file": "/audio/q_12.mp3",
     "text": "सोचो तो ज़रा, 4 और 4 कितने होते हैं?",
-    "duration": 3.996,
+    "duration": 3.84,
     "mood": "normal"
   },
   "q_13": {
     "file": "/audio/q_13.mp3",
     "text": "चलो बताओ, 6 में 2 जोड़ें तो कितना होगा?",
-    "duration": 3.189,
+    "duration": 3.52,
     "mood": "normal"
   },
   "q_14": {
     "file": "/audio/q_14.mp3",
     "text": "बेटा, 5 और 4 मिलकर कितने होते हैं?",
-    "duration": 3.396,
+    "duration": 4.32,
     "mood": "normal"
   },
   "q_15": {
     "file": "/audio/q_15.mp3",
     "text": "मज़ेदार जोड़! बताओ 6 और 4 कितने होते हैं?",
-    "duration": 4.778,
+    "duration": 5.44,
     "mood": "normal"
   },
   "q_16": {
     "file": "/audio/q_16.mp3",
     "text": "ए, बी, सी के बाद अंग्रेज़ी में कौन सा अक्षर आता है?",
-    "duration": 4.467,
+    "duration": 4.16,
     "mood": "normal"
   },
   "q_17": {
     "file": "/audio/q_17.mp3",
     "text": "बेटा, ए फॉर क्या होता है जो लाल और मीठा होता है?",
-    "duration": 4.248,
+    "duration": 4.72,
     "mood": "normal"
   },
   "q_18": {
     "file": "/audio/q_18.mp3",
     "text": "बताओ, बी फॉर क्या होता है जिससे हम खेलते हैं?",
-    "duration": 3.937,
+    "duration": 4.96,
     "mood": "normal"
   },
   "q_19": {
     "file": "/audio/q_19.mp3",
     "text": "ई, एफ़, जी के बाद कौन सा अक्षर आएगा?",
-    "duration": 3.742,
+    "duration": 4.08,
     "mood": "normal"
   },
   "q_20": {
     "file": "/audio/q_20.mp3",
     "text": "सी फॉर क्या होता है जो म्याऊँ बोलती है?",
-    "duration": 3.224,
+    "duration": 3.92,
     "mood": "normal"
   },
   "q_21": {
     "file": "/audio/q_21.mp3",
     "text": "डी फॉर क्या होता है जो भौंकता है?",
-    "duration": 2.889,
+    "duration": 3.6,
     "mood": "normal"
   },
   "q_22": {
     "file": "/audio/q_22.mp3",
     "text": "ई फॉर कौन सा बड़ा जानवर होता है जिसकी लंबी सूँड है?",
-    "duration": 4.088,
+    "duration": 4.96,
     "mood": "normal"
   },
   "q_23": {
     "file": "/audio/q_23.mp3",
     "text": "एफ़ फॉर क्या होता है जो पानी में तैरती है?",
-    "duration": 3.154,
+    "duration": 3.68,
     "mood": "normal"
   },
   "q_24": {
     "file": "/audio/q_24.mp3",
     "text": "जी फॉर कौन सा खट्टा-मीठा फल होता है?",
-    "duration": 2.885,
+    "duration": 4.32,
     "mood": "normal"
   },
   "q_25": {
     "file": "/audio/q_25.mp3",
     "text": "एच फॉर क्या होता है जहाँ हम सब रहते हैं?",
-    "duration": 3.097,
+    "duration": 4.24,
     "mood": "normal"
   },
   "q_26": {
     "file": "/audio/q_26.mp3",
     "text": "आई, जे, के के बाद कौन सा अक्षर आता है?",
-    "duration": 3.684,
+    "duration": 3.92,
     "mood": "normal"
   },
   "q_27": {
     "file": "/audio/q_27.mp3",
     "text": "एल फॉर कौन सा जंगल का राजा होता है?",
-    "duration": 2.636,
+    "duration": 3.28,
     "mood": "normal"
   },
   "q_28": {
     "file": "/audio/q_28.mp3",
     "text": "एम फॉर कौन सा फलों का राजा होता है?",
-    "duration": 2.556,
+    "duration": 3.52,
     "mood": "normal"
   },
   "q_29": {
     "file": "/audio/q_29.mp3",
     "text": "एस फॉर क्या होता है जो दिन में चमकता है?",
-    "duration": 3.154,
+    "duration": 4.08,
     "mood": "normal"
   },
   "q_30": {
     "file": "/audio/q_30.mp3",
     "text": "एक्स और वाई के बाद एबीसीडी का आख़िरी अक्षर कौन सा है?",
-    "duration": 4.019,
+    "duration": 4.32,
     "mood": "normal"
   },
   "q_31": {
     "file": "/audio/q_31.mp3",
     "text": "हिंदी स्वर में अ, आ, इ के बाद क्या आता है?",
-    "duration": 3.696,
+    "duration": 5.04,
     "mood": "normal"
   },
   "q_32": {
     "file": "/audio/q_32.mp3",
     "text": "बेटा, क से कौन सा सुंदर फूल होता है?",
-    "duration": 3.535,
+    "duration": 4.4,
     "mood": "normal"
   },
   "q_33": {
     "file": "/audio/q_33.mp3",
     "text": "बताओ, पके हुए मीठे आम का रंग कैसा होता है?",
-    "duration": 3.914,
+    "duration": 4.56,
     "mood": "normal"
   },
   "q_34": {
     "file": "/audio/q_34.mp3",
     "text": "क और ख के बाद कौन सा व्यंजन आता है?",
-    "duration": 3.125,
+    "duration": 4.32,
     "mood": "normal"
   },
   "q_35": {
     "file": "/audio/q_35.mp3",
     "text": "म से कौन सी जल की रानी होती है?",
-    "duration": 2.567,
+    "duration": 3.28,
     "mood": "normal"
   },
   "q_36": {
     "file": "/audio/q_36.mp3",
     "text": "अ से कौन सा लाल दानों वाला फल होता है?",
-    "duration": 2.602,
+    "duration": 4.08,
     "mood": "normal"
   },
   "q_37": {
     "file": "/audio/q_37.mp3",
     "text": "आ से कौन सा गर्मियों का मीठा फल होता है?",
-    "duration": 2.831,
+    "duration": 3.92,
     "mood": "normal"
   },
   "q_38": {
     "file": "/audio/q_38.mp3",
     "text": "ग से क्या होता है जिसमें हम पौधा लगाते हैं?",
-    "duration": 3.217,
+    "duration": 4.64,
     "mood": "normal"
   },
   "q_39": {
     "file": "/audio/q_39.mp3",
     "text": "घ से क्या होता है जहाँ हमारा परिवार रहता है?",
-    "duration": 3.492,
+    "duration": 4.08,
     "mood": "normal"
   },
   "q_40": {
     "file": "/audio/q_40.mp3",
     "text": "च से क्या होता है जिससे हम खाना खाते हैं?",
-    "duration": 3.195,
+    "duration": 3.76,
     "mood": "normal"
   },
   "q_41": {
     "file": "/audio/q_41.mp3",
     "text": "छ से क्या होता है जो हमें बारिश से बचाता है?",
-    "duration": 3.514,
+    "duration": 3.76,
     "mood": "normal"
   },
   "q_42": {
     "file": "/audio/q_42.mp3",
     "text": "ज से क्या होता है जो समुद्र के पानी पर चलता है?",
-    "duration": 3.707,
+    "duration": 4.16,
     "mood": "normal"
   },
   "q_43": {
     "file": "/audio/q_43.mp3",
     "text": "ट से कौन सी लाल गोल सब्ज़ी होती है?",
-    "duration": 3.05,
+    "duration": 3.36,
     "mood": "normal"
   },
   "q_44": {
     "file": "/audio/q_44.mp3",
     "text": "प से क्या होता है जो आसमान में उड़ती है?",
-    "duration": 3.281,
+    "duration": 3.36,
     "mood": "normal"
   },
   "q_45": {
     "file": "/audio/q_45.mp3",
     "text": "फ से क्या होता है जिसे खाकर हम ताक़तवर बनते हैं?",
-    "duration": 3.85,
+    "duration": 5.12,
     "mood": "normal"
   },
   "q_46": {
     "file": "/audio/q_46.mp3",
     "text": "ऊपर देखो! दिन में साफ़ आसमान का रंग कैसा होता है?",
-    "duration": 4.571,
+    "duration": 5.6,
     "mood": "normal"
   },
   "q_47": {
     "file": "/audio/q_47.mp3",
     "text": "अपना एक हाथ उठाओ और बताओ उसमें कितनी उंगलियाँ हैं?",
-    "duration": 4.366,
+    "duration": 5.36,
     "mood": "normal"
   },
   "q_48": {
     "file": "/audio/q_48.mp3",
     "text": "सुबह-सुबह हमें दिन में रोशनी कौन देता है?",
-    "duration": 3.281,
+    "duration": 4.8,
     "mood": "normal"
   },
   "q_49": {
     "file": "/audio/q_49.mp3",
     "text": "हरे-भरे पौधे हमें साँस लेने के लिए क्या देते हैं?",
-    "duration": 3.246,
+    "duration": 4.48,
     "mood": "normal"
   },
   "q_50": {
     "file": "/audio/q_50.mp3",
     "text": "बारिश के बाद दिखने वाले इंद्रधनुष में कितने रंग होते हैं?",
-    "duration": 4.317,
+    "duration": 4.72,
     "mood": "normal"
   },
   "q_51": {
     "file": "/audio/q_51.mp3",
     "text": "जब रात हो जाती है तो आसमान में क्या चमकता है?",
-    "duration": 3.627,
+    "duration": 4.08,
     "mood": "normal"
   },
   "q_52": {
     "file": "/audio/q_52.mp3",
     "text": "प्यारी सी मछली कहाँ रहती है?",
-    "duration": 1.98,
+    "duration": 3.2,
     "mood": "normal"
   },
   "q_53": {
     "file": "/audio/q_53.mp3",
     "text": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?",
-    "duration": 3.604,
+    "duration": 4.0,
     "mood": "normal"
   },
   "q_54": {
     "file": "/audio/q_54.mp3",
     "text": "बच्चों को रोज़ पीने के लिए मीठा दूध कौन देता है?",
-    "duration": 3.836,
+    "duration": 5.04,
     "mood": "normal"
   },
   "q_55": {
     "file": "/audio/q_55.mp3",
     "text": "बर्फ़ को हाथ से छूने पर वह कैसी लगती है?",
-    "duration": 2.926,
+    "duration": 4.24,
     "mood": "normal"
   },
   "q_56": {
     "file": "/audio/q_56.mp3",
     "text": "रिमझिम बारिश आसमान में किससे आती है?",
-    "duration": 3.269,
+    "duration": 3.76,
     "mood": "normal"
   },
   "q_57": {
     "file": "/audio/q_57.mp3",
     "text": "हम अपने आसपास की दुनिया किस अंग से देखते हैं?",
-    "duration": 3.673,
+    "duration": 3.92,
     "mood": "normal"
   },
   "q_58": {
     "file": "/audio/q_58.mp3",
     "text": "हम गाना और कहानी किस अंग से सुनते हैं?",
-    "duration": 3.245,
+    "duration": 4.08,
     "mood": "normal"
   },
   "q_59": {
     "file": "/audio/q_59.mp3",
     "text": "जंगल का राजा किस बहादुर जानवर को कहते हैं?",
-    "duration": 3.384,
+    "duration": 3.84,
     "mood": "normal"
   },
   "q_60": {
     "file": "/audio/q_60.mp3",
     "text": "आग के पास जाने पर वह कैसी लगती है?",
-    "duration": 3.085,
+    "duration": 3.84,
     "mood": "normal"
   },
   "exp_1": {
     "file": "/audio/exp_1.mp3",
     "text": "देखो बेटा, 2 और 2 जोड़ने पर 4 आता है! अब 4 दबाओ!",
-    "duration": 5.161,
+    "duration": 5.68,
     "mood": "normal"
   },
   "exp_2": {
     "file": "/audio/exp_2.mp3",
     "text": "3 के बाद 1 और गिनो तो 4 बन जाता है! सही जवाब 4 है!",
-    "duration": 5.585,
+    "duration": 6.4,
     "mood": "normal"
   },
   "exp_3": {
     "file": "/audio/exp_3.mp3",
     "text": "4 और 2 मिलकर 6 होते हैं! चलो 6 चुनो!",
-    "duration": 4.133,
+    "duration": 5.36,
     "mood": "normal"
   },
   "exp_4": {
     "file": "/audio/exp_4.mp3",
     "text": "5 और 3 गिनने पर 8 आता है! सही बटन 8 है!",
-    "duration": 4.572,
+    "duration": 5.68,
     "mood": "normal"
   },
   "exp_5": {
     "file": "/audio/exp_5.mp3",
     "text": "दोनों हाथों की 5 और 5 उंगलियाँ मिलकर 10 होती हैं!",
-    "duration": 4.329,
+    "duration": 5.2,
     "mood": "normal"
   },
   "exp_6": {
     "file": "/audio/exp_6.mp3",
     "text": "1 और 1 जोड़कर 2 बनता है! बहुत आसान है!",
-    "duration": 4.156,
+    "duration": 4.32,
     "mood": "normal"
   },
   "exp_7": {
     "file": "/audio/exp_7.mp3",
     "text": "1 में 2 मिलाने पर 3 हो जाता है! अब 3 दबाओ!",
-    "duration": 3.994,
+    "duration": 4.96,
     "mood": "normal"
   },
   "exp_8": {
     "file": "/audio/exp_8.mp3",
     "text": "2 और 3 गिनो तो 5 आता है! सही जवाब 5 है!",
-    "duration": 4.317,
+    "duration": 5.04,
     "mood": "normal"
   },
   "exp_9": {
     "file": "/audio/exp_9.mp3",
     "text": "3 और 3 को साथ रखोगे तो 6 बनेगा!",
-    "duration": 3.286,
+    "duration": 3.6,
     "mood": "normal"
   },
   "exp_10": {
     "file": "/audio/exp_10.mp3",
     "text": "4 और 3 जोड़ने पर 7 मिलता है! अब 7 चुनो!",
-    "duration": 4.088,
+    "duration": 5.44,
     "mood": "normal"
   },
   "exp_11": {
     "file": "/audio/exp_11.mp3",
     "text": "5 के आगे 2 गिनो, छह और सात! यानी 5 और 2 हुए 7!",
-    "duration": 5.239,
+    "duration": 7.52,
     "mood": "normal"
   },
   "exp_12": {
     "file": "/audio/exp_12.mp3",
     "text": "4 और 4 मिलकर पूरे 8 होते हैं! चलो 8 दबाओ!",
-    "duration": 4.698,
+    "duration": 5.6,
     "mood": "normal"
   },
   "exp_13": {
     "file": "/audio/exp_13.mp3",
     "text": "6 में 2 जोड़ने पर 8 आता है! सही उत्तर 8 है!",
-    "duration": 4.479,
+    "duration": 5.68,
     "mood": "normal"
   },
   "exp_14": {
     "file": "/audio/exp_14.mp3",
     "text": "5 और 4 गिनने पर 9 बनता है! अब 9 पर टैप करो!",
-    "duration": 4.283,
+    "duration": 5.28,
     "mood": "normal"
   },
   "exp_15": {
     "file": "/audio/exp_15.mp3",
     "text": "6 और 4 मिलकर पूरे 10 बनते हैं! सही जवाब 10 है!",
-    "duration": 4.56,
+    "duration": 5.6,
     "mood": "normal"
   },
   "exp_16": {
     "file": "/audio/exp_16.mp3",
     "text": "ए, बी, सी के तुरंत बाद डी आता है! अब डी चुनो!",
-    "duration": 4.403,
+    "duration": 5.04,
     "mood": "normal"
   },
   "exp_17": {
     "file": "/audio/exp_17.mp3",
     "text": "ए फॉर एप्पल होता है, जो लाल और मीठा सेब है!",
-    "duration": 3.719,
+    "duration": 3.92,
     "mood": "normal"
   },
   "exp_18": {
     "file": "/audio/exp_18.mp3",
     "text": "बी फॉर बॉल होता है जिससे हम क्रिकेट और फुटबॉल खेलते हैं!",
-    "duration": 4.34,
+    "duration": 5.36,
     "mood": "normal"
   },
   "exp_19": {
     "file": "/audio/exp_19.mp3",
     "text": "ई, एफ़, जी के बाद एच आता है! एच फॉर हाउस!",
-    "duration": 4.629,
+    "duration": 5.12,
     "mood": "normal"
   },
   "exp_20": {
     "file": "/audio/exp_20.mp3",
     "text": "सी फॉर कैट यानी प्यारी बिल्ली होती है!",
-    "duration": 2.728,
+    "duration": 3.84,
     "mood": "normal"
   },
   "exp_21": {
     "file": "/audio/exp_21.mp3",
     "text": "डी फॉर डॉग होता है जो हमारा वफ़ादार दोस्त है!",
-    "duration": 3.765,
+    "duration": 4.08,
     "mood": "normal"
   },
   "exp_22": {
     "file": "/audio/exp_22.mp3",
     "text": "ई फॉर एलीफ़ेंट यानी बड़ा हाथी होता है!",
-    "duration": 2.768,
+    "duration": 4.0,
     "mood": "normal"
   },
   "exp_23": {
     "file": "/audio/exp_23.mp3",
     "text": "एफ़ फॉर फ़िश यानी मछली होती है!",
-    "duration": 2.544,
+    "duration": 3.76,
     "mood": "normal"
   },
   "exp_24": {
     "file": "/audio/exp_24.mp3",
     "text": "जी फॉर ग्रेप्स यानी खट्टे-मीठे अंगूर होते हैं!",
-    "duration": 3.719,
+    "duration": 4.24,
     "mood": "normal"
   },
   "exp_25": {
     "file": "/audio/exp_25.mp3",
     "text": "एच फॉर हाउस यानी हमारा सुंदर घर होता है!",
-    "duration": 3.016,
+    "duration": 4.24,
     "mood": "normal"
   },
   "exp_26": {
     "file": "/audio/exp_26.mp3",
     "text": "आई, जे, के के बाद एल आता है! अब एल दबाओ!",
-    "duration": 4.305,
+    "duration": 4.8,
     "mood": "normal"
   },
   "exp_27": {
     "file": "/audio/exp_27.mp3",
     "text": "एल फॉर लायन यानी जंगल का राजा शेर होता है!",
-    "duration": 3.062,
+    "duration": 4.48,
     "mood": "normal"
   },
   "exp_28": {
     "file": "/audio/exp_28.mp3",
     "text": "एम फॉर मैंगो यानी मीठा आम होता है!",
-    "duration": 2.913,
+    "duration": 4.4,
     "mood": "normal"
   },
   "exp_29": {
     "file": "/audio/exp_29.mp3",
     "text": "एस फॉर सन यानी चमकता सूरज होता है!",
-    "duration": 2.739,
+    "duration": 4.72,
     "mood": "normal"
   },
   "exp_30": {
     "file": "/audio/exp_30.mp3",
     "text": "एक्स और वाई के बाद आख़िरी अक्षर ज़ेड आता है!",
-    "duration": 3.334,
+    "duration": 3.84,
     "mood": "normal"
   },
   "exp_31": {
     "file": "/audio/exp_31.mp3",
     "text": "अ, आ, इ के बाद बड़ी ई आती है! अब ई दबाओ!",
-    "duration": 4.201,
+    "duration": 5.12,
     "mood": "normal"
   },
   "exp_32": {
     "file": "/audio/exp_32.mp3",
     "text": "क से कमल होता है जो तालाब में खिलता है!",
-    "duration": 3.23,
+    "duration": 4.16,
     "mood": "normal"
   },
   "exp_33": {
     "file": "/audio/exp_33.mp3",
     "text": "पका हुआ मीठा आम हमेशा पीले रंग का होता है!",
-    "duration": 3.12,
+    "duration": 4.56,
     "mood": "normal"
   },
   "exp_34": {
     "file": "/audio/exp_34.mp3",
     "text": "क और ख के बाद ग आता है! ग से गमला!",
-    "duration": 3.487,
+    "duration": 4.72,
     "mood": "normal"
   },
   "exp_35": {
     "file": "/audio/exp_35.mp3",
     "text": "म से मछली होती है जो पानी में तैरती है!",
-    "duration": 3.235,
+    "duration": 4.4,
     "mood": "normal"
   },
   "exp_36": {
     "file": "/audio/exp_36.mp3",
     "text": "अ से अनार होता है जिसके दाने लाल और मीठे होते हैं!",
-    "duration": 3.903,
+    "duration": 6.0,
     "mood": "normal"
   },
   "exp_37": {
     "file": "/audio/exp_37.mp3",
     "text": "आ से आम होता है जो सबको बहुत पसंद है!",
-    "duration": 3.377,
+    "duration": 5.2,
     "mood": "normal"
   },
   "exp_38": {
     "file": "/audio/exp_38.mp3",
     "text": "ग से गमला होता है जिसमें सुंदर फूल उगते हैं!",
-    "duration": 3.752,
+    "duration": 5.44,
     "mood": "normal"
   },
   "exp_39": {
     "file": "/audio/exp_39.mp3",
     "text": "घ से घर होता है जहाँ हम प्यार से रहते हैं!",
-    "duration": 3.338,
+    "duration": 4.0,
     "mood": "normal"
   },
   "exp_40": {
     "file": "/audio/exp_40.mp3",
     "text": "च से चम्मच होता है जिससे हम खीर खाते हैं!",
-    "duration": 3.413,
+    "duration": 4.4,
     "mood": "normal"
   },
   "exp_41": {
     "file": "/audio/exp_41.mp3",
     "text": "छ से छाता होता है जो धूप और बारिश से बचाता है!",
-    "duration": 3.963,
+    "duration": 4.56,
     "mood": "normal"
   },
   "exp_42": {
     "file": "/audio/exp_42.mp3",
     "text": "ज से जहाज़ होता है जो पानी की लहरों पर चलता है!",
-    "duration": 3.742,
+    "duration": 4.08,
     "mood": "normal"
   },
   "exp_43": {
     "file": "/audio/exp_43.mp3",
     "text": "ट से टमाटर होता है जो एकदम लाल और गोल है!",
-    "duration": 3.722,
+    "duration": 5.2,
     "mood": "normal"
   },
   "exp_44": {
     "file": "/audio/exp_44.mp3",
     "text": "प से पतंग होती है जो हवा में ऊँची उड़ती है!",
-    "duration": 3.696,
+    "duration": 3.84,
     "mood": "normal"
   },
   "exp_45": {
     "file": "/audio/exp_45.mp3",
     "text": "फ से फल होते हैं जो हमारी सेहत के लिए अच्छे हैं!",
-    "duration": 3.535,
+    "duration": 4.08,
     "mood": "normal"
   },
   "exp_46": {
     "file": "/audio/exp_46.mp3",
     "text": "दिन में साफ़ आसमान नीले रंग का दिखाई देता है!",
-    "duration": 3.834,
+    "duration": 4.48,
     "mood": "normal"
   },
   "exp_47": {
     "file": "/audio/exp_47.mp3",
     "text": "एक हाथ में पूरी 5 उंगलियाँ होती हैं! गिनकर देखो!",
-    "duration": 4.237,
+    "duration": 4.8,
     "mood": "normal"
   },
   "exp_48": {
     "file": "/audio/exp_48.mp3",
     "text": "सूर्य यानी सूरज हमें दिन में रोशनी और गर्मी देता है!",
-    "duration": 3.913,
+    "duration": 6.08,
     "mood": "normal"
   },
   "exp_49": {
     "file": "/audio/exp_49.mp3",
     "text": "पौधे हमें साँस लेने के लिए ताज़ी ऑक्सीजन देते हैं!",
-    "duration": 3.765,
+    "duration": 4.56,
     "mood": "normal"
   },
   "exp_50": {
     "file": "/audio/exp_50.mp3",
     "text": "इंद्रधनुष में पूरे 7 सुंदर रंग होते हैं!",
-    "duration": 2.89,
+    "duration": 4.16,
     "mood": "normal"
   },
   "exp_51": {
     "file": "/audio/exp_51.mp3",
     "text": "रात के आसमान में चाँद और टिमटिमाते तारे चमकते हैं!",
-    "duration": 4.385,
+    "duration": 5.52,
     "mood": "normal"
   },
   "exp_52": {
     "file": "/audio/exp_52.mp3",
     "text": "मछली हमेशा पानी में रहती है, बाहर नहीं रह सकती!",
-    "duration": 3.673,
+    "duration": 4.88,
     "mood": "normal"
   },
   "exp_53": {
     "file": "/audio/exp_53.mp3",
     "text": "पेड़ के पत्ते ज़्यादातर हरे रंग के होते हैं!",
-    "duration": 3.378,
+    "duration": 3.76,
     "mood": "normal"
   },
   "exp_54": {
     "file": "/audio/exp_54.mp3",
     "text": "गाय हमें सेहतमंद और मीठा दूध देती है!",
-    "duration": 3.327,
+    "duration": 4.56,
     "mood": "normal"
   },
   "exp_55": {
     "file": "/audio/exp_55.mp3",
     "text": "बर्फ़ जमे हुए पानी से बनती है इसलिए बहुत ठंडी होती है!",
-    "duration": 4.363,
+    "duration": 4.48,
     "mood": "normal"
   },
   "exp_56": {
     "file": "/audio/exp_56.mp3",
     "text": "बारिश आसमान के काले-घने बादलों से आती है!",
-    "duration": 3.415,
+    "duration": 4.0,
     "mood": "normal"
   },
   "exp_57": {
     "file": "/audio/exp_57.mp3",
     "text": "हम अपनी आँखों से रंग-बिरंगी दुनिया देखते हैं!",
-    "duration": 3.719,
+    "duration": 5.2,
     "mood": "normal"
   },
   "exp_58": {
     "file": "/audio/exp_58.mp3",
     "text": "हम अपने कानों से मधुर संगीत और आवाज़ें सुनते हैं!",
-    "duration": 3.757,
+    "duration": 4.72,
     "mood": "normal"
   },
   "exp_59": {
     "file": "/audio/exp_59.mp3",
     "text": "शेर को उसकी ताक़त के कारण जंगल का राजा कहते हैं!",
-    "duration": 3.845,
+    "duration": 4.32,
     "mood": "normal"
   },
   "exp_60": {
     "file": "/audio/exp_60.mp3",
     "text": "आग बहुत गरम होती है, इसलिए उससे दूर रहना चाहिए!",
-    "duration": 3.604,
+    "duration": 4.88,
     "mood": "normal"
   },
   "opt_60c7b7c7": {
     "file": "/audio/opt_60c7b7c7.mp3",
     "text": "डी",
-    "duration": 0.819,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_90f9deb0": {
     "file": "/audio/opt_90f9deb0.mp3",
     "text": "एफ़",
-    "duration": 0.728,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_39604866": {
     "file": "/audio/opt_39604866.mp3",
     "text": "ज़ेड",
-    "duration": 0.84,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_1dbf2930": {
     "file": "/audio/opt_1dbf2930.mp3",
     "text": "एम",
-    "duration": 0.735,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_0a54d474": {
     "file": "/audio/opt_0a54d474.mp3",
     "text": "एप्पल",
-    "duration": 0.851,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_ea2d6db3": {
     "file": "/audio/opt_ea2d6db3.mp3",
     "text": "बॉल",
-    "duration": 0.834,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_4edaa36f": {
     "file": "/audio/opt_4edaa36f.mp3",
     "text": "कैट",
-    "duration": 0.655,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_c956d822": {
     "file": "/audio/opt_c956d822.mp3",
     "text": "डॉग",
-    "duration": 0.84,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_89b0c4f4": {
     "file": "/audio/opt_89b0c4f4.mp3",
     "text": "फ़िश",
-    "duration": 0.701,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_aaf3f2a6": {
     "file": "/audio/opt_aaf3f2a6.mp3",
     "text": "सन",
-    "duration": 0.759,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_48866249": {
     "file": "/audio/opt_48866249.mp3",
     "text": "के",
-    "duration": 0.647,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_627afbe1": {
     "file": "/audio/opt_627afbe1.mp3",
     "text": "एच",
-    "duration": 0.701,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_4027bc7b": {
     "file": "/audio/opt_4027bc7b.mp3",
     "text": "पी",
-    "duration": 0.656,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_92d917fe": {
     "file": "/audio/opt_92d917fe.mp3",
     "text": "टी",
-    "duration": 0.819,
+    "duration": 0.88,
     "mood": "normal"
   },
   "opt_3ab12328": {
     "file": "/audio/opt_3ab12328.mp3",
     "text": "एग",
-    "duration": 0.77,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_df1cd874": {
     "file": "/audio/opt_df1cd874.mp3",
     "text": "हैट",
-    "duration": 0.666,
+    "duration": 0.64,
     "mood": "normal"
   },
   "opt_b891741e": {
     "file": "/audio/opt_b891741e.mp3",
     "text": "कार",
-    "duration": 0.77,
+    "duration": 0.64,
     "mood": "normal"
   },
   "opt_a43a8e7f": {
     "file": "/audio/opt_a43a8e7f.mp3",
     "text": "स्टार",
-    "duration": 0.863,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_a0e2ab22": {
     "file": "/audio/opt_a0e2ab22.mp3",
     "text": "एलीफ़ेंट",
-    "duration": 1.001,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_c02725a4": {
     "file": "/audio/opt_c02725a4.mp3",
     "text": "लायन",
-    "duration": 0.965,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_fa736603": {
     "file": "/audio/opt_fa736603.mp3",
     "text": "डक",
-    "duration": 0.816,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_21759106": {
     "file": "/audio/opt_21759106.mp3",
     "text": "गोट",
-    "duration": 0.804,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_9a3916d8": {
     "file": "/audio/opt_9a3916d8.mp3",
     "text": "बर्ड",
-    "duration": 0.781,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_9995edc6": {
     "file": "/audio/opt_9995edc6.mp3",
     "text": "कप",
-    "duration": 0.734,
+    "duration": 0.48,
     "mood": "normal"
   },
   "opt_d9ca9748": {
     "file": "/audio/opt_d9ca9748.mp3",
     "text": "ग्रेप्स",
-    "duration": 0.815,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_11a36a10": {
     "file": "/audio/opt_11a36a10.mp3",
     "text": "मैंगो",
-    "duration": 0.897,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_a6af11ad": {
     "file": "/audio/opt_a6af11ad.mp3",
     "text": "ट्री",
-    "duration": 0.856,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_4a08ab2b": {
     "file": "/audio/opt_4a08ab2b.mp3",
     "text": "हाउस",
-    "duration": 0.874,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_f02c03c6": {
     "file": "/audio/opt_f02c03c6.mp3",
     "text": "बुक",
-    "duration": 0.77,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_69da3c29": {
     "file": "/audio/opt_69da3c29.mp3",
     "text": "पेन",
-    "duration": 0.613,
+    "duration": 0.88,
     "mood": "normal"
   },
   "opt_3850040e": {
     "file": "/audio/opt_3850040e.mp3",
     "text": "एल",
-    "duration": 0.758,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_29558119": {
     "file": "/audio/opt_29558119.mp3",
     "text": "एन",
-    "duration": 0.679,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_3d38b20a": {
     "file": "/audio/opt_3d38b20a.mp3",
     "text": "क्यू",
-    "duration": 0.781,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_7373b3a8": {
     "file": "/audio/opt_7373b3a8.mp3",
     "text": "आर",
-    "duration": 0.782,
+    "duration": 0.88,
     "mood": "normal"
   },
   "opt_7c489852": {
     "file": "/audio/opt_7c489852.mp3",
     "text": "बेयर",
-    "duration": 0.897,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_e53dc68c": {
     "file": "/audio/opt_e53dc68c.mp3",
     "text": "फ़्रॉग",
-    "duration": 0.712,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_a54ecd27": {
     "file": "/audio/opt_a54ecd27.mp3",
     "text": "ऑरेंज",
-    "duration": 0.955,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_86aee09c": {
     "file": "/audio/opt_86aee09c.mp3",
     "text": "बनाना",
-    "duration": 1.104,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_6763e3c0": {
     "file": "/audio/opt_6763e3c0.mp3",
     "text": "मून",
-    "duration": 0.71,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_22c3b3d7": {
     "file": "/audio/opt_22c3b3d7.mp3",
     "text": "क्लाउड",
-    "duration": 0.886,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_fc6b1574": {
     "file": "/audio/opt_fc6b1574.mp3",
     "text": "रेन",
-    "duration": 0.667,
+    "duration": 0.88,
     "mood": "normal"
   },
   "opt_4e27314e": {
     "file": "/audio/opt_4e27314e.mp3",
     "text": "डब्ल्यू",
-    "duration": 0.989,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_ed46c654": {
     "file": "/audio/opt_ed46c654.mp3",
     "text": "वी",
-    "duration": 0.739,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_331287e3": {
     "file": "/audio/opt_331287e3.mp3",
     "text": "यू",
-    "duration": 0.781,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_06655f4c": {
     "file": "/audio/opt_06655f4c.mp3",
     "text": "ई",
-    "duration": 0.565,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_fcce4891": {
     "file": "/audio/opt_fcce4891.mp3",
     "text": "उ",
-    "duration": 0.555,
+    "duration": 0.64,
     "mood": "normal"
   },
   "opt_241cc838": {
     "file": "/audio/opt_241cc838.mp3",
     "text": "क",
-    "duration": 0.624,
+    "duration": 0.4,
     "mood": "normal"
   },
   "opt_f7ba234a": {
     "file": "/audio/opt_f7ba234a.mp3",
     "text": "म",
-    "duration": 0.659,
+    "duration": 0.48,
     "mood": "normal"
   },
   "opt_289387bd": {
     "file": "/audio/opt_289387bd.mp3",
     "text": "कमल",
-    "duration": 0.834,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_ddaf51a4": {
     "file": "/audio/opt_ddaf51a4.mp3",
     "text": "आम",
-    "duration": 0.747,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_9635bf03": {
     "file": "/audio/opt_9635bf03.mp3",
     "text": "मछली",
-    "duration": 0.933,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_dc7fbfeb": {
     "file": "/audio/opt_dc7fbfeb.mp3",
     "text": "नल",
-    "duration": 0.827,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_30922e5c": {
     "file": "/audio/opt_30922e5c.mp3",
     "text": "पीला",
-    "duration": 0.909,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_f736e3d2": {
     "file": "/audio/opt_f736e3d2.mp3",
     "text": "नीला",
-    "duration": 0.968,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_1c2f91f4": {
     "file": "/audio/opt_1c2f91f4.mp3",
     "text": "काला",
-    "duration": 0.84,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_6ed392c8": {
     "file": "/audio/opt_6ed392c8.mp3",
     "text": "सफ़ेद",
-    "duration": 1.012,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_506b947f": {
     "file": "/audio/opt_506b947f.mp3",
     "text": "ग",
-    "duration": 0.762,
+    "duration": 0.88,
     "mood": "normal"
   },
   "opt_cb837d86": {
     "file": "/audio/opt_cb837d86.mp3",
     "text": "च",
-    "duration": 0.724,
+    "duration": 0.56,
     "mood": "normal"
   },
   "opt_dcd0dc96": {
     "file": "/audio/opt_dcd0dc96.mp3",
     "text": "प",
-    "duration": 0.654,
+    "duration": 0.4,
     "mood": "normal"
   },
   "opt_1f70efde": {
     "file": "/audio/opt_1f70efde.mp3",
     "text": "र",
-    "duration": 0.694,
+    "duration": 0.72,
     "mood": "normal"
   },
   "opt_51a6de05": {
     "file": "/audio/opt_51a6de05.mp3",
     "text": "घर",
-    "duration": 0.844,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_cc2d4586": {
     "file": "/audio/opt_cc2d4586.mp3",
     "text": "फल",
-    "duration": 0.712,
+    "duration": 0.88,
     "mood": "normal"
   },
   "opt_8b0b9e31": {
     "file": "/audio/opt_8b0b9e31.mp3",
     "text": "अनार",
-    "duration": 0.84,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_15f378a6": {
     "file": "/audio/opt_15f378a6.mp3",
     "text": "इमली",
-    "duration": 0.813,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_8f7fffc9": {
     "file": "/audio/opt_8f7fffc9.mp3",
     "text": "ऊँट",
-    "duration": 0.747,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_9369ea61": {
     "file": "/audio/opt_9369ea61.mp3",
     "text": "चम्मच",
-    "duration": 0.918,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_904bc7c6": {
     "file": "/audio/opt_904bc7c6.mp3",
     "text": "गमला",
-    "duration": 1.027,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_86bb1da9": {
     "file": "/audio/opt_86bb1da9.mp3",
     "text": "घड़ी",
-    "duration": 0.922,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_caf7545f": {
     "file": "/audio/opt_caf7545f.mp3",
     "text": "चश्मा",
-    "duration": 1.083,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_03ef9acf": {
     "file": "/audio/opt_03ef9acf.mp3",
     "text": "छाता",
-    "duration": 1.013,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_bfef93cb": {
     "file": "/audio/opt_bfef93cb.mp3",
     "text": "बकरी",
-    "duration": 1.036,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_ed582633": {
     "file": "/audio/opt_ed582633.mp3",
     "text": "रथ",
-    "duration": 0.822,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_50a36553": {
     "file": "/audio/opt_50a36553.mp3",
     "text": "जहाज़",
-    "duration": 1.008,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_145adbf7": {
     "file": "/audio/opt_145adbf7.mp3",
     "text": "टमाटर",
-    "duration": 0.989,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_64d0d81b": {
     "file": "/audio/opt_64d0d81b.mp3",
     "text": "तितली",
-    "duration": 0.911,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_a40739f1": {
     "file": "/audio/opt_a40739f1.mp3",
     "text": "झंडा",
-    "duration": 1.058,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_8aa977df": {
     "file": "/audio/opt_8aa977df.mp3",
     "text": "डमरू",
-    "duration": 1.093,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_21e73870": {
     "file": "/audio/opt_21e73870.mp3",
     "text": "पतंग",
-    "duration": 0.88,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_4797fe69": {
     "file": "/audio/opt_4797fe69.mp3",
     "text": "लड्डू",
-    "duration": 1.001,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_36377472": {
     "file": "/audio/opt_36377472.mp3",
     "text": "हाथी",
-    "duration": 0.863,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_f75ea1e3": {
     "file": "/audio/opt_f75ea1e3.mp3",
     "text": "शेर",
-    "duration": 0.816,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_95d93e09": {
     "file": "/audio/opt_95d93e09.mp3",
     "text": "केला",
-    "duration": 0.84,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_dc8352f4": {
     "file": "/audio/opt_dc8352f4.mp3",
     "text": "संतरा",
-    "duration": 1.058,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_1d43c65e": {
     "file": "/audio/opt_1d43c65e.mp3",
     "text": "अंगूर",
-    "duration": 0.909,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_ee329445": {
     "file": "/audio/opt_ee329445.mp3",
     "text": "नाव",
-    "duration": 0.887,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_6fe386e9": {
     "file": "/audio/opt_6fe386e9.mp3",
     "text": "गुलाब",
-    "duration": 0.955,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_8eee32d7": {
     "file": "/audio/opt_8eee32d7.mp3",
     "text": "ताला",
-    "duration": 0.897,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_60fb5bb6": {
     "file": "/audio/opt_60fb5bb6.mp3",
     "text": "जंगल",
-    "duration": 1.058,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_c2422af7": {
     "file": "/audio/opt_c2422af7.mp3",
     "text": "चंदा",
-    "duration": 0.971,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_e984e345": {
     "file": "/audio/opt_e984e345.mp3",
     "text": "सूरज",
-    "duration": 0.92,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_92e20d87": {
     "file": "/audio/opt_92e20d87.mp3",
     "text": "हरा",
-    "duration": 0.787,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_4e9b43d1": {
     "file": "/audio/opt_4e9b43d1.mp3",
     "text": "लाल",
-    "duration": 0.763,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_42935be6": {
     "file": "/audio/opt_42935be6.mp3",
     "text": "सूर्य",
-    "duration": 0.989,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_47f29049": {
     "file": "/audio/opt_47f29049.mp3",
     "text": "चाँद",
-    "duration": 0.907,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_48eb48b8": {
     "file": "/audio/opt_48eb48b8.mp3",
     "text": "बादल",
-    "duration": 0.967,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_d904d382": {
     "file": "/audio/opt_d904d382.mp3",
     "text": "पेड़",
-    "duration": 0.701,
+    "duration": 0.64,
     "mood": "normal"
   },
   "opt_85490957": {
     "file": "/audio/opt_85490957.mp3",
     "text": "ऑक्सीजन",
-    "duration": 1.16,
+    "duration": 1.36,
     "mood": "normal"
   },
   "opt_8eebb0cd": {
     "file": "/audio/opt_8eebb0cd.mp3",
     "text": "धुआँ",
-    "duration": 0.943,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_2b36a79c": {
     "file": "/audio/opt_2b36a79c.mp3",
     "text": "रेत",
-    "duration": 0.78,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_ab50bc8a": {
     "file": "/audio/opt_ab50bc8a.mp3",
     "text": "बर्फ़",
-    "duration": 0.793,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_41c7a416": {
     "file": "/audio/opt_41c7a416.mp3",
     "text": "चाँद और तारे",
-    "duration": 1.738,
+    "duration": 2.48,
     "mood": "normal"
   },
   "opt_debd5fa9": {
     "file": "/audio/opt_debd5fa9.mp3",
     "text": "इंद्रधनुष",
-    "duration": 1.184,
+    "duration": 1.44,
     "mood": "normal"
   },
   "opt_bd1a1784": {
     "file": "/audio/opt_bd1a1784.mp3",
     "text": "पानी में",
-    "duration": 0.966,
+    "duration": 1.36,
     "mood": "normal"
   },
   "opt_80fb9d33": {
     "file": "/audio/opt_80fb9d33.mp3",
     "text": "पेड़ पर",
-    "duration": 0.99,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_50d36ecf": {
     "file": "/audio/opt_50d36ecf.mp3",
     "text": "आसमान में",
-    "duration": 1.322,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_bf908f9b": {
     "file": "/audio/opt_bf908f9b.mp3",
     "text": "रेत में",
-    "duration": 1.127,
+    "duration": 1.36,
     "mood": "normal"
   },
   "opt_573538cb": {
     "file": "/audio/opt_573538cb.mp3",
     "text": "गुलाबी",
-    "duration": 1.017,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_1c2e4659": {
     "file": "/audio/opt_1c2e4659.mp3",
     "text": "बैंगनी",
-    "duration": 1.129,
+    "duration": 1.2,
     "mood": "normal"
   },
   "opt_06f66ffb": {
     "file": "/audio/opt_06f66ffb.mp3",
     "text": "गाय",
-    "duration": 0.828,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_bca27e31": {
     "file": "/audio/opt_bca27e31.mp3",
     "text": "कौआ",
-    "duration": 0.759,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_27c3c5bf": {
     "file": "/audio/opt_27c3c5bf.mp3",
     "text": "ठंडी",
-    "duration": 0.805,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_4a99a858": {
     "file": "/audio/opt_4a99a858.mp3",
     "text": "गरम",
-    "duration": 0.875,
+    "duration": 1.04,
     "mood": "normal"
   },
   "opt_3f6c5813": {
     "file": "/audio/opt_3f6c5813.mp3",
     "text": "मीठी",
-    "duration": 1.001,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_f2959f65": {
     "file": "/audio/opt_f2959f65.mp3",
     "text": "तीखी",
-    "duration": 0.851,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_2a352cbb": {
     "file": "/audio/opt_2a352cbb.mp3",
     "text": "बादलों से",
-    "duration": 1.334,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_6adbf237": {
     "file": "/audio/opt_6adbf237.mp3",
     "text": "पहाड़ों से",
-    "duration": 1.219,
+    "duration": 1.52,
     "mood": "normal"
   },
   "opt_9b65bfd5": {
     "file": "/audio/opt_9b65bfd5.mp3",
     "text": "पेड़ों से",
-    "duration": 1.093,
+    "duration": 1.28,
     "mood": "normal"
   },
   "opt_6731d97c": {
     "file": "/audio/opt_6731d97c.mp3",
     "text": "सड़क से",
-    "duration": 1.122,
+    "duration": 1.36,
     "mood": "normal"
   },
   "opt_4bbfffeb": {
     "file": "/audio/opt_4bbfffeb.mp3",
     "text": "आँखें",
-    "duration": 0.978,
+    "duration": 1.12,
     "mood": "normal"
   },
   "opt_7b06d17d": {
     "file": "/audio/opt_7b06d17d.mp3",
     "text": "कान",
-    "duration": 0.754,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_b1d13c9c": {
     "file": "/audio/opt_b1d13c9c.mp3",
     "text": "हाथ",
-    "duration": 0.828,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_83c2216b": {
     "file": "/audio/opt_83c2216b.mp3",
     "text": "पैर",
-    "duration": 0.77,
+    "duration": 0.88,
     "mood": "normal"
   },
   "opt_a58c6234": {
     "file": "/audio/opt_a58c6234.mp3",
     "text": "नाक",
-    "duration": 0.828,
+    "duration": 0.96,
     "mood": "normal"
   },
   "opt_1fd03adc": {
     "file": "/audio/opt_1fd03adc.mp3",
     "text": "बिल्ली",
-    "duration": 0.826,
+    "duration": 0.8,
     "mood": "normal"
   },
   "opt_69eeb78a": {
     "file": "/audio/opt_69eeb78a.mp3",
     "text": "खरगोश",
-    "duration": 1.035,
+    "duration": 1.36,
     "mood": "normal"
   },
   "opt_e504f400": {
     "file": "/audio/opt_e504f400.mp3",
     "text": "गीली",
-    "duration": 0.918,
+    "duration": 1.12,
     "mood": "normal"
   }
 }
