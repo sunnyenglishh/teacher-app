@@ -47,7 +47,7 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
     return () => setCharacterLoaded(false);
   }, [setCharacterLoaded, modelUrl]);
 
-  const morphMeshRef = useRef<THREE.SkinnedMesh | THREE.Mesh | null>(null);
+  const morphMeshesRef = useRef<(THREE.SkinnedMesh | THREE.Mesh)[]>([]);
   const skinMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
   const baseSkinColor = useMemo(
     () =>
@@ -60,13 +60,14 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   const blinkTimerRef = useRef(2.8);
 
   useEffect(() => {
+    const collectedMorphMeshes: (THREE.SkinnedMesh | THREE.Mesh)[] = [];
     scene.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) {
-          morphMeshRef.current = mesh;
+          collectedMorphMeshes.push(mesh);
         }
         const mats = Array.isArray(mesh.material)
           ? mesh.material
@@ -78,6 +79,7 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
         }
       }
     });
+    morphMeshesRef.current = collectedMorphMeshes;
   }, [scene]);
 
   const prevActionRef = useRef<THREE.AnimationAction | null>(null);
@@ -147,20 +149,22 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       );
     }
 
-    // Shape Keys: Lip-Sync from Web Audio AnalyserNode + Blink + Mood
-    const mesh = morphMeshRef.current;
-    if (mesh?.morphTargetDictionary && mesh.morphTargetInfluences) {
-      const dict = mesh.morphTargetDictionary;
-      const inf = mesh.morphTargetInfluences;
-
-      const setKey = (name: string, targetVal: number, speed = 14) => {
-        const idx = dict[name];
-        if (idx !== undefined) {
-          inf[idx] = THREE.MathUtils.lerp(
-            inf[idx],
-            targetVal,
-            Math.min(delta * speed, 1)
-          );
+    // Shape Keys: Apply to ALL morph-target primitives (Mouth, Eyes, Brows, Hair, Head!)
+    const morphMeshes = morphMeshesRef.current;
+    if (morphMeshes.length > 0) {
+      const setKey = (name: string, targetVal: number, speed = 16) => {
+        for (const mesh of morphMeshes) {
+          const dict = mesh.morphTargetDictionary;
+          const inf = mesh.morphTargetInfluences;
+          if (!dict || !inf) continue;
+          const idx = dict[name];
+          if (idx !== undefined) {
+            inf[idx] = THREE.MathUtils.lerp(
+              inf[idx],
+              targetVal,
+              Math.min(delta * speed, 1)
+            );
+          }
         }
       };
 
@@ -169,27 +173,27 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       if (viseme) {
         setKey("mouth_closed", viseme === "X" || viseme === "A" ? 0.9 : 0, 22);
         setKey("mouth_m", viseme === "A" ? 0.9 : 0, 22);
-        setKey("mouth_aa", viseme === "D" || viseme === "C" ? 0.95 : 0, 22);
-        setKey("mouth_ee", viseme === "B" || viseme === "G" ? 0.85 : 0, 22);
-        setKey("mouth_oo", viseme === "E" ? 0.9 : 0, 22);
-        setKey("mouth_uu", viseme === "F" || viseme === "H" ? 0.85 : 0, 22);
+        setKey("mouth_aa", viseme === "D" || viseme === "C" ? 1.0 : 0, 22);
+        setKey("mouth_ee", viseme === "B" || viseme === "G" ? 0.9 : 0, 22);
+        setKey("mouth_oo", viseme === "E" ? 1.0 : 0, 22);
+        setKey("mouth_uu", viseme === "F" || viseme === "H" ? 0.9 : 0, 22);
       } else {
         const amp = audioEngine.getMouthAmplitude();
-        if (amp > 0.06) {
-          const wave = Math.sin(t * 15);
-          setKey("mouth_closed", 0, 18);
-          setKey("mouth_aa", amp * (wave > 0 ? 0.95 : 0.35), 20);
-          setKey("mouth_oo", amp * (wave <= 0 ? 0.85 : 0.25), 20);
-          setKey("mouth_ee", amp * Math.abs(Math.cos(t * 11)) * 0.5, 18);
-          setKey("mouth_uu", amp * 0.25, 16);
-          setKey("mouth_m", 0, 18);
+        if (amp > 0.04) {
+          const wave = Math.sin(t * 18);
+          setKey("mouth_closed", 0, 24);
+          setKey("mouth_aa", Math.min(1.2, amp * (wave > 0 ? 1.25 : 0.45)), 24);
+          setKey("mouth_oo", Math.min(1.1, amp * (wave <= 0 ? 1.15 : 0.35)), 24);
+          setKey("mouth_ee", amp * Math.abs(Math.cos(t * 13)) * 0.65, 22);
+          setKey("mouth_uu", amp * 0.3, 20);
+          setKey("mouth_m", 0, 24);
         } else {
-          setKey("mouth_closed", 0.6, 14);
-          setKey("mouth_aa", 0, 16);
-          setKey("mouth_oo", 0, 16);
-          setKey("mouth_ee", 0, 16);
-          setKey("mouth_uu", 0, 16);
-          setKey("mouth_m", 0, 16);
+          setKey("mouth_closed", 0.75, 16);
+          setKey("mouth_aa", 0, 18);
+          setKey("mouth_oo", 0, 18);
+          setKey("mouth_ee", 0, 18);
+          setKey("mouth_uu", 0, 18);
+          setKey("mouth_m", 0, 18);
         }
       }
 
@@ -198,12 +202,12 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       if (blinkTimerRef.current <= -0.14) {
         blinkTimerRef.current = 2.5 + Math.random() * 2.5;
       }
-      setKey("blink", blinkTimerRef.current < 0 ? 1 : 0, 26);
+      setKey("blink", blinkTimerRef.current < 0 ? 1 : 0, 28);
 
-      // Facial mood shape keys
-      setKey("angry", faceMood === "angry" ? 1 : 0, 10);
-      setKey("happy", faceMood === "happy" ? 1 : 0, 10);
-      setKey("surprised", faceMood === "surprised" ? 1 : 0, 10);
+      // Facial mood shape keys (Angry brows + hair, Happy smile, Surprised wide eyes/mouth)
+      setKey("angry", faceMood === "angry" ? 1.15 : 0, 12);
+      setKey("happy", faceMood === "happy" ? 1.1 : 0, 12);
+      setKey("surprised", faceMood === "surprised" ? 1.1 : 0, 12);
     }
   });
 
