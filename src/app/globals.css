@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes teacher-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes teacher-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-7px) rotate(-3deg);
+  }
+  40% {
+    transform: translateX(7px) rotate(3deg);
+  }
+  60% {
+    transform: translateX(-5px) rotate(-2deg);
+  }
+  80% {
+    transform: translateX(5px) rotate(2deg);
+  }
+}
+
+@keyframes teacher-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-12px) scale(1.04);
+  }
+  70% {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+@keyframes teacher-slump {
+  0%,
+  100% {
+    transform: translateY(4px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-3deg);
+  }
+}
+
+@keyframes teacher-talk {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes teacher-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.animate-teacher-float {
+  animation: teacher-float 3.2s ease-in-out infinite;
+}
+
+.animate-teacher-shake {
+  animation: teacher-shake 0.45s ease-in-out 2;
+}
+
+.animate-teacher-bounce {
+  animation: teacher-bounce 0.8s ease-in-out infinite;
+}
+
+.animate-teacher-slump {
+  animation: teacher-slump 2.6s ease-in-out infinite;
+}
+
+.animate-teacher-talk {
+  animation: teacher-talk 0.28s ease-in-out infinite;
+}
+
+.animate-teacher-blink {
+  animation: teacher-blink 4.5s ease-in-out infinite;
+}
