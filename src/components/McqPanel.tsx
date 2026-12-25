@@ -9,13 +9,21 @@ interface McqPanelProps {
   score: number;
   selectedOption: number | null;
   wrongAttempts: number;
-  isResolved: boolean;
+  isSolved: boolean;
+  autoNextSeconds: number | null;
   isQuizFinished: boolean;
   onSelectOption: (index: number) => void;
   onNext: () => void;
   onRestart: () => void;
   onReadQuestion: () => void;
 }
+
+const OPTION_STYLES = [
+  "bg-rose-500 text-white",
+  "bg-sky-500 text-white",
+  "bg-amber-500 text-white",
+  "bg-violet-500 text-white",
+];
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
 
@@ -26,7 +34,8 @@ export function McqPanel({
   score,
   selectedOption,
   wrongAttempts,
-  isResolved,
+  isSolved,
+  autoNextSeconds,
   isQuizFinished,
   onSelectOption,
   onNext,
@@ -34,35 +43,29 @@ export function McqPanel({
   onReadQuestion,
 }: McqPanelProps) {
   if (isQuizFinished) {
-    const percentage = Math.round((score / totalQuestions) * 100);
     return (
-      <section className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-        <div className="space-y-4 text-center py-6">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-100 text-3xl">
+      <section className="flex flex-col justify-between rounded-3xl border-2 border-purple-200 bg-white p-5 sm:p-7 shadow-md text-center">
+        <div className="space-y-3 py-6">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-100 text-4xl">
             🏆
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            क्विज़ पूरा हो गया!
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            शाबाश चैंपियन! 🎉
           </h2>
-          <p className="text-slate-600 text-base">
-            आपने {totalQuestions} में से{" "}
-            <span className="font-bold text-emerald-600">{score}</span> सवाल सही
-            किए ({percentage}%)।
+          <p className="text-base text-slate-600 font-medium">
+            आपने सभी {totalQuestions} सवाल पूरे किए! स्कोर:{" "}
+            <strong className="text-emerald-600">
+              {score}/{totalQuestions}
+            </strong>
           </p>
-          <div className="mx-auto max-w-xs h-3 rounded-full bg-slate-100 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500"
-              style={{ width: `${percentage}%` }}
-            />
-          </div>
         </div>
 
         <button
           type="button"
           onClick={onRestart}
-          className="mt-4 w-full rounded-2xl bg-slate-900 hover:bg-slate-800 px-6 py-3.5 text-base font-semibold text-white transition active:scale-[0.99] cursor-pointer"
+          className="w-full rounded-2xl bg-indigo-600 hover:bg-indigo-700 px-6 py-3.5 text-base font-bold text-white shadow-sm transition active:scale-95 cursor-pointer"
         >
-          🔄 फिर से शुरू करें
+          🔄 फिर से खेलें
         </button>
       </section>
     );
@@ -72,87 +75,85 @@ export function McqPanel({
 
   return (
     <section
-      aria-label="MCQ सवाल"
-      className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm"
+      aria-label="बच्चों के MCQ सवाल"
+      className="flex flex-col justify-between rounded-3xl border-2 border-indigo-100 bg-white p-4 sm:p-6 shadow-md"
     >
       <div>
-        {/* Header & Progress */}
-        <div className="flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-slate-500">
-          <span className="rounded-full bg-indigo-50 text-indigo-700 px-3 py-1 font-semibold">
-            {question.subject}
+        {/* Top Row */}
+        <div className="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+          <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 text-indigo-800 px-3 py-1">
+            <span>{question.emoji}</span>
+            <span>{question.subject}</span>
           </span>
-          <div className="flex items-center gap-3">
-            <span>
-              सवाल{" "}
-              <strong className="text-slate-900">
-                {questionIndex + 1}/{totalQuestions}
-              </strong>
+          <div className="flex items-center gap-2">
+            <span className="text-slate-600">
+              सवाल {questionIndex + 1}/{totalQuestions}
             </span>
-            <span className="rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-0.5 font-semibold">
-              स्कोर: {score}
+            <span className="rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5">
+              ⭐ {score}
             </span>
           </div>
         </div>
 
-        <div className="mt-3 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+        {/* Progress Bar */}
+        <div className="mt-2.5 h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
           <div
-            className="h-full rounded-full bg-indigo-600 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
-        {/* Question */}
-        <div className="mt-5 flex items-start justify-between gap-3">
-          <h2 className="text-lg sm:text-2xl font-bold leading-snug text-slate-900">
+        {/* Question Text */}
+        <div className="mt-4 flex items-start justify-between gap-2">
+          <h2 className="text-xl sm:text-2xl font-extrabold leading-snug text-slate-900">
             {question.question}
           </h2>
           <button
             type="button"
             onClick={onReadQuestion}
-            title="सवाल बोलकर सुनें"
-            className="shrink-0 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition active:scale-95 cursor-pointer"
+            className="shrink-0 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 text-xs font-bold text-indigo-700 transition active:scale-95 cursor-pointer"
           >
             🗣️ बोलें
           </button>
         </div>
 
-        {/* Options */}
-        <div className="mt-5 grid grid-cols-1 gap-3">
+        {/* 2x2 Kid-Friendly Big Touch Buttons */}
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
           {question.options.map((option, idx) => {
             const isSelected = selectedOption === idx;
             const isCorrect = idx === question.correctIndex;
 
-            let buttonStyle =
-              "border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800";
+            let cardStyle =
+              "border-slate-200 bg-slate-50/70 hover:border-indigo-400 hover:bg-indigo-50/60 text-slate-900";
 
-            if (isResolved && isCorrect) {
-              buttonStyle =
-                "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-200";
+            if (isSolved && isCorrect) {
+              cardStyle =
+                "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-300";
             } else if (isSelected && !isCorrect) {
-              buttonStyle =
-                "border-rose-400 bg-rose-50 text-rose-900 ring-2 ring-rose-200";
+              cardStyle =
+                "border-rose-500 bg-rose-50 text-rose-900 ring-2 ring-rose-300";
             }
 
             return (
               <button
                 key={option}
                 type="button"
-                disabled={isResolved}
+                disabled={isSolved}
                 onClick={() => onSelectOption(idx)}
-                className={`group flex w-full items-center gap-3.5 rounded-2xl border p-3.5 sm:p-4 text-left transition active:scale-[0.99] disabled:cursor-default cursor-pointer ${buttonStyle}`}
+                className={`flex items-center gap-2.5 rounded-2xl border-2 p-3 sm:p-4 text-left transition active:scale-95 cursor-pointer disabled:cursor-default ${cardStyle}`}
               >
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${
-                    isResolved && isCorrect
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold shadow-xs ${
+                    isSolved && isCorrect
                       ? "bg-emerald-600 text-white"
                       : isSelected && !isCorrect
-                        ? "bg-rose-500 text-white"
-                        : "bg-slate-100 text-slate-700 group-hover:bg-indigo-100 group-hover:text-indigo-700"
+                        ? "bg-rose-600 text-white"
+                        : OPTION_STYLES[idx]
                   }`}
                 >
                   {OPTION_LABELS[idx]}
                 </span>
-                <span className="text-sm sm:text-base font-medium">
+                <span className="text-base sm:text-lg font-extrabold">
                   {option}
                 </span>
               </button>
@@ -160,37 +161,33 @@ export function McqPanel({
           })}
         </div>
 
-        {/* Hint / Explanation Box */}
-        {wrongAttempts === 1 && !isResolved && (
-          <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm text-rose-800">
-            ⚠️ एक और मौका है! ध्यान से सोचकर सही विकल्प चुनिए।
+        {/* Visual Helper Banner */}
+        {wrongAttempts > 0 && !isSolved && (
+          <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-950">
+            🎈 ब्लैकबोर्ड और गुब्बारे देखकर फिर से सही जवाब चुनिए!
           </div>
         )}
 
-        {isResolved && (
-          <div className="mt-4 rounded-2xl border border-blue-200 bg-blue-50/80 px-4 py-3 text-xs sm:text-sm text-blue-950">
-            <span className="font-bold">💡 व्याख्या: </span>
-            {question.explanation}
+        {isSolved && (
+          <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-emerald-950">
+            ✅ {question.explanation}
           </div>
         )}
       </div>
 
-      {/* Footer Action */}
-      <div className="mt-6 flex items-center justify-between gap-3">
-        <span className="text-xs text-slate-400">
-          {isResolved
-            ? "आगे बढ़ने के लिए बटन दबाएँ"
-            : "सही विकल्प पर टैप करें"}
+      {/* Auto-Advance + Next Button */}
+      <div className="mt-4 flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <span className="text-xs font-semibold text-slate-500">
+          {autoNextSeconds !== null
+            ? `⏱️ अगला सवाल ${autoNextSeconds} सेकंड में खुद आएगा...`
+            : "कोई भी विकल्प दबाएँ"}
         </span>
         <button
           type="button"
-          disabled={!isResolved}
           onClick={onNext}
-          className="rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 px-5 py-3 text-sm sm:text-base font-semibold text-white transition active:scale-95 cursor-pointer disabled:cursor-not-allowed"
+          className="rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-xs sm:text-sm font-bold text-white transition active:scale-95 cursor-pointer"
         >
-          {questionIndex + 1 === totalQuestions
-            ? "परिणाम देखें →"
-            : "अगला सवाल →"}
+          {questionIndex + 1 === totalQuestions ? "परिणाम 🏆" : "अगला →"}
         </button>
       </div>
     </section>
