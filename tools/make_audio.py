@@ -78,22 +78,18 @@ def convert_to_cartoon_mp3(ffmpeg_bin: str, wav_path: Path, mp3_path: Path, mood
     with wave.open(str(wav_path), "rb") as wf:
         sr = wf.getframerate()
 
-    # Cartoon scientist pitch shift via asetrate + atempo
-    if mood == "angry":
-        pitch = 1.24
-        tempo = 0.94  # slightly faster & higher for funny anger
+    # Clean audio processing: keep counting 100% natural (zero pitch distortion!)
+    if mood == "count":
+        af = "aresample=44100,volume=1.35,apad=pad_dur=0.12"
+    elif mood == "angry":
+        new_sr = int(sr * 1.12)
+        af = f"asetrate={new_sr},aresample=44100,atempo=0.95,volume=1.25"
     elif mood == "happy":
-        pitch = 1.18
-        tempo = 0.90
-    elif mood == "count":
-        pitch = 1.15
-        tempo = 0.92
+        new_sr = int(sr * 1.08)
+        af = f"asetrate={new_sr},aresample=44100,atempo=0.95,volume=1.25"
     else:
-        pitch = 1.14
-        tempo = 0.89
-
-    new_sr = int(sr * pitch)
-    af = f"asetrate={new_sr},aresample=44100,atempo={tempo:.3f},volume=1.25"
+        new_sr = int(sr * 1.05)
+        af = f"asetrate={new_sr},aresample=44100,atempo=0.96,volume=1.25"
 
     # Also measure output duration accurately via temporary processed wav
     proc_wav = wav_path.with_suffix(".proc.wav")
@@ -205,7 +201,7 @@ def main():
         did = item["id"]
         text = item["text"]
         mood = item.get("mood", "normal")
-        sig = hashlib.sha256(f"{did}|{mood}|{text}|{VOICE_NAME}".encode("utf-8")).hexdigest()[:16]
+        sig = hashlib.sha256(f"v3|{did}|{mood}|{text}|{VOICE_NAME}".encode("utf-8")).hexdigest()[:16]
         new_hashes[did] = sig
 
         mp3_name = f"{did}.mp3"

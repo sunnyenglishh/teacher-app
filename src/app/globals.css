@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #0b1120;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -12,105 +12,98 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0b1120;
+  color: #f8fafc;
+  overflow: hidden;
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-@keyframes teacher-float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+.lab-app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(251, 191, 36, 0.14), transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.16), transparent 42%),
+    linear-gradient(155deg, #090d1a 0%, #171c36 52%, #0c1222 100%);
 }
 
-@keyframes teacher-shake {
-  0%,
-  100% {
-    transform: translateX(0) rotate(0deg);
-  }
-  20% {
-    transform: translateX(-7px) rotate(-3deg);
-  }
-  40% {
-    transform: translateX(7px) rotate(3deg);
-  }
-  60% {
-    transform: translateX(-5px) rotate(-2deg);
-  }
-  80% {
-    transform: translateX(5px) rotate(2deg);
-  }
+.lab-split-main {
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 12px 12px;
+  gap: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 46% 54%;
+  box-sizing: border-box;
 }
 
-@keyframes teacher-bounce {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  40% {
-    transform: translateY(-12px) scale(1.04);
-  }
-  70% {
-    transform: translateY(-4px) scale(1.01);
-  }
+.lab-stage-pane {
+  grid-row: 1;
+  grid-column: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(180deg, #dbeafe 0%, #fef3c7 65%, #92400e 100%);
 }
 
-@keyframes teacher-slump {
-  0%,
-  100% {
-    transform: translateY(4px) rotate(-2deg);
+.lab-quiz-pane {
+  grid-row: 2;
+  grid-column: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.14), transparent 48%),
+    linear-gradient(160deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 27, 75, 0.88) 100%);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .lab-split-main {
+    grid-template-columns: 44% 56%;
+    grid-template-rows: 1fr;
+    padding: 20px 28px 24px;
+    gap: 22px;
   }
-  50% {
-    transform: translateY(8px) rotate(-3deg);
+
+  .lab-quiz-pane {
+    grid-row: 1;
+    grid-column: 1;
+    padding: 24px;
+    border-radius: 28px;
   }
-}
 
-@keyframes teacher-talk {
-  0%,
-  100% {
-    transform: scaleY(0.5);
+  .lab-stage-pane {
+    grid-row: 1;
+    grid-column: 2;
+    border-radius: 28px;
   }
-  50% {
-    transform: scaleY(1.25);
-  }
-}
-
-@keyframes teacher-blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  96% {
-    transform: scaleY(0.12);
-  }
-}
-
-.animate-teacher-float {
-  animation: teacher-float 3.2s ease-in-out infinite;
-}
-
-.animate-teacher-shake {
-  animation: teacher-shake 0.45s ease-in-out 2;
-}
-
-.animate-teacher-bounce {
-  animation: teacher-bounce 0.8s ease-in-out infinite;
-}
-
-.animate-teacher-slump {
-  animation: teacher-slump 2.6s ease-in-out infinite;
-}
-
-.animate-teacher-talk {
-  animation: teacher-talk 0.28s ease-in-out infinite;
-}
-
-.animate-teacher-blink {
-  animation: teacher-blink 4.5s ease-in-out infinite;
 }

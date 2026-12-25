@@ -2,7 +2,7 @@
 
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, useAnimations, useGLTF } from "@react-three/drei";
+import { ContactShadows, Environment, useAnimations, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { audioEngine } from "@/lib/audioEngine";
 import { useGameStore } from "@/store/gameStore";
@@ -30,9 +30,9 @@ class ModelErrorBoundary extends Component<
  * from Web Audio AnalyserNode lip-sync + natural blinking + facial mood,
  * and supports tapping the nose to sneeze!
  */
-function ScientistGLB() {
+function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   const groupRef = useRef<THREE.Group>(null);
-  const { scene, animations } = useGLTF("/models/scientist.glb");
+  const { scene, animations } = useGLTF(modelUrl);
   const { actions } = useAnimations(animations, groupRef);
 
   const clip = useGameStore((s) => s.clip);
@@ -42,7 +42,13 @@ function ScientistGLB() {
 
   const morphMeshRef = useRef<THREE.SkinnedMesh | THREE.Mesh | null>(null);
   const skinMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
-  const baseSkinColor = useMemo(() => new THREE.Color(0.98, 0.78, 0.62), []);
+  const baseSkinColor = useMemo(
+    () =>
+      modelUrl.includes("aryabhata")
+        ? new THREE.Color(0.86, 0.62, 0.44)
+        : new THREE.Color(0.97, 0.75, 0.59),
+    [modelUrl]
+  );
   const angrySkinColor = useMemo(() => new THREE.Color(0.96, 0.36, 0.34), []);
   const blinkTimerRef = useRef(2.8);
 
@@ -67,16 +73,26 @@ function ScientistGLB() {
     });
   }, [scene]);
 
-  // Switch active Blender animation clip smoothly
+  const prevActionRef = useRef<THREE.AnimationAction | null>(null);
+
+  // Smooth SLERP/LERP crossFadeTo blending between animation clips (zero snapping/jerks!)
   useEffect(() => {
     if (!actions) return;
-    const target = actions[clip] || actions["idle"];
-    Object.values(actions).forEach((a) => {
-      if (a && a !== target) a.fadeOut(0.18);
-    });
-    if (target) {
-      target.reset().fadeIn(0.18).play();
+    const nextAction = actions[clip] || actions["idle"];
+    if (!nextAction) return;
+
+    nextAction.enabled = true;
+    nextAction.setEffectiveTimeScale(1);
+    nextAction.setEffectiveWeight(1);
+
+    const prevAction = prevActionRef.current;
+    if (prevAction && prevAction !== nextAction) {
+      nextAction.reset().play();
+      prevAction.crossFadeTo(nextAction, 0.35, true);
+    } else if (!prevAction) {
+      nextAction.reset().fadeIn(0.3).play();
     }
+    prevActionRef.current = nextAction;
   }, [actions, clip]);
 
   useFrame((state, delta) => {
@@ -297,22 +313,120 @@ function CameraRig() {
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
-    const baseZ = clip === "angry" ? 3.55 : 3.95;
-    let cx = Math.sin(t * 0.45) * 0.14;
-    let cy = 1.62 + Math.sin(t * 0.7) * 0.04;
+    const baseZ = clip === "angry" ? 2.85 : 3.28;
+    let cx = Math.sin(t * 0.45) * 0.1;
+    let cy = 1.56 + Math.sin(t * 0.7) * 0.03;
 
     if (screenShake) {
-      cx += (Math.random() - 0.5) * 0.22;
-      cy += (Math.random() - 0.5) * 0.18;
+      cx += (Math.random() - 0.5) * 0.18;
+      cy += (Math.random() - 0.5) * 0.14;
     }
 
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, cx, 0.12);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.12);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.08);
-    camera.lookAt(0, 1.42, 0);
+    camera.lookAt(0, 1.38, 0);
   });
 
   return null;
+}
+
+/**
+ * Lush 3D Forest Gurukul Environment for Aryabhata Ji
+ * (Trees, warm sunset sky, grass meadow, ancient banyan/palm grove — NO modern lab!)
+ */
+function ForestGurukulProps() {
+  const treePositions: [number, number, number, number][] = [
+    [-2.4, 0, -2.2, 1.15],
+    [-1.4, 0, -2.8, 0.95],
+    [1.6, 0, -2.6, 1.05],
+    [2.5, 0, -2.0, 1.2],
+    [0.0, 0, -3.5, 1.3],
+  ];
+
+  return (
+    <group>
+      {/* Stylized 3D Forest Trees */}
+      {treePositions.map(([tx, ty, tz, sc], idx) => (
+        <group key={idx} position={[tx, ty, tz]} scale={sc}>
+          {/* Trunk */}
+          <mesh position={[0, 0.9, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.14, 0.22, 1.8, 10]} />
+            <meshStandardMaterial color="#78350f" roughness={0.85} />
+          </mesh>
+          {/* Lush Foliage Canopy */}
+          <mesh position={[0, 2.05, 0]} castShadow>
+            <sphereGeometry args={[0.78, 16, 14]} />
+            <meshStandardMaterial color={idx % 2 === 0 ? "#15803d" : "#16a34a"} roughness={0.75} />
+          </mesh>
+          <mesh position={[0.42, 1.82, 0.2]} castShadow>
+            <sphereGeometry args={[0.52, 14, 12]} />
+            <meshStandardMaterial color="#22c55e" roughness={0.75} />
+          </mesh>
+          <mesh position={[-0.4, 1.85, 0.15]} castShadow>
+            <sphereGeometry args={[0.5, 14, 12]} />
+            <meshStandardMaterial color="#166534" roughness={0.75} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Warm Golden Sun in Sky */}
+      <mesh position={[2.2, 3.2, -5.5]}>
+        <sphereGeometry args={[0.55, 20, 20]} />
+        <meshStandardMaterial
+          color="#fde047"
+          emissive="#facc15"
+          emissiveIntensity={0.9}
+        />
+      </mesh>
+
+      {/* Traditional Gurukul Hut (कुटिया) with Thatched Roof & Pillars */}
+      <group position={[0, 0, -2.0]}>
+        {/* Mud/Sandstone Platform */}
+        <mesh position={[0, 0.08, 0]} receiveShadow>
+          <boxGeometry args={[3.8, 0.16, 1.8]} />
+          <meshStandardMaterial color="#d97706" roughness={0.85} />
+        </mesh>
+        {/* Wooden Pillars */}
+        {[-1.55, 1.55].map((px, i) => (
+          <mesh key={i} position={[px, 1.15, 0.65]} castShadow>
+            <cylinderGeometry args={[0.09, 0.1, 2.1, 10]} />
+            <meshStandardMaterial color="#78350f" roughness={0.75} />
+          </mesh>
+        ))}
+        {/* Back Sandstone Gurukul Wall */}
+        <mesh position={[0, 1.15, -0.55]} receiveShadow>
+          <boxGeometry args={[3.6, 2.1, 0.14]} />
+          <meshStandardMaterial color="#fde68a" roughness={0.85} />
+        </mesh>
+        {/* Thatched Conical Roof */}
+        <mesh position={[0, 2.65, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+          <coneGeometry args={[2.85, 1.15, 4]} />
+          <meshStandardMaterial color="#b45309" roughness={0.9} />
+        </mesh>
+      </group>
+
+      {/* Ancient Wooden Gurukul Seat & Brass Diya Stand */}
+      <mesh position={[-1.45, 0.25, -0.55]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.38, 0.44, 0.5, 12]} />
+        <meshStandardMaterial color="#a16207" roughness={0.8} />
+      </mesh>
+      <group position={[1.45, 0, -0.45]}>
+        <mesh position={[0, 0.35, 0]} castShadow>
+          <cylinderGeometry args={[0.06, 0.14, 0.7, 12]} />
+          <meshStandardMaterial color="#d97706" metalness={0.6} roughness={0.3} />
+        </mesh>
+        <mesh position={[0, 0.78, 0]}>
+          <sphereGeometry args={[0.09, 12, 12]} />
+          <meshStandardMaterial
+            color="#fef08a"
+            emissive="#f59e0b"
+            emissiveIntensity={1.5}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
 }
 
 function PlaceholderCharacter() {
@@ -326,32 +440,66 @@ function PlaceholderCharacter() {
 
 export function LabScene3D() {
   const faceMood = useGameStore((s) => s.faceMood);
+  const characterId = useGameStore((s) => s.characterId);
   const isAngry = faceMood === "angry";
+  const isAryabhata = characterId === "aryabhata";
+  const modelUrl = isAryabhata
+    ? "/models/aryabhata.glb"
+    : "/models/scientist.glb";
+
+  const bgColor = isAngry
+    ? "#fde2e4"
+    : isAryabhata
+      ? "#bae6fd"
+      : "#e0f2fe";
+  const wallColor = isAngry ? "#fecdd3" : "#fef3c7";
+  const floorColor = isAryabhata ? "#4ade80" : "#92400e";
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        overflow: "hidden",
+        background: isAryabhata
+          ? "linear-gradient(180deg, #7dd3fc 0%, #fef08a 58%, #22c55e 100%)"
+          : "linear-gradient(180deg, #dbeafe 0%, #fef3c7 65%, #92400e 100%)",
+      }}
+    >
       <Canvas
         shadows
-        dpr={[1, 2]}
-        camera={{ position: [0, 1.62, 3.95], fov: 44 }}
+        dpr={[1, 1.5]}
+        gl={{ antialias: true, powerPreference: "high-performance" }}
+        style={{ width: "100%", height: "100%" }}
+        camera={{ position: [0, 1.56, 3.28], fov: 40 }}
       >
-        <color attach="background" args={[isAngry ? "#2d1216" : "#1b263b"]} />
-        <fog attach="fog" args={[isAngry ? "#2d1216" : "#1b263b", 6, 15]} />
+        <color attach="background" args={[bgColor]} />
+        <fog attach="fog" args={[bgColor, 8, 22]} />
 
-        {/* Warm Cartoon Lab Lighting */}
-        <hemisphereLight args={["#fef9c3", "#334155", 1.15]} />
+        {/* Bright Warm Pixar-style Studio Lighting + Environment Reflections */}
+        <Environment preset={isAryabhata ? "park" : "apartment"} environmentIntensity={0.85} />
+        <hemisphereLight args={["#ffffff", isAryabhata ? "#22c55e" : "#f59e0b", 1.2]} />
         <directionalLight
-          position={[2.5, 5.2, 4.2]}
-          intensity={1.55}
+          position={[2.8, 5.5, 4.5]}
+          intensity={1.65}
           castShadow
           shadow-mapSize={[1024, 1024]}
         />
         <pointLight
-          position={[1.4, 1.4, 0.6]}
-          intensity={1.4}
-          color="#4ade80"
-          distance={4.5}
+          position={[-2.4, 2.8, 2.2]}
+          intensity={1.1}
+          color="#fef08a"
+          distance={8}
         />
+        {!isAryabhata && (
+          <pointLight
+            position={[1.4, 1.4, 0.6]}
+            intensity={1.4}
+            color="#4ade80"
+            distance={4.5}
+          />
+        )}
         {isAngry && (
           <pointLight
             position={[0, 2.1, 2.2]}
@@ -361,27 +509,48 @@ export function LabScene3D() {
           />
         )}
 
-        {/* Lab Back Wall & Wooden Floor */}
-        <mesh position={[0, 2.2, -1.65]} receiveShadow>
-          <planeGeometry args={[14, 7]} />
-          <meshStandardMaterial
-            color={isAngry ? "#451a1f" : "#25344f"}
-            roughness={0.85}
-          />
-        </mesh>
+        {/* Scientist Lab Walls (only shown for Scientist Uncle) */}
+        {!isAryabhata && (
+          <>
+            <mesh position={[0, 2.2, -1.65]} receiveShadow>
+              <planeGeometry args={[20, 10]} />
+              <meshStandardMaterial color={wallColor} roughness={0.82} />
+            </mesh>
+            <mesh position={[0, 0.45, -1.62]} receiveShadow>
+              <planeGeometry args={[20, 0.9]} />
+              <meshStandardMaterial color="#b45309" roughness={0.75} />
+            </mesh>
+            <group position={[2.1, 2.15, -1.6]}>
+              <mesh>
+                <boxGeometry args={[1.15, 1.15, 0.06]} />
+                <meshStandardMaterial color="#78350f" roughness={0.6} />
+              </mesh>
+              <mesh position={[0, 0, 0.035]}>
+                <planeGeometry args={[0.98, 0.98]} />
+                <meshStandardMaterial
+                  color="#7dd3fc"
+                  emissive="#38bdf8"
+                  emissiveIntensity={0.45}
+                />
+              </mesh>
+            </group>
+          </>
+        )}
+
+        {/* Ground Floor: Lush Green Grass for Aryabhata / Warm Wood for Scientist */}
         <mesh
           rotation={[-Math.PI / 2, 0, 0]}
           position={[0, 0, 0]}
           receiveShadow
         >
-          <planeGeometry args={[14, 12]} />
-          <meshStandardMaterial color="#784421" roughness={0.72} />
+          <planeGeometry args={[26, 22]} />
+          <meshStandardMaterial color={floorColor} roughness={isAryabhata ? 0.9 : 0.68} />
         </mesh>
 
         <ModelErrorBoundary fallback={<PlaceholderCharacter />}>
           <Suspense fallback={<PlaceholderCharacter />}>
-            <LabRoomProps />
-            <ScientistGLB />
+            {isAryabhata ? <ForestGurukulProps /> : <LabRoomProps />}
+            <CharacterGLB key={modelUrl} modelUrl={modelUrl} />
           </Suspense>
         </ModelErrorBoundary>
 
@@ -399,4 +568,5 @@ export function LabScene3D() {
 }
 
 useGLTF.preload("/models/scientist.glb");
+useGLTF.preload("/models/aryabhata.glb");
 useGLTF.preload("/models/lab.glb");

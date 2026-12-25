@@ -3,13 +3,19 @@ import confetti from "canvas-confetti";
 import allQuestions from "../../data/questions.json";
 import { audioEngine } from "@/lib/audioEngine";
 
+export type SubjectCategory = "all" | "math" | "english" | "hindi" | "science";
+
 export interface MathQuestion {
   id: number;
-  a: number;
-  b: number;
-  options: number[];
-  answer: number;
+  category: Exclude<SubjectCategory, "all">;
+  prompt: string;
+  a?: number;
+  b?: number;
+  options: string[];
+  answer: string;
 }
+
+export type CharacterId = "scientist" | "aryabhata";
 
 export type ScientistClip =
   | "idle"
@@ -37,13 +43,16 @@ export interface TallyState {
 
 interface GameState {
   started: boolean;
+  characterId: CharacterId;
+  category: SubjectCategory;
   roundQuestions: MathQuestion[];
   currentIdx: number;
   score: number;
   streak: number;
+  consecutiveWrongs: number;
   hadWrongOnCurrent: boolean;
-  selectedOption: number | null;
-  lastWrongOption: number | null;
+  selectedOption: string | null;
+  lastWrongOption: string | null;
   isBusy: boolean;
   isFinished: boolean;
   superStreakBanner: boolean;
@@ -58,9 +67,13 @@ interface GameState {
   voiceMuted: boolean;
   bgmMuted: boolean;
 
+  setCharacterId: (id: CharacterId) => void;
+  setCategory: (cat: SubjectCategory) => void;
   startGame: () => Promise<void>;
+  exitToMenu: () => void;
   restartRound: () => Promise<void>;
-  selectOption: (value: number) => Promise<void>;
+  selectOption: (value: string) => Promise<void>;
+  skipToNext: () => Promise<void>;
   triggerNoseTap: () => Promise<void>;
   replayQuestion: () => Promise<void>;
   toggleVoiceMute: () => void;
@@ -85,13 +98,15 @@ let lastAngryIdx = -1;
 let lastHappyIdx = -1;
 let timelineToken = 0;
 
-function pickRoundQuestions(): MathQuestion[] {
-  const pool = [...(allQuestions as MathQuestion[])];
+function pickRoundQuestions(category: SubjectCategory): MathQuestion[] {
+  const all = allQuestions as MathQuestion[];
+  const pool =
+    category === "all" ? [...all] : all.filter((q) => q.category === category);
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  return pool.slice(0, 5);
+  return pool;
 }
 
 function pickRandomDistinct(arr: string[], lastIdx: number): [string, number] {
@@ -104,10 +119,13 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export const useGameStore = create<GameState>((set, get) => ({
   started: false,
-  roundQuestions: (allQuestions as MathQuestion[]).slice(0, 5),
+  characterId: "scientist",
+  category: "all",
+  roundQuestions: allQuestions as MathQuestion[],
   currentIdx: 0,
   score: 0,
   streak: 0,
+  consecutiveWrongs: 0,
   hadWrongOnCurrent: false,
   selectedOption: null,
   lastWrongOption: null,
@@ -125,15 +143,24 @@ export const useGameStore = create<GameState>((set, get) => ({
   voiceMuted: false,
   bgmMuted: false,
 
+  setCharacterId: (id) => set({ characterId: id }),
+
+  setCategory: (cat) =>
+    set({
+      category: cat,
+      roundQuestions: pickRoundQuestions(cat),
+    }),
+
   startGame: async () => {
     const myToken = ++timelineToken;
-    const round = pickRoundQuestions();
+    const round = pickRoundQuestions(get().category);
     set({
       started: true,
       roundQuestions: round,
       currentIdx: 0,
       score: 0,
       streak: 0,
+      consecutiveWrongs: 0,
       hadWrongOnCurrent: false,
       selectedOption: null,
       lastWrongOption: null,
@@ -149,13 +176,17 @@ export const useGameStore = create<GameState>((set, get) => ({
     await audioEngine.unlockAndStartBgm();
     if (timelineToken !== myToken) return;
 
-    const introEntry = audioEngine.getEntry("intro");
+    const introId =
+      get().characterId === "aryabhata" ? "intro_aryabhata" : "intro";
+    const introEntry = audioEngine.getEntry(introId);
     set({
       subtitle:
         introEntry?.text ??
-        "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!",
+        (get().characterId === "aryabhata"
+          ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
+          : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
     });
-    await audioEngine.playClip("intro");
+    await audioEngine.playClip(introId);
     if (timelineToken !== myToken) return;
 
     const q = get().roundQuestions[0];
@@ -164,7 +195,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       clip: "talking",
       faceMood: "thinking",
-      subtitle: qEntry?.text ?? `बेटा, बताओ ${q.a} और ${q.b} कितने होते हैं?`,
+      subtitle: qEntry?.text ?? q.prompt,
     });
     await audioEngine.playClip(qId);
     if (timelineToken !== myToken) return;
@@ -172,10 +203,29 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ clip: "idle", faceMood: "neutral", isBusy: false });
   },
 
+  exitToMenu: () => {
+    ++timelineToken;
+    audioEngine.stopVoice();
+    set({
+      started: false,
+      isBusy: false,
+      isFinished: false,
+      selectedOption: null,
+      lastWrongOption: null,
+      superStreakBanner: false,
+      tally: EMPTY_TALLY,
+      rareEvent: "none",
+      screenShake: false,
+      clip: "idle",
+      faceMood: "happy",
+      subtitle: "नमस्ते बच्चों! अपना टीचर चुनें!",
+    });
+  },
+
   restartRound: async () => {
     const myToken = ++timelineToken;
     audioEngine.stopVoice();
-    const round = pickRoundQuestions();
+    const round = pickRoundQuestions(get().category);
     const first = round[0];
     const qId = `q_${first.id}`;
     const qEntry = audioEngine.getEntry(qId);
@@ -185,6 +235,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       currentIdx: 0,
       score: 0,
       streak: 0,
+      consecutiveWrongs: 0,
       hadWrongOnCurrent: false,
       selectedOption: null,
       lastWrongOption: null,
@@ -196,8 +247,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       screenShake: false,
       clip: "talking",
       faceMood: "happy",
-      subtitle:
-        qEntry?.text ?? `बेटा, बताओ ${first.a} और ${first.b} कितने होते हैं?`,
+      subtitle: qEntry?.text ?? first.prompt,
     });
 
     await audioEngine.playClip(qId);
@@ -220,6 +270,55 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: qEntry?.text ?? `बेटा, बताओ ${q.a} और ${q.b} कितने होते हैं?`,
     });
     await audioEngine.playClip(qId);
+    if (timelineToken !== myToken) return;
+    set({ clip: "idle", faceMood: "neutral", isBusy: false });
+  },
+
+  skipToNext: async () => {
+    const state = get();
+    if (!state.started || state.isFinished) return;
+    const myToken = ++timelineToken;
+    audioEngine.stopVoice();
+
+    const nextIdx = state.currentIdx + 1;
+    if (nextIdx >= state.roundQuestions.length) {
+      const outroId = state.score >= 4 ? "outro_high" : "outro_mid";
+      const outroEntry = audioEngine.getEntry(outroId);
+      set({
+        isFinished: true,
+        isBusy: false,
+        superStreakBanner: false,
+        tally: EMPTY_TALLY,
+        rareEvent: "none",
+        screenShake: false,
+        clip: "celebrate",
+        faceMood: "happy",
+        subtitle: outroEntry?.text ?? "वाह! राउंड पूरा हुआ!",
+      });
+      audioEngine.playClip(outroId);
+      return;
+    }
+
+    const nextQ = state.roundQuestions[nextIdx];
+    const nextQId = `q_${nextQ.id}`;
+    const nextQEntry = audioEngine.getEntry(nextQId);
+    set({
+      currentIdx: nextIdx,
+      hadWrongOnCurrent: false,
+      selectedOption: null,
+      lastWrongOption: null,
+      superStreakBanner: false,
+      tally: EMPTY_TALLY,
+      rareEvent: "none",
+      screenShake: false,
+      isBusy: true,
+      clip: "talking",
+      faceMood: "thinking",
+      subtitle:
+        nextQEntry?.text ??
+        `बेटा, बताओ ${nextQ.a} और ${nextQ.b} कितने होते हैं?`,
+    });
+    await audioEngine.playClip(nextQId);
     if (timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "neutral", isBusy: false });
   },
@@ -247,7 +346,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ clip: "idle", faceMood: "neutral", isBusy: false });
   },
 
-  selectOption: async (value: number) => {
+  selectOption: async (value: string) => {
     const state = get();
     if (!state.started || state.isBusy || state.isFinished) return;
 
@@ -272,6 +371,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         lastWrongOption: null,
         score: nextScore,
         streak: nextStreak,
+        consecutiveWrongs: 0,
         superStreakBanner: isSuperStreak,
         clip: "happy_jump",
         faceMood: "happy",
@@ -332,33 +432,46 @@ export const useGameStore = create<GameState>((set, get) => ({
       return;
     }
 
-    // ==================== WRONG ANSWER FLOW ====================
-    // 1 in 10 rare hilarious event (flask explodes or chair tips)
-    const rareRoll = Math.random();
+    // ==================== WRONG ANSWER VIRAL COMEDY LOOP ====================
+    // Escalates across consecutive wrong attempts:
+    // 1st wrong -> Comedy annoyance (angry)
+    // 2nd wrong -> Dramatic surprise + wobbly chair gag
+    // 3rd+ wrong -> Over-the-top lab flask boom eruption!
+    const nextConsecutiveWrongs = state.consecutiveWrongs + 1;
     let rareEvent: RareEvent = "none";
     let angryId: string;
-    if (rareRoll < 0.05) {
+    let reactionClip: ScientistClip = "angry";
+    let reactionMood: FaceMood = "angry";
+
+    if (nextConsecutiveWrongs % 3 === 0) {
       rareEvent = "flask_boom";
       angryId = "rare_flask";
-    } else if (rareRoll < 0.1) {
+      reactionClip = "angry";
+      reactionMood = "surprised";
+    } else if (nextConsecutiveWrongs % 3 === 2) {
       rareEvent = "chair_tip";
       angryId = "rare_chair";
+      reactionClip = "facepalm";
+      reactionMood = "surprised";
     } else {
       const [picked, idx] = pickRandomDistinct(ANGRY_IDS, lastAngryIdx);
       lastAngryIdx = idx;
       angryId = picked;
+      reactionClip = "angry";
+      reactionMood = "angry";
     }
 
     const angryEntry = audioEngine.getEntry(angryId);
 
-    // Step 1: Angry clip + red face + screen-shake + funny line
+    // Step 1: Escalated comedic reaction + screen-shake + funny line
     set({
       isBusy: true,
       hadWrongOnCurrent: true,
       streak: 0,
+      consecutiveWrongs: nextConsecutiveWrongs,
       lastWrongOption: value,
-      clip: "angry",
-      faceMood: "angry",
+      clip: reactionClip,
+      faceMood: reactionMood,
       screenShake: true,
       rareEvent,
       subtitle:
@@ -372,53 +485,56 @@ export const useGameStore = create<GameState>((set, get) => ({
     await audioEngine.playClip(angryId);
     if (timelineToken !== myToken) return;
 
-    // Step 2: Counting clip + Blackboard lines drawn one-by-one for `a`
-    set({
-      clip: "counting",
-      faceMood: "thinking",
-      rareEvent: "none",
-      tally: {
-        visible: true,
-        a: q.a,
-        b: q.b,
-        drawnA: 0,
-        showPlus: false,
-        drawnB: 0,
-        showResult: false,
-        answer: q.answer,
-      },
-    });
+    // Step 2: For Math addition questions, draw Blackboard tally lines 1-by-1 synced with counting audio!
+    if (typeof q.a === "number" && typeof q.b === "number") {
+      set({
+        clip: "counting",
+        faceMood: "thinking",
+        rareEvent: "none",
+        tally: {
+          visible: true,
+          a: q.a,
+          b: q.b,
+          drawnA: 0,
+          showPlus: false,
+          drawnB: 0,
+          showResult: false,
+          answer: Number(q.answer),
+        },
+      });
 
-    for (let i = 1; i <= q.a; i++) {
-      const cid = `count_${i}`;
-      const cEntry = audioEngine.getEntry(cid);
+      for (let i = 1; i <= q.a; i++) {
+        const cid = `count_${i}`;
+        const cEntry = audioEngine.getEntry(cid);
+        set((s) => ({
+          subtitle: cEntry?.text ?? `${i}...`,
+          tally: { ...s.tally, drawnA: i },
+        }));
+        await audioEngine.playClip(cid);
+        if (timelineToken !== myToken) return;
+        await sleep(220);
+      }
+
       set((s) => ({
-        subtitle: cEntry?.text ?? `${i}...`,
-        tally: { ...s.tally, drawnA: i },
+        tally: { ...s.tally, showPlus: true },
       }));
-      await audioEngine.playClip(cid);
+      await sleep(320);
       if (timelineToken !== myToken) return;
-      await sleep(120);
-    }
 
-    // Step 3: "+" appears, then `b` lines in second color with continuing count
-    set((s) => ({
-      tally: { ...s.tally, showPlus: true },
-    }));
-    await sleep(260);
-    if (timelineToken !== myToken) return;
-
-    for (let j = 1; j <= q.b; j++) {
-      const totalSoFar = q.a + j;
-      const cid = `count_${totalSoFar}`;
-      const cEntry = audioEngine.getEntry(cid);
-      set((s) => ({
-        subtitle: cEntry?.text ?? `${totalSoFar}...`,
-        tally: { ...s.tally, drawnB: j },
-      }));
-      await audioEngine.playClip(cid);
-      if (timelineToken !== myToken) return;
-      await sleep(120);
+      for (let j = 1; j <= q.b; j++) {
+        const totalSoFar = q.a + j;
+        const cid = `count_${totalSoFar}`;
+        const cEntry = audioEngine.getEntry(cid);
+        set((s) => ({
+          subtitle: cEntry?.text ?? `${totalSoFar}...`,
+          tally: { ...s.tally, drawnB: j },
+        }));
+        await audioEngine.playClip(cid);
+        if (timelineToken !== myToken) return;
+        await sleep(220);
+      }
+    } else {
+      set({ rareEvent: "none" });
     }
 
     // Step 4: Explanation line + facepalm
@@ -427,9 +543,9 @@ export const useGameStore = create<GameState>((set, get) => ({
     set((s) => ({
       clip: "talking",
       faceMood: "surprised",
-      subtitle:
-        expEntry?.text ?? `बेटा, ${q.a} और ${q.b} होते हैं ${q.answer}!`,
-      tally: { ...s.tally, showResult: true },
+      subtitle: expEntry?.text ?? `सही जवाब है: ${q.answer}!`,
+      tally:
+        typeof q.a === "number" ? { ...s.tally, showResult: true } : EMPTY_TALLY,
     }));
     await audioEngine.playClip(expId);
     if (timelineToken !== myToken) return;

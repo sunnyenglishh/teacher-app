@@ -3,6 +3,7 @@ export interface AudioManifestEntry {
   text: string;
   duration: number;
   mood?: string;
+  rhubarb?: string;
 }
 
 export interface RhubarbMouthCue {
@@ -38,7 +39,9 @@ class LabAudioEngine {
   async loadManifest(): Promise<AudioManifest> {
     if (this.manifestLoaded) return this.manifest;
     try {
-      const res = await fetch("/audio/manifest.json", { cache: "no-cache" });
+      const res = await fetch(`/audio/manifest.json?v=${Date.now()}`, {
+        cache: "no-store",
+      });
       if (res.ok) {
         this.manifest = (await res.json()) as AudioManifest;
         this.manifestLoaded = true;
@@ -65,7 +68,7 @@ class LabAudioEngine {
 
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 256;
-      this.analyser.smoothingTimeConstant = 0.65;
+      this.analyser.smoothingTimeConstant = 0.18;
       this.dataArray = new Uint8Array(
         new ArrayBuffer(this.analyser.frequencyBinCount)
       );
@@ -111,7 +114,7 @@ class LabAudioEngine {
     const ctx = this.ensureContext();
     if (!ctx) return null;
     try {
-      const res = await fetch(url);
+      const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return null;
       const arr = await res.arrayBuffer();
       const decoded = await ctx.decodeAudioData(arr);
@@ -165,8 +168,10 @@ class LabAudioEngine {
       return;
     }
 
-    // Optional Rhubarb Lip Sync JSON (/audio/<id>.rhubarb.json)
-    this.activeRhubarbCues = await this.fetchRhubarb(id);
+    // Optional Rhubarb Lip Sync JSON (only fetched if entry.rhubarb is specified in manifest)
+    this.activeRhubarbCues = entry.rhubarb
+      ? await this.fetchRhubarb(entry.rhubarb)
+      : null;
 
     return new Promise<void>((resolve) => {
       const src = ctx.createBufferSource();
@@ -193,22 +198,22 @@ class LabAudioEngine {
     });
   }
 
-  private async fetchRhubarb(id: string): Promise<RhubarbMouthCue[] | null> {
-    if (this.rhubarbCache.has(id)) {
-      return this.rhubarbCache.get(id) ?? null;
+  private async fetchRhubarb(url: string): Promise<RhubarbMouthCue[] | null> {
+    if (this.rhubarbCache.has(url)) {
+      return this.rhubarbCache.get(url) ?? null;
     }
     try {
-      const res = await fetch(`/audio/${id}.rhubarb.json`);
+      const res = await fetch(url);
       if (!res.ok) {
-        this.rhubarbCache.set(id, null);
+        this.rhubarbCache.set(url, null);
         return null;
       }
       const data = (await res.json()) as { mouthCues?: RhubarbMouthCue[] };
       const cues = data.mouthCues ?? null;
-      this.rhubarbCache.set(id, cues);
+      this.rhubarbCache.set(url, cues);
       return cues;
     } catch {
-      this.rhubarbCache.set(id, null);
+      this.rhubarbCache.set(url, null);
       return null;
     }
   }
@@ -256,7 +261,7 @@ class LabAudioEngine {
   }
 
   /**
-   * Returns normalized 0..1 audio amplitude from AnalyserNode for lip-sync.
+   * Returns snappy normalized 0..1 audio amplitude from AnalyserNode for real-time lip-sync.
    */
   getMouthAmplitude(): number {
     if (!this.isPlayingVoice || !this.analyser || !this.dataArray) return 0;
@@ -267,7 +272,8 @@ class LabAudioEngine {
       sumSq += norm * norm;
     }
     const rms = Math.sqrt(sumSq / this.dataArray.length);
-    return Math.min(1, rms * 5.2);
+    const gated = Math.max(0, rms - 0.012);
+    return Math.min(1, gated * 9.5);
   }
 }
 

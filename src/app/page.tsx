@@ -3,23 +3,43 @@
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "motion/react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
-import { useGameStore } from "@/store/gameStore";
+import { useGameStore, type SubjectCategory } from "@/store/gameStore";
 
 const LabScene3D = dynamic(
   () => import("@/components/LabScene3D").then((m) => m.LabScene3D),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-b from-sky-200 via-amber-100 to-amber-300 text-slate-900">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
+        <p className="text-base sm:text-lg font-black tracking-wide">
+          🧪 3D दुनिया तैयार हो रही है...
+        </p>
+      </div>
+    ),
+  }
 );
 
 const OPTION_COLORS = [
-  "from-rose-500 to-pink-600 border-rose-300/60",
-  "from-sky-500 to-blue-600 border-sky-300/60",
-  "from-amber-400 to-orange-500 border-amber-200/70",
-  "from-emerald-500 to-teal-600 border-emerald-300/60",
+  "bg-gradient-to-b from-rose-500 to-pink-600 border-b-4 border-rose-800 hover:brightness-110",
+  "bg-gradient-to-b from-sky-500 to-blue-600 border-b-4 border-blue-800 hover:brightness-110",
+  "bg-gradient-to-b from-amber-400 to-orange-500 border-b-4 border-orange-700 hover:brightness-110",
+  "bg-gradient-to-b from-emerald-500 to-teal-600 border-b-4 border-teal-800 hover:brightness-110",
+];
+
+const CATEGORIES: { id: SubjectCategory; label: string; count: string }[] = [
+  { id: "all", label: "🌟 सभी विषय", count: "60" },
+  { id: "math", label: "➕ गणित", count: "15" },
+  { id: "english", label: "🔤 अंग्रेज़ी", count: "15" },
+  { id: "hindi", label: "📖 हिंदी", count: "15" },
+  { id: "science", label: "🔬 विज्ञान", count: "15" },
 ];
 
 export default function VaigyanikUnclePage() {
   const {
     started,
+    characterId,
+    category,
     roundQuestions,
     currentIdx,
     score,
@@ -33,9 +53,13 @@ export default function VaigyanikUnclePage() {
     screenShake,
     voiceMuted,
     bgmMuted,
+    setCharacterId,
+    setCategory,
     startGame,
+    exitToMenu,
     restartRound,
     selectOption,
+    skipToNext,
     replayQuestion,
     toggleVoiceMute,
     toggleBgmMute,
@@ -43,6 +67,89 @@ export default function VaigyanikUnclePage() {
 
   const currentQ = roundQuestions[currentIdx];
 
+  // ==================== FULL-SCREEN START / SELECTION SCREEN ====================
+  if (!started) {
+    return (
+      <div className="lab-app-shell items-center justify-center p-4 sm:p-8 select-none">
+        <motion.div
+          initial={{ scale: 0.94, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="w-full max-w-2xl rounded-3xl border-2 border-amber-300/40 bg-slate-950/85 p-6 sm:p-10 text-center shadow-2xl backdrop-blur-lg"
+        >
+          <h1 className="text-3xl sm:text-4xl font-black text-amber-300">
+            अपना टीचर और मोड चुनें
+          </h1>
+
+          {/* Big Visual Character Selection Cards */}
+          <div className="mt-6 grid grid-cols-2 gap-4">
+            <button
+              type="button"
+              onClick={() => setCharacterId("scientist")}
+              className={`flex flex-col items-center gap-2 rounded-3xl border-2 p-5 sm:p-7 transition cursor-pointer ${
+                characterId === "scientist"
+                  ? "bg-amber-400/20 border-amber-300 text-amber-200 shadow-xl scale-[1.02]"
+                  : "bg-white/5 border-white/15 text-slate-300 hover:bg-white/10"
+              }`}
+            >
+              <span className="text-5xl sm:text-6xl">🧪</span>
+              <span className="text-lg sm:text-xl font-black">
+                वैज्ञानिक अंकल
+              </span>
+              <span className="text-xs font-semibold text-slate-300">
+                साइंस लैब में जोड़ सीखें
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCharacterId("aryabhata")}
+              className={`flex flex-col items-center gap-2 rounded-3xl border-2 p-5 sm:p-7 transition cursor-pointer ${
+                characterId === "aryabhata"
+                  ? "bg-emerald-400/20 border-emerald-300 text-emerald-200 shadow-xl scale-[1.02]"
+                  : "bg-white/5 border-white/15 text-slate-300 hover:bg-white/10"
+              }`}
+            >
+              <span className="text-5xl sm:text-6xl">🌳</span>
+              <span className="text-lg sm:text-xl font-black">आर्यभट्ट जी</span>
+              <span className="text-xs font-semibold text-slate-300">
+                गुरुकुल जंगल में गणित सीखें
+              </span>
+            </button>
+          </div>
+
+          {/* Subject Category Selection (Kids Ages 3-7) */}
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategory(cat.id)}
+                className={`rounded-2xl px-3.5 py-2.5 text-sm sm:text-base font-black border-2 transition cursor-pointer ${
+                  category === cat.id
+                    ? "bg-amber-400 text-slate-950 border-amber-200 shadow-lg"
+                    : "bg-white/10 text-slate-200 border-white/15 hover:bg-white/15"
+                }`}
+              >
+                {cat.label}{" "}
+                <span className="opacity-75 text-xs">({cat.count})</span>
+              </button>
+            ))}
+          </div>
+
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.96 }}
+            onClick={startGame}
+            className="mt-6 w-full rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 border-b-4 border-teal-700 hover:brightness-110 px-8 py-4 text-2xl font-black text-slate-950 shadow-2xl cursor-pointer"
+          >
+            शुरू करो 🚀
+          </motion.button>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // ==================== ACTIVE GAME SCREEN ====================
   return (
     <motion.div
       animate={
@@ -51,25 +158,36 @@ export default function VaigyanikUnclePage() {
           : { x: 0, y: 0 }
       }
       transition={{ duration: 0.45 }}
-      className="flex h-dvh w-screen flex-col overflow-hidden bg-slate-950 text-white select-none font-sans"
+      className="lab-app-shell select-none"
     >
-      {/* Clean Top Bar (Zero Debug Labels) */}
-      <header className="z-20 flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-slate-950/90 px-3 py-2 sm:px-5 backdrop-blur-md">
+      {/* Top Bar: Exit Button (returns to Character/Mode Menu) + Score + Audio Controls */}
+      <header className="z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-slate-950/90 px-3 sm:px-6 backdrop-blur-md">
         <div className="flex items-center gap-2">
-          <span className="text-base sm:text-lg font-black text-amber-300">
-            🧪 वैज्ञानिक अंकल
+          <button
+            type="button"
+            onClick={exitToMenu}
+            className="rounded-full bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 px-3 py-1.5 text-xs sm:text-sm font-black text-rose-200 transition active:scale-95 cursor-pointer"
+          >
+            ← बाहर जाएँ
+          </button>
+
+          <span className="hidden sm:inline text-sm font-black text-amber-300">
+            {characterId === "aryabhata" ? "🌳 आर्यभट्ट जी" : "🧪 वैज्ञानिक अंकल"}
           </span>
+
           <div className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs sm:text-sm font-extrabold text-amber-300">
             <span>⭐</span>
             <span>
               {score}/{roundQuestions.length}
             </span>
           </div>
-          {started && !isFinished && (
-            <div className="rounded-full bg-white/10 px-2.5 py-1 text-xs sm:text-sm font-bold text-white">
+
+          {!isFinished && (
+            <div className="rounded-full bg-indigo-500/30 border border-indigo-400/40 px-2.5 py-1 text-xs sm:text-sm font-bold text-indigo-100">
               सवाल {currentIdx + 1}/{roundQuestions.length}
             </div>
           )}
+
           {streak >= 2 && (
             <motion.div
               initial={{ scale: 0 }}
@@ -81,7 +199,7 @@ export default function VaigyanikUnclePage() {
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleVoiceMute}
@@ -101,16 +219,16 @@ export default function VaigyanikUnclePage() {
         </div>
       </header>
 
-      {/* Responsive Split Layout:
-          Mobile (< md): TOP = 3D Character (order-1), BOTTOM = Question & Options (order-2)
-          Web / Desktop (md+): LEFT = Question & Options (md:order-1), RIGHT = 3D Character (md:order-2) */}
-      <main className="flex flex-1 min-h-0 flex-col md:flex-row">
-        {/* RIGHT on Web / TOP on Mobile: Full 3D Lab + Scientist Uncle */}
-        <section className="relative order-1 md:order-2 h-[50%] md:h-full md:w-[56%] overflow-hidden">
+      {/* Balanced Responsive Split Grid:
+          Desktop (>=768px): LEFT = Question & Options (44%), RIGHT = 3D Character World (56%)
+          Mobile (<768px): TOP = 3D Character World (46%), BOTTOM = Question & Options (54%) */}
+      <main className="lab-split-main">
+        {/* RIGHT on Web / TOP on Mobile: Full 3D Character Stage */}
+        <section className="lab-stage-pane">
           <LabScene3D />
 
-          {/* Blackboard Counting Overlay + Super Streak Banner on top of 3D Stage */}
-          <div className="pointer-events-none absolute inset-x-0 top-2 z-10 flex flex-col items-center gap-2 px-2">
+          {/* Blackboard Counting Overlay + Super Streak Banner */}
+          <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex flex-col items-center gap-2 px-3">
             <BlackboardOverlay />
 
             <AnimatePresence>
@@ -127,68 +245,47 @@ export default function VaigyanikUnclePage() {
             </AnimatePresence>
           </div>
 
-          {/* Subtitle Speech Pill at bottom of 3D stage */}
-          {started && (
-            <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex justify-center">
-              <motion.div
-                key={subtitle}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="max-w-full rounded-2xl bg-slate-950/80 border border-white/15 px-4 py-2 text-center text-xs sm:text-sm font-bold text-amber-100 backdrop-blur-md shadow-xl"
-              >
-                {subtitle}
-              </motion.div>
-            </div>
-          )}
+          {/* Subtitle Speech Pill */}
+          <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex justify-center">
+            <motion.div
+              key={subtitle}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="max-w-full rounded-2xl bg-slate-950/85 border border-amber-300/30 px-4 py-2 text-center text-sm sm:text-base font-bold text-amber-100 backdrop-blur-md shadow-2xl"
+            >
+              {subtitle}
+            </motion.div>
+          </div>
         </section>
 
         {/* LEFT on Web / BOTTOM on Mobile: Question + 4 Big Options */}
-        <section className="order-2 md:order-1 flex h-[50%] md:h-full md:w-[44%] flex-col justify-center border-t md:border-t-0 md:border-r border-white/10 bg-slate-900/95 p-3.5 sm:p-6 overflow-y-auto">
-          {!started && (
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="mx-auto w-full max-w-md rounded-3xl border-2 border-amber-300/50 bg-slate-950/90 p-5 sm:p-7 text-center shadow-2xl"
-            >
-              <h1 className="text-2xl sm:text-3xl font-black text-amber-300">
-                🧪 वैज्ञानिक अंकल की लैब
-              </h1>
-              <p className="mt-2 text-sm sm:text-base text-slate-200 font-medium">
-                मज़ेदार जोड़ का खेल — 5 सवाल, 1 राउंड!
-                <br />
-                <span className="text-xs text-amber-200/80">
-                  (अंकल की नाक पर टैप करके देखना 😉)
-                </span>
-              </p>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.95 }}
-                onClick={startGame}
-                className="mt-5 w-full rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 px-6 py-4 text-xl font-black text-slate-950 shadow-xl cursor-pointer"
-              >
-                शुरू करो 🚀
-              </motion.button>
-            </motion.div>
-          )}
-
-          {started && !isFinished && currentQ && (
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-white/15 bg-slate-950/85 p-4 sm:p-6 shadow-2xl">
-              <div className="mb-4 flex items-center justify-between gap-2">
-                <h2 className="text-3xl sm:text-4xl font-black tracking-wide text-white">
-                  {currentQ.a} + {currentQ.b} ={" "}
-                  <span className="text-amber-300">?</span>
+        <section className="lab-quiz-pane">
+          {!isFinished && currentQ && (
+            <div className="w-full max-w-md rounded-3xl border border-white/15 bg-slate-950/80 p-5 sm:p-7 shadow-2xl">
+              <div className="mb-5 flex items-start justify-between gap-2">
+                <h2 className="text-2xl sm:text-3xl font-black leading-snug text-white">
+                  {currentQ.prompt}
                 </h2>
-                <button
-                  type="button"
-                  disabled={isBusy}
-                  onClick={replayQuestion}
-                  className="rounded-full bg-white/15 hover:bg-white/25 disabled:opacity-40 px-3.5 py-2 text-xs sm:text-sm font-bold text-white transition active:scale-95 cursor-pointer"
-                >
-                  🔊 फिर सुनो
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    onClick={replayQuestion}
+                    className="rounded-full bg-indigo-500/30 hover:bg-indigo-500/50 border border-indigo-300/40 disabled:opacity-40 px-3.5 py-2 text-xs sm:text-sm font-bold text-white transition active:scale-95 cursor-pointer"
+                  >
+                    🔊 सुनो
+                  </button>
+                  <button
+                    type="button"
+                    onClick={skipToNext}
+                    className="rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2 text-xs sm:text-sm font-bold text-amber-200 transition active:scale-95 cursor-pointer"
+                  >
+                    अगला →
+                  </button>
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3.5">
                 {currentQ.options.map((opt, idx) => {
                   const isCorrectPicked =
                     selectedOption === opt && opt === currentQ.answer;
@@ -208,11 +305,11 @@ export default function VaigyanikUnclePage() {
                             : {}
                       }
                       onClick={() => selectOption(opt)}
-                      className={`rounded-2xl border-2 bg-gradient-to-b py-4 sm:py-5 text-2xl sm:text-3xl font-black text-white shadow-lg transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
+                      className={`rounded-2xl py-3.5 sm:py-4 px-2 text-xl sm:text-2xl font-black text-white shadow-xl transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
                         isCorrectPicked
-                          ? "from-emerald-400 to-green-600 border-white ring-4 ring-emerald-300/60"
+                          ? "bg-gradient-to-b from-emerald-400 to-green-600 border-b-4 border-green-800 ring-4 ring-emerald-300/60"
                           : isWrongPicked
-                            ? "from-red-600 to-rose-800 border-red-200 ring-4 ring-red-400/60"
+                            ? "bg-gradient-to-b from-red-600 to-rose-800 border-b-4 border-red-950 ring-4 ring-red-400/60"
                             : OPTION_COLORS[idx % OPTION_COLORS.length]
                       }`}
                     >
@@ -224,35 +321,40 @@ export default function VaigyanikUnclePage() {
             </div>
           )}
 
-          {started && isFinished && (
+          {isFinished && (
             <motion.div
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="mx-auto w-full max-w-md rounded-3xl border-2 border-amber-300/70 bg-slate-950/90 p-6 text-center shadow-2xl"
+              className="w-full max-w-md rounded-3xl border-2 border-amber-300/60 bg-slate-950/90 p-7 text-center shadow-2xl"
             >
-              <div className="text-4xl">🏆</div>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-amber-300">
+              <div className="text-5xl">🏆</div>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-black text-amber-300">
                 राउंड पूरा हुआ!
               </h2>
-              <p className="mt-1 text-lg font-bold text-white">
+              <p className="mt-2 text-lg font-bold text-white">
                 तुम्हारा स्कोर:{" "}
                 <span className="text-emerald-400">
                   {score} / {roundQuestions.length}
                 </span>
               </p>
-              <div className="mt-2 flex justify-center gap-1 text-2xl">
-                {Array.from({ length: roundQuestions.length }).map((_, i) => (
-                  <span key={i}>{i < score ? "⭐" : "☆"}</span>
-                ))}
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={restartRound}
+                  className="rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 border-b-4 border-orange-700 hover:brightness-110 px-4 py-3.5 text-base font-black text-slate-950 shadow-xl cursor-pointer"
+                >
+                  फिर खेलें 🔄
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={exitToMenu}
+                  className="rounded-2xl bg-white/15 hover:bg-white/25 border-b-4 border-slate-800 px-4 py-3.5 text-base font-black text-white shadow-xl cursor-pointer"
+                >
+                  ← मेनू
+                </motion.button>
               </div>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.95 }}
-                onClick={restartRound}
-                className="mt-5 w-full rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 px-6 py-3.5 text-lg font-black text-slate-950 shadow-xl cursor-pointer"
-              >
-                फिर खेलें 🔄
-              </motion.button>
             </motion.div>
           )}
         </section>

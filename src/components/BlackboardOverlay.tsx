@@ -13,16 +13,16 @@ export function BlackboardOverlay() {
           initial={{ opacity: 0, scale: 0.9, y: -12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: -12 }}
-          className="pointer-events-none mx-auto w-[92%] max-w-md rounded-2xl border-4 border-amber-800/90 bg-emerald-950/92 px-4 py-3 shadow-2xl backdrop-blur-xs"
+          className="pointer-events-none mx-auto w-[90%] max-w-md rounded-2xl border-3 border-amber-800/90 bg-emerald-950/92 px-3.5 py-2 shadow-2xl backdrop-blur-xs"
         >
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {/* Group A chalk tally strokes (Yellow) */}
             <div className="flex items-center gap-1.5">
               {Array.from({ length: tally.drawnA }).map((_, i) => (
                 <svg
                   key={`a-${i}`}
-                  width="18"
-                  height="46"
+                  width="14"
+                  height="32"
                   viewBox="0 0 18 46"
                   className="overflow-visible"
                 >
@@ -58,8 +58,8 @@ export function BlackboardOverlay() {
               {Array.from({ length: tally.drawnB }).map((_, i) => (
                 <svg
                   key={`b-${i}`}
-                  width="18"
-                  height="46"
+                  width="14"
+                  height="32"
                   viewBox="0 0 18 46"
                   className="overflow-visible"
                 >
