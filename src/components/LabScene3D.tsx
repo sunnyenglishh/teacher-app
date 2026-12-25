@@ -228,14 +228,17 @@ function LabRoomProps() {
   const { scene } = useGLTF("/models/lab.glb");
   const rareEvent = useGameStore((s) => s.rareEvent);
   const globeRef = useRef<THREE.Object3D | null>(null);
-  const clockMinRef = useRef<THREE.Mesh>(null);
-  const clockHourRef = useRef<THREE.Mesh>(null);
+  const atomRef = useRef<THREE.Group>(null);
   const bubblesRef = useRef<THREE.Group>(null);
 
   useEffect(() => {
     scene.traverse((obj) => {
       if (obj.name === "GlobeSphere") {
         globeRef.current = obj;
+      }
+      // Hide old blocky wall clock meshes
+      if (obj.name === "WallClock" || obj.name === "WallClockRim") {
+        obj.visible = false;
       }
       if ((obj as THREE.Mesh).isMesh) {
         obj.castShadow = true;
@@ -252,12 +255,10 @@ function LabRoomProps() {
       globeRef.current.rotation.y += delta * 0.7;
     }
 
-    // Moving Wall Clock Hands
-    if (clockMinRef.current) {
-      clockMinRef.current.rotation.z = -t * 0.8;
-    }
-    if (clockHourRef.current) {
-      clockHourRef.current.rotation.z = -t * 0.12;
+    // Spinning 3D Glowing Atom Sculpture on Left Wall
+    if (atomRef.current) {
+      atomRef.current.rotation.z = t * 0.55;
+      atomRef.current.rotation.y = Math.sin(t * 0.8) * 0.35;
     }
 
     // Bubbling Chemical Particles (explodes wildly on rare flask_boom!)
@@ -279,15 +280,30 @@ function LabRoomProps() {
     <group>
       <primitive object={scene} />
 
-      {/* Wall Clock Moving Hands */}
-      <group position={[-1.65, 2.35, -1.16]}>
-        <mesh ref={clockHourRef} position={[0, 0, 0.01]}>
-          <boxGeometry args={[0.024, 0.13, 0.01]} />
-          <meshStandardMaterial color="#0f172a" />
+      {/* Glowing 3D Spinning Science Atom Sculpture (replaces old wall clock!) */}
+      <group ref={atomRef} position={[-1.78, 2.25, -1.25]}>
+        {/* Golden Glowing Nucleus */}
+        <mesh>
+          <sphereGeometry args={[0.11, 20, 20]} />
+          <meshStandardMaterial
+            color="#fbbf24"
+            emissive="#f59e0b"
+            emissiveIntensity={0.85}
+            roughness={0.2}
+          />
         </mesh>
-        <mesh ref={clockMinRef} position={[0, 0, 0.02]}>
-          <boxGeometry args={[0.018, 0.19, 0.01]} />
-          <meshStandardMaterial color="#dc2626" />
+        {/* 3 Smooth Orbital Rings */}
+        <mesh rotation={[0.4, 0.2, 0]}>
+          <torusGeometry args={[0.32, 0.018, 12, 48]} />
+          <meshStandardMaterial color="#38bdf8" emissive="#0ea5e9" emissiveIntensity={0.7} />
+        </mesh>
+        <mesh rotation={[-0.4, 0.2, Math.PI / 3]}>
+          <torusGeometry args={[0.32, 0.018, 12, 48]} />
+          <meshStandardMaterial color="#f472b6" emissive="#ec4899" emissiveIntensity={0.7} />
+        </mesh>
+        <mesh rotation={[0.2, -0.5, -Math.PI / 3]}>
+          <torusGeometry args={[0.32, 0.018, 12, 48]} />
+          <meshStandardMaterial color="#4ade80" emissive="#22c55e" emissiveIntensity={0.7} />
         </mesh>
       </group>
 
