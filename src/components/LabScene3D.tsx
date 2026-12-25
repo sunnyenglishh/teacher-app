@@ -199,12 +199,13 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
         }
       }
 
-      // Natural blinking
+      // Crisp, clearly visible natural blinking every 2.2 - 3.5 seconds!
       blinkTimerRef.current -= delta;
-      if (blinkTimerRef.current <= -0.14) {
-        blinkTimerRef.current = 2.5 + Math.random() * 2.5;
+      if (blinkTimerRef.current <= -0.22) {
+        blinkTimerRef.current = 2.2 + Math.random() * 1.3;
       }
-      setKey("blink", blinkTimerRef.current < 0 ? 1 : 0, 28);
+      const isBlinking = blinkTimerRef.current < 0;
+      setKey("blink", isBlinking ? 1.0 : 0.0, isBlinking ? 48 : 34);
 
       // Facial mood shape keys (Angry brows + hair, Happy smile, Surprised wide eyes/mouth)
       setKey("angry", faceMood === "angry" ? 1.15 : 0, 12);
