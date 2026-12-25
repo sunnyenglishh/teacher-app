@@ -131,23 +131,33 @@ function ScientistGLB() {
         }
       };
 
-      // Real-time AnalyserNode mouth sync
-      const amp = audioEngine.getMouthAmplitude();
-      if (amp > 0.06) {
-        const wave = Math.sin(t * 15);
-        setKey("mouth_closed", 0, 18);
-        setKey("mouth_aa", amp * (wave > 0 ? 0.95 : 0.35), 20);
-        setKey("mouth_oo", amp * (wave <= 0 ? 0.85 : 0.25), 20);
-        setKey("mouth_ee", amp * Math.abs(Math.cos(t * 11)) * 0.5, 18);
-        setKey("mouth_uu", amp * 0.25, 16);
-        setKey("mouth_m", 0, 18);
+      // Lip-Sync: prefers offline Rhubarb JSON visemes if present, else Web Audio AnalyserNode
+      const viseme = audioEngine.getActiveRhubarbViseme();
+      if (viseme) {
+        setKey("mouth_closed", viseme === "X" || viseme === "A" ? 0.9 : 0, 22);
+        setKey("mouth_m", viseme === "A" ? 0.9 : 0, 22);
+        setKey("mouth_aa", viseme === "D" || viseme === "C" ? 0.95 : 0, 22);
+        setKey("mouth_ee", viseme === "B" || viseme === "G" ? 0.85 : 0, 22);
+        setKey("mouth_oo", viseme === "E" ? 0.9 : 0, 22);
+        setKey("mouth_uu", viseme === "F" || viseme === "H" ? 0.85 : 0, 22);
       } else {
-        setKey("mouth_closed", 0.6, 14);
-        setKey("mouth_aa", 0, 16);
-        setKey("mouth_oo", 0, 16);
-        setKey("mouth_ee", 0, 16);
-        setKey("mouth_uu", 0, 16);
-        setKey("mouth_m", 0, 16);
+        const amp = audioEngine.getMouthAmplitude();
+        if (amp > 0.06) {
+          const wave = Math.sin(t * 15);
+          setKey("mouth_closed", 0, 18);
+          setKey("mouth_aa", amp * (wave > 0 ? 0.95 : 0.35), 20);
+          setKey("mouth_oo", amp * (wave <= 0 ? 0.85 : 0.25), 20);
+          setKey("mouth_ee", amp * Math.abs(Math.cos(t * 11)) * 0.5, 18);
+          setKey("mouth_uu", amp * 0.25, 16);
+          setKey("mouth_m", 0, 18);
+        } else {
+          setKey("mouth_closed", 0.6, 14);
+          setKey("mouth_aa", 0, 16);
+          setKey("mouth_oo", 0, 16);
+          setKey("mouth_ee", 0, 16);
+          setKey("mouth_uu", 0, 16);
+          setKey("mouth_m", 0, 16);
+        }
       }
 
       // Natural blinking
@@ -319,7 +329,7 @@ export function LabScene3D() {
   const isAngry = faceMood === "angry";
 
   return (
-    <div className="fixed inset-0 z-0 h-dvh w-screen overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden">
       <Canvas
         shadows
         dpr={[1, 2]}

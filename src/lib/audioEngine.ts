@@ -5,6 +5,12 @@ export interface AudioManifestEntry {
   mood?: string;
 }
 
+export interface RhubarbMouthCue {
+  start: number;
+  end: number;
+  value: "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "X";
+}
+
 export type AudioManifest = Record<string, AudioManifestEntry>;
 
 class LabAudioEngine {
@@ -17,9 +23,12 @@ class LabAudioEngine {
   private manifest: AudioManifest = {};
   private manifestLoaded = false;
   private bufferCache = new Map<string, AudioBuffer>();
+  private rhubarbCache = new Map<string, RhubarbMouthCue[] | null>();
 
   private activeSource: AudioBufferSourceNode | null = null;
   private activeResolve: (() => void) | null = null;
+  private activeStartTime = 0;
+  private activeRhubarbCues: RhubarbMouthCue[] | null = null;
   private bgmSource: AudioBufferSourceNode | null = null;
 
   private voiceMuted = false;
@@ -156,6 +165,9 @@ class LabAudioEngine {
       return;
     }
 
+    // Optional Rhubarb Lip Sync JSON (/audio/<id>.rhubarb.json)
+    this.activeRhubarbCues = await this.fetchRhubarb(id);
+
     return new Promise<void>((resolve) => {
       const src = ctx.createBufferSource();
       src.buffer = buf;
@@ -163,11 +175,13 @@ class LabAudioEngine {
 
       this.activeSource = src;
       this.activeResolve = resolve;
+      this.activeStartTime = ctx.currentTime;
       this.isPlayingVoice = true;
 
       src.onended = () => {
         if (this.activeSource === src) {
           this.activeSource = null;
+          this.activeRhubarbCues = null;
           this.isPlayingVoice = false;
           const done = this.activeResolve;
           this.activeResolve = null;
@@ -177,6 +191,42 @@ class LabAudioEngine {
 
       src.start(0);
     });
+  }
+
+  private async fetchRhubarb(id: string): Promise<RhubarbMouthCue[] | null> {
+    if (this.rhubarbCache.has(id)) {
+      return this.rhubarbCache.get(id) ?? null;
+    }
+    try {
+      const res = await fetch(`/audio/${id}.rhubarb.json`);
+      if (!res.ok) {
+        this.rhubarbCache.set(id, null);
+        return null;
+      }
+      const data = (await res.json()) as { mouthCues?: RhubarbMouthCue[] };
+      const cues = data.mouthCues ?? null;
+      this.rhubarbCache.set(id, cues);
+      return cues;
+    } catch {
+      this.rhubarbCache.set(id, null);
+      return null;
+    }
+  }
+
+  /**
+   * Returns current Rhubarb viseme ('A'..'H' | 'X') if offline Rhubarb JSON exists for this clip.
+   */
+  getActiveRhubarbViseme(): RhubarbMouthCue["value"] | null {
+    if (!this.isPlayingVoice || !this.activeRhubarbCues || !this.ctx) {
+      return null;
+    }
+    const elapsed = this.ctx.currentTime - this.activeStartTime;
+    for (const cue of this.activeRhubarbCues) {
+      if (elapsed >= cue.start && elapsed <= cue.end) {
+        return cue.value;
+      }
+    }
+    return "X";
   }
 
   setVoiceMuted(muted: boolean): void {
