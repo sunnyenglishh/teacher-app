@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Teacher App — इंटरैक्टिव MCQ और एनिमेटेड टीचर",
+  title: "वैज्ञानिक अंकल — मज़ेदार जोड़ का खेल",
   description:
-    "मोबाइल और वेब रिस्पॉन्सिव टीचर ऐप — 5 MCQ सवाल, हिंदी वॉइस और एनिमेटेड कार्टून टीचर।",
+    "5-8 साल के बच्चों के लिए 3D वैज्ञानिक अंकल की लैब में मज़ेदार जोड़ सीखने का खेल।",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

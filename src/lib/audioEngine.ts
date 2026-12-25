@@ -1,0 +1,224 @@
+export interface AudioManifestEntry {
+  file: string;
+  text: string;
+  duration: number;
+  mood?: string;
+}
+
+export type AudioManifest = Record<string, AudioManifestEntry>;
+
+class LabAudioEngine {
+  private ctx: AudioContext | null = null;
+  private analyser: AnalyserNode | null = null;
+  private voiceGain: GainNode | null = null;
+  private bgmGain: GainNode | null = null;
+  private dataArray: Uint8Array<ArrayBuffer> | null = null;
+
+  private manifest: AudioManifest = {};
+  private manifestLoaded = false;
+  private bufferCache = new Map<string, AudioBuffer>();
+
+  private activeSource: AudioBufferSourceNode | null = null;
+  private activeResolve: (() => void) | null = null;
+  private bgmSource: AudioBufferSourceNode | null = null;
+
+  private voiceMuted = false;
+  private bgmMuted = false;
+  private isPlayingVoice = false;
+
+  async loadManifest(): Promise<AudioManifest> {
+    if (this.manifestLoaded) return this.manifest;
+    try {
+      const res = await fetch("/audio/manifest.json", { cache: "no-cache" });
+      if (res.ok) {
+        this.manifest = (await res.json()) as AudioManifest;
+        this.manifestLoaded = true;
+      }
+    } catch {
+      // Manifest not yet ready
+    }
+    return this.manifest;
+  }
+
+  getEntry(id: string): AudioManifestEntry | undefined {
+    return this.manifest[id];
+  }
+
+  private ensureContext(): AudioContext | null {
+    if (typeof window === "undefined") return null;
+    if (!this.ctx) {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioCtx) return null;
+      this.ctx = new AudioCtx();
+
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 256;
+      this.analyser.smoothingTimeConstant = 0.65;
+      this.dataArray = new Uint8Array(
+        new ArrayBuffer(this.analyser.frequencyBinCount)
+      );
+
+      this.voiceGain = this.ctx.createGain();
+      this.voiceGain.gain.value = this.voiceMuted ? 0 : 1.0;
+
+      this.bgmGain = this.ctx.createGain();
+      this.bgmGain.gain.value = this.bgmMuted ? 0 : 0.16;
+
+      this.voiceGain.connect(this.analyser);
+      this.analyser.connect(this.ctx.destination);
+      this.bgmGain.connect(this.ctx.destination);
+    }
+    if (this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  }
+
+  async unlockAndStartBgm(): Promise<void> {
+    await this.loadManifest();
+    const ctx = this.ensureContext();
+    if (!ctx || this.bgmSource) return;
+
+    try {
+      const buf = await this.fetchBuffer("/audio/bgm.mp3");
+      if (!buf || !this.bgmGain) return;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(this.bgmGain);
+      src.start(0);
+      this.bgmSource = src;
+    } catch {
+      // BGM optional if file missing
+    }
+  }
+
+  private async fetchBuffer(url: string): Promise<AudioBuffer | null> {
+    const cached = this.bufferCache.get(url);
+    if (cached) return cached;
+    const ctx = this.ensureContext();
+    if (!ctx) return null;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const arr = await res.arrayBuffer();
+      const decoded = await ctx.decodeAudioData(arr);
+      this.bufferCache.set(url, decoded);
+      return decoded;
+    } catch {
+      return null;
+    }
+  }
+
+  stopVoice(): void {
+    if (this.activeSource) {
+      try {
+        this.activeSource.onended = null;
+        this.activeSource.stop();
+        this.activeSource.disconnect();
+      } catch {
+        // Ignore if already stopped
+      }
+      this.activeSource = null;
+    }
+    this.isPlayingVoice = false;
+    if (this.activeResolve) {
+      const r = this.activeResolve;
+      this.activeResolve = null;
+      r();
+    }
+  }
+
+  async playClip(id: string): Promise<void> {
+    await this.loadManifest();
+    this.stopVoice();
+
+    const entry = this.manifest[id];
+    const fallbackMs = Math.max(600, Math.round((entry?.duration ?? 1.2) * 1000));
+
+    if (!entry) {
+      await new Promise((r) => setTimeout(r, 700));
+      return;
+    }
+
+    const ctx = this.ensureContext();
+    if (!ctx || !this.voiceGain) {
+      await new Promise((r) => setTimeout(r, fallbackMs));
+      return;
+    }
+
+    const buf = await this.fetchBuffer(entry.file);
+    if (!buf) {
+      await new Promise((r) => setTimeout(r, fallbackMs));
+      return;
+    }
+
+    return new Promise<void>((resolve) => {
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(this.voiceGain!);
+
+      this.activeSource = src;
+      this.activeResolve = resolve;
+      this.isPlayingVoice = true;
+
+      src.onended = () => {
+        if (this.activeSource === src) {
+          this.activeSource = null;
+          this.isPlayingVoice = false;
+          const done = this.activeResolve;
+          this.activeResolve = null;
+          done?.();
+        }
+      };
+
+      src.start(0);
+    });
+  }
+
+  setVoiceMuted(muted: boolean): void {
+    this.voiceMuted = muted;
+    if (this.voiceGain && this.ctx) {
+      this.voiceGain.gain.setTargetAtTime(
+        muted ? 0 : 1.0,
+        this.ctx.currentTime,
+        0.02
+      );
+    }
+  }
+
+  setBgmMuted(muted: boolean): void {
+    this.bgmMuted = muted;
+    if (this.bgmGain && this.ctx) {
+      this.bgmGain.gain.setTargetAtTime(
+        muted ? 0 : 0.16,
+        this.ctx.currentTime,
+        0.04
+      );
+    }
+  }
+
+  getIsSpeaking(): boolean {
+    return this.isPlayingVoice && !this.voiceMuted;
+  }
+
+  /**
+   * Returns normalized 0..1 audio amplitude from AnalyserNode for lip-sync.
+   */
+  getMouthAmplitude(): number {
+    if (!this.isPlayingVoice || !this.analyser || !this.dataArray) return 0;
+    this.analyser.getByteTimeDomainData(this.dataArray);
+    let sumSq = 0;
+    for (let i = 0; i < this.dataArray.length; i++) {
+      const norm = (this.dataArray[i] - 128) / 128;
+      sumSq += norm * norm;
+    }
+    const rms = Math.sqrt(sumSq / this.dataArray.length);
+    return Math.min(1, rms * 5.2);
+  }
+}
+
+export const audioEngine = new LabAudioEngine();

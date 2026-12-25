@@ -11,11 +11,15 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/three": "^0.188.0",
+    "canvas-confetti": "^1.9.4",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

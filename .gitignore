@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Piper local TTS cache (large ONNX voice model)
+/tools/.piper_cache/

@@ -1,0 +1,404 @@
+{
+  "intro": {
+    "file": "/audio/intro.mp3",
+    "text": "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो मेरी लैब में जोड़ का मज़ेदार खेल खेलते हैं!",
+    "duration": 6.555,
+    "mood": "happy"
+  },
+  "outro_high": {
+    "file": "/audio/outro_high.mp3",
+    "text": "वाह! कमाल कर दिया बेटा! तुम तो छोटे वैज्ञानिक बन गए! चलो फिर खेलें!",
+    "duration": 5.679,
+    "mood": "happy"
+  },
+  "outro_mid": {
+    "file": "/audio/outro_mid.mp3",
+    "text": "बहुत बढ़िया कोशिश की बेटा! एक बार और खेलोगे तो पूरे नंबर आएंगे!",
+    "duration": 5.338,
+    "mood": "normal"
+  },
+  "count_1": {
+    "file": "/audio/count_1.mp3",
+    "text": "एक",
+    "duration": 0.604,
+    "mood": "count"
+  },
+  "count_2": {
+    "file": "/audio/count_2.mp3",
+    "text": "दो",
+    "duration": 0.738,
+    "mood": "count"
+  },
+  "count_3": {
+    "file": "/audio/count_3.mp3",
+    "text": "तीन",
+    "duration": 0.611,
+    "mood": "count"
+  },
+  "count_4": {
+    "file": "/audio/count_4.mp3",
+    "text": "चार",
+    "duration": 0.731,
+    "mood": "count"
+  },
+  "count_5": {
+    "file": "/audio/count_5.mp3",
+    "text": "पाँच",
+    "duration": 0.699,
+    "mood": "count"
+  },
+  "count_6": {
+    "file": "/audio/count_6.mp3",
+    "text": "छह",
+    "duration": 0.673,
+    "mood": "count"
+  },
+  "count_7": {
+    "file": "/audio/count_7.mp3",
+    "text": "सात",
+    "duration": 0.751,
+    "mood": "count"
+  },
+  "count_8": {
+    "file": "/audio/count_8.mp3",
+    "text": "आठ",
+    "duration": 0.665,
+    "mood": "count"
+  },
+  "count_9": {
+    "file": "/audio/count_9.mp3",
+    "text": "नौ",
+    "duration": 0.689,
+    "mood": "count"
+  },
+  "count_10": {
+    "file": "/audio/count_10.mp3",
+    "text": "दस",
+    "duration": 0.731,
+    "mood": "count"
+  },
+  "angry_1": {
+    "file": "/audio/angry_1.mp3",
+    "text": "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!",
+    "duration": 4.118,
+    "mood": "angry"
+  },
+  "angry_2": {
+    "file": "/audio/angry_2.mp3",
+    "text": "ओहो! मेरा मोटा चश्मा हिल गया रे! रुको बोर्ड पर देखते हैं!",
+    "duration": 4.387,
+    "mood": "angry"
+  },
+  "angry_3": {
+    "file": "/audio/angry_3.mp3",
+    "text": "अरे दादा रे! मेरी बड़ी मूँछें काँप गईं! चलो साथ गिनें!",
+    "duration": 4.577,
+    "mood": "angry"
+  },
+  "angry_4": {
+    "file": "/audio/angry_4.mp3",
+    "text": "हे भगवान! मेरा फ्लास्क उबलने लगा! ध्यान से गिनो बेटा!",
+    "duration": 4.195,
+    "mood": "angry"
+  },
+  "angry_5": {
+    "file": "/audio/angry_5.mp3",
+    "text": "अरे नहीं! मेरी लैब हिल गई! चलो लाइनें खींचकर गिनते हैं!",
+    "duration": 4.449,
+    "mood": "angry"
+  },
+  "rare_flask": {
+    "file": "/audio/rare_flask.mp3",
+    "text": "बूम! अरे बाप रे! मेरा जादुई फ्लास्क फूट गया! चलो फिर से गिनते हैं!",
+    "duration": 5.533,
+    "mood": "angry"
+  },
+  "rare_chair": {
+    "file": "/audio/rare_chair.mp3",
+    "text": "धड़ाम! मेरी कुर्सी ही डोल गई! रुको मैं संभल के समझाता हूँ!",
+    "duration": 4.382,
+    "mood": "angry"
+  },
+  "happy_1": {
+    "file": "/audio/happy_1.mp3",
+    "text": "शाबाश बेटा! बिल्कुल सही जवाब!",
+    "duration": 3.002,
+    "mood": "happy"
+  },
+  "happy_2": {
+    "file": "/audio/happy_2.mp3",
+    "text": "वाह वाह! तुम तो बहुत होशियार हो!",
+    "duration": 2.794,
+    "mood": "happy"
+  },
+  "happy_3": {
+    "file": "/audio/happy_3.mp3",
+    "text": "कमाल कर दिया! मेरे बाल खुशी से नाच उठे!",
+    "duration": 3.417,
+    "mood": "happy"
+  },
+  "happy_4": {
+    "file": "/audio/happy_4.mp3",
+    "text": "एकदम सटीक! तुम्हें मिलता है गोल्ड स्टार!",
+    "duration": 3.166,
+    "mood": "happy"
+  },
+  "happy_5": {
+    "file": "/audio/happy_5.mp3",
+    "text": "बहुत बढ़िया! तुम तो छोटे आइंस्टीन हो!",
+    "duration": 2.923,
+    "mood": "happy"
+  },
+  "streak_3": {
+    "file": "/audio/streak_3.mp3",
+    "text": "सुपर स्ट्रीक! लगातार तीन सही जवाब! वाह भाई वाह!",
+    "duration": 4.538,
+    "mood": "happy"
+  },
+  "sneeze": {
+    "file": "/audio/sneeze.mp3",
+    "text": "आछीं! अरे बेटा, मेरी नाक पर गुदगुदी मत करो!",
+    "duration": 3.978,
+    "mood": "normal"
+  },
+  "q_1": {
+    "file": "/audio/q_1.mp3",
+    "text": "बेटा, बताओ 2 और 2 कितने होते हैं?",
+    "duration": 3.233,
+    "mood": "normal"
+  },
+  "q_2": {
+    "file": "/audio/q_2.mp3",
+    "text": "बताओ, 1 और 2 कितने होते हैं?",
+    "duration": 2.776,
+    "mood": "normal"
+  },
+  "q_3": {
+    "file": "/audio/q_3.mp3",
+    "text": "सोचो, 2 और 3 कितने होते हैं?",
+    "duration": 2.962,
+    "mood": "normal"
+  },
+  "q_4": {
+    "file": "/audio/q_4.mp3",
+    "text": "बेटा, 3 और 1 कितने होते हैं?",
+    "duration": 2.924,
+    "mood": "normal"
+  },
+  "q_5": {
+    "file": "/audio/q_5.mp3",
+    "text": "जल्दी बताओ, 3 और 3 कितने होते हैं?",
+    "duration": 3.29,
+    "mood": "normal"
+  },
+  "q_6": {
+    "file": "/audio/q_6.mp3",
+    "text": "बेटा, 4 और 2 कितने होते हैं?",
+    "duration": 2.743,
+    "mood": "normal"
+  },
+  "q_7": {
+    "file": "/audio/q_7.mp3",
+    "text": "बताओ, 1 और 4 कितने होते हैं?",
+    "duration": 2.959,
+    "mood": "normal"
+  },
+  "q_8": {
+    "file": "/audio/q_8.mp3",
+    "text": "सोचो, 4 और 3 कितने होते हैं?",
+    "duration": 3.156,
+    "mood": "normal"
+  },
+  "q_9": {
+    "file": "/audio/q_9.mp3",
+    "text": "बेटा, 5 और 2 कितने होते हैं?",
+    "duration": 2.809,
+    "mood": "normal"
+  },
+  "q_10": {
+    "file": "/audio/q_10.mp3",
+    "text": "बताओ, 4 और 4 कितने होते हैं?",
+    "duration": 3.451,
+    "mood": "normal"
+  },
+  "q_11": {
+    "file": "/audio/q_11.mp3",
+    "text": "बेटा, 5 और 3 कितने होते हैं?",
+    "duration": 2.947,
+    "mood": "normal"
+  },
+  "q_12": {
+    "file": "/audio/q_12.mp3",
+    "text": "सोचो, 6 और 2 कितने होते हैं?",
+    "duration": 2.879,
+    "mood": "normal"
+  },
+  "q_13": {
+    "file": "/audio/q_13.mp3",
+    "text": "बेटा, 5 और 4 कितने होते हैं?",
+    "duration": 2.914,
+    "mood": "normal"
+  },
+  "q_14": {
+    "file": "/audio/q_14.mp3",
+    "text": "बताओ, 6 और 3 कितने होते हैं?",
+    "duration": 2.819,
+    "mood": "normal"
+  },
+  "q_15": {
+    "file": "/audio/q_15.mp3",
+    "text": "बेटा, 7 और 2 कितने होते हैं?",
+    "duration": 2.891,
+    "mood": "normal"
+  },
+  "q_16": {
+    "file": "/audio/q_16.mp3",
+    "text": "जल्दी बताओ, 5 और 5 कितने होते हैं?",
+    "duration": 3.441,
+    "mood": "normal"
+  },
+  "q_17": {
+    "file": "/audio/q_17.mp3",
+    "text": "बेटा, 6 और 4 कितने होते हैं?",
+    "duration": 3.016,
+    "mood": "normal"
+  },
+  "q_18": {
+    "file": "/audio/q_18.mp3",
+    "text": "बताओ, 7 और 3 कितने होते हैं?",
+    "duration": 3.122,
+    "mood": "normal"
+  },
+  "q_19": {
+    "file": "/audio/q_19.mp3",
+    "text": "बेटा, 8 और 2 कितने होते हैं?",
+    "duration": 3.132,
+    "mood": "normal"
+  },
+  "q_20": {
+    "file": "/audio/q_20.mp3",
+    "text": "आसान सवाल! 1 और 1 कितने होते हैं?",
+    "duration": 3.451,
+    "mood": "normal"
+  },
+  "exp_1": {
+    "file": "/audio/exp_1.mp3",
+    "text": "बेटा, 2 और 2 होते हैं 4! अब सही बटन दबाओ!",
+    "duration": 4.388,
+    "mood": "normal"
+  },
+  "exp_2": {
+    "file": "/audio/exp_2.mp3",
+    "text": "बेटा, 1 और 2 होते हैं 3! अब सही बटन दबाओ!",
+    "duration": 4.411,
+    "mood": "normal"
+  },
+  "exp_3": {
+    "file": "/audio/exp_3.mp3",
+    "text": "बेटा, 2 और 3 होते हैं 5! अब सही बटन दबाओ!",
+    "duration": 4.457,
+    "mood": "normal"
+  },
+  "exp_4": {
+    "file": "/audio/exp_4.mp3",
+    "text": "बेटा, 3 और 1 होते हैं 4! अब सही बटन दबाओ!",
+    "duration": 4.607,
+    "mood": "normal"
+  },
+  "exp_5": {
+    "file": "/audio/exp_5.mp3",
+    "text": "बेटा, 3 और 3 होते हैं 6! अब सही बटन दबाओ!",
+    "duration": 4.893,
+    "mood": "normal"
+  },
+  "exp_6": {
+    "file": "/audio/exp_6.mp3",
+    "text": "बेटा, 4 और 2 होते हैं 6! अब सही बटन दबाओ!",
+    "duration": 4.735,
+    "mood": "normal"
+  },
+  "exp_7": {
+    "file": "/audio/exp_7.mp3",
+    "text": "बेटा, 1 और 4 होते हैं 5! अब सही बटन दबाओ!",
+    "duration": 4.561,
+    "mood": "normal"
+  },
+  "exp_8": {
+    "file": "/audio/exp_8.mp3",
+    "text": "बेटा, 4 और 3 होते हैं 7! अब सही बटन दबाओ!",
+    "duration": 4.63,
+    "mood": "normal"
+  },
+  "exp_9": {
+    "file": "/audio/exp_9.mp3",
+    "text": "बेटा, 5 और 2 होते हैं 7! अब सही बटन दबाओ!",
+    "duration": 4.699,
+    "mood": "normal"
+  },
+  "exp_10": {
+    "file": "/audio/exp_10.mp3",
+    "text": "बेटा, 4 और 4 होते हैं 8! अब सही बटन दबाओ!",
+    "duration": 4.664,
+    "mood": "normal"
+  },
+  "exp_11": {
+    "file": "/audio/exp_11.mp3",
+    "text": "बेटा, 5 और 3 होते हैं 8! अब सही बटन दबाओ!",
+    "duration": 4.63,
+    "mood": "normal"
+  },
+  "exp_12": {
+    "file": "/audio/exp_12.mp3",
+    "text": "बेटा, 6 और 2 होते हैं 8! अब सही बटन दबाओ!",
+    "duration": 4.572,
+    "mood": "normal"
+  },
+  "exp_13": {
+    "file": "/audio/exp_13.mp3",
+    "text": "बेटा, 5 और 4 होते हैं 9! अब सही बटन दबाओ!",
+    "duration": 4.492,
+    "mood": "normal"
+  },
+  "exp_14": {
+    "file": "/audio/exp_14.mp3",
+    "text": "बेटा, 6 और 3 होते हैं 9! अब सही बटन दबाओ!",
+    "duration": 4.411,
+    "mood": "normal"
+  },
+  "exp_15": {
+    "file": "/audio/exp_15.mp3",
+    "text": "बेटा, 7 और 2 होते हैं 9! अब सही बटन दबाओ!",
+    "duration": 4.391,
+    "mood": "normal"
+  },
+  "exp_16": {
+    "file": "/audio/exp_16.mp3",
+    "text": "बेटा, 5 और 5 होते हैं 10! अब सही बटन दबाओ!",
+    "duration": 4.521,
+    "mood": "normal"
+  },
+  "exp_17": {
+    "file": "/audio/exp_17.mp3",
+    "text": "बेटा, 6 और 4 होते हैं 10! अब सही बटन दबाओ!",
+    "duration": 4.617,
+    "mood": "normal"
+  },
+  "exp_18": {
+    "file": "/audio/exp_18.mp3",
+    "text": "बेटा, 7 और 3 होते हैं 10! अब सही बटन दबाओ!",
+    "duration": 4.62,
+    "mood": "normal"
+  },
+  "exp_19": {
+    "file": "/audio/exp_19.mp3",
+    "text": "बेटा, 8 और 2 होते हैं 10! अब सही बटन दबाओ!",
+    "duration": 4.503,
+    "mood": "normal"
+  },
+  "exp_20": {
+    "file": "/audio/exp_20.mp3",
+    "text": "बेटा, 1 और 1 होते हैं 2! अब सही बटन दबाओ!",
+    "duration": 4.355,
+    "mood": "normal"
+  }
+}
