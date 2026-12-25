@@ -38,6 +38,7 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   const clip = useGameStore((s) => s.clip);
   const faceMood = useGameStore((s) => s.faceMood);
   const rareEvent = useGameStore((s) => s.rareEvent);
+  const tally = useGameStore((s) => s.tally);
   const triggerNoseTap = useGameStore((s) => s.triggerNoseTap);
   const setCharacterLoaded = useGameStore((s) => s.setCharacterLoaded);
 
@@ -104,10 +105,15 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
 
-    // Subtle chair-tip rare gag rotation + step closer when angry
+    // Smoothly track each counted tally line from left to right when counting!
     if (groupRef.current) {
+      const countProgress =
+        clip === "counting"
+          ? Math.min(1, (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b))
+          : 0;
       const targetZ = clip === "angry" ? 0.65 : clip === "counting" ? -0.1 : 0.0;
-      const targetX = clip === "counting" ? -0.45 : 0;
+      const targetX = clip === "counting" ? -0.55 + countProgress * 0.55 : 0;
+      const targetRotY = clip === "counting" ? 0.25 - countProgress * 0.45 : 0;
       const targetRotZ =
         rareEvent === "chair_tip" ? Math.sin(t * 14) * 0.28 : 0;
 
@@ -120,6 +126,11 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
         groupRef.current.position.x,
         targetX,
         Math.min(delta * 5, 1)
+      );
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        targetRotY,
+        Math.min(delta * 6, 1)
       );
       groupRef.current.rotation.z = THREE.MathUtils.lerp(
         groupRef.current.rotation.z,
