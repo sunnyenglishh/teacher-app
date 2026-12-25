@@ -238,6 +238,25 @@ def main():
 
     generate_playful_bgm(ffmpeg_bin, OUT_DIR / "bgm.mp3")
 
+    # Generate playful kids giggle SFX ("ही ही ही हा हा!") using higher-pitched Piper voice
+    laugh_mp3 = OUT_DIR / "kids_laugh.mp3"
+    if not laugh_mp3.exists():
+        print("Generating funny background kids giggle SFX (kids_laugh.mp3)...")
+        tmp_laugh = CACHE_DIR / "kids_laugh.wav"
+        synthesize_piper_wav(voice, "ही ही ही! हा हा हा! ही ही!", tmp_laugh, "happy")
+        with wave.open(str(tmp_laugh), "rb") as wf:
+            lsr = wf.getframerate()
+        af_laugh = f"asetrate={int(lsr * 1.48)},aresample=44100,atempo=0.95,volume=1.1"
+        subprocess.run(
+            [
+                ffmpeg_bin, "-y", "-loglevel", "error",
+                "-i", str(tmp_laugh), "-af", af_laugh,
+                "-codec:a", "libmp3lame", "-b:a", "96k", str(laugh_mp3),
+            ],
+            check=True,
+        )
+        tmp_laugh.unlink(missing_ok=True)
+
     MANIFEST_PATH.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )

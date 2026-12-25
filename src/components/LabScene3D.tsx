@@ -350,19 +350,21 @@ function CameraRig() {
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
-    const baseZ = clip === "angry" ? 2.85 : 3.28;
-    let cx = Math.sin(t * 0.45) * 0.1;
-    let cy = 1.56 + Math.sin(t * 0.7) * 0.03;
+    const isAngry = clip === "angry";
+    // Dramatic funny close-up zoom right into the angry face!
+    const baseZ = isAngry ? 2.02 : 3.28;
+    let cx = Math.sin(t * 0.45) * (isAngry ? 0.05 : 0.1);
+    let cy = (isAngry ? 1.72 : 1.56) + Math.sin(t * 0.7) * 0.03;
 
     if (screenShake) {
-      cx += (Math.random() - 0.5) * 0.18;
-      cy += (Math.random() - 0.5) * 0.14;
+      cx += (Math.random() - 0.5) * 0.22;
+      cy += (Math.random() - 0.5) * 0.16;
     }
 
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, cx, 0.12);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.12);
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.08);
-    camera.lookAt(0, 1.38, 0);
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, cx, 0.14);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.14);
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.12);
+    camera.lookAt(0, isAngry ? 1.72 : 1.38, 0);
   });
 
   return null;

@@ -234,6 +234,21 @@ class LabAudioEngine {
     return "X";
   }
 
+  async playSfx(url: string, volume = 0.45): Promise<void> {
+    if (this.voiceMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const buf = await this.fetchBuffer(url);
+    if (!buf) return;
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    gain.gain.value = volume;
+    src.buffer = buf;
+    src.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(0);
+  }
+
   setVoiceMuted(muted: boolean): void {
     this.voiceMuted = muted;
     if (this.voiceGain && this.ctx) {
