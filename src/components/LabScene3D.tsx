@@ -179,21 +179,23 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
         setKey("mouth_uu", viseme === "F" || viseme === "H" ? 0.9 : 0, 22);
       } else {
         const amp = audioEngine.getMouthAmplitude();
-        if (amp > 0.04) {
-          const wave = Math.sin(t * 18);
-          setKey("mouth_closed", 0, 24);
-          setKey("mouth_aa", Math.min(1.2, amp * (wave > 0 ? 1.25 : 0.45)), 24);
-          setKey("mouth_oo", Math.min(1.1, amp * (wave <= 0 ? 1.15 : 0.35)), 24);
-          setKey("mouth_ee", amp * Math.abs(Math.cos(t * 13)) * 0.65, 22);
-          setKey("mouth_uu", amp * 0.3, 20);
-          setKey("mouth_m", 0, 24);
+        if (amp > 0.05) {
+          const openAmt = Math.min(1, amp * 1.9);
+          const wave = Math.sin(t * 20);
+          setKey("mouth_closed", Math.max(0, 1 - openAmt * 1.4), 32);
+          setKey("mouth_aa", openAmt * (wave > 0 ? 1.1 : 0.35), 32);
+          setKey("mouth_oo", openAmt * (wave <= 0 ? 1.0 : 0.25), 32);
+          setKey("mouth_ee", openAmt * Math.abs(Math.cos(t * 14)) * 0.5, 28);
+          setKey("mouth_uu", openAmt * 0.2, 24);
+          setKey("mouth_m", 0, 32);
         } else {
-          setKey("mouth_closed", 0.75, 16);
-          setKey("mouth_aa", 0, 18);
-          setKey("mouth_oo", 0, 18);
-          setKey("mouth_ee", 0, 18);
-          setKey("mouth_uu", 0, 18);
-          setKey("mouth_m", 0, 18);
+          // Completely close lips (1.0) whenever silent or between words!
+          setKey("mouth_closed", 1.0, 28);
+          setKey("mouth_aa", 0, 28);
+          setKey("mouth_oo", 0, 28);
+          setKey("mouth_ee", 0, 28);
+          setKey("mouth_uu", 0, 28);
+          setKey("mouth_m", 0.3, 24);
         }
       }
 
