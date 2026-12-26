@@ -4,19 +4,34 @@ import allQuestions from "../../data/questions.json";
 import hardQuestionsData from "../../data/hard_questions.json";
 import optionAudioMap from "../../data/option_audio_map.json";
 import optionAudioMapEn from "../../data/option_audio_map_en.json";
+import optionAudioMapEnMale from "../../data/option_audio_map_en_male.json";
+import optionAudioMapHiFemale from "../../data/option_audio_map_hi_female.json";
 import dandaSirData from "../../data/teachers/danda_sir.json";
 import meethiMadamData from "../../data/teachers/meethi_madam.json";
 import { audioEngine } from "@/lib/audioEngine";
 
 const OPT_AUDIO_MAP = optionAudioMap as Record<string, string>;
 const OPT_AUDIO_MAP_EN = optionAudioMapEn as Record<string, string>;
+const OPT_AUDIO_MAP_EN_MALE = optionAudioMapEnMale as Record<string, string>;
+const OPT_AUDIO_MAP_HI_FEMALE = optionAudioMapHiFemale as Record<string, string>;
 
-function resolveOptionClip(q: MathQuestion, idx: number, lang: "hi" | "en"): string | undefined {
+function resolveOptionClip(
+  charId: CharacterId,
+  q: MathQuestion,
+  idx: number,
+  lang: "hi" | "en"
+): string | undefined {
+  const isFemale = charId === "meethi_madam";
   if (lang === "en") {
     const enLabel = q.optionsEn?.[idx] ?? q.options[idx];
-    return OPT_AUDIO_MAP_EN[enLabel];
+    return isFemale
+      ? OPT_AUDIO_MAP_EN[enLabel]
+      : OPT_AUDIO_MAP_EN_MALE[enLabel] ?? OPT_AUDIO_MAP_EN[enLabel];
   }
-  return OPT_AUDIO_MAP[q.options[idx]];
+  const hiLabel = q.options[idx];
+  return isFemale
+    ? OPT_AUDIO_MAP_HI_FEMALE[hiLabel] ?? OPT_AUDIO_MAP[hiLabel]
+    : OPT_AUDIO_MAP[hiLabel];
 }
 
 export type SubjectCategory = "all" | "math" | "english" | "hindi" | "science" | "colors";
@@ -823,7 +838,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(q, i, get().lang);
+      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) {
         await audioEngine.playClip(optClip);
@@ -906,7 +921,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < first.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(first, i, get().lang);
+      const optClip = resolveOptionClip(get().characterId, first, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
@@ -940,7 +955,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(q, i, get().lang);
+      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
@@ -1021,7 +1036,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < nextQ.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(nextQ, i, get().lang);
+      const optClip = resolveOptionClip(state.characterId, nextQ, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
@@ -1380,7 +1395,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(q, i, get().lang);
+      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) {
         await audioEngine.playClip(optClip);

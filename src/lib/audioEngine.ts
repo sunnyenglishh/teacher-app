@@ -139,7 +139,7 @@ class LabAudioEngine {
     totalBytesPrefetched: 0,
   };
 
-  private static readonly ASSET_VERSION = "8";
+  private static readonly ASSET_VERSION = "9";
   private static readonly STALL_TIMEOUT_MS = 7500;
   private static readonly MAX_RETRIES = 2;
 
