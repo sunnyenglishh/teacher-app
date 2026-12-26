@@ -4,7 +4,35 @@ import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type * as THREE from "three/webgpu";
 
-const GLB_CACHE_NAME = "teacher-glb-cache-v1";
+const GLB_CACHE_NAME = "teacher-glb-cache-v2";
+
+// Clean up stale GLB caches asynchronously so kids' low-storage phones stay lean.
+function cleanupStaleCaches(): void {
+  if (typeof window === "undefined" || !("caches" in window)) return;
+  scheduleIdle(() => {
+    void window.caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith("teacher-glb-cache-") && k !== GLB_CACHE_NAME)
+            .map((k) => window.caches.delete(k))
+        )
+      )
+      .catch(() => {});
+  });
+}
+
+// Yield back to the browser event loop so pending taps/frames paint before heavy parsing.
+function yieldToMainThread(): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window !== "undefined" && "requestAnimationFrame" in window) {
+      window.requestAnimationFrame(() => setTimeout(resolve, 0));
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
+}
 
 export interface AssetLoadMetrics {
   url: string;
@@ -82,13 +110,15 @@ class SharedAssetManager {
       // Safe fallback when running in restricted environments
     }
 
-    // Lazily attach DRACOLoader (WASM for 3-5x faster decode than JS) & KTX2Loader
+    // Lazily attach DRACOLoader (WASM for 3-5x faster decode, JS fallback for older WebViews) & KTX2Loader
     const draco = new DRACOLoader();
     draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
-    draco.setDecoderConfig({ type: "wasm" });
+    const supportsWasm = typeof WebAssembly !== "undefined" && typeof WebAssembly.instantiate === "function";
+    draco.setDecoderConfig({ type: supportsWasm ? "wasm" : "js" });
     draco.preload();
     loader.setDRACOLoader(draco);
     this.dracoLoader = draco;
+    cleanupStaleCaches();
 
     this.ktx2Loader = new KTX2Loader();
     this.ktx2Loader.setTranscoderPath("https://unpkg.com/three@0.188.0/examples/jsm/libs/basis/");
@@ -350,6 +380,7 @@ class SharedAssetManager {
     const promise = (async () => {
       try {
         const { buffer, fromDiskCache } = await this.fetchModelBuffer(url, onProgress, false);
+        await yieldToMainThread();
         const gltf = await new Promise<GLTF>((resolve, reject) => {
           loader.parse(buffer, "", resolve, reject);
         });
