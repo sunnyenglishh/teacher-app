@@ -3,11 +3,21 @@ import confetti from "canvas-confetti";
 import allQuestions from "../../data/questions.json";
 import hardQuestionsData from "../../data/hard_questions.json";
 import optionAudioMap from "../../data/option_audio_map.json";
+import optionAudioMapEn from "../../data/option_audio_map_en.json";
 import dandaSirData from "../../data/teachers/danda_sir.json";
 import meethiMadamData from "../../data/teachers/meethi_madam.json";
 import { audioEngine } from "@/lib/audioEngine";
 
 const OPT_AUDIO_MAP = optionAudioMap as Record<string, string>;
+const OPT_AUDIO_MAP_EN = optionAudioMapEn as Record<string, string>;
+
+function resolveOptionClip(q: MathQuestion, idx: number, lang: "hi" | "en"): string | undefined {
+  if (lang === "en") {
+    const enLabel = q.optionsEn?.[idx] ?? q.options[idx];
+    return OPT_AUDIO_MAP_EN[enLabel];
+  }
+  return OPT_AUDIO_MAP[q.options[idx]];
+}
 
 export type SubjectCategory = "all" | "math" | "english" | "hindi" | "science" | "colors";
 export type DifficultyLevel = "easy" | "medium" | "hard";
@@ -813,8 +823,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optText = q.options[i];
-      const optClip = get().lang === "hi" ? OPT_AUDIO_MAP[optText] : undefined;
+      const optClip = resolveOptionClip(q, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) {
         await audioEngine.playClip(optClip);
@@ -897,7 +906,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < first.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = get().lang === "hi" ? OPT_AUDIO_MAP[first.options[i]] : undefined;
+      const optClip = resolveOptionClip(first, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
@@ -931,7 +940,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = get().lang === "hi" ? OPT_AUDIO_MAP[q.options[i]] : undefined;
+      const optClip = resolveOptionClip(q, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
@@ -1012,7 +1021,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ isBusy: false });
     for (let i = 0; i < nextQ.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = get().lang === "hi" ? OPT_AUDIO_MAP[nextQ.options[i]] : undefined;
+      const optClip = resolveOptionClip(nextQ, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
@@ -1371,7 +1380,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
-      const optClip = get().lang === "hi" ? OPT_AUDIO_MAP[q.options[i]] : undefined;
+      const optClip = resolveOptionClip(q, i, get().lang);
       set({ clip: "talking", highlightedOptionIdx: i });
       if (optClip) {
         await audioEngine.playClip(optClip);

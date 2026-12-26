@@ -14480,5 +14480,2459 @@
     "opus": "/audio/opus/en_q_8035.opus",
     "text": "Which color is right in the middle of a Rainbow (VIBGYOR)?",
     "voice": "en-IN-PrabhatNeural"
+  },
+  "en_opt_8f14e45fce": {
+    "file": "/audio/en_opt_8f14e45fce.mp3",
+    "opus": "/audio/opus/en_opt_8f14e45fce.opus",
+    "text": "7",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c9f0f895fb": {
+    "file": "/audio/en_opt_c9f0f895fb.mp3",
+    "opus": "/audio/opus/en_opt_c9f0f895fb.opus",
+    "text": "8",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8fa14cdd75": {
+    "file": "/audio/en_opt_8fa14cdd75.mp3",
+    "opus": "/audio/opus/en_opt_8fa14cdd75.opus",
+    "text": "F",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8277e0910d": {
+    "file": "/audio/en_opt_8277e0910d.mp3",
+    "opus": "/audio/opus/en_opt_8277e0910d.opus",
+    "text": "D",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a87ff679a2": {
+    "file": "/audio/en_opt_a87ff679a2.mp3",
+    "opus": "/audio/opus/en_opt_a87ff679a2.opus",
+    "text": "4",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1679091c5a": {
+    "file": "/audio/en_opt_1679091c5a.mp3",
+    "opus": "/audio/opus/en_opt_1679091c5a.opus",
+    "text": "6",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_eccbc87e4b": {
+    "file": "/audio/en_opt_eccbc87e4b.mp3",
+    "opus": "/audio/opus/en_opt_eccbc87e4b.opus",
+    "text": "3",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fbade9e36a": {
+    "file": "/audio/en_opt_fbade9e36a.mp3",
+    "opus": "/audio/opus/en_opt_fbade9e36a.opus",
+    "text": "Z",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_45c48cce2e": {
+    "file": "/audio/en_opt_45c48cce2e.mp3",
+    "opus": "/audio/opus/en_opt_45c48cce2e.opus",
+    "text": "9",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7a10ea1b9b": {
+    "file": "/audio/en_opt_7a10ea1b9b.mp3",
+    "opus": "/audio/opus/en_opt_7a10ea1b9b.opus",
+    "text": "Ball",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1f3870be27": {
+    "file": "/audio/en_opt_1f3870be27.mp3",
+    "opus": "/audio/opus/en_opt_1f3870be27.opus",
+    "text": "Apple",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6f8f577150": {
+    "file": "/audio/en_opt_6f8f577150.mp3",
+    "opus": "/audio/opus/en_opt_6f8f577150.opus",
+    "text": "M",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d3d9446802": {
+    "file": "/audio/en_opt_d3d9446802.mp3",
+    "opus": "/audio/opus/en_opt_d3d9446802.opus",
+    "text": "10",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c4ca4238a0": {
+    "file": "/audio/en_opt_c4ca4238a0.mp3",
+    "opus": "/audio/opus/en_opt_c4ca4238a0.opus",
+    "text": "1",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c81e728d9d": {
+    "file": "/audio/en_opt_c81e728d9d.mp3",
+    "opus": "/audio/opus/en_opt_c81e728d9d.opus",
+    "text": "2",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e4da3b7fbb": {
+    "file": "/audio/en_opt_e4da3b7fbb.mp3",
+    "opus": "/audio/opus/en_opt_e4da3b7fbb.opus",
+    "text": "5",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d077f244de": {
+    "file": "/audio/en_opt_d077f244de.mp3",
+    "opus": "/audio/opus/en_opt_d077f244de.opus",
+    "text": "Cat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_06d80eb0c5": {
+    "file": "/audio/en_opt_06d80eb0c5.mp3",
+    "opus": "/audio/opus/en_opt_06d80eb0c5.opus",
+    "text": "Dog",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ebd556e6df": {
+    "file": "/audio/en_opt_ebd556e6df.mp3",
+    "opus": "/audio/opus/en_opt_ebd556e6df.opus",
+    "text": "Sun",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_83e4a96aed": {
+    "file": "/audio/en_opt_83e4a96aed.mp3",
+    "opus": "/audio/opus/en_opt_83e4a96aed.opus",
+    "text": "Fish",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_83878c9117": {
+    "file": "/audio/en_opt_83878c9117.mp3",
+    "opus": "/audio/opus/en_opt_83878c9117.opus",
+    "text": "P",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8ce4b16b22": {
+    "file": "/audio/en_opt_8ce4b16b22.mp3",
+    "opus": "/audio/opus/en_opt_8ce4b16b22.opus",
+    "text": "K",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2510c39011": {
+    "file": "/audio/en_opt_2510c39011.mp3",
+    "opus": "/audio/opus/en_opt_2510c39011.opus",
+    "text": "H",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e358efa489": {
+    "file": "/audio/en_opt_e358efa489.mp3",
+    "opus": "/audio/opus/en_opt_e358efa489.opus",
+    "text": "T",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6b42d00c4c": {
+    "file": "/audio/en_opt_6b42d00c4c.mp3",
+    "opus": "/audio/opus/en_opt_6b42d00c4c.opus",
+    "text": "Lion",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0e9312087f": {
+    "file": "/audio/en_opt_0e9312087f.mp3",
+    "opus": "/audio/opus/en_opt_0e9312087f.opus",
+    "text": "Egg",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e4b48fd541": {
+    "file": "/audio/en_opt_e4b48fd541.mp3",
+    "opus": "/audio/opus/en_opt_e4b48fd541.opus",
+    "text": "Elephant",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a94aa000f9": {
+    "file": "/audio/en_opt_a94aa000f9.mp3",
+    "opus": "/audio/opus/en_opt_a94aa000f9.opus",
+    "text": "Goat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_46b5e59b2f": {
+    "file": "/audio/en_opt_46b5e59b2f.mp3",
+    "opus": "/audio/opus/en_opt_46b5e59b2f.opus",
+    "text": "Hat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e6d9650259": {
+    "file": "/audio/en_opt_e6d9650259.mp3",
+    "opus": "/audio/opus/en_opt_e6d9650259.opus",
+    "text": "Car",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8ff953dd97": {
+    "file": "/audio/en_opt_8ff953dd97.mp3",
+    "opus": "/audio/opus/en_opt_8ff953dd97.opus",
+    "text": "Star",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_abaecf8ca3": {
+    "file": "/audio/en_opt_abaecf8ca3.mp3",
+    "opus": "/audio/opus/en_opt_abaecf8ca3.opus",
+    "text": "Bird",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_36846677e3": {
+    "file": "/audio/en_opt_36846677e3.mp3",
+    "opus": "/audio/opus/en_opt_36846677e3.opus",
+    "text": "Duck",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f3f58ee455": {
+    "file": "/audio/en_opt_f3f58ee455.mp3",
+    "opus": "/audio/opus/en_opt_f3f58ee455.opus",
+    "text": "Cup",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_15a8de2658": {
+    "file": "/audio/en_opt_15a8de2658.mp3",
+    "opus": "/audio/opus/en_opt_15a8de2658.opus",
+    "text": "Grapes",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c0af77cf82": {
+    "file": "/audio/en_opt_c0af77cf82.mp3",
+    "opus": "/audio/opus/en_opt_c0af77cf82.opus",
+    "text": "Tree",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_821f032888": {
+    "file": "/audio/en_opt_821f032888.mp3",
+    "opus": "/audio/opus/en_opt_821f032888.opus",
+    "text": "Book",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_03f00e8e9d": {
+    "file": "/audio/en_opt_03f00e8e9d.mp3",
+    "opus": "/audio/opus/en_opt_03f00e8e9d.opus",
+    "text": "Pen",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2db95e8e1a": {
+    "file": "/audio/en_opt_2db95e8e1a.mp3",
+    "opus": "/audio/opus/en_opt_2db95e8e1a.opus",
+    "text": "L",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7b8b965ad4": {
+    "file": "/audio/en_opt_7b8b965ad4.mp3",
+    "opus": "/audio/opus/en_opt_7b8b965ad4.opus",
+    "text": "N",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_893b56e3cf": {
+    "file": "/audio/en_opt_893b56e3cf.mp3",
+    "opus": "/audio/opus/en_opt_893b56e3cf.opus",
+    "text": "Bear",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_aa00faf97d": {
+    "file": "/audio/en_opt_aa00faf97d.mp3",
+    "opus": "/audio/opus/en_opt_aa00faf97d.opus",
+    "text": "Mango",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2ca63cddd5": {
+    "file": "/audio/en_opt_2ca63cddd5.mp3",
+    "opus": "/audio/opus/en_opt_2ca63cddd5.opus",
+    "text": "House",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7694f4a663": {
+    "file": "/audio/en_opt_7694f4a663.mp3",
+    "opus": "/audio/opus/en_opt_7694f4a663.opus",
+    "text": "Q",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4b43b0aee3": {
+    "file": "/audio/en_opt_4b43b0aee3.mp3",
+    "opus": "/audio/opus/en_opt_4b43b0aee3.opus",
+    "text": "R",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fe01d67a00": {
+    "file": "/audio/en_opt_fe01d67a00.mp3",
+    "opus": "/audio/opus/en_opt_fe01d67a00.opus",
+    "text": "Orange",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_72b302bf29": {
+    "file": "/audio/en_opt_72b302bf29.mp3",
+    "opus": "/audio/opus/en_opt_72b302bf29.opus",
+    "text": "Banana",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_938c2cc0dc": {
+    "file": "/audio/en_opt_938c2cc0dc.mp3",
+    "opus": "/audio/opus/en_opt_938c2cc0dc.opus",
+    "text": "Frog",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a1234b3161": {
+    "file": "/audio/en_opt_a1234b3161.mp3",
+    "opus": "/audio/opus/en_opt_a1234b3161.opus",
+    "text": "Cloud",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6d4db5ff0c": {
+    "file": "/audio/en_opt_6d4db5ff0c.mp3",
+    "opus": "/audio/opus/en_opt_6d4db5ff0c.opus",
+    "text": "Moon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f1290186a5": {
+    "file": "/audio/en_opt_f1290186a5.mp3",
+    "opus": "/audio/opus/en_opt_f1290186a5.opus",
+    "text": "W",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9e3669d19b": {
+    "file": "/audio/en_opt_9e3669d19b.mp3",
+    "opus": "/audio/opus/en_opt_9e3669d19b.opus",
+    "text": "V",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7b774effe4": {
+    "file": "/audio/en_opt_7b774effe4.mp3",
+    "opus": "/audio/opus/en_opt_7b774effe4.opus",
+    "text": "U",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_23678db5ef": {
+    "file": "/audio/en_opt_23678db5ef.mp3",
+    "opus": "/audio/opus/en_opt_23678db5ef.opus",
+    "text": "Rain",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fa8067e002": {
+    "file": "/audio/en_opt_fa8067e002.mp3",
+    "opus": "/audio/opus/en_opt_fa8067e002.opus",
+    "text": "(Ee)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_5c2accf06c": {
+    "file": "/audio/en_opt_5c2accf06c.mp3",
+    "opus": "/audio/opus/en_opt_5c2accf06c.opus",
+    "text": "(U)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_064dcda174": {
+    "file": "/audio/en_opt_064dcda174.mp3",
+    "opus": "/audio/opus/en_opt_064dcda174.opus",
+    "text": "(Ma)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d2f2ed4219": {
+    "file": "/audio/en_opt_d2f2ed4219.mp3",
+    "opus": "/audio/opus/en_opt_d2f2ed4219.opus",
+    "text": "(Ka)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_25a95d20bf": {
+    "file": "/audio/en_opt_25a95d20bf.mp3",
+    "opus": "/audio/opus/en_opt_25a95d20bf.opus",
+    "text": "Nal / Tap",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_152b3468e9": {
+    "file": "/audio/en_opt_152b3468e9.mp3",
+    "opus": "/audio/opus/en_opt_152b3468e9.opus",
+    "text": "Kamal / Lotus",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_24f7f196c4": {
+    "file": "/audio/en_opt_24f7f196c4.mp3",
+    "opus": "/audio/opus/en_opt_24f7f196c4.opus",
+    "text": "Aam / Mango",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_5257ff77c3": {
+    "file": "/audio/en_opt_5257ff77c3.mp3",
+    "opus": "/audio/opus/en_opt_5257ff77c3.opus",
+    "text": "Machhli / Fish",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1ffd9e753c": {
+    "file": "/audio/en_opt_1ffd9e753c.mp3",
+    "opus": "/audio/opus/en_opt_1ffd9e753c.opus",
+    "text": "Black",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_48d6215903": {
+    "file": "/audio/en_opt_48d6215903.mp3",
+    "opus": "/audio/opus/en_opt_48d6215903.opus",
+    "text": "Blue",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d508fe45ce": {
+    "file": "/audio/en_opt_d508fe45ce.mp3",
+    "opus": "/audio/opus/en_opt_d508fe45ce.opus",
+    "text": "White",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ba4c9e2e2e": {
+    "file": "/audio/en_opt_ba4c9e2e2e.mp3",
+    "opus": "/audio/opus/en_opt_ba4c9e2e2e.opus",
+    "text": "(Ga)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d487dd0b55": {
+    "file": "/audio/en_opt_d487dd0b55.mp3",
+    "opus": "/audio/opus/en_opt_d487dd0b55.opus",
+    "text": "Yellow",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_94838182ea": {
+    "file": "/audio/en_opt_94838182ea.mp3",
+    "opus": "/audio/opus/en_opt_94838182ea.opus",
+    "text": "(Cha)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_900fbabdfb": {
+    "file": "/audio/en_opt_900fbabdfb.mp3",
+    "opus": "/audio/opus/en_opt_900fbabdfb.opus",
+    "text": "(Ra)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e1617d97ad": {
+    "file": "/audio/en_opt_e1617d97ad.mp3",
+    "opus": "/audio/opus/en_opt_e1617d97ad.opus",
+    "text": "Ghar / House",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9f30d63a3f": {
+    "file": "/audio/en_opt_9f30d63a3f.mp3",
+    "opus": "/audio/opus/en_opt_9f30d63a3f.opus",
+    "text": "(Pa)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a53776fca7": {
+    "file": "/audio/en_opt_a53776fca7.mp3",
+    "opus": "/audio/opus/en_opt_a53776fca7.opus",
+    "text": "Imli / Tamarind",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1796b3be41": {
+    "file": "/audio/en_opt_1796b3be41.mp3",
+    "opus": "/audio/opus/en_opt_1796b3be41.opus",
+    "text": "Phal / Fruit",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_355acdfb66": {
+    "file": "/audio/en_opt_355acdfb66.mp3",
+    "opus": "/audio/opus/en_opt_355acdfb66.opus",
+    "text": "Anaar / Pomegranate",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_dabf8e8743": {
+    "file": "/audio/en_opt_dabf8e8743.mp3",
+    "opus": "/audio/opus/en_opt_dabf8e8743.opus",
+    "text": "Oont / Camel",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1562a84a9f": {
+    "file": "/audio/en_opt_1562a84a9f.mp3",
+    "opus": "/audio/opus/en_opt_1562a84a9f.opus",
+    "text": "Chammach / Spoon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fc75129c1c": {
+    "file": "/audio/en_opt_fc75129c1c.mp3",
+    "opus": "/audio/opus/en_opt_fc75129c1c.opus",
+    "text": "Gamla / Pot",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ad7a99f206": {
+    "file": "/audio/en_opt_ad7a99f206.mp3",
+    "opus": "/audio/opus/en_opt_ad7a99f206.opus",
+    "text": "Ghadi / Clock",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6d3ba04b7b": {
+    "file": "/audio/en_opt_6d3ba04b7b.mp3",
+    "opus": "/audio/opus/en_opt_6d3ba04b7b.opus",
+    "text": "Bakri / Goat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_64d89ce4ef": {
+    "file": "/audio/en_opt_64d89ce4ef.mp3",
+    "opus": "/audio/opus/en_opt_64d89ce4ef.opus",
+    "text": "Jahaaz / Ship",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_5d325b6afc": {
+    "file": "/audio/en_opt_5d325b6afc.mp3",
+    "opus": "/audio/opus/en_opt_5d325b6afc.opus",
+    "text": "Chashma / Glasses",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4c9b5e2cbd": {
+    "file": "/audio/en_opt_4c9b5e2cbd.mp3",
+    "opus": "/audio/opus/en_opt_4c9b5e2cbd.opus",
+    "text": "Tamatar / Tomato",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_736dc266c6": {
+    "file": "/audio/en_opt_736dc266c6.mp3",
+    "opus": "/audio/opus/en_opt_736dc266c6.opus",
+    "text": "Rath / Chariot",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9c0bc8a9a1": {
+    "file": "/audio/en_opt_9c0bc8a9a1.mp3",
+    "opus": "/audio/opus/en_opt_9c0bc8a9a1.opus",
+    "text": "Damru / Drum",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_254c7a3931": {
+    "file": "/audio/en_opt_254c7a3931.mp3",
+    "opus": "/audio/opus/en_opt_254c7a3931.opus",
+    "text": "Titli / Butterfly",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_aa639e59af": {
+    "file": "/audio/en_opt_aa639e59af.mp3",
+    "opus": "/audio/opus/en_opt_aa639e59af.opus",
+    "text": "Sher / Lion",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fefe326151": {
+    "file": "/audio/en_opt_fefe326151.mp3",
+    "opus": "/audio/opus/en_opt_fefe326151.opus",
+    "text": "Patang / Kite",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_48c5f352c7": {
+    "file": "/audio/en_opt_48c5f352c7.mp3",
+    "opus": "/audio/opus/en_opt_48c5f352c7.opus",
+    "text": "Haathi / Elephant",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3c4ec682fe": {
+    "file": "/audio/en_opt_3c4ec682fe.mp3",
+    "opus": "/audio/opus/en_opt_3c4ec682fe.opus",
+    "text": "Chhata / Umbrella",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f419749a78": {
+    "file": "/audio/en_opt_f419749a78.mp3",
+    "opus": "/audio/opus/en_opt_f419749a78.opus",
+    "text": "Laddu",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a62ea080f4": {
+    "file": "/audio/en_opt_a62ea080f4.mp3",
+    "opus": "/audio/opus/en_opt_a62ea080f4.opus",
+    "text": "Jhanda / Flag",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b7ec941ac9": {
+    "file": "/audio/en_opt_b7ec941ac9.mp3",
+    "opus": "/audio/opus/en_opt_b7ec941ac9.opus",
+    "text": "Kela / Banana",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c6ea4cd235": {
+    "file": "/audio/en_opt_c6ea4cd235.mp3",
+    "opus": "/audio/opus/en_opt_c6ea4cd235.opus",
+    "text": "Santra / Orange",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f16ee19b8a": {
+    "file": "/audio/en_opt_f16ee19b8a.mp3",
+    "opus": "/audio/opus/en_opt_f16ee19b8a.opus",
+    "text": "Naav / Boat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_840582cbf0": {
+    "file": "/audio/en_opt_840582cbf0.mp3",
+    "opus": "/audio/opus/en_opt_840582cbf0.opus",
+    "text": "Angoor / Grapes",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2751e8d014": {
+    "file": "/audio/en_opt_2751e8d014.mp3",
+    "opus": "/audio/opus/en_opt_2751e8d014.opus",
+    "text": "Gulaab / Rose",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b911b3d00f": {
+    "file": "/audio/en_opt_b911b3d00f.mp3",
+    "opus": "/audio/opus/en_opt_b911b3d00f.opus",
+    "text": "Chanda / Moon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4ee14a9bdc": {
+    "file": "/audio/en_opt_4ee14a9bdc.mp3",
+    "opus": "/audio/opus/en_opt_4ee14a9bdc.opus",
+    "text": "Taala / Lock",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4596ffba4c": {
+    "file": "/audio/en_opt_4596ffba4c.mp3",
+    "opus": "/audio/opus/en_opt_4596ffba4c.opus",
+    "text": "Jungle / Forest",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_bda9643ac6": {
+    "file": "/audio/en_opt_bda9643ac6.mp3",
+    "opus": "/audio/opus/en_opt_bda9643ac6.opus",
+    "text": "Red",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9f27410725": {
+    "file": "/audio/en_opt_9f27410725.mp3",
+    "opus": "/audio/opus/en_opt_9f27410725.opus",
+    "text": "Green",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b8b7f12bd4": {
+    "file": "/audio/en_opt_b8b7f12bd4.mp3",
+    "opus": "/audio/opus/en_opt_b8b7f12bd4.opus",
+    "text": "Sooraj / Sun",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_073caed738": {
+    "file": "/audio/en_opt_073caed738.mp3",
+    "opus": "/audio/opus/en_opt_073caed738.opus",
+    "text": "Clouds",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6124d98749": {
+    "file": "/audio/en_opt_6124d98749.mp3",
+    "opus": "/audio/opus/en_opt_6124d98749.opus",
+    "text": "Oxygen",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2d5563ed28": {
+    "file": "/audio/en_opt_2d5563ed28.mp3",
+    "opus": "/audio/opus/en_opt_2d5563ed28.opus",
+    "text": "Trees",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_88336b5bb2": {
+    "file": "/audio/en_opt_88336b5bb2.mp3",
+    "opus": "/audio/opus/en_opt_88336b5bb2.opus",
+    "text": "Sand",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0576cb021d": {
+    "file": "/audio/en_opt_0576cb021d.mp3",
+    "opus": "/audio/opus/en_opt_0576cb021d.opus",
+    "text": "Moon & Stars",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2b93fbdf27": {
+    "file": "/audio/en_opt_2b93fbdf27.mp3",
+    "opus": "/audio/opus/en_opt_2b93fbdf27.opus",
+    "text": "Snow",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fdfa02ecf8": {
+    "file": "/audio/en_opt_fdfa02ecf8.mp3",
+    "opus": "/audio/opus/en_opt_fdfa02ecf8.opus",
+    "text": "Smoke",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_58dcf7c118": {
+    "file": "/audio/en_opt_58dcf7c118.mp3",
+    "opus": "/audio/opus/en_opt_58dcf7c118.opus",
+    "text": "In water",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_cd13b6a6af": {
+    "file": "/audio/en_opt_cd13b6a6af.mp3",
+    "opus": "/audio/opus/en_opt_cd13b6a6af.opus",
+    "text": "Rainbow",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e5712fa1ee": {
+    "file": "/audio/en_opt_e5712fa1ee.mp3",
+    "opus": "/audio/opus/en_opt_e5712fa1ee.opus",
+    "text": "On a tree",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_512a515981": {
+    "file": "/audio/en_opt_512a515981.mp3",
+    "opus": "/audio/opus/en_opt_512a515981.opus",
+    "text": "In sand",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ccd52b2e84": {
+    "file": "/audio/en_opt_ccd52b2e84.mp3",
+    "opus": "/audio/opus/en_opt_ccd52b2e84.opus",
+    "text": "In the sky",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4a0b0dcedd": {
+    "file": "/audio/en_opt_4a0b0dcedd.mp3",
+    "opus": "/audio/opus/en_opt_4a0b0dcedd.opus",
+    "text": "Pink",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_bb7aedfa61": {
+    "file": "/audio/en_opt_bb7aedfa61.mp3",
+    "opus": "/audio/opus/en_opt_bb7aedfa61.opus",
+    "text": "Purple",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_bbbd53e913": {
+    "file": "/audio/en_opt_bbbd53e913.mp3",
+    "opus": "/audio/opus/en_opt_bbbd53e913.opus",
+    "text": "Crow",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_27369b3bf4": {
+    "file": "/audio/en_opt_27369b3bf4.mp3",
+    "opus": "/audio/opus/en_opt_27369b3bf4.opus",
+    "text": "Hot",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_75e52a0ecf": {
+    "file": "/audio/en_opt_75e52a0ecf.mp3",
+    "opus": "/audio/opus/en_opt_75e52a0ecf.opus",
+    "text": "Cold",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e549a20037": {
+    "file": "/audio/en_opt_e549a20037.mp3",
+    "opus": "/audio/opus/en_opt_e549a20037.opus",
+    "text": "Sweet",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_81566e986c": {
+    "file": "/audio/en_opt_81566e986c.mp3",
+    "opus": "/audio/opus/en_opt_81566e986c.opus",
+    "text": "Cow",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_cd988e8786": {
+    "file": "/audio/en_opt_cd988e8786.mp3",
+    "opus": "/audio/opus/en_opt_cd988e8786.opus",
+    "text": "Spicy",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e256715a08": {
+    "file": "/audio/en_opt_e256715a08.mp3",
+    "opus": "/audio/opus/en_opt_e256715a08.opus",
+    "text": "From clouds",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a310e76584": {
+    "file": "/audio/en_opt_a310e76584.mp3",
+    "opus": "/audio/opus/en_opt_a310e76584.opus",
+    "text": "Eyes",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d44e315d4f": {
+    "file": "/audio/en_opt_d44e315d4f.mp3",
+    "opus": "/audio/opus/en_opt_d44e315d4f.opus",
+    "text": "From trees",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6fc378064f": {
+    "file": "/audio/en_opt_6fc378064f.mp3",
+    "opus": "/audio/opus/en_opt_6fc378064f.opus",
+    "text": "From roads",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4b801cb414": {
+    "file": "/audio/en_opt_4b801cb414.mp3",
+    "opus": "/audio/opus/en_opt_4b801cb414.opus",
+    "text": "From mountains",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_746c2b4e36": {
+    "file": "/audio/en_opt_746c2b4e36.mp3",
+    "opus": "/audio/opus/en_opt_746c2b4e36.opus",
+    "text": "Ears",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_41d1de28e9": {
+    "file": "/audio/en_opt_41d1de28e9.mp3",
+    "opus": "/audio/opus/en_opt_41d1de28e9.opus",
+    "text": "Nose",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e03f906348": {
+    "file": "/audio/en_opt_e03f906348.mp3",
+    "opus": "/audio/opus/en_opt_e03f906348.opus",
+    "text": "Feet",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b860d356d9": {
+    "file": "/audio/en_opt_b860d356d9.mp3",
+    "opus": "/audio/opus/en_opt_b860d356d9.opus",
+    "text": "Jug",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9ff49c6a11": {
+    "file": "/audio/en_opt_9ff49c6a11.mp3",
+    "opus": "/audio/opus/en_opt_9ff49c6a11.opus",
+    "text": "Wet",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2d6cfc502a": {
+    "file": "/audio/en_opt_2d6cfc502a.mp3",
+    "opus": "/audio/opus/en_opt_2d6cfc502a.opus",
+    "text": "Ice Cream",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a51e47f646": {
+    "file": "/audio/en_opt_a51e47f646.mp3",
+    "opus": "/audio/opus/en_opt_a51e47f646.opus",
+    "text": "Rabbit",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d20f83ee69": {
+    "file": "/audio/en_opt_d20f83ee69.mp3",
+    "opus": "/audio/opus/en_opt_d20f83ee69.opus",
+    "text": "Bus",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4781ac9273": {
+    "file": "/audio/en_opt_4781ac9273.mp3",
+    "opus": "/audio/opus/en_opt_4781ac9273.opus",
+    "text": "Kite",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6c8d615083": {
+    "file": "/audio/en_opt_6c8d615083.mp3",
+    "opus": "/audio/opus/en_opt_6c8d615083.opus",
+    "text": "Hands",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_99475e3ed1": {
+    "file": "/audio/en_opt_99475e3ed1.mp3",
+    "opus": "/audio/opus/en_opt_99475e3ed1.opus",
+    "text": "Nest",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_68238cd792": {
+    "file": "/audio/en_opt_68238cd792.mp3",
+    "opus": "/audio/opus/en_opt_68238cd792.opus",
+    "text": "Parrot",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_43b9092040": {
+    "file": "/audio/en_opt_43b9092040.mp3",
+    "opus": "/audio/opus/en_opt_43b9092040.opus",
+    "text": "Tiger",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_72545f3f86": {
+    "file": "/audio/en_opt_72545f3f86.mp3",
+    "opus": "/audio/opus/en_opt_72545f3f86.opus",
+    "text": "Queen",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b2086154f1": {
+    "file": "/audio/en_opt_b2086154f1.mp3",
+    "opus": "/audio/opus/en_opt_b2086154f1.opus",
+    "text": "King",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_63b07e828b": {
+    "file": "/audio/en_opt_63b07e828b.mp3",
+    "opus": "/audio/opus/en_opt_63b07e828b.opus",
+    "text": "Ant",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1a699ad5e0": {
+    "file": "/audio/en_opt_1a699ad5e0.mp3",
+    "opus": "/audio/opus/en_opt_1a699ad5e0.opus",
+    "text": "Boy",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d8a48e3f0e": {
+    "file": "/audio/en_opt_d8a48e3f0e.mp3",
+    "opus": "/audio/opus/en_opt_d8a48e3f0e.opus",
+    "text": "Shoe",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b74012a0fb": {
+    "file": "/audio/en_opt_b74012a0fb.mp3",
+    "opus": "/audio/opus/en_opt_b74012a0fb.opus",
+    "text": "Umbrella",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_dd8fc45d87": {
+    "file": "/audio/en_opt_dd8fc45d87.mp3",
+    "opus": "/audio/opus/en_opt_dd8fc45d87.opus",
+    "text": "Boat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_957d2fa52c": {
+    "file": "/audio/en_opt_957d2fa52c.mp3",
+    "opus": "/audio/opus/en_opt_957d2fa52c.opus",
+    "text": "Van",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_69c459dd76": {
+    "file": "/audio/en_opt_69c459dd76.mp3",
+    "opus": "/audio/opus/en_opt_69c459dd76.opus",
+    "text": "Zebra",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e1671797c5": {
+    "file": "/audio/en_opt_e1671797c5.mp3",
+    "opus": "/audio/opus/en_opt_e1671797c5.opus",
+    "text": "E",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d2974c96dc": {
+    "file": "/audio/en_opt_d2974c96dc.mp3",
+    "opus": "/audio/opus/en_opt_d2974c96dc.opus",
+    "text": "Watch",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4a82715423": {
+    "file": "/audio/en_opt_4a82715423.mp3",
+    "opus": "/audio/opus/en_opt_4a82715423.opus",
+    "text": "Bag",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b2f5ff4743": {
+    "file": "/audio/en_opt_b2f5ff4743.mp3",
+    "opus": "/audio/opus/en_opt_b2f5ff4743.opus",
+    "text": "G",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_03c7c0ace3": {
+    "file": "/audio/en_opt_03c7c0ace3.mp3",
+    "opus": "/audio/opus/en_opt_03c7c0ace3.opus",
+    "text": "S",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_eb5c1399a8": {
+    "file": "/audio/en_opt_eb5c1399a8.mp3",
+    "opus": "/audio/opus/en_opt_eb5c1399a8.opus",
+    "text": "Small",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6ce1a133fa": {
+    "file": "/audio/en_opt_6ce1a133fa.mp3",
+    "opus": "/audio/opus/en_opt_6ce1a133fa.opus",
+    "text": "Tall",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4152907695": {
+    "file": "/audio/en_opt_4152907695.mp3",
+    "opus": "/audio/opus/en_opt_4152907695.opus",
+    "text": "Y",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9dd4e46126": {
+    "file": "/audio/en_opt_9dd4e46126.mp3",
+    "opus": "/audio/opus/en_opt_9dd4e46126.opus",
+    "text": "X",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_31d4541b8e": {
+    "file": "/audio/en_opt_31d4541b8e.mp3",
+    "opus": "/audio/opus/en_opt_31d4541b8e.opus",
+    "text": "Fast",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a957a3153e": {
+    "file": "/audio/en_opt_a957a3153e.mp3",
+    "opus": "/audio/opus/en_opt_a957a3153e.opus",
+    "text": "Warm",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_81e047aa90": {
+    "file": "/audio/en_opt_81e047aa90.mp3",
+    "opus": "/audio/opus/en_opt_81e047aa90.opus",
+    "text": "Dry",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_93a04b066f": {
+    "file": "/audio/en_opt_93a04b066f.mp3",
+    "opus": "/audio/opus/en_opt_93a04b066f.opus",
+    "text": "Night",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c7c3169c21": {
+    "file": "/audio/en_opt_c7c3169c21.mp3",
+    "opus": "/audio/opus/en_opt_c7c3169c21.opus",
+    "text": "Morning",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_49f0bad299": {
+    "file": "/audio/en_opt_49f0bad299.mp3",
+    "opus": "/audio/opus/en_opt_49f0bad299.opus",
+    "text": "Sad",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_74e8333ad1": {
+    "file": "/audio/en_opt_74e8333ad1.mp3",
+    "opus": "/audio/opus/en_opt_74e8333ad1.opus",
+    "text": "Down",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_630196c27a": {
+    "file": "/audio/en_opt_630196c27a.mp3",
+    "opus": "/audio/opus/en_opt_630196c27a.opus",
+    "text": "Noon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_755f85c272": {
+    "file": "/audio/en_opt_755f85c272.mp3",
+    "opus": "/audio/opus/en_opt_755f85c272.opus",
+    "text": "Good",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d861877da5": {
+    "file": "/audio/en_opt_d861877da5.mp3",
+    "opus": "/audio/opus/en_opt_d861877da5.opus",
+    "text": "Big",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_13b5bfe96f": {
+    "file": "/audio/en_opt_13b5bfe96f.mp3",
+    "opus": "/audio/opus/en_opt_13b5bfe96f.opus",
+    "text": "In",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c68271a63d": {
+    "file": "/audio/en_opt_c68271a63d.mp3",
+    "opus": "/audio/opus/en_opt_c68271a63d.opus",
+    "text": "Out",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6da89cd09a": {
+    "file": "/audio/en_opt_6da89cd09a.mp3",
+    "opus": "/audio/opus/en_opt_6da89cd09a.opus",
+    "text": "Kitten",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_811882fecd": {
+    "file": "/audio/en_opt_811882fecd.mp3",
+    "opus": "/audio/opus/en_opt_811882fecd.opus",
+    "text": "Left",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6ece4fa02d": {
+    "file": "/audio/en_opt_6ece4fa02d.mp3",
+    "opus": "/audio/opus/en_opt_6ece4fa02d.opus",
+    "text": "Calf",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9460370bb0": {
+    "file": "/audio/en_opt_9460370bb0.mp3",
+    "opus": "/audio/opus/en_opt_9460370bb0.opus",
+    "text": "Water",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b8dbeae2cc": {
+    "file": "/audio/en_opt_b8dbeae2cc.mp3",
+    "opus": "/audio/opus/en_opt_b8dbeae2cc.opus",
+    "text": "Cub",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0a840ef454": {
+    "file": "/audio/en_opt_0a840ef454.mp3",
+    "opus": "/audio/opus/en_opt_0a840ef454.opus",
+    "text": "Stone",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9095eae491": {
+    "file": "/audio/en_opt_9095eae491.mp3",
+    "opus": "/audio/opus/en_opt_9095eae491.opus",
+    "text": "Puppy",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7e3f660480": {
+    "file": "/audio/en_opt_7e3f660480.mp3",
+    "opus": "/audio/opus/en_opt_7e3f660480.opus",
+    "text": "Paper",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f316774b06": {
+    "file": "/audio/en_opt_f316774b06.mp3",
+    "opus": "/audio/opus/en_opt_f316774b06.opus",
+    "text": "Duckling",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c20ad4d76f": {
+    "file": "/audio/en_opt_c20ad4d76f.mp3",
+    "opus": "/audio/opus/en_opt_c20ad4d76f.opus",
+    "text": "12",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a09272b534": {
+    "file": "/audio/en_opt_a09272b534.mp3",
+    "opus": "/audio/opus/en_opt_a09272b534.opus",
+    "text": "Chair",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_aa5e525a8d": {
+    "file": "/audio/en_opt_aa5e525a8d.mp3",
+    "opus": "/audio/opus/en_opt_aa5e525a8d.opus",
+    "text": "Ullu / Owl",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0155517fc1": {
+    "file": "/audio/en_opt_0155517fc1.mp3",
+    "opus": "/audio/opus/en_opt_0155517fc1.opus",
+    "text": "Oon / Wool",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8d1c1c058b": {
+    "file": "/audio/en_opt_8d1c1c058b.mp3",
+    "opus": "/audio/opus/en_opt_8d1c1c058b.opus",
+    "text": "Edi / Heel",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_adb85682f6": {
+    "file": "/audio/en_opt_adb85682f6.mp3",
+    "opus": "/audio/opus/en_opt_adb85682f6.opus",
+    "text": "Ainak / Glasses",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9cc5a198a6": {
+    "file": "/audio/en_opt_9cc5a198a6.mp3",
+    "opus": "/audio/opus/en_opt_9cc5a198a6.opus",
+    "text": "Seb / Apple",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ff8bf42431": {
+    "file": "/audio/en_opt_ff8bf42431.mp3",
+    "opus": "/audio/opus/en_opt_ff8bf42431.opus",
+    "text": "Gaay / Cow",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c07008d301": {
+    "file": "/audio/en_opt_c07008d301.mp3",
+    "opus": "/audio/opus/en_opt_c07008d301.opus",
+    "text": "Aag / Fire",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6e5c077f77": {
+    "file": "/audio/en_opt_6e5c077f77.mp3",
+    "opus": "/audio/opus/en_opt_6e5c077f77.opus",
+    "text": "(Ja)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6e378b0104": {
+    "file": "/audio/en_opt_6e378b0104.mp3",
+    "opus": "/audio/opus/en_opt_6e378b0104.opus",
+    "text": "Dawaat / Inkpot",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0a7cedc8bc": {
+    "file": "/audio/en_opt_0a7cedc8bc.mp3",
+    "opus": "/audio/opus/en_opt_0a7cedc8bc.opus",
+    "text": "Khargosh / Rabbit",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f8e71aa525": {
+    "file": "/audio/en_opt_f8e71aa525.mp3",
+    "opus": "/audio/opus/en_opt_f8e71aa525.opus",
+    "text": "Thermos",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6f1a9886ba": {
+    "file": "/audio/en_opt_6f1a9886ba.mp3",
+    "opus": "/audio/opus/en_opt_6f1a9886ba.opus",
+    "text": "Gend / Ball",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9d18b76504": {
+    "file": "/audio/en_opt_9d18b76504.mp3",
+    "opus": "/audio/opus/en_opt_9d18b76504.opus",
+    "text": "Dhanush / Bow",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f048780743": {
+    "file": "/audio/en_opt_f048780743.mp3",
+    "opus": "/audio/opus/en_opt_f048780743.opus",
+    "text": "Tarbooz / Watermelon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_188e639e58": {
+    "file": "/audio/en_opt_188e639e58.mp3",
+    "opus": "/audio/opus/en_opt_188e639e58.opus",
+    "text": "Ped / Tree",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e3d8ab5a4b": {
+    "file": "/audio/en_opt_e3d8ab5a4b.mp3",
+    "opus": "/audio/opus/en_opt_e3d8ab5a4b.opus",
+    "text": "Kitaab / Book",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_474a76d987": {
+    "file": "/audio/en_opt_474a76d987.mp3",
+    "opus": "/audio/opus/en_opt_474a76d987.opus",
+    "text": "Bhaalu / Bear",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_513d7eeccf": {
+    "file": "/audio/en_opt_513d7eeccf.mp3",
+    "opus": "/audio/opus/en_opt_513d7eeccf.opus",
+    "text": "Okhli / Mortar",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7bb286e2de": {
+    "file": "/audio/en_opt_7bb286e2de.mp3",
+    "opus": "/audio/opus/en_opt_7bb286e2de.opus",
+    "text": "Talwaar / Sword",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1aa1702bd6": {
+    "file": "/audio/en_opt_1aa1702bd6.mp3",
+    "opus": "/audio/opus/en_opt_1aa1702bd6.opus",
+    "text": "Chaand / Moon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c36969c7df": {
+    "file": "/audio/en_opt_c36969c7df.mp3",
+    "opus": "/audio/opus/en_opt_c36969c7df.opus",
+    "text": "Batakh / Duck",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ebf48eac93": {
+    "file": "/audio/en_opt_ebf48eac93.mp3",
+    "opus": "/audio/opus/en_opt_ebf48eac93.opus",
+    "text": "Chooha / Mouse",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3b7950763e": {
+    "file": "/audio/en_opt_3b7950763e.mp3",
+    "opus": "/audio/opus/en_opt_3b7950763e.opus",
+    "text": "Lattu / Spinning Top",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_54d0d8b5a2": {
+    "file": "/audio/en_opt_54d0d8b5a2.mp3",
+    "opus": "/audio/opus/en_opt_54d0d8b5a2.opus",
+    "text": "Van / Forest",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_59bc48a2c7": {
+    "file": "/audio/en_opt_59bc48a2c7.mp3",
+    "opus": "/audio/opus/en_opt_59bc48a2c7.opus",
+    "text": "Billi / Cat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0384c87333": {
+    "file": "/audio/en_opt_0384c87333.mp3",
+    "opus": "/audio/opus/en_opt_0384c87333.opus",
+    "text": "Kamra / Room",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fbdcc41cf4": {
+    "file": "/audio/en_opt_fbdcc41cf4.mp3",
+    "opus": "/audio/opus/en_opt_fbdcc41cf4.opus",
+    "text": "Sadak / Road",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f9f16d97c9": {
+    "file": "/audio/en_opt_f9f16d97c9.mp3",
+    "opus": "/audio/opus/en_opt_f9f16d97c9.opus",
+    "text": "Doctor",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f4ca80cb56": {
+    "file": "/audio/en_opt_f4ca80cb56.mp3",
+    "opus": "/audio/opus/en_opt_f4ca80cb56.opus",
+    "text": "Kisaan / Farmer",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6ee3d2bff7": {
+    "file": "/audio/en_opt_6ee3d2bff7.mp3",
+    "opus": "/audio/opus/en_opt_6ee3d2bff7.opus",
+    "text": "Sunlight",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4e78e7d406": {
+    "file": "/audio/en_opt_4e78e7d406.mp3",
+    "opus": "/audio/opus/en_opt_4e78e7d406.opus",
+    "text": "Sapera / Snake Charmer",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8d78838543": {
+    "file": "/audio/en_opt_8d78838543.mp3",
+    "opus": "/audio/opus/en_opt_8d78838543.opus",
+    "text": "Teacher",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c301636157": {
+    "file": "/audio/en_opt_c301636157.mp3",
+    "opus": "/audio/opus/en_opt_c301636157.opus",
+    "text": "Outside",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0d8dc086e1": {
+    "file": "/audio/en_opt_0d8dc086e1.mp3",
+    "opus": "/audio/opus/en_opt_0d8dc086e1.opus",
+    "text": "Fat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1ba2064caa": {
+    "file": "/audio/en_opt_1ba2064caa.mp3",
+    "opus": "/audio/opus/en_opt_1ba2064caa.opus",
+    "text": "Hiran / Deer",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ee1150845f": {
+    "file": "/audio/en_opt_ee1150845f.mp3",
+    "opus": "/audio/opus/en_opt_ee1150845f.opus",
+    "text": "Evening",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_335cf4508d": {
+    "file": "/audio/en_opt_335cf4508d.mp3",
+    "opus": "/audio/opus/en_opt_335cf4508d.opus",
+    "text": "Inside",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_85f06cc816": {
+    "file": "/audio/en_opt_85f06cc816.mp3",
+    "opus": "/audio/opus/en_opt_85f06cc816.opus",
+    "text": "Near",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9bb8d968f6": {
+    "file": "/audio/en_opt_9bb8d968f6.mp3",
+    "opus": "/audio/opus/en_opt_9bb8d968f6.opus",
+    "text": "Bandar / Monkey",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f50e6c3593": {
+    "file": "/audio/en_opt_f50e6c3593.mp3",
+    "opus": "/audio/opus/en_opt_f50e6c3593.opus",
+    "text": "Sour",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_469bba0a56": {
+    "file": "/audio/en_opt_469bba0a56.mp3",
+    "opus": "/audio/opus/en_opt_469bba0a56.opus",
+    "text": "Back",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1d6ad39ff8": {
+    "file": "/audio/en_opt_1d6ad39ff8.mp3",
+    "opus": "/audio/opus/en_opt_1d6ad39ff8.opus",
+    "text": "Bitter",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_5054d04993": {
+    "file": "/audio/en_opt_5054d04993.mp3",
+    "opus": "/audio/opus/en_opt_5054d04993.opus",
+    "text": "Cry",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c9fab33e94": {
+    "file": "/audio/en_opt_c9fab33e94.mp3",
+    "opus": "/audio/opus/en_opt_c9fab33e94.opus",
+    "text": "Sleep",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e6ec529ba1": {
+    "file": "/audio/en_opt_e6ec529ba1.mp3",
+    "opus": "/audio/opus/en_opt_e6ec529ba1.opus",
+    "text": "Front",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9a97eda6d8": {
+    "file": "/audio/en_opt_9a97eda6d8.mp3",
+    "opus": "/audio/opus/en_opt_9a97eda6d8.opus",
+    "text": "Eat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a3b34c0871": {
+    "file": "/audio/en_opt_a3b34c0871.mp3",
+    "opus": "/audio/opus/en_opt_a3b34c0871.opus",
+    "text": "Play",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_11a98374eb": {
+    "file": "/audio/en_opt_11a98374eb.mp3",
+    "opus": "/audio/opus/en_opt_11a98374eb.opus",
+    "text": "India",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_09e9078de2": {
+    "file": "/audio/en_opt_09e9078de2.mp3",
+    "opus": "/audio/opus/en_opt_09e9078de2.opus",
+    "text": "Peacock",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4cb87491de": {
+    "file": "/audio/en_opt_4cb87491de.mp3",
+    "opus": "/audio/opus/en_opt_4cb87491de.opus",
+    "text": "Marigold",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_be30a6066f": {
+    "file": "/audio/en_opt_be30a6066f.mp3",
+    "opus": "/audio/opus/en_opt_be30a6066f.opus",
+    "text": "Himalayas",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fcdc7b4207": {
+    "file": "/audio/en_opt_fcdc7b4207.mp3",
+    "opus": "/audio/opus/en_opt_fcdc7b4207.opus",
+    "text": "Rose",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b9e6ed3f04": {
+    "file": "/audio/en_opt_b9e6ed3f04.mp3",
+    "opus": "/audio/opus/en_opt_b9e6ed3f04.opus",
+    "text": "Pigeon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f21c0d3e56": {
+    "file": "/audio/en_opt_f21c0d3e56.mp3",
+    "opus": "/audio/opus/en_opt_f21c0d3e56.opus",
+    "text": "Jasmine",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_bff04f4c05": {
+    "file": "/audio/en_opt_bff04f4c05.mp3",
+    "opus": "/audio/opus/en_opt_bff04f4c05.opus",
+    "text": "Lotus",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f6f7fec07f": {
+    "file": "/audio/en_opt_f6f7fec07f.mp3",
+    "opus": "/audio/opus/en_opt_f6f7fec07f.opus",
+    "text": "Friday",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_787c74a2e6": {
+    "file": "/audio/en_opt_787c74a2e6.mp3",
+    "opus": "/audio/opus/en_opt_787c74a2e6.opus",
+    "text": "Sunday",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f1bdf5ed1d": {
+    "file": "/audio/en_opt_f1bdf5ed1d.mp3",
+    "opus": "/audio/opus/en_opt_f1bdf5ed1d.opus",
+    "text": "Horse",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6036c3d913": {
+    "file": "/audio/en_opt_6036c3d913.mp3",
+    "opus": "/audio/opus/en_opt_6036c3d913.opus",
+    "text": "Saturday",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9ef856bd10": {
+    "file": "/audio/en_opt_9ef856bd10.mp3",
+    "opus": "/audio/opus/en_opt_9ef856bd10.opus",
+    "text": "(Ta)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_944ba223a5": {
+    "file": "/audio/en_opt_944ba223a5.mp3",
+    "opus": "/audio/opus/en_opt_944ba223a5.opus",
+    "text": "Monday",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ce7a927048": {
+    "file": "/audio/en_opt_ce7a927048.mp3",
+    "opus": "/audio/opus/en_opt_ce7a927048.opus",
+    "text": "(Bha)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_cc99541ff1": {
+    "file": "/audio/en_opt_cc99541ff1.mp3",
+    "opus": "/audio/opus/en_opt_cc99541ff1.opus",
+    "text": "Tongue",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_efacc17633": {
+    "file": "/audio/en_opt_efacc17633.mp3",
+    "opus": "/audio/opus/en_opt_efacc17633.opus",
+    "text": "Toys",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c9a1fdac6e": {
+    "file": "/audio/en_opt_c9a1fdac6e.mp3",
+    "opus": "/audio/opus/en_opt_c9a1fdac6e.opus",
+    "text": "TV",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6606becb73": {
+    "file": "/audio/en_opt_6606becb73.mp3",
+    "opus": "/audio/opus/en_opt_6606becb73.opus",
+    "text": "Legs / Feet",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_5d08cd3b9b": {
+    "file": "/audio/en_opt_5d08cd3b9b.mp3",
+    "opus": "/audio/opus/en_opt_5d08cd3b9b.opus",
+    "text": "Water & Sunlight",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7a8dbdfaa1": {
+    "file": "/audio/en_opt_7a8dbdfaa1.mp3",
+    "opus": "/audio/opus/en_opt_7a8dbdfaa1.opus",
+    "text": "Honeybee",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7bdff76536": {
+    "file": "/audio/en_opt_7bdff76536.mp3",
+    "opus": "/audio/opus/en_opt_7bdff76536.opus",
+    "text": "Ice",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e811af40e8": {
+    "file": "/audio/en_opt_e811af40e8.mp3",
+    "opus": "/audio/opus/en_opt_e811af40e8.opus",
+    "text": "Hen",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e9dac38ae3": {
+    "file": "/audio/en_opt_e9dac38ae3.mp3",
+    "opus": "/audio/opus/en_opt_e9dac38ae3.opus",
+    "text": "Cheetah",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_23ec24c5ca": {
+    "file": "/audio/en_opt_23ec24c5ca.mp3",
+    "opus": "/audio/opus/en_opt_23ec24c5ca.opus",
+    "text": "Sheep",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a4995d016a": {
+    "file": "/audio/en_opt_a4995d016a.mp3",
+    "opus": "/audio/opus/en_opt_a4995d016a.opus",
+    "text": "Camel",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d4705b9f42": {
+    "file": "/audio/en_opt_d4705b9f42.mp3",
+    "opus": "/audio/opus/en_opt_d4705b9f42.opus",
+    "text": "Turtle",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6975a7ef53": {
+    "file": "/audio/en_opt_6975a7ef53.mp3",
+    "opus": "/audio/opus/en_opt_6975a7ef53.opus",
+    "text": "Giraffe",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3f01a108d7": {
+    "file": "/audio/en_opt_3f01a108d7.mp3",
+    "opus": "/audio/opus/en_opt_3f01a108d7.opus",
+    "text": "Plastic",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c24f02f8c6": {
+    "file": "/audio/en_opt_c24f02f8c6.mp3",
+    "opus": "/audio/opus/en_opt_c24f02f8c6.opus",
+    "text": "Fruits & Shade",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ae380509e4": {
+    "file": "/audio/en_opt_ae380509e4.mp3",
+    "opus": "/audio/opus/en_opt_ae380509e4.opus",
+    "text": "Colorless",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_40203abe6e": {
+    "file": "/audio/en_opt_40203abe6e.mp3",
+    "opus": "/audio/opus/en_opt_40203abe6e.opus",
+    "text": "Mouse",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_bcd31c714b": {
+    "file": "/audio/en_opt_bcd31c714b.mp3",
+    "opus": "/audio/opus/en_opt_bcd31c714b.opus",
+    "text": "Iron",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_320381dbf7": {
+    "file": "/audio/en_opt_320381dbf7.mp3",
+    "opus": "/audio/opus/en_opt_320381dbf7.opus",
+    "text": "East",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_50fd76e33f": {
+    "file": "/audio/en_opt_50fd76e33f.mp3",
+    "opus": "/audio/opus/en_opt_50fd76e33f.opus",
+    "text": "South",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8d8d143790": {
+    "file": "/audio/en_opt_8d8d143790.mp3",
+    "opus": "/audio/opus/en_opt_8d8d143790.opus",
+    "text": "North",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_852488ddd9": {
+    "file": "/audio/en_opt_852488ddd9.mp3",
+    "opus": "/audio/opus/en_opt_852488ddd9.opus",
+    "text": "Earth",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_da4f0053a5": {
+    "file": "/audio/en_opt_da4f0053a5.mp3",
+    "opus": "/audio/opus/en_opt_da4f0053a5.opus",
+    "text": "West",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a81ad6e72f": {
+    "file": "/audio/en_opt_a81ad6e72f.mp3",
+    "opus": "/audio/opus/en_opt_a81ad6e72f.opus",
+    "text": "Mobile Phones",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a5df375d7c": {
+    "file": "/audio/en_opt_a5df375d7c.mp3",
+    "opus": "/audio/opus/en_opt_a5df375d7c.opus",
+    "text": "Stars",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_39a032a042": {
+    "file": "/audio/en_opt_39a032a042.mp3",
+    "opus": "/audio/opus/en_opt_39a032a042.opus",
+    "text": "On the road",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_959c83618a": {
+    "file": "/audio/en_opt_959c83618a.mp3",
+    "opus": "/audio/opus/en_opt_959c83618a.opus",
+    "text": "Underground",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c89f433f5f": {
+    "file": "/audio/en_opt_c89f433f5f.mp3",
+    "opus": "/audio/opus/en_opt_c89f433f5f.opus",
+    "text": "Light cotton clothes",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3a65ed4935": {
+    "file": "/audio/en_opt_3a65ed4935.mp3",
+    "opus": "/audio/opus/en_opt_3a65ed4935.opus",
+    "text": "Raincoats",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_409fa3d057": {
+    "file": "/audio/en_opt_409fa3d057.mp3",
+    "opus": "/audio/opus/en_opt_409fa3d057.opus",
+    "text": "Woolen sweaters",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_5bf0648c9b": {
+    "file": "/audio/en_opt_5bf0648c9b.mp3",
+    "opus": "/audio/opus/en_opt_5bf0648c9b.opus",
+    "text": "Blankets",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_946c28f722": {
+    "file": "/audio/en_opt_946c28f722.mp3",
+    "opus": "/audio/opus/en_opt_946c28f722.opus",
+    "text": "Sweater",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_eecbc3dd12": {
+    "file": "/audio/en_opt_eecbc3dd12.mp3",
+    "opus": "/audio/opus/en_opt_eecbc3dd12.opus",
+    "text": "Raincoat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2e77278bbb": {
+    "file": "/audio/en_opt_2e77278bbb.mp3",
+    "opus": "/audio/opus/en_opt_2e77278bbb.opus",
+    "text": "Red-Orange",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a180f7ec6d": {
+    "file": "/audio/en_opt_a180f7ec6d.mp3",
+    "opus": "/audio/opus/en_opt_a180f7ec6d.opus",
+    "text": "On top of trees",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1e5c15180c": {
+    "file": "/audio/en_opt_1e5c15180c.mp3",
+    "opus": "/audio/opus/en_opt_1e5c15180c.opus",
+    "text": "Teeth",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7aea2552df": {
+    "file": "/audio/en_opt_7aea2552df.mp3",
+    "opus": "/audio/opus/en_opt_7aea2552df.opus",
+    "text": "Tail",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_50bd8c21bf": {
+    "file": "/audio/en_opt_50bd8c21bf.mp3",
+    "opus": "/audio/opus/en_opt_50bd8c21bf.opus",
+    "text": "Fan",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2cc465e3ee": {
+    "file": "/audio/en_opt_2cc465e3ee.mp3",
+    "opus": "/audio/opus/en_opt_2cc465e3ee.opus",
+    "text": "Sunglasses",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_aa9f3975e1": {
+    "file": "/audio/en_opt_aa9f3975e1.mp3",
+    "opus": "/audio/opus/en_opt_aa9f3975e1.opus",
+    "text": "Wings",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3f24e56759": {
+    "file": "/audio/en_opt_3f24e56759.mp3",
+    "opus": "/audio/opus/en_opt_3f24e56759.opus",
+    "text": "Lemon",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2ffc1c0f85": {
+    "file": "/audio/en_opt_2ffc1c0f85.mp3",
+    "opus": "/audio/opus/en_opt_2ffc1c0f85.opus",
+    "text": "Chili",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_cf4c223235": {
+    "file": "/audio/en_opt_cf4c223235.mp3",
+    "opus": "/audio/opus/en_opt_cf4c223235.opus",
+    "text": "Onion",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_96e465fed4": {
+    "file": "/audio/en_opt_96e465fed4.mp3",
+    "opus": "/audio/opus/en_opt_96e465fed4.opus",
+    "text": "Only in fire",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d9627b3d5c": {
+    "file": "/audio/en_opt_d9627b3d5c.mp3",
+    "opus": "/audio/opus/en_opt_d9627b3d5c.opus",
+    "text": "Only in trees",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d00388ef44": {
+    "file": "/audio/en_opt_d00388ef44.mp3",
+    "opus": "/audio/opus/en_opt_d00388ef44.opus",
+    "text": "Only in the sky",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ba535ef5a9": {
+    "file": "/audio/en_opt_ba535ef5a9.mp3",
+    "opus": "/audio/opus/en_opt_ba535ef5a9.opus",
+    "text": "Jump",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0d5a3129e9": {
+    "file": "/audio/en_opt_0d5a3129e9.mp3",
+    "opus": "/audio/opus/en_opt_0d5a3129e9.opus",
+    "text": "Wash our hands",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_debc81019b": {
+    "file": "/audio/en_opt_debc81019b.mp3",
+    "opus": "/audio/opus/en_opt_debc81019b.opus",
+    "text": "Both water & land",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b5c2325f45": {
+    "file": "/audio/en_opt_b5c2325f45.mp3",
+    "opus": "/audio/opus/en_opt_b5c2325f45.opus",
+    "text": "2 times",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a8923d0c8e": {
+    "file": "/audio/en_opt_a8923d0c8e.mp3",
+    "opus": "/audio/opus/en_opt_a8923d0c8e.opus",
+    "text": "5 times",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_50568be0f6": {
+    "file": "/audio/en_opt_50568be0f6.mp3",
+    "opus": "/audio/opus/en_opt_50568be0f6.opus",
+    "text": "10 times",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9621b6206e": {
+    "file": "/audio/en_opt_9621b6206e.mp3",
+    "opus": "/audio/opus/en_opt_9621b6206e.opus",
+    "text": "Watch TV",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1a3661368b": {
+    "file": "/audio/en_opt_1a3661368b.mp3",
+    "opus": "/audio/opus/en_opt_1a3661368b.opus",
+    "text": "0 times",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3d356b8569": {
+    "file": "/audio/en_opt_3d356b8569.mp3",
+    "opus": "/audio/opus/en_opt_3d356b8569.opus",
+    "text": "In a river",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8a0b241cd9": {
+    "file": "/audio/en_opt_8a0b241cd9.mp3",
+    "opus": "/audio/opus/en_opt_8a0b241cd9.opus",
+    "text": "In a dustbin",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ce705afa0c": {
+    "file": "/audio/en_opt_ce705afa0c.mp3",
+    "opus": "/audio/opus/en_opt_ce705afa0c.opus",
+    "text": "Green vegetables",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_15a0b31cd9": {
+    "file": "/audio/en_opt_15a0b31cd9.mp3",
+    "opus": "/audio/opus/en_opt_15a0b31cd9.opus",
+    "text": "Go to sleep",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c90b1198f6": {
+    "file": "/audio/en_opt_c90b1198f6.mp3",
+    "opus": "/audio/opus/en_opt_c90b1198f6.opus",
+    "text": "Dirt",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b2991b5c6c": {
+    "file": "/audio/en_opt_b2991b5c6c.mp3",
+    "opus": "/audio/opus/en_opt_b2991b5c6c.opus",
+    "text": "On the bed",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_68834fdcdf": {
+    "file": "/audio/en_opt_68834fdcdf.mp3",
+    "opus": "/audio/opus/en_opt_68834fdcdf.opus",
+    "text": "Mars",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_daf3ae813a": {
+    "file": "/audio/en_opt_daf3ae813a.mp3",
+    "opus": "/audio/opus/en_opt_daf3ae813a.opus",
+    "text": "Salty",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6ff47afa5d": {
+    "file": "/audio/en_opt_6ff47afa5d.mp3",
+    "opus": "/audio/opus/en_opt_6ff47afa5d.opus",
+    "text": "Brown",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_c48ba993d3": {
+    "file": "/audio/en_opt_c48ba993d3.mp3",
+    "opus": "/audio/opus/en_opt_c48ba993d3.opus",
+    "text": "Candy",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_db0653e292": {
+    "file": "/audio/en_opt_db0653e292.mp3",
+    "opus": "/audio/opus/en_opt_db0653e292.opus",
+    "text": "Too much mobile",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a5717a649d": {
+    "file": "/audio/en_opt_a5717a649d.mp3",
+    "opus": "/audio/opus/en_opt_a5717a649d.opus",
+    "text": "Venus",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_27a5148ea0": {
+    "file": "/audio/en_opt_27a5148ea0.mp3",
+    "opus": "/audio/opus/en_opt_27a5148ea0.opus",
+    "text": "Jupiter",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d027eb0ee2": {
+    "file": "/audio/en_opt_d027eb0ee2.mp3",
+    "opus": "/audio/opus/en_opt_d027eb0ee2.opus",
+    "text": "Saturn",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_abe10f7e5a": {
+    "file": "/audio/en_opt_abe10f7e5a.mp3",
+    "opus": "/audio/opus/en_opt_abe10f7e5a.opus",
+    "text": "Mercury",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7eabe3a164": {
+    "file": "/audio/en_opt_7eabe3a164.mp3",
+    "opus": "/audio/opus/en_opt_7eabe3a164.opus",
+    "text": "206",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f0935e4cd5": {
+    "file": "/audio/en_opt_f0935e4cd5.mp3",
+    "opus": "/audio/opus/en_opt_f0935e4cd5.opus",
+    "text": "106",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0f86652273": {
+    "file": "/audio/en_opt_0f86652273.mp3",
+    "opus": "/audio/opus/en_opt_0f86652273.opus",
+    "text": "Photosynthesis",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7ef605fc8d": {
+    "file": "/audio/en_opt_7ef605fc8d.mp3",
+    "opus": "/audio/opus/en_opt_7ef605fc8d.opus",
+    "text": "150",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0af24ccd65": {
+    "file": "/audio/en_opt_0af24ccd65.mp3",
+    "opus": "/audio/opus/en_opt_0af24ccd65.opus",
+    "text": "Evaporation",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_eafb5011f1": {
+    "file": "/audio/en_opt_eafb5011f1.mp3",
+    "opus": "/audio/opus/en_opt_eafb5011f1.opus",
+    "text": "Respiration",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b2eb734903": {
+    "file": "/audio/en_opt_b2eb734903.mp3",
+    "opus": "/audio/opus/en_opt_b2eb734903.opus",
+    "text": "306",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8dc5d41e32": {
+    "file": "/audio/en_opt_8dc5d41e32.mp3",
+    "opus": "/audio/opus/en_opt_8dc5d41e32.opus",
+    "text": "100 C",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7b8577ae9a": {
+    "file": "/audio/en_opt_7b8577ae9a.mp3",
+    "opus": "/audio/opus/en_opt_7b8577ae9a.opus",
+    "text": "10 C",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d4a44a7c8e": {
+    "file": "/audio/en_opt_d4a44a7c8e.mp3",
+    "opus": "/audio/opus/en_opt_d4a44a7c8e.opus",
+    "text": "Digestion",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3e687e8111": {
+    "file": "/audio/en_opt_3e687e8111.mp3",
+    "opus": "/audio/opus/en_opt_3e687e8111.opus",
+    "text": "200 C",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_81ea95db56": {
+    "file": "/audio/en_opt_81ea95db56.mp3",
+    "opus": "/audio/opus/en_opt_81ea95db56.opus",
+    "text": "0 C",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_667791d36e": {
+    "file": "/audio/en_opt_667791d36e.mp3",
+    "opus": "/audio/opus/en_opt_667791d36e.opus",
+    "text": "Vitamin B",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_2fcb75cdb4": {
+    "file": "/audio/en_opt_2fcb75cdb4.mp3",
+    "opus": "/audio/opus/en_opt_2fcb75cdb4.opus",
+    "text": "50 C",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_e323ecaff7": {
+    "file": "/audio/en_opt_e323ecaff7.mp3",
+    "opus": "/audio/opus/en_opt_e323ecaff7.opus",
+    "text": "Vitamin C",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9123533688": {
+    "file": "/audio/en_opt_9123533688.mp3",
+    "opus": "/audio/opus/en_opt_9123533688.opus",
+    "text": "Vitamin K",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_37c24a3158": {
+    "file": "/audio/en_opt_37c24a3158.mp3",
+    "opus": "/audio/opus/en_opt_37c24a3158.opus",
+    "text": "Skin",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8b373710bc": {
+    "file": "/audio/en_opt_8b373710bc.mp3",
+    "opus": "/audio/opus/en_opt_8b373710bc.opus",
+    "text": "Brain",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_da80118d5d": {
+    "file": "/audio/en_opt_da80118d5d.mp3",
+    "opus": "/audio/opus/en_opt_da80118d5d.opus",
+    "text": "Vitamin D",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3189934774": {
+    "file": "/audio/en_opt_3189934774.mp3",
+    "opus": "/audio/opus/en_opt_3189934774.opus",
+    "text": "Heart",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9097292b45": {
+    "file": "/audio/en_opt_9097292b45.mp3",
+    "opus": "/audio/opus/en_opt_9097292b45.opus",
+    "text": "Lungs",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b31fc82e20": {
+    "file": "/audio/en_opt_b31fc82e20.mp3",
+    "opus": "/audio/opus/en_opt_b31fc82e20.opus",
+    "text": "Helium",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_22354ce144": {
+    "file": "/audio/en_opt_22354ce144.mp3",
+    "opus": "/audio/opus/en_opt_22354ce144.opus",
+    "text": "Friction",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_67f2a83569": {
+    "file": "/audio/en_opt_67f2a83569.mp3",
+    "opus": "/audio/opus/en_opt_67f2a83569.opus",
+    "text": "Gravity",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_53a539e43b": {
+    "file": "/audio/en_opt_53a539e43b.mp3",
+    "opus": "/audio/opus/en_opt_53a539e43b.opus",
+    "text": "Oxygen (O )",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a9353db102": {
+    "file": "/audio/en_opt_a9353db102.mp3",
+    "opus": "/audio/opus/en_opt_a9353db102.opus",
+    "text": "Carbon Dioxide (CO )",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_63ebb9250f": {
+    "file": "/audio/en_opt_63ebb9250f.mp3",
+    "opus": "/audio/opus/en_opt_63ebb9250f.opus",
+    "text": "Nitrogen",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_004f583ecc": {
+    "file": "/audio/en_opt_004f583ecc.mp3",
+    "opus": "/audio/opus/en_opt_004f583ecc.opus",
+    "text": "Pole Star",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_31f4dd8fc1": {
+    "file": "/audio/en_opt_31f4dd8fc1.mp3",
+    "opus": "/audio/opus/en_opt_31f4dd8fc1.opus",
+    "text": "Magnetism",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_641b2b00d0": {
+    "file": "/audio/en_opt_641b2b00d0.mp3",
+    "opus": "/audio/opus/en_opt_641b2b00d0.opus",
+    "text": "Electricity",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_6b157916b4": {
+    "file": "/audio/en_opt_6b157916b4.mp3",
+    "opus": "/audio/opus/en_opt_6b157916b4.opus",
+    "text": "Blood",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_3c45881163": {
+    "file": "/audio/en_opt_3c45881163.mp3",
+    "opus": "/audio/opus/en_opt_3c45881163.opus",
+    "text": "Air",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f7534cc97c": {
+    "file": "/audio/en_opt_f7534cc97c.mp3",
+    "opus": "/audio/opus/en_opt_f7534cc97c.opus",
+    "text": "Goed",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_dd22b70914": {
+    "file": "/audio/en_opt_dd22b70914.mp3",
+    "opus": "/audio/opus/en_opt_dd22b70914.opus",
+    "text": "Went",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_adce578d04": {
+    "file": "/audio/en_opt_adce578d04.mp3",
+    "opus": "/audio/opus/en_opt_adce578d04.opus",
+    "text": "Childs",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b011ea5292": {
+    "file": "/audio/en_opt_b011ea5292.mp3",
+    "opus": "/audio/opus/en_opt_b011ea5292.opus",
+    "text": "Courageous",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_69edc799fd": {
+    "file": "/audio/en_opt_69edc799fd.mp3",
+    "opus": "/audio/opus/en_opt_69edc799fd.opus",
+    "text": "Childes",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_268184c12d": {
+    "file": "/audio/en_opt_268184c12d.mp3",
+    "opus": "/audio/opus/en_opt_268184c12d.opus",
+    "text": "Children",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_df97e07789": {
+    "file": "/audio/en_opt_df97e07789.mp3",
+    "opus": "/audio/opus/en_opt_df97e07789.opus",
+    "text": "Scared",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_62506be34d": {
+    "file": "/audio/en_opt_62506be34d.mp3",
+    "opus": "/audio/opus/en_opt_62506be34d.opus",
+    "text": "Food",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_89fe7b5ca5": {
+    "file": "/audio/en_opt_89fe7b5ca5.mp3",
+    "opus": "/audio/opus/en_opt_89fe7b5ca5.opus",
+    "text": "Goes",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_0ffe34b4e0": {
+    "file": "/audio/en_opt_0ffe34b4e0.mp3",
+    "opus": "/audio/opus/en_opt_0ffe34b4e0.opus",
+    "text": "Lazy",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ae74ea4e2e": {
+    "file": "/audio/en_opt_ae74ea4e2e.mp3",
+    "opus": "/audio/opus/en_opt_ae74ea4e2e.opus",
+    "text": "Modern",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f2bab06044": {
+    "file": "/audio/en_opt_f2bab06044.mp3",
+    "opus": "/audio/opus/en_opt_f2bab06044.opus",
+    "text": "Going",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_149603e6c0": {
+    "file": "/audio/en_opt_149603e6c0.mp3",
+    "opus": "/audio/opus/en_opt_149603e6c0.opus",
+    "text": "Old",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_68e2d83709": {
+    "file": "/audio/en_opt_68e2d83709.mp3",
+    "opus": "/audio/opus/en_opt_68e2d83709.opus",
+    "text": "Past",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7ecc19e1a0": {
+    "file": "/audio/en_opt_7ecc19e1a0.mp3",
+    "opus": "/audio/opus/en_opt_7ecc19e1a0.opus",
+    "text": "Weak",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_fe0f073cf1": {
+    "file": "/audio/en_opt_fe0f073cf1.mp3",
+    "opus": "/audio/opus/en_opt_fe0f073cf1.opus",
+    "text": "Childrens",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9cda317838": {
+    "file": "/audio/en_opt_9cda317838.mp3",
+    "opus": "/audio/opus/en_opt_9cda317838.opus",
+    "text": "Historic",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_4860d4da85": {
+    "file": "/audio/en_opt_4860d4da85.mp3",
+    "opus": "/audio/opus/en_opt_4860d4da85.opus",
+    "text": "Pride",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f5f43dd44a": {
+    "file": "/audio/en_opt_f5f43dd44a.mp3",
+    "opus": "/audio/opus/en_opt_f5f43dd44a.opus",
+    "text": "Flock",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_cc249d0a91": {
+    "file": "/audio/en_opt_cc249d0a91.mp3",
+    "opus": "/audio/opus/en_opt_cc249d0a91.opus",
+    "text": "Herd",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_8518008e88": {
+    "file": "/audio/en_opt_8518008e88.mp3",
+    "opus": "/audio/opus/en_opt_8518008e88.opus",
+    "text": "Better",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_838c32478f": {
+    "file": "/audio/en_opt_838c32478f.mp3",
+    "opus": "/audio/opus/en_opt_838c32478f.opus",
+    "text": "Gooder",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9b8e34c487": {
+    "file": "/audio/en_opt_9b8e34c487.mp3",
+    "opus": "/audio/opus/en_opt_9b8e34c487.opus",
+    "text": "More good",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_51a75d7efc": {
+    "file": "/audio/en_opt_51a75d7efc.mp3",
+    "opus": "/audio/opus/en_opt_51a75d7efc.opus",
+    "text": "Mice",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_28738bca9d": {
+    "file": "/audio/en_opt_28738bca9d.mp3",
+    "opus": "/audio/opus/en_opt_28738bca9d.opus",
+    "text": "Mouses",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_db82206b1d": {
+    "file": "/audio/en_opt_db82206b1d.mp3",
+    "opus": "/audio/opus/en_opt_db82206b1d.opus",
+    "text": "Best",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7516c3b355": {
+    "file": "/audio/en_opt_7516c3b355.mp3",
+    "opus": "/audio/opus/en_opt_7516c3b355.opus",
+    "text": "School",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a014f2e2c2": {
+    "file": "/audio/en_opt_a014f2e2c2.mp3",
+    "opus": "/audio/opus/en_opt_a014f2e2c2.opus",
+    "text": "5 (A, E, I, O, U)",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_9d5d76a2ca": {
+    "file": "/audio/en_opt_9d5d76a2ca.mp3",
+    "opus": "/audio/opus/en_opt_9d5d76a2ca.opus",
+    "text": "Mousies",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_34d1f91fb2": {
+    "file": "/audio/en_opt_34d1f91fb2.mp3",
+    "opus": "/audio/opus/en_opt_34d1f91fb2.opus",
+    "text": "go",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_50c1f58be7": {
+    "file": "/audio/en_opt_50c1f58be7.mp3",
+    "opus": "/audio/opus/en_opt_50c1f58be7.opus",
+    "text": "gone",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b032dcc8f6": {
+    "file": "/audio/en_opt_b032dcc8f6.mp3",
+    "opus": "/audio/opus/en_opt_b032dcc8f6.opus",
+    "text": "Very dear / beloved",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_04339447ad": {
+    "file": "/audio/en_opt_04339447ad.mp3",
+    "opus": "/audio/opus/en_opt_04339447ad.opus",
+    "text": "Mices",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d3c4e28a83": {
+    "file": "/audio/en_opt_d3c4e28a83.mp3",
+    "opus": "/audio/opus/en_opt_d3c4e28a83.opus",
+    "text": "Getting angry",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_64354424ee": {
+    "file": "/audio/en_opt_64354424ee.mp3",
+    "opus": "/audio/opus/en_opt_64354424ee.opus",
+    "text": "Very far",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_64b4425c19": {
+    "file": "/audio/en_opt_64b4425c19.mp3",
+    "opus": "/audio/opus/en_opt_64b4425c19.opus",
+    "text": "Feeling sleepy",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_cf9cb09082": {
+    "file": "/audio/en_opt_cf9cb09082.mp3",
+    "opus": "/audio/opus/en_opt_cf9cb09082.opus",
+    "text": "To run away",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_54711c3970": {
+    "file": "/audio/en_opt_54711c3970.mp3",
+    "opus": "/audio/opus/en_opt_54711c3970.opus",
+    "text": "To sleep",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_bc448695b5": {
+    "file": "/audio/en_opt_bc448695b5.mp3",
+    "opus": "/audio/opus/en_opt_bc448695b5.opus",
+    "text": "To win",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_11eba10d35": {
+    "file": "/audio/en_opt_11eba10d35.mp3",
+    "opus": "/audio/opus/en_opt_11eba10d35.opus",
+    "text": "Shashi",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_98ef0417dc": {
+    "file": "/audio/en_opt_98ef0417dc.mp3",
+    "opus": "/audio/opus/en_opt_98ef0417dc.opus",
+    "text": "To add numbers",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_40eb95572d": {
+    "file": "/audio/en_opt_40eb95572d.mp3",
+    "opus": "/audio/opus/en_opt_40eb95572d.opus",
+    "text": "Pawan",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_7c89261bae": {
+    "file": "/audio/en_opt_7c89261bae.mp3",
+    "opus": "/audio/opus/en_opt_7c89261bae.opus",
+    "text": "Dinkar",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_cc18a19bef": {
+    "file": "/audio/en_opt_cc18a19bef.mp3",
+    "opus": "/audio/opus/en_opt_cc18a19bef.opus",
+    "text": "Gagan",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_95deb5011a": {
+    "file": "/audio/en_opt_95deb5011a.mp3",
+    "opus": "/audio/opus/en_opt_95deb5011a.opus",
+    "text": "Pankaj",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_aa6e171385": {
+    "file": "/audio/en_opt_aa6e171385.mp3",
+    "opus": "/audio/opus/en_opt_aa6e171385.opus",
+    "text": "Agni",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_1108f129f7": {
+    "file": "/audio/en_opt_1108f129f7.mp3",
+    "opus": "/audio/opus/en_opt_1108f129f7.opus",
+    "text": "Parvat",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_038db5eae1": {
+    "file": "/audio/en_opt_038db5eae1.mp3",
+    "opus": "/audio/opus/en_opt_038db5eae1.opus",
+    "text": "Neer",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_53e1dd7b05": {
+    "file": "/audio/en_opt_53e1dd7b05.mp3",
+    "opus": "/audio/opus/en_opt_53e1dd7b05.opus",
+    "text": "Rabindranath Tagore",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_a326eaa1bf": {
+    "file": "/audio/en_opt_a326eaa1bf.mp3",
+    "opus": "/audio/opus/en_opt_a326eaa1bf.opus",
+    "text": "Mahatma Gandhi",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_86e04f46c7": {
+    "file": "/audio/en_opt_86e04f46c7.mp3",
+    "opus": "/audio/opus/en_opt_86e04f46c7.opus",
+    "text": "Munshi Premchand",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d417971aa0": {
+    "file": "/audio/en_opt_d417971aa0.mp3",
+    "opus": "/audio/opus/en_opt_d417971aa0.opus",
+    "text": "Aravalli",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_529b8dfbf7": {
+    "file": "/audio/en_opt_529b8dfbf7.mp3",
+    "opus": "/audio/opus/en_opt_529b8dfbf7.opus",
+    "text": "Surdas",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_375e7ae73f": {
+    "file": "/audio/en_opt_375e7ae73f.mp3",
+    "opus": "/audio/opus/en_opt_375e7ae73f.opus",
+    "text": "Vindhyachal",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_b5b5d890ef": {
+    "file": "/audio/en_opt_b5b5d890ef.mp3",
+    "opus": "/audio/opus/en_opt_b5b5d890ef.opus",
+    "text": "Mount Everest",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_77c765a7b6": {
+    "file": "/audio/en_opt_77c765a7b6.mp3",
+    "opus": "/audio/opus/en_opt_77c765a7b6.opus",
+    "text": "Nilgiri",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f7858fe9ba": {
+    "file": "/audio/en_opt_f7858fe9ba.mp3",
+    "opus": "/audio/opus/en_opt_f7858fe9ba.opus",
+    "text": "Jawaharlal Nehru",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_ee8c1fedde": {
+    "file": "/audio/en_opt_ee8c1fedde.mp3",
+    "opus": "/audio/opus/en_opt_ee8c1fedde.opus",
+    "text": "Dr. Rajendra Prasad",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_347341c085": {
+    "file": "/audio/en_opt_347341c085.mp3",
+    "opus": "/audio/opus/en_opt_347341c085.opus",
+    "text": "Anal",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_f3250fabcf": {
+    "file": "/audio/en_opt_f3250fabcf.mp3",
+    "opus": "/audio/opus/en_opt_f3250fabcf.opus",
+    "text": "Nabh",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_587a0645ba": {
+    "file": "/audio/en_opt_587a0645ba.mp3",
+    "opus": "/audio/opus/en_opt_587a0645ba.opus",
+    "text": "Sardar Patel",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_133da73b75": {
+    "file": "/audio/en_opt_133da73b75.mp3",
+    "opus": "/audio/opus/en_opt_133da73b75.opus",
+    "text": "Dr. APJ Abdul Kalam",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d1d813a48d": {
+    "file": "/audio/en_opt_d1d813a48d.mp3",
+    "opus": "/audio/opus/en_opt_d1d813a48d.opus",
+    "text": "Violet",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_76040f7cb1": {
+    "file": "/audio/en_opt_76040f7cb1.mp3",
+    "opus": "/audio/opus/en_opt_76040f7cb1.opus",
+    "text": "Dhara",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_opt_d7cad8d79c": {
+    "file": "/audio/en_opt_d7cad8d79c.mp3",
+    "opus": "/audio/opus/en_opt_d7cad8d79c.opus",
+    "text": "3 (Red, Blue, Yellow)",
+    "voice": "en-IN-NeerjaNeural"
   }
 }

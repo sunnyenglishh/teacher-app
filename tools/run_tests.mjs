@@ -191,7 +191,7 @@ test("UI & Store Guardrails: zero speechSynthesis, zero debug labels, zero broke
   const storeSrc = fs.readFileSync(path.join(ROOT, "src/store/gameStore.ts"), "utf-8");
   assert.ok(storeSrc.includes("danda_welcome_1") && storeSrc.includes("clearSceneCache"), "Missing Danda Sir audio isolation or cache clearing in gameStore.ts");
   assert.ok(storeSrc.includes("isExplaining") && storeSrc.includes("playSpamBeep"), "Missing anti-spam explanation lock in gameStore.ts");
-  assert.ok(storeSrc.includes('get().lang === "hi" ? OPT_AUDIO_MAP'), "Hindi OPT_AUDIO_MAP must be guarded in English mode!");
+  assert.ok(storeSrc.includes("resolveOptionClip") && storeSrc.includes("OPT_AUDIO_MAP_EN"), "English & Hindi option audio routing must be wired in gameStore.ts!");
   const engineSrc = fs.readFileSync(path.join(ROOT, "src/lib/audioEngine.ts"), "utf-8");
   assert.ok(engineSrc.includes('cache: "no-cache"'), "manifest.json must not use force-cache!");
   const swSrc = fs.readFileSync(path.join(ROOT, "public/audio-sw.js"), "utf-8");
