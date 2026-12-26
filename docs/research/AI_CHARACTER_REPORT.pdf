@@ -1,0 +1,796 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 6080 >>
+stream
+0.060 0.090 0.170 rg 0.0 560.0 595.0 282.0 re f
+0.980 0.720 0.120 rg 0.0 554.0 595.0 6.0 re f
+BT /F2 10.5 Tf 0.980 0.780 0.250 rg 1 0 0 1 44.0 785.0 Tm (TECHNICAL RESEARCH & ARCHITECTURE REPORT) Tj ET
+BT /F2 28.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 44.0 735.0 Tm (Expressive Interactive 3D) Tj ET
+BT /F2 28.0 Tf 0.980 0.800 0.300 rg 1 0 0 1 44.0 698.0 Tm (AI Character Upgrade) Tj ET
+BT /F1 11.5 Tf 0.820 0.870 0.940 rg 1 0 0 1 44.0 658.0 Tm (Repository Audit, Deep R&D \(47 Verified GitHub Repos\), Technology Scoring,) Tj ET
+BT /F1 11.5 Tf 0.820 0.870 0.940 rg 1 0 0 1 44.0 640.0 Tm (INR Operating Cost Analysis & 10-Phase Modular Implementation Roadmap) Tj ET
+BT /F2 10.0 Tf 0.560 0.850 0.980 rg 1 0 0 1 44.0 592.0 Tm (Characters: Vaigyanik Uncle  |  Aryabhata Ji  |  Danda Sir) Tj ET
+0.960 0.970 0.990 rg 44.0 430.0 507.0 96.0 re f
+0.80 w 0.800 0.850 0.920 RG 44.0 430.0 507.0 96.0 re S
+BT /F2 9.2 Tf 0.120 0.220 0.400 rg 1 0 0 1 60.0 504.0 Tm (Repository:) Tj ET
+BT /F1 9.2 Tf 0.180 0.230 0.300 rg 1 0 0 1 155.0 504.0 Tm (https://github.com/sunnyenglishh/teacher-app.git) Tj ET
+BT /F2 9.2 Tf 0.120 0.220 0.400 rg 1 0 0 1 60.0 487.0 Tm (Verified HEAD:) Tj ET
+BT /F1 9.2 Tf 0.180 0.230 0.300 rg 1 0 0 1 155.0 487.0 Tm (da13eb4787a5412e9b013f74ffa82532496905ae \(read-only ls-remote\)) Tj ET
+BT /F2 9.2 Tf 0.120 0.220 0.400 rg 1 0 0 1 60.0 470.0 Tm (Target Branch:) Tj ET
+BT /F1 9.2 Tf 0.180 0.230 0.300 rg 1 0 0 1 155.0 470.0 Tm (nikhil-ai-character \(main branch completely untouched\)) Tj ET
+BT /F2 9.2 Tf 0.120 0.220 0.400 rg 1 0 0 1 60.0 453.0 Tm (Audit Date:) Tj ET
+BT /F1 9.2 Tf 0.180 0.230 0.300 rg 1 0 0 1 155.0 453.0 Tm (December 25, 2026  |  Status: Awaiting Implementation Approval) Tj ET
+BT /F2 9.2 Tf 0.120 0.220 0.400 rg 1 0 0 1 60.0 436.0 Tm (Test Baseline:) Tj ET
+BT /F1 9.2 Tf 0.180 0.230 0.300 rg 1 0 0 1 155.0 436.0 Tm (npm test -> 8 / 8 PASSED \(tools/run_tests.mjs\)) Tj ET
+1.000 1.000 1.000 rg 44.0 315.0 118.0 86.0 re f
+0.80 w 0.780 0.830 0.900 RG 44.0 315.0 118.0 86.0 re S
+0.060 0.460 0.650 rg 44.0 395.0 118.0 6.0 re f
+BT /F2 15.5 Tf 0.060 0.090 0.170 rg 1 0 0 1 56.0 368.0 Tm (9.68 MB) Tj ET
+BT /F2 8.0 Tf 0.200 0.280 0.400 rg 1 0 0 1 56.0 347.0 Tm (Current GLB Preload) Tj ET
+BT /F1 7.4 Tf 0.400 0.460 0.540 rg 1 0 0 1 56.0 331.0 Tm (Target: <1.5 MB lazy) Tj ET
+1.000 1.000 1.000 rg 173.5 315.0 118.0 86.0 re f
+0.80 w 0.780 0.830 0.900 RG 173.5 315.0 118.0 86.0 re S
+0.060 0.460 0.650 rg 173.5 395.0 118.0 6.0 re f
+BT /F2 15.5 Tf 0.060 0.090 0.170 rg 1 0 0 1 185.5 368.0 Tm (7 Bones) Tj ET
+BT /F2 8.0 Tf 0.200 0.280 0.400 rg 1 0 0 1 185.5 347.0 Tm (Current Rig Depth) Tj ET
+BT /F1 7.4 Tf 0.400 0.460 0.540 rg 1 0 0 1 185.5 331.0 Tm (Target: 52-65 Humanoid) Tj ET
+1.000 1.000 1.000 rg 303.0 315.0 118.0 86.0 re f
+0.80 w 0.780 0.830 0.900 RG 303.0 315.0 118.0 86.0 re S
+0.060 0.460 0.650 rg 303.0 395.0 118.0 6.0 re f
+BT /F2 15.5 Tf 0.060 0.090 0.170 rg 1 0 0 1 315.0 368.0 Tm (47 Repos) Tj ET
+BT /F2 8.0 Tf 0.200 0.280 0.400 rg 1 0 0 1 315.0 347.0 Tm (Verified GitHub List) Tj ET
+BT /F1 7.4 Tf 0.400 0.460 0.540 rg 1 0 0 1 315.0 331.0 Tm (With Licenses & Scores) Tj ET
+1.000 1.000 1.000 rg 432.5 315.0 118.0 86.0 re f
+0.80 w 0.780 0.830 0.900 RG 432.5 315.0 118.0 86.0 re S
+0.060 0.460 0.650 rg 432.5 395.0 118.0 6.0 re f
+BT /F2 15.5 Tf 0.060 0.090 0.170 rg 1 0 0 1 444.5 368.0 Tm (Rs. 0 / mo) Tj ET
+BT /F2 8.0 Tf 0.200 0.280 0.400 rg 1 0 0 1 444.5 347.0 Tm (Core Quiz API Cost) Tj ET
+BT /F1 7.4 Tf 0.400 0.460 0.540 rg 1 0 0 1 444.5 331.0 Tm (Opt-in Live ~Rs. 2/min) Tj ET
+BT /F2 12.0 Tf 0.060 0.090 0.170 rg 1 0 0 1 44.0 275.0 Tm (EXECUTIVE SUMMARY) Tj ET
+1.50 w 0.960 0.620 0.040 RG 44.0 268.0 m 551.0 268.0 l S
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 250.0 Tm (teacher-app is a zero-runtime-API-cost Next.js 16 + React Three Fiber 3D educational game for) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 237.2 Tm (Indian kids \(ages 3-7\). While its static architecture \(Maya 2 Native Hindi MP3s, 60 curated) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 224.4 Tm (questions, comedy reaction loops, live 3D props\) is effective, our forensic audit found major 3D) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 211.6 Tm (character bottlenecks: a rigid 7-bone rig with no neck, chest, elbows, wrists, fingers, jaw, or) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 198.8 Tm (eye bones; 0 PBR textures; 16 non-standard morph targets; missing lip-sync cues on 126 option) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 186.0 Tm (MP3s; unconditional 9.68 MB GLB preloading; a broken HTTP audio cache \(?v=Date.now\(\) + no-) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 173.2 Tm (store\); and Scientist Lab walls leaking into Danda Sir's classroom.) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 157.4 Tm (RECOMMENDATION: Retain Three.js + React Three Fiber + Drei \(10/10, MIT\) and upgrade the) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 144.6 Tm (character pipeline to a modular 13-skill AnimationOrchestrator with GLB + VRM-style Humanoid) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 131.8 Tm (bones + ARKit 52 / Oculus 15 morph targets, KTX2/Meshopt compression, Hindi-aware lip-sync) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 119.0 Tm (\(offline for all 296 clips + HeadAudio/wLipSync WASM for live voice\), and articulated) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 106.2 Tm (CCDIKSolver hand gestures. Keep Core Quiz Mode at Rs. 0/month forever, with an optional Parent-) Tj ET
+BT /F1 9.2 Tf 0.180 0.220 0.300 rg 1 0 0 1 44.0 93.4 Tm (Gated Gemini Live tutor mode \(~Rs. 2.00/active min\).) Tj ET
+0.990 0.960 0.880 rg 44.0 65.0 507.0 46.0 re f
+0.80 w 0.950 0.680 0.160 RG 44.0 65.0 507.0 46.0 re S
+BT /F2 8.3 Tf 0.550 0.300 0.040 rg 1 0 0 1 58.0 92.0 Tm (DELIVERABLES SAVED IN docs/research/ \(No App Code Modified Yet\):) Tj ET
+BT /F3 7.1 Tf 0.350 0.250 0.100 rg 1 0 0 1 58.0 77.0 Tm (REPOSITORY_AUDIT.md | CHARACTER_RESEARCH.md | GITHUB_RESOURCES.md | TECHNOLOGY_COMPARISON.md | IMPLEMENTATION_ROADMAP.md | AI_CHARACTER_REPORT.pdf) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 12918 >>
+stream
+0.060 0.090 0.160 rg 0.0 810.0 595.0 32.0 re f
+0.980 0.750 0.140 rg 0.0 808.0 595.0 2.0 re f
+BT /F2 8.0 Tf 0.980 0.850 0.450 rg 1 0 0 1 36.0 821.0 Tm (AI Character Research Report | teacher-app | Branch: nikhil-ai-character) Tj ET
+BT /F2 7.0 Tf 0.700 0.780 0.900 rg 1 0 0 1 480.0 821.0 Tm (RESEARCH DELIVERABLE) Tj ET
+0.960 0.620 0.040 rg 36.0 770.0 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 774.0 Tm (1. Existing Repository & Forensic GLB Audit) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 766.0 m 559.0 766.0 l S
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 750.0 Tm (Stack verified directly from package.json: Next.js 16.5.3 \(App Router, Turbopack\), React 19.3.1,) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 737.4 Tm (TypeScript 5, Tailwind CSS 4.3.3, Three.js 0.188.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9,) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 724.8 Tm (Zustand 5.1.1, motion 15.0.3, and canvas-confetti 1.9.4. Zero backend APIs, zero LLM calls, zero browser) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 712.2 Tm (speechSynthesis. Automated baseline: 8/8 passed.) Tj ET
+0.080 0.130 0.240 rg 36.0 684.5 504.0 15.1 re f
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 40.0 690.0 Tm (Asset File) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 140.0 690.0 Tm (Size) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 196.0 690.0 Tm (Verts) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 248.0 690.0 Tm (Tris) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 300.0 690.0 Tm (Prims/Mats) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 362.0 690.0 Tm (Bones) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 404.0 690.0 Tm (Clips) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 444.0 690.0 Tm (Morphs) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 492.0 690.0 Tm (Textures) Tj ET
+0.950 0.970 0.990 rg 36.0 669.4 504.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 669.4 504.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 674.9 Tm (scientist.glb) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 140.0 674.9 Tm (3.53 MB) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 196.0 674.9 Tm (29,666) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 248.0 674.9 Tm (51,392) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 300.0 674.9 Tm (19) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 362.0 674.9 Tm (7) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 404.0 674.9 Tm (8) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 444.0 674.9 Tm (16) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 492.0 674.9 Tm (0) Tj ET
+1.000 1.000 1.000 rg 36.0 654.3 504.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 654.3 504.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 659.8 Tm (danda_sir.glb) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 140.0 659.8 Tm (3.15 MB) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 196.0 659.8 Tm (25,150) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 248.0 659.8 Tm (43,524) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 300.0 659.8 Tm (18) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 362.0 659.8 Tm (7) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 404.0 659.8 Tm (8) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 444.0 659.8 Tm (16) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 492.0 659.8 Tm (0) Tj ET
+0.950 0.970 0.990 rg 36.0 639.2 504.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 639.2 504.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 644.7 Tm (aryabhata.glb) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 140.0 644.7 Tm (2.90 MB) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 196.0 644.7 Tm (22,170) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 248.0 644.7 Tm (38,152) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 300.0 644.7 Tm (18) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 362.0 644.7 Tm (7) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 404.0 644.7 Tm (8) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 444.0 644.7 Tm (16) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 492.0 644.7 Tm (0) Tj ET
+1.000 1.000 1.000 rg 36.0 624.1 504.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 624.1 504.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 629.6 Tm (lab.glb) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 140.0 629.6 Tm (0.10 MB) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 196.0 629.6 Tm (2,688) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 248.0 629.6 Tm (1,366) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 300.0 629.6 Tm (16) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 362.0 629.6 Tm (0) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 404.0 629.6 Tm (0) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 444.0 629.6 Tm (0) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 492.0 629.6 Tm (0) Tj ET
+0.950 0.970 0.990 rg 36.0 609.0 504.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 609.0 504.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 614.5 Tm (TOTAL \(Preloaded\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 140.0 614.5 Tm (9.68 MB) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 196.0 614.5 Tm (79,674) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 248.0 614.5 Tm (134,434) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 300.0 614.5 Tm (71) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 362.0 614.5 Tm (-) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 404.0 614.5 Tm (-) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 444.0 614.5 Tm (-) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 492.0 614.5 Tm (0) Tj ET
+BT /F2 10.5 Tf 0.120 0.240 0.450 rg 1 0 0 1 36.0 598.0 Tm (Critical Bugs & Architectural Gaps Found) Tj ET
+0.960 0.620 0.040 rg 40.0 585.2 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 583.0 Tm (HIGH: LabScene3D.tsx:834 checks if \(!isAryabhata\) for Scientist Lab walls -- Danda Sir's classroom) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 571.0 Tm (renders lab walls behind the blackboard.) Tj ET
+0.960 0.620 0.040 rg 40.0 559.7 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 557.5 Tm (HIGH: LabScene3D.tsx:899-902 preloads ALL 4 GLBs \(9.68 MB\) upfront even though only 1 character is) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 545.5 Tm (selected.) Tj ET
+0.960 0.620 0.040 rg 40.0 534.2 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 532.0 Tm (HIGH: audioEngine.ts:63,150 appends ?v=Date.now\(\) with cache: 'no-store', defeating browser/CDN) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 520.0 Tm (caching for 298 MP3s \(14.03 MB\).) Tj ET
+0.960 0.620 0.040 rg 40.0 508.7 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 506.5 Tm (MEDIUM: Rig has only 7 rigid bones \(Root, Leg_L/R, Spine, Arm_L/R, Head\) with weight 1.0 per UV-) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 494.5 Tm (sphere primitive -- zero elbows, wrists, fingers, neck, chest, jaw, or eyes.) Tj ET
+0.960 0.620 0.040 rg 40.0 483.2 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 481.0 Tm (MEDIUM: 126 option voiceovers \(opt_*.mp3\) lack Rhubarb JSON cues and fall back to RMS amplitude) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 469.0 Tm (flap \(freqData FFT buffer allocated but unused\).) Tj ET
+0.960 0.620 0.040 rg 40.0 457.7 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 455.5 Tm (MEDIUM: Rhubarb 1.13 used English phonetic recognizer \(-r phonetic\) on Hindi audio, misaligning) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 443.5 Tm (retroflex, aspirated & nasal consonants.) Tj ET
+0.960 0.620 0.040 rg 40.0 432.2 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 430.0 Tm (LOW: GAME_RD_SUMMARY.md & CREDITS.md drifted behind code \(claim 2 teachers, 10 shape keys, Piper) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 418.0 Tm (TTS, 2.45 MB GLB, 4.5x gain\).) Tj ET
+0.960 0.620 0.040 rg 36.0 390.5 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 394.5 Tm (2. Current Character Skills Readiness Assessment \(13 Skills\)) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 386.5 m 559.0 386.5 l S
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 370.5 Tm (01. Advanced Lip Sync) Tj ET
+0.900 0.930 0.960 rg 200.0 369.0 160.0 8.5 re f
+0.140 0.600 0.440 rg 200.0 369.0 64.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 370.5 Tm (40%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 370.5 Tm (171/298 clips EN-Rhubarb; 126 RMS fl) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 356.5 Tm (02. Hand Gestures) Tj ET
+0.900 0.930 0.960 rg 200.0 355.0 160.0 8.5 re f
+0.860 0.250 0.240 rg 200.0 355.0 24.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 356.5 Tm (15%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 356.5 Tm (Rigid sticks; sphere hands; no finge) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 342.5 Tm (03. Facial Expressions) Tj ET
+0.900 0.930 0.960 rg 200.0 341.0 160.0 8.5 re f
+0.920 0.600 0.080 rg 200.0 341.0 56.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 342.5 Tm (35%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 342.5 Tm (Only angry/happy/surprised + red tin) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 328.5 Tm (04. Eye Movement) Tj ET
+0.900 0.930 0.960 rg 200.0 327.0 160.0 8.5 re f
+0.920 0.600 0.080 rg 200.0 327.0 56.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 328.5 Tm (35%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 328.5 Tm (Random saccades + blink oval; no loo) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 314.5 Tm (05. Head Movement) Tj ET
+0.900 0.930 0.960 rg 200.0 313.0 160.0 8.5 re f
+0.920 0.600 0.080 rg 200.0 313.0 32.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 314.5 Tm (20%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 314.5 Tm (No neck bone; tiny sine sway) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 300.5 Tm (06. Breathing) Tj ET
+0.900 0.930 0.960 rg 200.0 299.0 160.0 8.5 re f
+0.860 0.250 0.240 rg 200.0 299.0 16.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 300.5 Tm (10%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 300.5 Tm (No chest/clavicle bone; 0.02m idle h) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 286.5 Tm (07. Body Language) Tj ET
+0.900 0.930 0.960 rg 200.0 285.0 160.0 8.5 re f
+0.860 0.250 0.240 rg 200.0 285.0 24.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 286.5 Tm (15%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 286.5 Tm (No weight shift, knees, or torso twi) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 272.5 Tm (08. Listening Behaviour) Tj ET
+0.900 0.930 0.960 rg 200.0 271.0 160.0 8.5 re f
+0.860 0.250 0.240 rg 200.0 271.0 2.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 272.5 Tm (0%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 272.5 Tm (No mic, VAD, barge-in, or ack nods) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 258.5 Tm (09. Thinking Behaviour) Tj ET
+0.900 0.930 0.960 rg 200.0 257.0 160.0 8.5 re f
+0.920 0.600 0.080 rg 200.0 257.0 32.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 258.5 Tm (20%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 258.5 Tm (Static gaze up-right; no brow knit) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 244.5 Tm (10. Emotion Engine) Tj ET
+0.900 0.930 0.960 rg 200.0 243.0 160.0 8.5 re f
+0.920 0.600 0.080 rg 200.0 243.0 40.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 244.5 Tm (25%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 244.5 Tm (Binary right/wrong + keyword FX matc) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 230.5 Tm (11. Personality Engine) Tj ET
+0.900 0.930 0.960 rg 200.0 229.0 160.0 8.5 re f
+0.920 0.600 0.080 rg 200.0 229.0 48.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 230.5 Tm (30%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 230.5 Tm (danda_sir.json only; 2 hardcoded) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 216.5 Tm (12. Idle Behaviour) Tj ET
+0.900 0.930 0.960 rg 200.0 215.0 160.0 8.5 re f
+0.860 0.250 0.240 rg 200.0 215.0 24.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 216.5 Tm (15%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 216.5 Tm (Single 2s loop; visibly repetitive) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 202.5 Tm (13. Animation Orchestrator) Tj ET
+0.900 0.930 0.960 rg 200.0 201.0 160.0 8.5 re f
+0.860 0.250 0.240 rg 200.0 201.0 8.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 202.5 Tm (5%) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 202.5 Tm (Single crossFadeTo; no bone masks) Tj ET
+0.6 w 0.85 0.88 0.92 RG 36 34 m 559 34 l S
+BT /F1 7.5 Tf 0.42 0.47 0.55 rg 1 0 0 1 36 22 Tm (teacher-app AI Character Research Report | main branch untouched) Tj ET
+BT /F2 7.5 Tf 0.25 0.30 0.40 rg 1 0 0 1 513 22 Tm (Page 2 of 5) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 12226 >>
+stream
+0.060 0.090 0.160 rg 0.0 810.0 595.0 32.0 re f
+0.980 0.750 0.140 rg 0.0 808.0 595.0 2.0 re f
+BT /F2 8.0 Tf 0.980 0.850 0.450 rg 1 0 0 1 36.0 821.0 Tm (AI Character Research Report | teacher-app | Branch: nikhil-ai-character) Tj ET
+BT /F2 7.0 Tf 0.700 0.780 0.900 rg 1 0 0 1 480.0 821.0 Tm (RESEARCH DELIVERABLE) Tj ET
+0.960 0.620 0.040 rg 36.0 770.0 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 774.0 Tm (3. Technology Evaluation & Recommendation Scores \(/10\)) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 766.0 m 559.0 766.0 l S
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 750.0 Tm (Key architectural rule: Reject 2D pixel-space video generators \(Wav2Lip, MuseTalk, LivePortrait,) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 737.4 Tm (SadTalker\) for the main interactive scene. They require server GPUs, add 150-600 ms latency, break 3D) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 724.8 Tm (props/physics, and carry non-commercial dataset/detector restrictions \(Wav2Lip LRS2, LivePortrait) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 712.2 Tm (InsightFace buffalo_l\).) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 696.6 Tm (Three.js + R3F + Drei \(MIT\)) Tj ET
+0.900 0.930 0.960 rg 200.0 695.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 695.1 160.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 696.6 Tm (10.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 696.6 Tm (Already installed; 60 FPS browser We) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 682.6 Tm (GLB + VRM 1.0 + ARKit 52 \(MIT\)) Tj ET
+0.900 0.930 0.960 rg 200.0 681.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 681.1 152.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 682.6 Tm (9.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 682.6 Tm (Standard bone/morph reuse + SpringBo) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 668.6 Tm (met4citizen/TalkingHead \(MIT\)) Tj ET
+0.900 0.930 0.960 rg 200.0 667.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 667.1 152.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 668.6 Tm (9.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 668.6 Tm (Best browser 3D avatar architecture ) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 654.6 Tm (Hindi-Aware Oculus 15 Visemes) Tj ET
+0.900 0.930 0.960 rg 200.0 653.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 653.1 152.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 654.6 Tm (9.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 654.6 Tm (Exact offline lip-sync for all 296 c) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 640.6 Tm (Maya 2 Native TTS \(Apache 2.0\)) Tj ET
+0.900 0.930 0.960 rg 200.0 639.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 639.1 152.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 640.6 Tm (9.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 640.6 Tm (Best Hindi voice; already in repo) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 626.6 Tm (Silero VAD / vad-web \(MIT/ISC\)) Tj ET
+0.900 0.930 0.960 rg 200.0 625.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 625.1 152.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 626.6 Tm (9.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 626.6 Tm (Tiny ONNX browser barge-in detector) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 612.6 Tm (glTF-Transform + Meshopt + KTX2) Tj ET
+0.900 0.930 0.960 rg 200.0 611.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 611.1 152.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 612.6 Tm (9.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 612.6 Tm (65-80% smaller GLBs; fast decode) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 598.6 Tm (HeadAudio / wLipSync \(MIT\)) Tj ET
+0.900 0.930 0.960 rg 200.0 597.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 597.1 144.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 598.6 Tm (9.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 598.6 Tm (<5ms WASM live-stream AudioWorklet s) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 584.6 Tm (AI4Bharat IndicF5 / Parler \(MIT\)) Tj ET
+0.900 0.930 0.960 rg 200.0 583.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 583.1 144.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 584.6 Tm (9.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 584.6 Tm (Unique expressive voices per teacher) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 570.6 Tm (Gemini Live API \(Paid opt-in\)) Tj ET
+0.900 0.930 0.960 rg 200.0 569.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 569.1 144.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 570.6 Tm (9.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 570.6 Tm (Native Hindi S2S \(~Rs. 2.00/active m) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 556.6 Tm (Rhubarb Lip Sync 1.13 \(MIT\)) Tj ET
+0.900 0.930 0.960 rg 200.0 555.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 555.1 136.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 556.6 Tm (8.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 556.6 Tm (Good base; EN phonetic weak on Hindi) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 542.6 Tm (Faster-Whisper / whisper.cpp) Tj ET
+0.900 0.930 0.960 rg 200.0 541.1 160.0 8.5 re f
+0.050 0.580 0.420 rg 200.0 541.1 136.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 542.6 Tm (8.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 542.6 Tm (Reliable Hindi+EN STT fallback) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 528.6 Tm (Babylon.js \(Apache 2.0\)) Tj ET
+0.900 0.930 0.960 rg 200.0 527.1 160.0 8.5 re f
+0.850 0.580 0.080 rg 200.0 527.1 128.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 528.6 Tm (8.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 528.6 Tm (Strong engine; rewrite unnecessary) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 514.6 Tm (Kokoro-82M \(Apache 2.0\)) Tj ET
+0.900 0.930 0.960 rg 200.0 513.1 160.0 8.5 re f
+0.850 0.580 0.080 rg 200.0 513.1 128.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 514.6 Tm (8.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 514.6 Tm (Tiny ONNX TTS; weaker Hindi than May) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 500.6 Tm (PantoMatrix/EMAGE \(Apache/NC*\)) Tj ET
+0.900 0.930 0.960 rg 200.0 499.1 160.0 8.5 re f
+0.850 0.580 0.080 rg 200.0 499.1 112.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 500.6 Tm (7.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 500.6 Tm (Offline clip baking only; check BEAT) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 486.6 Tm (NVIDIA Audio2Face-3D \(Mixed*\)) Tj ET
+0.900 0.930 0.960 rg 200.0 485.1 160.0 8.5 re f
+0.850 0.580 0.080 rg 200.0 485.1 104.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 486.6 Tm (6.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 486.6 Tm (Requires GPU; Audio2Emotion restrict) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 472.6 Tm (Piper TTS piper1-gpl \(GPL-3.0\)) Tj ET
+0.900 0.930 0.960 rg 200.0 471.1 160.0 8.5 re f
+0.850 0.580 0.080 rg 200.0 471.1 96.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 472.6 Tm (6.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 472.6 Tm (Copyleft risk if bundled closed-sour) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 458.6 Tm (Coqui XTTS-v2 \(CPML weights\)) Tj ET
+0.900 0.930 0.960 rg 200.0 457.1 160.0 8.5 re f
+0.820 0.220 0.220 rg 200.0 457.1 64.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 458.6 Tm (4.0/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 458.6 Tm (Non-commercial weights restriction) Tj ET
+BT /F2 8.1 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.0 444.6 Tm (Wav2Lip \(No formal license\)) Tj ET
+0.900 0.930 0.960 rg 200.0 443.1 160.0 8.5 re f
+0.820 0.220 0.220 rg 200.0 443.1 24.0 8.5 re f
+BT /F2 7.8 Tf 0.100 0.150 0.250 rg 1 0 0 1 368.0 444.6 Tm (1.5/10) Tj ET
+BT /F1 7.4 Tf 0.350 0.410 0.500 rg 1 0 0 1 408.0 444.6 Tm (Prohibited commercial use \(LRS2\)) Tj ET
+0.960 0.620 0.040 rg 36.0 416.6 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 420.6 Tm (4. Estimated Operating Costs in INR \(1 USD ~ Rs. 86\)) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 412.6 m 559.0 412.6 l S
+0.080 0.130 0.240 rg 36.0 384.5 523.0 15.1 re f
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 40.0 390.0 Tm (Tier / Architecture) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 178.0 390.0 Tm (1,000 MAU) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 250.0 390.0 Tm (10,000 MAU) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 332.0 390.0 Tm (100,000 MAU) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 418.0 390.0 Tm (Notes) Tj ET
+0.950 0.970 0.990 rg 36.0 369.4 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 369.4 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 374.9 Tm (Tier 0: Static Quiz \(Default\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 178.0 374.9 Tm (Rs. 0 / mo) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 250.0 374.9 Tm (Rs. 0 - 1,700) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 332.0 374.9 Tm (Rs. 1,700 - 6,500) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 418.0 374.9 Tm (CDN only; 100% free core) Tj ET
+1.000 1.000 1.000 rg 36.0 354.3 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 354.3 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 359.8 Tm (Tier 1: + Gemini Live \(5m/u/mo\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 178.0 359.8 Tm (Rs. 1k - 10k) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 250.0 359.8 Tm (Rs. 10k - 1.0L) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 332.0 359.8 Tm (Revenue-funded) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 418.0 359.8 Tm (~Rs. 2.00/active min) Tj ET
+0.950 0.970 0.990 rg 36.0 339.2 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 339.2 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 344.7 Tm (Tier 2: + OpenAI Realtime Mini) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 178.0 344.7 Tm (Rs. 25k - 40k) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 250.0 344.7 Tm (Rs. 2.5L - 4.0L) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 332.0 344.7 Tm (High ARPU only) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 418.0 344.7 Tm (~Rs. 5-8/active min) Tj ET
+1.000 1.000 1.000 rg 36.0 324.1 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 324.1 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 329.6 Tm (Tier 3: + ElevenLabs Agents) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 178.0 329.6 Tm (Rs. 40k - 60k) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 250.0 329.6 Tm (Rs. 4.0L - 6.0L) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 332.0 329.6 Tm (Not viable B2C) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 418.0 329.6 Tm (~Rs. 8-12/min incl LLM) Tj ET
+0.950 0.970 0.990 rg 36.0 309.0 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 309.0 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 314.5 Tm (Tier 4: Self-Hosted GPU Avatars) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 178.0 314.5 Tm (Rs. 45,000+) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 250.0 314.5 Tm (Rs. 2.5L - 12L+) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 332.0 314.5 Tm (High ops burden) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 418.0 314.5 Tm (A10G/L4 server cluster) Tj ET
+BT /F1 8.6 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 298.0 Tm (Unit Economics Insight: Under a Parent-Gated 'Gurukul Plus' plan \(Rs. 149/month\), 45 minutes/month of) Tj ET
+BT /F1 8.6 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 285.8 Tm (live Gemini Live tutoring costs ~Rs. 90 in API tokens -- preserving positive gross margin while keeping) Tj ET
+BT /F1 8.6 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 273.6 Tm (all 60+ core questions completely free \(Rs. 0\) and DPDP Rules 2025 compliant \(zero login, zero ads, zero) Tj ET
+BT /F1 8.6 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 261.4 Tm (PII\).) Tj ET
+0.6 w 0.85 0.88 0.92 RG 36 34 m 559 34 l S
+BT /F1 7.5 Tf 0.42 0.47 0.55 rg 1 0 0 1 36 22 Tm (teacher-app AI Character Research Report | main branch untouched) Tj ET
+BT /F2 7.5 Tf 0.25 0.30 0.40 rg 1 0 0 1 513 22 Tm (Page 3 of 5) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 15658 >>
+stream
+0.060 0.090 0.160 rg 0.0 810.0 595.0 32.0 re f
+0.980 0.750 0.140 rg 0.0 808.0 595.0 2.0 re f
+BT /F2 8.0 Tf 0.980 0.850 0.450 rg 1 0 0 1 36.0 821.0 Tm (AI Character Research Report | teacher-app | Branch: nikhil-ai-character) Tj ET
+BT /F2 7.0 Tf 0.700 0.780 0.900 rg 1 0 0 1 480.0 821.0 Tm (RESEARCH DELIVERABLE) Tj ET
+0.960 0.620 0.040 rg 36.0 770.0 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 774.0 Tm (5. Modular 13-Skill Animation Orchestrator Architecture) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 766.0 m 559.0 766.0 l S
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 750.0 Tm (All skills are pure TypeScript modules behind configurable BoneMap & MorphMap JSON profiles \(scientist,) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 737.4 Tm (aryabhata, danda_sir\), allowing future teacher models to reuse every skill with zero hardcoded) Tj ET
+BT /F1 9.0 Tf 0.180 0.220 0.300 rg 1 0 0 1 36.0 724.8 Tm (bone/morph names. Original GLBs stay untouched under public/models/original/ as instant fallbacks.) Tj ET
+0.080 0.130 0.240 rg 36.0 697.1 523.0 15.1 re f
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 40.0 702.6 Tm (Priority) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 88.0 702.6 Tm (Layer / Skill\(s\)) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 216.0 702.6 Tm (Owned Bones / Morphs) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 344.0 702.6 Tm (Blend Mode) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 436.0 702.6 Tm (Conflict Guarantee) Tj ET
+0.950 0.970 0.990 rg 36.0 682.0 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 682.0 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 687.5 Tm (1 \(Base\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 88.0 687.5 Tm (IdleBehaviour + Breathing) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 216.0 687.5 Tm (Hips, Spine, Chest, Clavicles) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 344.0 687.5 Tm (Base / Procedural) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 436.0 687.5 Tm (Never frozen; 0.22-0.32Hz) Tj ET
+1.000 1.000 1.000 rg 36.0 666.9 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 666.9 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 672.4 Tm (2 \(Pose\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 88.0 672.4 Tm (BodyLanguage \(Action Clips\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 216.0 672.4 Tm (Full rig posture, falls, jumps) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 344.0 672.4 Tm (Crossfade 0.25-0.4s) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 436.0 672.4 Tm (Smooth reaction transitions) Tj ET
+0.950 0.970 0.990 rg 36.0 651.8 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 651.8 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 657.3 Tm (3 \(Hands\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 88.0 657.3 Tm (HandGestures + CCDIKSolver) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 216.0 657.3 Tm (Arms, Forearms, Hands, Fingers) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 344.0 657.3 Tm (Masked Blend + IK) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 436.0 657.3 Tm (Tracks board & 3D props) Tj ET
+1.000 1.000 1.000 rg 36.0 636.7 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 636.7 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 642.2 Tm (4 \(Gaze\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 88.0 642.2 Tm (HeadMovement + EyeMovement) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 216.0 642.2 Tm (Neck, Head, Eye_L/R, Blink) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 344.0 642.2 Tm (Additive / Override) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 436.0 642.2 Tm (Micro-saccades + double blink) Tj ET
+0.950 0.970 0.990 rg 36.0 621.6 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 621.6 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 627.1 Tm (5 \(Affect\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 88.0 627.1 Tm (FacialExpressions + Emotion) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 216.0 627.1 Tm (Brows, Cheeks, Nose, Squint) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 344.0 627.1 Tm (Weighted Blend) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 436.0 627.1 Tm (Zero mouth morph overlap) Tj ET
+1.000 1.000 1.000 rg 36.0 606.5 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 606.5 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 612.0 Tm (6 \(Top\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 88.0 612.0 Tm (LipSync \(Oculus 15 + Jaw\)) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 216.0 612.0 Tm (Jaw bone + Mouth visemes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 344.0 612.0 Tm (Exclusive Override) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 436.0 612.0 Tm (Guaranteed 0 closure on silence) Tj ET
+0.960 0.620 0.040 rg 36.0 581.5 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 585.5 Tm (6. Top Verified GitHub Repositories \(Sample of 47 in GITHUB_RESOURCES.md\)) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 577.5 m 559.0 577.5 l S
+0.080 0.130 0.240 rg 36.0 549.4 523.0 15.1 re f
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 40.0 554.9 Tm (Repository) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 195.0 554.9 Tm (Category) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 315.0 554.9 Tm (License) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 397.0 554.9 Tm (Commercial) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 481.0 554.9 Tm (Score) Tj ET
+0.950 0.970 0.990 rg 36.0 534.3 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 534.3 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 539.8 Tm (mrdoob/three.js) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 539.8 Tm (3D Engine) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 539.8 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 539.8 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 539.8 Tm (10.0) Tj ET
+1.000 1.000 1.000 rg 36.0 519.2 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 519.2 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 524.7 Tm (pmndrs/react-three-fiber) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 524.7 Tm (React 3D Renderer) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 524.7 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 524.7 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 524.7 Tm (10.0) Tj ET
+0.950 0.970 0.990 rg 36.0 504.1 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 504.1 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 509.6 Tm (pixiv/three-vrm) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 509.6 Tm (Humanoid / SpringBone) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 509.6 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 509.6 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 509.6 Tm (9.5) Tj ET
+1.000 1.000 1.000 rg 36.0 489.0 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 489.0 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 494.5 Tm (met4citizen/TalkingHead) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 494.5 Tm (3D Talking Avatar) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 494.5 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 494.5 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 494.5 Tm (9.5) Tj ET
+0.950 0.970 0.990 rg 36.0 473.9 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 473.9 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 479.4 Tm (met4citizen/HeadAudio) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 479.4 Tm (Live AudioWorklet Sync) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 479.4 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 479.4 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 479.4 Tm (9.0) Tj ET
+1.000 1.000 1.000 rg 36.0 458.8 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 458.8 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 464.3 Tm (mrxz/wLipSync) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 464.3 Tm (WASM MFCC Lip-Sync) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 464.3 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 464.3 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 464.3 Tm (8.5) Tj ET
+0.950 0.970 0.990 rg 36.0 443.7 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 443.7 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 449.2 Tm (DanielSWolf/rhubarb-lip-sync) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 449.2 Tm (Offline Lip-Sync) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 449.2 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 449.2 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 449.2 Tm (8.5) Tj ET
+1.000 1.000 1.000 rg 36.0 428.6 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 428.6 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 434.1 Tm (MayaResearch/maya2-native) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 434.1 Tm (Hindi/Indic TTS) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 434.1 Tm (Apache-2.0*) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 434.1 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 434.1 Tm (9.5) Tj ET
+0.950 0.970 0.990 rg 36.0 413.5 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 413.5 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 419.0 Tm (ai4bharat/IndicF5) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 419.0 Tm (Indic Voice Cloning) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 419.0 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 419.0 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 419.0 Tm (9.0) Tj ET
+1.000 1.000 1.000 rg 36.0 398.4 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 398.4 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 403.9 Tm (ai4bharat/IndicParler-TTS) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 403.9 Tm (Emotion Hindi TTS) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 403.9 Tm (Apache-2.0) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 403.9 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 403.9 Tm (9.0) Tj ET
+0.950 0.970 0.990 rg 36.0 383.3 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 383.3 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 388.8 Tm (snakers4/silero-vad) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 388.8 Tm (Voice Activity Detect) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 388.8 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 388.8 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 388.8 Tm (9.5) Tj ET
+1.000 1.000 1.000 rg 36.0 368.2 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 368.2 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 373.7 Tm (ricky0123/vad) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 373.7 Tm (Browser VAD Wrapper) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 373.7 Tm (ISC) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 373.7 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 373.7 Tm (9.5) Tj ET
+0.950 0.970 0.990 rg 36.0 353.1 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 353.1 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 358.6 Tm (SYSTRAN/faster-whisper) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 358.6 Tm (Hindi/EN STT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 358.6 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 358.6 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 358.6 Tm (8.5) Tj ET
+1.000 1.000 1.000 rg 36.0 338.0 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 338.0 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 343.5 Tm (pipecat-ai/pipecat) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 343.5 Tm (Voice Agent Pipeline) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 343.5 Tm (BSD-2) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 343.5 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 343.5 Tm (8.5) Tj ET
+0.950 0.970 0.990 rg 36.0 322.9 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 322.9 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 328.4 Tm (livekit/agents) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 328.4 Tm (WebRTC Voice Agents) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 328.4 Tm (Apache-2.0) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 328.4 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 328.4 Tm (8.5) Tj ET
+1.000 1.000 1.000 rg 36.0 307.8 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 307.8 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 313.3 Tm (donmccurdy/glTF-Transform) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 313.3 Tm (GLB Optimization CLI) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 313.3 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 313.3 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 313.3 Tm (9.5) Tj ET
+0.950 0.970 0.990 rg 36.0 292.7 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 292.7 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 298.2 Tm (zeux/meshoptimizer) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 298.2 Tm (Meshopt / gltfpack) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 298.2 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 298.2 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 298.2 Tm (9.5) Tj ET
+1.000 1.000 1.000 rg 36.0 277.6 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 277.6 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 283.1 Tm (KhronosGroup/KTX-Software) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 283.1 Tm (GPU Texture KTX2) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 283.1 Tm (Apache-2.0) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 283.1 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 283.1 Tm (9.0) Tj ET
+0.950 0.970 0.990 rg 36.0 262.5 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 262.5 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 268.0 Tm (jsantell/THREE.IK) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 268.0 Tm (FABRIK IK Solver) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 268.0 Tm (MIT) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 268.0 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 268.0 Tm (7.5) Tj ET
+1.000 1.000 1.000 rg 36.0 247.4 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 247.4 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 252.9 Tm (zalo/MathUtilities) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 195.0 252.9 Tm (IK & Spring Math) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 315.0 252.9 Tm (Unlicense) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 397.0 252.9 Tm (Yes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 481.0 252.9 Tm (8.0) Tj ET
+BT /F1 7.8 Tf 0.350 0.400 0.480 rg 1 0 0 1 36.0 236.4 Tm (*Maya 2 Native uses Kyutai Mimi audio codec \(CC-BY-4.0 attribution required\). Full 47-repo directory) Tj ET
+BT /F1 7.8 Tf 0.350 0.400 0.480 rg 1 0 0 1 36.0 225.0 Tm (with links and demos is in docs/research/GITHUB_RESOURCES.md.) Tj ET
+0.6 w 0.85 0.88 0.92 RG 36 34 m 559 34 l S
+BT /F1 7.5 Tf 0.42 0.47 0.55 rg 1 0 0 1 36 22 Tm (teacher-app AI Character Research Report | main branch untouched) Tj ET
+BT /F2 7.5 Tf 0.25 0.30 0.40 rg 1 0 0 1 513 22 Tm (Page 4 of 5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 10016 >>
+stream
+0.060 0.090 0.160 rg 0.0 810.0 595.0 32.0 re f
+0.980 0.750 0.140 rg 0.0 808.0 595.0 2.0 re f
+BT /F2 8.0 Tf 0.980 0.850 0.450 rg 1 0 0 1 36.0 821.0 Tm (AI Character Research Report | teacher-app | Branch: nikhil-ai-character) Tj ET
+BT /F2 7.0 Tf 0.700 0.780 0.900 rg 1 0 0 1 480.0 821.0 Tm (RESEARCH DELIVERABLE) Tj ET
+0.960 0.620 0.040 rg 36.0 770.0 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 774.0 Tm (7. 10-Phase Incremental Implementation Roadmap) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 766.0 m 559.0 766.0 l S
+0.080 0.130 0.240 rg 36.0 737.9 523.0 15.1 re f
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 40.0 743.4 Tm (Phase) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 76.0 743.4 Tm (Milestone) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 174.0 743.4 Tm (Core Deliverables) Tj ET
+BT /F2 7.6 Tf 0.980 0.980 1.000 rg 1 0 0 1 406.0 743.4 Tm (Acceptance Gate) Tj ET
+0.950 0.970 0.990 rg 36.0 722.8 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 722.8 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 728.3 Tm (1) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 728.3 Tm (Rigging & Bug Fixes) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 728.3 Tm (boneMapper, morphArbiter, lazy GLB load, lab-wall bug fix..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 728.3 Tm (9.68 -> <3.6 MB; 0 lab walls on Danda) Tj ET
+1.000 1.000 1.000 rg 36.0 707.7 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 707.7 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 713.2 Tm (2) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 713.2 Tm (Visual Quality v2) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 713.2 Tm (Enhanced v2 GLBs \(neck, elbows, fingers, jaw, eyes, KTX2 ..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 713.2 Tm (<25k tris, 3-6 draws, <1.5 MB/model) Tj ET
+0.950 0.970 0.990 rg 36.0 692.6 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 692.6 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 698.1 Tm (3) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 698.1 Tm (Advanced Lip Sync) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 698.1 Tm (Hindi-aware Oculus 15 cues for ALL 296 MP3s + live AudioW..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 698.1 Tm (0 mouth leak on silence; crisp PP/FF) Tj ET
+1.000 1.000 1.000 rg 36.0 677.5 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 677.5 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 683.0 Tm (4) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 683.0 Tm (Eyes & Expressions) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 683.0 Tm (Eye_L/R bone gaze, double blink, saccades, 8 moods + micr..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 683.0 Tm (Natural eye contact; no morph clash) Tj ET
+0.950 0.970 0.990 rg 36.0 662.4 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 662.4 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 667.9 Tm (5) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 667.9 Tm (Breathing & Idle) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 667.9 Tm (Multi-freq chest/shoulder breath + seeded non-repeating i..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 667.9 Tm (60s soak test: zero loop freeze) Tj ET
+1.000 1.000 1.000 rg 36.0 647.3 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 647.3 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 652.8 Tm (6) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 652.8 Tm (Hands & Body) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 652.8 Tm (Articulated wave/explain/count 1-5 + CCDIKSolver board/pr..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 652.8 Tm (Accurate prop/tally tracking; 0 clip) Tj ET
+0.950 0.970 0.990 rg 36.0 632.2 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 632.2 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 637.7 Tm (7) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 637.7 Tm (Listen/Think/Emotion) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 637.7 Tm (Valence/arousal curves, thinking gaze, Silero VAD barge-i..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 637.7 Tm (Smooth 0.25-0.5s mood transitions) Tj ET
+1.000 1.000 1.000 rg 36.0 617.1 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 617.1 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 622.6 Tm (8) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 622.6 Tm (Persona & Dialogue) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 622.6 Tm (Declarative JSON profiles for all 3 teachers + intent-dri..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 622.6 Tm (Distinct feel; 0 hardcoded branches) Tj ET
+0.950 0.970 0.990 rg 36.0 602.0 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 602.0 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 607.5 Tm (9) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 607.5 Tm (Orchestrator) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 607.5 Tm (Unified AnimationOrchestrator priority stack + recovery c..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 607.5 Tm (Simultaneous talk+blink+gesture+breath) Tj ET
+1.000 1.000 1.000 rg 36.0 586.9 523.0 15.1 re f
+0.30 w 0.860 0.890 0.930 RG 36.0 586.9 523.0 15.1 re S
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 40.0 592.4 Tm (10) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 76.0 592.4 Tm (Perf QA & Sign-Off) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 174.0 592.4 Tm (Vitest + Playwright FPS benchmark, Meshopt/KTX2 pass, bef..) Tj ET
+BT /F1 7.6 Tf 0.150 0.190 0.270 rg 1 0 0 1 406.0 592.4 Tm (>=30 FPS mobile; 60 FPS desktop) Tj ET
+0.960 0.620 0.040 rg 36.0 561.9 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 565.9 Tm (8. Key Technical Risks, Hardware Targets & Licensing Guardrails) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 557.9 m 559.0 557.9 l S
+0.960 0.620 0.040 rg 40.0 544.1 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 541.9 Tm (Hardware Targets: Entry Android \(3-4 GB RAM\) 30-45 FPS & <2.5s load; Mid-range/iPad 50-60 FPS &) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 529.9 Tm (<1.5s; Laptop 60 FPS & <1.0s; Offline PWA <0.3s.) Tj ET
+0.960 0.620 0.040 rg 40.0 518.6 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 516.4 Tm (Hindi Lip-Sync Risk: Auto-alignment can miss aspirates/retroflex consonants -> mitigate with Hindi-) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 504.4 Tm (aware G2P anchors + manual QA on top 20 lines.) Tj ET
+0.960 0.620 0.040 rg 40.0 493.1 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 490.9 Tm (Skin Tearing / Prop Clipping: Mitigate with smooth weight painting in Blender, joint angle clamps,) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 478.9 Tm (and collision margins on facepalm/glasses clips.) Tj ET
+0.960 0.620 0.040 rg 40.0 467.6 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 465.4 Tm (Commercial License Cleanliness: Only MIT / Apache-2.0 / BSD-2 / ISC / Unlicense in runtime bundle.) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 453.4 Tm (Zero GPL-3.0, zero CPML, zero LRS2 weights.) Tj ET
+0.960 0.620 0.040 rg 40.0 442.1 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 439.9 Tm (DPDP Rules 2025 Child Privacy: Core quiz remains zero-login, zero-ad, zero-PII. Live mic / Gemini) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 427.9 Tm (Live strictly opt-in behind a Parent Gate.) Tj ET
+0.960 0.620 0.040 rg 36.0 400.4 4.0 17.0 re f
+BT /F2 13.0 Tf 0.060 0.090 0.160 rg 1 0 0 1 46.0 404.4 Tm (9. Git Safety & Approval Gate) Tj ET
+0.80 w 0.820 0.860 0.920 RG 36.0 396.4 m 559.0 396.4 l S
+0.940 0.980 0.950 rg 36.0 312.4 523.0 66.0 re f
+0.80 w 0.140 0.600 0.400 RG 36.0 312.4 523.0 66.0 re S
+BT /F2 9.2 Tf 0.060 0.400 0.250 rg 1 0 0 1 50.0 364.4 Tm (SAFETY STATUS: STOP & AWAIT APPROVAL BEFORE IMPLEMENTING PHASE 1-10) Tj ET
+BT /F1 8.3 Tf 0.120 0.300 0.200 rg 1 0 0 1 50.0 349.4 Tm (* main branch untouched | Zero production deployments | Zero existing app source files altered.) Tj ET
+BT /F1 8.3 Tf 0.120 0.300 0.200 rg 1 0 0 1 50.0 336.4 Tm (* Sandbox has no .git credentials to push directly. Commit & push docs/research/ to branch:) Tj ET
+BT /F3 7.5 Tf 0.080 0.220 0.160 rg 1 0 0 1 50.0 323.4 Tm (  git checkout -b nikhil-ai-character && git add docs/research/ && git push -u origin nikhil-ai-character) Tj ET
+BT /F2 10.5 Tf 0.120 0.240 0.450 rg 1 0 0 1 36.0 294.4 Tm (Decisions Requested From Project Owner to Start Phase 1) Tj ET
+0.960 0.620 0.040 rg 40.0 281.6 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 279.4 Tm (1. Approve keeping Three.js + React Three Fiber + Drei with the 13-skill modular) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 267.4 Tm (AnimationOrchestrator.) Tj ET
+0.960 0.620 0.040 rg 40.0 256.1 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 253.9 Tm (2. Approve creating enhanced v2 Blender models \(public/models/enhanced/*.glb\) while keeping) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 241.9 Tm (original/ fallbacks untouched.) Tj ET
+0.960 0.620 0.040 rg 40.0 230.6 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 228.4 Tm (3. Confirm Tier 0 \(Rs. 0 static quiz\) as default and whether to scope Tier 1 \(Parent-Gated Gemini) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 216.4 Tm (Live tutor\) in Phase 8.) Tj ET
+0.960 0.620 0.040 rg 40.0 205.1 3.0 3.0 re f
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 202.9 Tm (4. Confirm voice strategy: keep Maya 2 Native \(Abhay\) for Scientist Uncle & evaluate AI4Bharat) Tj ET
+BT /F1 8.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 48.0 190.9 Tm (IndicF5/IndicParler for Aryabhata Ji & Danda Sir.) Tj ET
+0.6 w 0.85 0.88 0.92 RG 36 34 m 559 34 l S
+BT /F1 7.5 Tf 0.42 0.47 0.55 rg 1 0 0 1 36 22 Tm (teacher-app AI Character Research Report | main branch untouched) Tj ET
+BT /F2 7.5 Tf 0.25 0.30 0.40 rg 1 0 0 1 513 22 Tm (Page 5 of 5) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000148 00000 n 
+0000000245 00000 n 
+0000000347 00000 n 
+0000000442 00000 n 
+0000006574 00000 n 
+0000006720 00000 n 
+0000019691 00000 n 
+0000019837 00000 n 
+0000032117 00000 n 
+0000032265 00000 n 
+0000047977 00000 n 
+0000048125 00000 n 
+0000058195 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+58343
+%%EOF
