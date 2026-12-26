@@ -212,21 +212,22 @@ def build_meethi_madam():
             loc=(sx * 1.98, 0.0, 1.690), scale=(0.011, 0.011, 0.011), mat=m_pearl, subsurf=0, segments=10, ring_count=8
         ), "Head")
 
-    # === 5. SMOOTH SIDE-PARTED INDIAN TEACHER HAIR + BACK BUN (जूड़ा) + JASMINE GAJRA ===
+    # === 5. SLEEK PRETTY INDIAN TEACHER HAIR + BACK BUN (जूड़ा) + JASMINE GAJRA ===
+    # Smooth sleek hair dome hugging the head cleanly (NO horn-like bumps on top!)
     reg(add_smooth_mesh(
         bpy.ops.mesh.primitive_uv_sphere_add, "HairCap",
-        loc=(0, 0.025, 1.88), scale=(0.305, 0.292, 0.275), mat=m_hair, subsurf=0, segments=40, ring_count=26
+        loc=(0, 0.032, 1.885), scale=(0.304, 0.288, 0.276), mat=m_hair, subsurf=0, segments=48, ring_count=32
     ), "Head")
-    # Smooth tucked forehead curtain waves (hugging head smoothly — no mouse ears!)
+    # Soft flush side-parted forehead bangs curving smoothly across the brow line
     reg(add_smooth_mesh(
-        bpy.ops.mesh.primitive_uv_sphere_add, "HairWaveL",
-        loc=(-0.115, -0.140, 1.985), rot=(0.25, 0.55, -0.15), scale=(0.155, 0.095, 0.072),
-        mat=m_hair, subsurf=0, segments=28, ring_count=18
+        bpy.ops.mesh.primitive_uv_sphere_add, "HairBangL",
+        loc=(-0.105, -0.145, 1.970), rot=(0.32, 0.35, -0.18), scale=(0.150, 0.088, 0.052),
+        mat=m_hair, subsurf=0, segments=32, ring_count=20
     ), "Head")
     reg(add_smooth_mesh(
-        bpy.ops.mesh.primitive_uv_sphere_add, "HairWaveR",
-        loc=(0.110, -0.145, 1.988), rot=(0.25, -0.50, 0.15), scale=(0.165, 0.095, 0.072),
-        mat=m_hair, subsurf=0, segments=28, ring_count=18
+        bpy.ops.mesh.primitive_uv_sphere_add, "HairBangR",
+        loc=(0.105, -0.145, 1.970), rot=(0.32, -0.35, 0.18), scale=(0.150, 0.088, 0.052),
+        mat=m_hair, subsurf=0, segments=32, ring_count=20
     ), "Head")
     # Soft side locks framing cheeks gently
     for side, sx in [("L", -0.235), ("R", 0.235)]:

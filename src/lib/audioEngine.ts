@@ -1001,6 +1001,27 @@ class LabAudioEngine {
     return "X";
   }
 
+  playSpamBeep(): void {
+    if (this.voiceMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    // Cute gentle double "टू-टू!" tone so kids pause and listen to explanation
+    [0, 0.14].forEach((offset, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(i === 0 ? 520 : 410, now + offset);
+      gain.gain.setValueAtTime(0.001, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + offset + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.12);
+    });
+  }
+
   async playSfx(url: string, volume = 0.45): Promise<void> {
     if (this.voiceMuted) return;
     const ctx = this.ensureContext();

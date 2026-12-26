@@ -6092,5 +6092,1325 @@
     "opus": "/audio/opus/meethi_farewell_1.opus",
     "text": "बहुत अच्छा खेले प्यारे बच्चे! अब थोड़ा आराम करो, कल फिर मिलेंगे!",
     "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_7": {
+    "file": "/audio/mq_7.mp3",
+    "opus": "/audio/opus/mq_7.opus",
+    "text": "बेटा, 1 और 2 को जोड़ोगे तो क्या आएगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_8": {
+    "file": "/audio/mq_8.mp3",
+    "opus": "/audio/opus/mq_8.opus",
+    "text": "उंगलियों पर गिनो, 2 और 3 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_3": {
+    "file": "/audio/mq_3.mp3",
+    "opus": "/audio/opus/mq_3.opus",
+    "text": "जल्दी गिनो, 4 और 2 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_6": {
+    "file": "/audio/mq_6.mp3",
+    "opus": "/audio/opus/mq_6.opus",
+    "text": "सबसे आसान सवाल! 1 और 1 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_1": {
+    "file": "/audio/mq_1.mp3",
+    "opus": "/audio/opus/mq_1.opus",
+    "text": "बेटा, बताओ 2 और 2 मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_5": {
+    "file": "/audio/mq_5.mp3",
+    "opus": "/audio/opus/mq_5.opus",
+    "text": "अपने दोनों हाथ गिनो, 5 और 5 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_2": {
+    "file": "/audio/mq_2.mp3",
+    "opus": "/audio/opus/mq_2.opus",
+    "text": "सोचकर बताओ, 3 में 1 जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_10": {
+    "file": "/audio/mq_10.mp3",
+    "opus": "/audio/opus/mq_10.opus",
+    "text": "ध्यान से गिनो, 4 और 3 मिलकर कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_9": {
+    "file": "/audio/mq_9.mp3",
+    "opus": "/audio/opus/mq_9.opus",
+    "text": "बताओ छोटे दोस्त, 3 और 3 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_4": {
+    "file": "/audio/mq_4.mp3",
+    "opus": "/audio/opus/mq_4.opus",
+    "text": "चलो हिसाब लगाओ, 5 और 3 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_11": {
+    "file": "/audio/mq_11.mp3",
+    "opus": "/audio/opus/mq_11.opus",
+    "text": "बेटा, 5 और 2 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_14": {
+    "file": "/audio/mq_14.mp3",
+    "opus": "/audio/opus/mq_14.opus",
+    "text": "बेटा, 5 और 4 मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_15": {
+    "file": "/audio/mq_15.mp3",
+    "opus": "/audio/opus/mq_15.opus",
+    "text": "मज़ेदार जोड़! बताओ 6 और 4 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_13": {
+    "file": "/audio/mq_13.mp3",
+    "opus": "/audio/opus/mq_13.opus",
+    "text": "चलो बताओ, 6 में 2 जोड़ें तो कितना होगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_12": {
+    "file": "/audio/mq_12.mp3",
+    "opus": "/audio/opus/mq_12.opus",
+    "text": "सोचो तो ज़रा, 4 और 4 कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_17": {
+    "file": "/audio/mq_17.mp3",
+    "opus": "/audio/opus/mq_17.opus",
+    "text": "बेटा, ए फॉर क्या होता है जो लाल और मीठा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_19": {
+    "file": "/audio/mq_19.mp3",
+    "opus": "/audio/opus/mq_19.opus",
+    "text": "ई, एफ़, जी के बाद कौन सा अक्षर आएगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_16": {
+    "file": "/audio/mq_16.mp3",
+    "opus": "/audio/opus/mq_16.opus",
+    "text": "ए, बी, सी के बाद अंग्रेज़ी में कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_21": {
+    "file": "/audio/mq_21.mp3",
+    "opus": "/audio/opus/mq_21.opus",
+    "text": "डी फॉर क्या होता है जो भौंकता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_18": {
+    "file": "/audio/mq_18.mp3",
+    "opus": "/audio/opus/mq_18.opus",
+    "text": "बताओ, बी फॉर क्या होता है जिससे हम खेलते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_20": {
+    "file": "/audio/mq_20.mp3",
+    "opus": "/audio/opus/mq_20.opus",
+    "text": "सी फॉर क्या होता है जो म्याऊँ बोलती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_25": {
+    "file": "/audio/mq_25.mp3",
+    "opus": "/audio/opus/mq_25.opus",
+    "text": "एच फॉर क्या होता है जहाँ हम सब रहते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_23": {
+    "file": "/audio/mq_23.mp3",
+    "opus": "/audio/opus/mq_23.opus",
+    "text": "एफ़ फॉर क्या होता है जो पानी में तैरती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_24": {
+    "file": "/audio/mq_24.mp3",
+    "opus": "/audio/opus/mq_24.opus",
+    "text": "जी फॉर कौन सा खट्टा-मीठा फल होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_22": {
+    "file": "/audio/mq_22.mp3",
+    "opus": "/audio/opus/mq_22.opus",
+    "text": "ई फॉर कौन सा बड़ा जानवर होता है जिसकी लंबी सूँड है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_28": {
+    "file": "/audio/mq_28.mp3",
+    "opus": "/audio/opus/mq_28.opus",
+    "text": "एम फॉर कौन सा फलों का राजा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_26": {
+    "file": "/audio/mq_26.mp3",
+    "opus": "/audio/opus/mq_26.opus",
+    "text": "आई, जे, के के बाद कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_27": {
+    "file": "/audio/mq_27.mp3",
+    "opus": "/audio/opus/mq_27.opus",
+    "text": "एल फॉर कौन सा जंगल का राजा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_29": {
+    "file": "/audio/mq_29.mp3",
+    "opus": "/audio/opus/mq_29.opus",
+    "text": "एस फॉर क्या होता है जो दिन में चमकता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_31": {
+    "file": "/audio/mq_31.mp3",
+    "opus": "/audio/opus/mq_31.opus",
+    "text": "हिंदी स्वर में अ, आ, इ के बाद क्या आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_30": {
+    "file": "/audio/mq_30.mp3",
+    "opus": "/audio/opus/mq_30.opus",
+    "text": "एक्स और वाई के बाद एबीसीडी का आख़िरी अक्षर कौन सा है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_32": {
+    "file": "/audio/mq_32.mp3",
+    "opus": "/audio/opus/mq_32.opus",
+    "text": "बेटा, क से कौन सा सुंदर फूल होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_35": {
+    "file": "/audio/mq_35.mp3",
+    "opus": "/audio/opus/mq_35.opus",
+    "text": "म से कौन सी जल की रानी होती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_34": {
+    "file": "/audio/mq_34.mp3",
+    "opus": "/audio/opus/mq_34.opus",
+    "text": "क और ख के बाद कौन सा व्यंजन आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_33": {
+    "file": "/audio/mq_33.mp3",
+    "opus": "/audio/opus/mq_33.opus",
+    "text": "बताओ, पके हुए मीठे आम का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_37": {
+    "file": "/audio/mq_37.mp3",
+    "opus": "/audio/opus/mq_37.opus",
+    "text": "आ से कौन सा गर्मियों का मीठा फल होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_39": {
+    "file": "/audio/mq_39.mp3",
+    "opus": "/audio/opus/mq_39.opus",
+    "text": "घ से क्या होता है जहाँ हमारा परिवार रहता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_36": {
+    "file": "/audio/mq_36.mp3",
+    "opus": "/audio/opus/mq_36.opus",
+    "text": "अ से कौन सा लाल दानों वाला फल होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_40": {
+    "file": "/audio/mq_40.mp3",
+    "opus": "/audio/opus/mq_40.opus",
+    "text": "च से क्या होता है जिससे हम खाना खाते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_38": {
+    "file": "/audio/mq_38.mp3",
+    "opus": "/audio/opus/mq_38.opus",
+    "text": "ग से क्या होता है जिसमें हम पौधा लगाते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_41": {
+    "file": "/audio/mq_41.mp3",
+    "opus": "/audio/opus/mq_41.opus",
+    "text": "छ से क्या होता है जो हमें बारिश से बचाता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_45": {
+    "file": "/audio/mq_45.mp3",
+    "opus": "/audio/opus/mq_45.opus",
+    "text": "फ से क्या होता है जिसे खाकर हम ताक़तवर बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_42": {
+    "file": "/audio/mq_42.mp3",
+    "opus": "/audio/opus/mq_42.opus",
+    "text": "ज से क्या होता है जो समुद्र के पानी पर चलता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_43": {
+    "file": "/audio/mq_43.mp3",
+    "opus": "/audio/opus/mq_43.opus",
+    "text": "ट से कौन सी लाल गोल सब्ज़ी होती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_44": {
+    "file": "/audio/mq_44.mp3",
+    "opus": "/audio/opus/mq_44.opus",
+    "text": "प से क्या होता है जो आसमान में उड़ती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_47": {
+    "file": "/audio/mq_47.mp3",
+    "opus": "/audio/opus/mq_47.opus",
+    "text": "अपना एक हाथ उठाओ और बताओ उसमें कितनी उंगलियाँ हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_49": {
+    "file": "/audio/mq_49.mp3",
+    "opus": "/audio/opus/mq_49.opus",
+    "text": "हरे-भरे पौधे हमें साँस लेने के लिए क्या देते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_46": {
+    "file": "/audio/mq_46.mp3",
+    "opus": "/audio/opus/mq_46.opus",
+    "text": "ऊपर देखो! दिन में साफ़ आसमान का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_48": {
+    "file": "/audio/mq_48.mp3",
+    "opus": "/audio/opus/mq_48.opus",
+    "text": "सुबह-सुबह हमें दिन में रोशनी कौन देता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_50": {
+    "file": "/audio/mq_50.mp3",
+    "opus": "/audio/opus/mq_50.opus",
+    "text": "बारिश के बाद दिखने वाले इंद्रधनुष में कितने रंग होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_51": {
+    "file": "/audio/mq_51.mp3",
+    "opus": "/audio/opus/mq_51.opus",
+    "text": "जब रात हो जाती है तो आसमान में क्या चमकता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_52": {
+    "file": "/audio/mq_52.mp3",
+    "opus": "/audio/opus/mq_52.opus",
+    "text": "प्यारी सी मछली कहाँ रहती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_55": {
+    "file": "/audio/mq_55.mp3",
+    "opus": "/audio/opus/mq_55.opus",
+    "text": "बर्फ़ को हाथ से छूने पर वह कैसी लगती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_58": {
+    "file": "/audio/mq_58.mp3",
+    "opus": "/audio/opus/mq_58.opus",
+    "text": "हम गाना और कहानी किस अंग से सुनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_57": {
+    "file": "/audio/mq_57.mp3",
+    "opus": "/audio/opus/mq_57.opus",
+    "text": "हम अपने आसपास की दुनिया किस अंग से देखते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_56": {
+    "file": "/audio/mq_56.mp3",
+    "opus": "/audio/opus/mq_56.opus",
+    "text": "रिमझिम बारिश आसमान में किससे आती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_59": {
+    "file": "/audio/mq_59.mp3",
+    "opus": "/audio/opus/mq_59.opus",
+    "text": "जंगल का राजा किस बहादुर जानवर को कहते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_53": {
+    "file": "/audio/mq_53.mp3",
+    "opus": "/audio/opus/mq_53.opus",
+    "text": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_54": {
+    "file": "/audio/mq_54.mp3",
+    "opus": "/audio/opus/mq_54.opus",
+    "text": "बच्चों को रोज़ पीने के लिए मीठा दूध कौन देता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_60": {
+    "file": "/audio/mq_60.mp3",
+    "opus": "/audio/opus/mq_60.opus",
+    "text": "आग के पास जाने पर वह कैसी लगती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_63": {
+    "file": "/audio/mq_63.mp3",
+    "opus": "/audio/opus/mq_63.opus",
+    "text": "उंगलियों पर गिनो, एक, वन और पाँच, फ़ाइव कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_62": {
+    "file": "/audio/mq_62.mp3",
+    "opus": "/audio/opus/mq_62.opus",
+    "text": "चलो गिनो, एक, वन में चार, फोर जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_65": {
+    "file": "/audio/mq_65.mp3",
+    "opus": "/audio/opus/mq_65.opus",
+    "text": "मज़ेदार जोड़! बताओ एक, वन और सात, सेवन मिलकर कितने होंगे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_61": {
+    "file": "/audio/mq_61.mp3",
+    "opus": "/audio/opus/mq_61.opus",
+    "text": "बेटा, बताओ एक, वन और तीन, थ्री मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_64": {
+    "file": "/audio/mq_64.mp3",
+    "opus": "/audio/opus/mq_64.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, एक, वन और छह, सिक्स कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_66": {
+    "file": "/audio/mq_66.mp3",
+    "opus": "/audio/opus/mq_66.opus",
+    "text": "बेटा, बताओ एक, वन और आठ, एट मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_67": {
+    "file": "/audio/mq_67.mp3",
+    "opus": "/audio/opus/mq_67.opus",
+    "text": "चलो गिनो, एक, वन में नौ, नाइन जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_69": {
+    "file": "/audio/mq_69.mp3",
+    "opus": "/audio/opus/mq_69.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, दो, टू और चार, फोर कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_68": {
+    "file": "/audio/mq_68.mp3",
+    "opus": "/audio/opus/mq_68.opus",
+    "text": "उंगलियों पर गिनो, दो, टू और एक, वन कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_72": {
+    "file": "/audio/mq_72.mp3",
+    "opus": "/audio/opus/mq_72.opus",
+    "text": "चलो गिनो, दो, टू में सात, सेवन जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_73": {
+    "file": "/audio/mq_73.mp3",
+    "opus": "/audio/opus/mq_73.opus",
+    "text": "उंगलियों पर गिनो, दो, टू और आठ, एट कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_70": {
+    "file": "/audio/mq_70.mp3",
+    "opus": "/audio/opus/mq_70.opus",
+    "text": "मज़ेदार जोड़! बताओ दो, टू और पाँच, फ़ाइव मिलकर कितने होंगे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_77": {
+    "file": "/audio/mq_77.mp3",
+    "opus": "/audio/opus/mq_77.opus",
+    "text": "चलो गिनो, तीन, थ्री में छह, सिक्स जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_78": {
+    "file": "/audio/mq_78.mp3",
+    "opus": "/audio/opus/mq_78.opus",
+    "text": "उंगलियों पर गिनो, तीन, थ्री और सात, सेवन कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_75": {
+    "file": "/audio/mq_75.mp3",
+    "opus": "/audio/opus/mq_75.opus",
+    "text": "मज़ेदार जोड़! बताओ तीन, थ्री और चार, फोर मिलकर कितने होंगे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_71": {
+    "file": "/audio/mq_71.mp3",
+    "opus": "/audio/opus/mq_71.opus",
+    "text": "बेटा, बताओ दो, टू और छह, सिक्स मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_74": {
+    "file": "/audio/mq_74.mp3",
+    "opus": "/audio/opus/mq_74.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, तीन, थ्री और दो, टू कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_76": {
+    "file": "/audio/mq_76.mp3",
+    "opus": "/audio/opus/mq_76.opus",
+    "text": "बेटा, बताओ तीन, थ्री और पाँच, फ़ाइव मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_81": {
+    "file": "/audio/mq_81.mp3",
+    "opus": "/audio/opus/mq_81.opus",
+    "text": "बेटा, बताओ चार, फोर और छह, सिक्स मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_79": {
+    "file": "/audio/mq_79.mp3",
+    "opus": "/audio/opus/mq_79.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, चार, फोर और एक, वन कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_80": {
+    "file": "/audio/mq_80.mp3",
+    "opus": "/audio/opus/mq_80.opus",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और पाँच, फ़ाइव मिलकर कितने होंगे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_83": {
+    "file": "/audio/mq_83.mp3",
+    "opus": "/audio/opus/mq_83.opus",
+    "text": "उंगलियों पर गिनो, छह, सिक्स और एक, वन कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_86": {
+    "file": "/audio/mq_86.mp3",
+    "opus": "/audio/opus/mq_86.opus",
+    "text": "बेटा, बताओ सात, सेवन और दो, टू मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_84": {
+    "file": "/audio/mq_84.mp3",
+    "opus": "/audio/opus/mq_84.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, छह, सिक्स और तीन, थ्री कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_85": {
+    "file": "/audio/mq_85.mp3",
+    "opus": "/audio/opus/mq_85.opus",
+    "text": "मज़ेदार जोड़! बताओ सात, सेवन और एक, वन मिलकर कितने होंगे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_87": {
+    "file": "/audio/mq_87.mp3",
+    "opus": "/audio/opus/mq_87.opus",
+    "text": "चलो गिनो, सात, सेवन में तीन, थ्री जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_82": {
+    "file": "/audio/mq_82.mp3",
+    "opus": "/audio/opus/mq_82.opus",
+    "text": "चलो गिनो, पाँच, फ़ाइव में एक, वन जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_91": {
+    "file": "/audio/mq_91.mp3",
+    "opus": "/audio/opus/mq_91.opus",
+    "text": "बेटा, बताओ दो, टू और दो, टू मिलकर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_88": {
+    "file": "/audio/mq_88.mp3",
+    "opus": "/audio/opus/mq_88.opus",
+    "text": "उंगलियों पर गिनो, आठ, एट और एक, वन कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_89": {
+    "file": "/audio/mq_89.mp3",
+    "opus": "/audio/opus/mq_89.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, आठ, एट और दो, टू कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_90": {
+    "file": "/audio/mq_90.mp3",
+    "opus": "/audio/opus/mq_90.opus",
+    "text": "मज़ेदार जोड़! बताओ नौ, नाइन और एक, वन मिलकर कितने होंगे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_93": {
+    "file": "/audio/mq_93.mp3",
+    "opus": "/audio/opus/mq_93.opus",
+    "text": "उंगलियों पर गिनो, चार, फोर और चार, फोर कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_92": {
+    "file": "/audio/mq_92.mp3",
+    "opus": "/audio/opus/mq_92.opus",
+    "text": "चलो गिनो, तीन, थ्री में तीन, थ्री जोड़ने पर क्या मिलेगा?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_94": {
+    "file": "/audio/mq_94.mp3",
+    "opus": "/audio/opus/mq_94.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, पाँच, फ़ाइव और पाँच, फ़ाइव कितने बनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_96": {
+    "file": "/audio/mq_96.mp3",
+    "opus": "/audio/opus/mq_96.opus",
+    "text": "आई फॉर क्या होता है जो ठंडा और मीठा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_97": {
+    "file": "/audio/mq_97.mp3",
+    "opus": "/audio/opus/mq_97.opus",
+    "text": "जे फॉर क्या होता है जिसमें हम पानी भरते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_100": {
+    "file": "/audio/mq_100.mp3",
+    "opus": "/audio/opus/mq_100.opus",
+    "text": "ओ फॉर कौन सा खट्टा-मीठा नारंगी फल है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_98": {
+    "file": "/audio/mq_98.mp3",
+    "opus": "/audio/opus/mq_98.opus",
+    "text": "के फॉर क्या होता है जो आसमान में उड़ती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_102": {
+    "file": "/audio/mq_102.mp3",
+    "opus": "/audio/opus/mq_102.opus",
+    "text": "क्यू फॉर कौन होती हैं जो मुकुट पहनती हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_99": {
+    "file": "/audio/mq_99.mp3",
+    "opus": "/audio/opus/mq_99.opus",
+    "text": "एन फॉर क्या होता है जिसमें चिड़िया रहती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_95": {
+    "file": "/audio/mq_95.mp3",
+    "opus": "/audio/opus/mq_95.opus",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और तीन, थ्री मिलकर कितने होंगे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_101": {
+    "file": "/audio/mq_101.mp3",
+    "opus": "/audio/opus/mq_101.opus",
+    "text": "पी फॉर कौन सा हरा पक्षी मिट्ठू बोलता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_105": {
+    "file": "/audio/mq_105.mp3",
+    "opus": "/audio/opus/mq_105.opus",
+    "text": "यू फॉर क्या होता है जो बारिश में काम आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_108": {
+    "file": "/audio/mq_108.mp3",
+    "opus": "/audio/opus/mq_108.opus",
+    "text": "ज़ेड फॉर कौन से जानवर पर काली-सफ़ेद धारियाँ होती हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_110": {
+    "file": "/audio/mq_110.mp3",
+    "opus": "/audio/opus/mq_110.opus",
+    "text": "एम, एन, ओ के बाद कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_107": {
+    "file": "/audio/mq_107.mp3",
+    "opus": "/audio/opus/mq_107.opus",
+    "text": "डब्ल्यू फॉर क्या होता है जो हमें समय बताता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_106": {
+    "file": "/audio/mq_106.mp3",
+    "opus": "/audio/opus/mq_106.opus",
+    "text": "वी फॉर कौन सी गाड़ी बच्चों को स्कूल ले जाती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_104": {
+    "file": "/audio/mq_104.mp3",
+    "opus": "/audio/opus/mq_104.opus",
+    "text": "टी फॉर कौन सा धारियों वाला बहादुर जानवर है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_112": {
+    "file": "/audio/mq_112.mp3",
+    "opus": "/audio/opus/mq_112.opus",
+    "text": "टी, यू, वी के बाद कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_109": {
+    "file": "/audio/mq_109.mp3",
+    "opus": "/audio/opus/mq_109.opus",
+    "text": "ए, बी, सी, डी के बाद कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_103": {
+    "file": "/audio/mq_103.mp3",
+    "opus": "/audio/opus/mq_103.opus",
+    "text": "आर फॉर कौन सा प्यारा सफ़ेद जानवर गाजर खाता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_111": {
+    "file": "/audio/mq_111.mp3",
+    "opus": "/audio/opus/mq_111.opus",
+    "text": "पी, क्यू, आर के बाद कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_113": {
+    "file": "/audio/mq_113.mp3",
+    "opus": "/audio/opus/mq_113.opus",
+    "text": "बिग यानी बड़े का उल्टा क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_114": {
+    "file": "/audio/mq_114.mp3",
+    "opus": "/audio/opus/mq_114.opus",
+    "text": "हॉट यानी गरम का उल्टा क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_116": {
+    "file": "/audio/mq_116.mp3",
+    "opus": "/audio/opus/mq_116.opus",
+    "text": "हैप्पी यानी ख़ुश का उल्टा क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_118": {
+    "file": "/audio/mq_118.mp3",
+    "opus": "/audio/opus/mq_118.opus",
+    "text": "पके हुए बनाना यानी केले का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_119": {
+    "file": "/audio/mq_119.mp3",
+    "opus": "/audio/opus/mq_119.opus",
+    "text": "मिल्क यानी दूध का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_115": {
+    "file": "/audio/mq_115.mp3",
+    "opus": "/audio/opus/mq_115.opus",
+    "text": "डे यानी दिन का उल्टा क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_120": {
+    "file": "/audio/mq_120.mp3",
+    "opus": "/audio/opus/mq_120.opus",
+    "text": "ग्रास यानी घास का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_117": {
+    "file": "/audio/mq_117.mp3",
+    "opus": "/audio/opus/mq_117.opus",
+    "text": "अप यानी ऊपर का उल्टा क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_122": {
+    "file": "/audio/mq_122.mp3",
+    "opus": "/audio/opus/mq_122.opus",
+    "text": "डॉग के छोटे प्यारे बच्चे को क्या कहते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_123": {
+    "file": "/audio/mq_123.mp3",
+    "opus": "/audio/opus/mq_123.opus",
+    "text": "काउ यानी गाय के बछड़े को इंग्लिश में क्या कहते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_121": {
+    "file": "/audio/mq_121.mp3",
+    "opus": "/audio/opus/mq_121.opus",
+    "text": "कैट यानी बिल्ली के छोटे बच्चे को क्या कहते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_125": {
+    "file": "/audio/mq_125.mp3",
+    "opus": "/audio/opus/mq_125.opus",
+    "text": "हम स्कूल में क्या पढ़ते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_126": {
+    "file": "/audio/mq_126.mp3",
+    "opus": "/audio/opus/mq_126.opus",
+    "text": "प्यास लगने पर हम क्या पीते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_127": {
+    "file": "/audio/mq_127.mp3",
+    "opus": "/audio/opus/mq_127.opus",
+    "text": "एक हफ़्ते में कितने दिन होते हैं? गिनकर बताओ!",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_130": {
+    "file": "/audio/mq_130.mp3",
+    "opus": "/audio/opus/mq_130.opus",
+    "text": "गाय के कितने पैर होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_128": {
+    "file": "/audio/mq_128.mp3",
+    "opus": "/audio/opus/mq_128.opus",
+    "text": "एक साल में कुल कितने महीने होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_124": {
+    "file": "/audio/mq_124.mp3",
+    "opus": "/audio/opus/mq_124.opus",
+    "text": "इनमें से आसमान में कौन उड़ता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_131": {
+    "file": "/audio/mq_131.mp3",
+    "opus": "/audio/opus/mq_131.opus",
+    "text": "उ से रात में जागने वाला कौन सा पक्षी होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_129": {
+    "file": "/audio/mq_129.mp3",
+    "opus": "/audio/opus/mq_129.opus",
+    "text": "हमारे चेहरे पर कितनी आँखें होती हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_132": {
+    "file": "/audio/mq_132.mp3",
+    "opus": "/audio/opus/mq_132.opus",
+    "text": "ऊ से क्या होता है जिससे स्वेटर बनता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_134": {
+    "file": "/audio/mq_134.mp3",
+    "opus": "/audio/opus/mq_134.opus",
+    "text": "ऐ से क्या होता है जिसे हम आँखों पर पहनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_135": {
+    "file": "/audio/mq_135.mp3",
+    "opus": "/audio/opus/mq_135.opus",
+    "text": "ओ से क्या होता है जिसमें मसाला कूटते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_133": {
+    "file": "/audio/mq_133.mp3",
+    "opus": "/audio/opus/mq_133.opus",
+    "text": "ए से हमारे पैर का कौन सा हिस्सा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_136": {
+    "file": "/audio/mq_136.mp3",
+    "opus": "/audio/opus/mq_136.opus",
+    "text": "अं से कौन सा हरे दानों वाला मीठा फल है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_137": {
+    "file": "/audio/mq_137.mp3",
+    "opus": "/audio/opus/mq_137.opus",
+    "text": "ख से कौन सा तेज़ दौड़ने वाला प्यारा जानवर है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_138": {
+    "file": "/audio/mq_138.mp3",
+    "opus": "/audio/opus/mq_138.opus",
+    "text": "हिंदी में च और छ के बाद कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_141": {
+    "file": "/audio/mq_141.mp3",
+    "opus": "/audio/opus/mq_141.opus",
+    "text": "द से क्या होता है जिसमें स्याही रखी जाती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_140": {
+    "file": "/audio/mq_140.mp3",
+    "opus": "/audio/opus/mq_140.opus",
+    "text": "थ से क्या होता है जिसमें पानी गरम या ठंडा रहता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_143": {
+    "file": "/audio/mq_143.mp3",
+    "opus": "/audio/opus/mq_143.opus",
+    "text": "न से क्या होता है जिससे साफ़ पानी आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_144": {
+    "file": "/audio/mq_144.mp3",
+    "opus": "/audio/opus/mq_144.opus",
+    "text": "ब से कौन सा पक्षी पानी में तैरता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_142": {
+    "file": "/audio/mq_142.mp3",
+    "opus": "/audio/opus/mq_142.opus",
+    "text": "ध से क्या होता है जिससे बाण चलाते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_146": {
+    "file": "/audio/mq_146.mp3",
+    "opus": "/audio/opus/mq_146.opus",
+    "text": "र से कौन सी पुरानी शाही सवारी होती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_147": {
+    "file": "/audio/mq_147.mp3",
+    "opus": "/audio/opus/mq_147.opus",
+    "text": "ल से कौन सा खिलौना गोल-गोल घूमता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_145": {
+    "file": "/audio/mq_145.mp3",
+    "opus": "/audio/opus/mq_145.opus",
+    "text": "भ से कौन सा शहद खाने वाला जानवर है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_139": {
+    "file": "/audio/mq_139.mp3",
+    "opus": "/audio/opus/mq_139.opus",
+    "text": "त से कौन सा बाहर से हरा और अंदर से लाल फल है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_151": {
+    "file": "/audio/mq_151.mp3",
+    "opus": "/audio/opus/mq_151.opus",
+    "text": "दिन का उल्टा यानी विलोम शब्द क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_153": {
+    "file": "/audio/mq_153.mp3",
+    "opus": "/audio/opus/mq_153.opus",
+    "text": "ऊपर का उल्टा शब्द क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_150": {
+    "file": "/audio/mq_150.mp3",
+    "opus": "/audio/opus/mq_150.opus",
+    "text": "ह से लंबी सूँड वाला बड़ा जानवर कौन है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_148": {
+    "file": "/audio/mq_148.mp3",
+    "opus": "/audio/opus/mq_148.opus",
+    "text": "व से क्या होता है जहाँ बहुत सारे पेड़ होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_152": {
+    "file": "/audio/mq_152.mp3",
+    "opus": "/audio/opus/mq_152.opus",
+    "text": "बड़ा का उल्टा शब्द क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_149": {
+    "file": "/audio/mq_149.mp3",
+    "opus": "/audio/opus/mq_149.opus",
+    "text": "स से बीन बजाने वाले को क्या कहते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_155": {
+    "file": "/audio/mq_155.mp3",
+    "opus": "/audio/opus/mq_155.opus",
+    "text": "गर्म का उल्टा शब्द क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_156": {
+    "file": "/audio/mq_156.mp3",
+    "opus": "/audio/opus/mq_156.opus",
+    "text": "मीठा का उल्टा शब्द क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_154": {
+    "file": "/audio/mq_154.mp3",
+    "opus": "/audio/opus/mq_154.opus",
+    "text": "अंदर का उल्टा शब्द क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_157": {
+    "file": "/audio/mq_157.mp3",
+    "opus": "/audio/opus/mq_157.opus",
+    "text": "काला का उल्टा रंग कौन सा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_158": {
+    "file": "/audio/mq_158.mp3",
+    "opus": "/audio/opus/mq_158.opus",
+    "text": "हँसना का उल्टा शब्द क्या होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_159": {
+    "file": "/audio/mq_159.mp3",
+    "opus": "/audio/opus/mq_159.opus",
+    "text": "हमारे प्यारे देश का नाम क्या है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_160": {
+    "file": "/audio/mq_160.mp3",
+    "opus": "/audio/opus/mq_160.opus",
+    "text": "बारिश में पंख फैलाकर नाचने वाला राष्ट्रीय पक्षी कौन है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_161": {
+    "file": "/audio/mq_161.mp3",
+    "opus": "/audio/opus/mq_161.opus",
+    "text": "भारत का राष्ट्रीय फूल कौन सा है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_163": {
+    "file": "/audio/mq_163.mp3",
+    "opus": "/audio/opus/mq_163.opus",
+    "text": "सप्ताह में स्कूल खुलने वाला पहला दिन कौन सा है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_162": {
+    "file": "/audio/mq_162.mp3",
+    "opus": "/audio/opus/mq_162.opus",
+    "text": "भारत का राष्ट्रीय पशु कौन है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_164": {
+    "file": "/audio/mq_164.mp3",
+    "opus": "/audio/opus/mq_164.opus",
+    "text": "हमारे राष्ट्रीय ध्वज तिरंगे में कितने रंग होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_165": {
+    "file": "/audio/mq_165.mp3",
+    "opus": "/audio/opus/mq_165.opus",
+    "text": "प, फ, ब के बाद कौन सा अक्षर आता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_166": {
+    "file": "/audio/mq_166.mp3",
+    "opus": "/audio/opus/mq_166.opus",
+    "text": "फूल की ख़ुशबू हम किस अंग से सूँघते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_170": {
+    "file": "/audio/mq_170.mp3",
+    "opus": "/audio/opus/mq_170.opus",
+    "text": "कार के कितने पहिये होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_169": {
+    "file": "/audio/mq_169.mp3",
+    "opus": "/audio/opus/mq_169.opus",
+    "text": "साफ़-सुथरे दाँतों का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_168": {
+    "file": "/audio/mq_168.mp3",
+    "opus": "/audio/opus/mq_168.opus",
+    "text": "हम दौड़ते और चलते किस अंग की मदद से हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_167": {
+    "file": "/audio/mq_167.mp3",
+    "opus": "/audio/opus/mq_167.opus",
+    "text": "मीठा या खट्टा स्वाद हमें किस अंग से पता चलता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_171": {
+    "file": "/audio/mq_171.mp3",
+    "opus": "/audio/opus/mq_171.opus",
+    "text": "बच्चों की साइकिल में कितने पहिये होते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_173": {
+    "file": "/audio/mq_173.mp3",
+    "opus": "/audio/opus/mq_173.opus",
+    "text": "मीठा-मीठा शहद कौन सा कीट बनाता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_172": {
+    "file": "/audio/mq_172.mp3",
+    "opus": "/audio/opus/mq_172.opus",
+    "text": "नन्हे पौधे को बड़ा होने के लिए क्या चाहिए?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_174": {
+    "file": "/audio/mq_174.mp3",
+    "opus": "/audio/opus/mq_174.opus",
+    "text": "इनमें से अंडे कौन देती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_175": {
+    "file": "/audio/mq_175.mp3",
+    "opus": "/audio/opus/mq_175.opus",
+    "text": "सर्दियों के स्वेटर के लिए ऊन किस जानवर से मिलती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_176": {
+    "file": "/audio/mq_176.mp3",
+    "opus": "/audio/opus/mq_176.opus",
+    "text": "जंगल में सबसे तेज़ कौन दौड़ता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_177": {
+    "file": "/audio/mq_177.mp3",
+    "opus": "/audio/opus/mq_177.opus",
+    "text": "लंबी गर्दन वाला सबसे ऊँचा जानवर कौन है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_179": {
+    "file": "/audio/mq_179.mp3",
+    "opus": "/audio/opus/mq_179.opus",
+    "text": "पेड़ों से हमें क्या-क्या मिलता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_181": {
+    "file": "/audio/mq_181.mp3",
+    "opus": "/audio/opus/mq_181.opus",
+    "text": "सुबह-सुबह सूरज किस दिशा से उगता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_180": {
+    "file": "/audio/mq_180.mp3",
+    "opus": "/audio/opus/mq_180.opus",
+    "text": "साफ़ पीने के पानी का कोई रंग होता है क्या?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_178": {
+    "file": "/audio/mq_178.mp3",
+    "opus": "/audio/opus/mq_178.opus",
+    "text": "रेत पर आसानी से चलने वाला रेगिस्तान का जहाज़ कौन है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_182": {
+    "file": "/audio/mq_182.mp3",
+    "opus": "/audio/opus/mq_182.opus",
+    "text": "शाम को सूरज किस दिशा में डूबता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_184": {
+    "file": "/audio/mq_184.mp3",
+    "opus": "/audio/opus/mq_184.opus",
+    "text": "हवाई जहाज़ कहाँ उड़ता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_183": {
+    "file": "/audio/mq_183.mp3",
+    "opus": "/audio/opus/mq_183.opus",
+    "text": "हम सब किस सुंदर नीले ग्रह पर रहते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_185": {
+    "file": "/audio/mq_185.mp3",
+    "opus": "/audio/opus/mq_185.opus",
+    "text": "नाव कहाँ चलती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_187": {
+    "file": "/audio/mq_187.mp3",
+    "opus": "/audio/opus/mq_187.opus",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर आगे चलते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_186": {
+    "file": "/audio/mq_186.mp3",
+    "opus": "/audio/opus/mq_186.opus",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर रुकते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_189": {
+    "file": "/audio/mq_189.mp3",
+    "opus": "/audio/opus/mq_189.opus",
+    "text": "ठंड लगने पर सर्दियों में हम क्या पहनते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_188": {
+    "file": "/audio/mq_188.mp3",
+    "opus": "/audio/opus/mq_188.opus",
+    "text": "गर्मी के मौसम में हमें कैसे कपड़े पहनने चाहिए?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_193": {
+    "file": "/audio/mq_193.mp3",
+    "opus": "/audio/opus/mq_193.opus",
+    "text": "चिड़िया आसमान में किसकी मदद से उड़ती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_191": {
+    "file": "/audio/mq_191.mp3",
+    "opus": "/audio/opus/mq_191.opus",
+    "text": "आँखों के लिए अच्छी गाजर किस रंग की होती है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_190": {
+    "file": "/audio/mq_190.mp3",
+    "opus": "/audio/opus/mq_190.opus",
+    "text": "बारिश से बचने के लिए हम क्या लेकर निकलते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_192": {
+    "file": "/audio/mq_192.mp3",
+    "opus": "/audio/opus/mq_192.opus",
+    "text": "आलू पौधे के ऊपर उगता है या मिट्टी के नीचे?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_195": {
+    "file": "/audio/mq_195.mp3",
+    "opus": "/audio/opus/mq_195.opus",
+    "text": "टर्र-टर्र बोलने वाला मेंढक कहाँ रहता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_196": {
+    "file": "/audio/mq_196.mp3",
+    "opus": "/audio/opus/mq_196.opus",
+    "text": "अच्छे बच्चे खाना खाने से पहले क्या करते हैं?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_194": {
+    "file": "/audio/mq_194.mp3",
+    "opus": "/audio/opus/mq_194.opus",
+    "text": "शरारती बंदर को कौन सा पीला फल सबसे ज़्यादा पसंद है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_197": {
+    "file": "/audio/mq_197.mp3",
+    "opus": "/audio/opus/mq_197.opus",
+    "text": "दाँत चमकाने के लिए दिन में कितनी बार ब्रश करना चाहिए?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_198": {
+    "file": "/audio/mq_198.mp3",
+    "opus": "/audio/opus/mq_198.opus",
+    "text": "हमेशा कचरा कहाँ फेंकना चाहिए?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_203": {
+    "file": "/audio/mq_203.mp3",
+    "opus": "/audio/opus/mq_203.opus",
+    "text": "पेड़ के पत्तों जैसा यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_205": {
+    "file": "/audio/mq_205.mp3",
+    "opus": "/audio/opus/mq_205.opus",
+    "text": "मीठे संतरे जैसा यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_199": {
+    "file": "/audio/mq_199.mp3",
+    "opus": "/audio/opus/mq_199.opus",
+    "text": "हमारी आँखों को तेज़ बनाने के लिए क्या खाना चाहिए?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_204": {
+    "file": "/audio/mq_204.mp3",
+    "opus": "/audio/opus/mq_204.opus",
+    "text": "सूरज और पके आम जैसा यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_202": {
+    "file": "/audio/mq_202.mp3",
+    "opus": "/audio/opus/mq_202.opus",
+    "text": "ध्यान से देखो! यह साफ़ आसमान जैसा कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_201": {
+    "file": "/audio/mq_201.mp3",
+    "opus": "/audio/opus/mq_201.opus",
+    "text": "बेटा, इस चमकते गोले को देखो! यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_200": {
+    "file": "/audio/mq_200.mp3",
+    "opus": "/audio/opus/mq_200.opus",
+    "text": "भारत में मुख्य रूप से कितने मौसम होते हैं? गर्मी, सर्दी और बारिश!",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_206": {
+    "file": "/audio/mq_206.mp3",
+    "opus": "/audio/opus/mq_206.opus",
+    "text": "कमल के फूल जैसा यह प्यारा सा कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_207": {
+    "file": "/audio/mq_207.mp3",
+    "opus": "/audio/opus/mq_207.opus",
+    "text": "अंगूर और बैंगन जैसा यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_208": {
+    "file": "/audio/mq_208.mp3",
+    "opus": "/audio/opus/mq_208.opus",
+    "text": "दूध और बर्फ़ जैसा यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_209": {
+    "file": "/audio/mq_209.mp3",
+    "opus": "/audio/opus/mq_209.opus",
+    "text": "रात और हमारे बालों जैसा यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_213": {
+    "file": "/audio/mq_213.mp3",
+    "opus": "/audio/opus/mq_213.opus",
+    "text": "बगीचे की घास का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_210": {
+    "file": "/audio/mq_210.mp3",
+    "opus": "/audio/opus/mq_210.opus",
+    "text": "चॉकलेट और पेड़ के तने जैसा यह कौन सा रंग है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_215": {
+    "file": "/audio/mq_215.mp3",
+    "opus": "/audio/opus/mq_215.opus",
+    "text": "प्यारे सफ़ेद खरगोश का रंग कौन सा है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_212": {
+    "file": "/audio/mq_212.mp3",
+    "opus": "/audio/opus/mq_212.opus",
+    "text": "बताओ, मीठे पके केले का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_216": {
+    "file": "/audio/mq_216.mp3",
+    "opus": "/audio/opus/mq_216.opus",
+    "text": "बताओ, संतरे का रंग कौन सा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_214": {
+    "file": "/audio/mq_214.mp3",
+    "opus": "/audio/opus/mq_214.opus",
+    "text": "गहरे समुद्र और आसमान का रंग कैसा दिखता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_211": {
+    "file": "/audio/mq_211.mp3",
+    "opus": "/audio/opus/mq_211.opus",
+    "text": "बताओ, पके हुए टमाटर का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_217": {
+    "file": "/audio/mq_217.mp3",
+    "opus": "/audio/opus/mq_217.opus",
+    "text": "सुंदर कमल के फूल का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_219": {
+    "file": "/audio/mq_219.mp3",
+    "opus": "/audio/opus/mq_219.opus",
+    "text": "यम्मी चॉकलेट का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_218": {
+    "file": "/audio/mq_218.mp3",
+    "opus": "/audio/opus/mq_218.opus",
+    "text": "बताओ, बैंगन का रंग कौन सा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "mq_220": {
+    "file": "/audio/mq_220.mp3",
+    "opus": "/audio/opus/mq_220.opus",
+    "text": "काँव-काँव करने वाले कौए का रंग कैसा होता है?",
+    "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
   }
 }

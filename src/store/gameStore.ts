@@ -114,7 +114,7 @@ function detectSceneContext(text: string): {
   if (text.includes("बारिश") || text.includes("बादल")) {
     return { envFx: "rain", charFx: "none", prop3D: null, topicProp: { emoji: "🌧️", label: "रिमझिम बारिश" } };
   }
-  if (text.includes("आग") || text.includes("गरम")) {
+  if (/(?:^|[\s,?!।])(आग|गरम|गर्म)(?:$|[\s,?!।])/.test(text)) {
     return { envFx: "fire", charFx: "none", prop3D: null, topicProp: { emoji: "🔥", label: "गरम आग" } };
   }
   if (text.includes("इंद्रधनुष") || text.includes("रेनबो") || text.includes("Rainbow")) {
@@ -210,6 +210,7 @@ interface GameState {
   lastWrongOption: string | null;
   highlightedOptionIdx: number | null;
   isBusy: boolean;
+  isExplaining: boolean;
   isFinished: boolean;
   superStreakBanner: boolean;
 
@@ -496,6 +497,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   lastWrongOption: null,
   highlightedOptionIdx: null,
   isBusy: false,
+  isExplaining: false,
   isFinished: false,
   superStreakBanner: false,
 
@@ -606,6 +608,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       selectedOption: null,
       lastWrongOption: null,
       isBusy: true,
+      isExplaining: false,
       isFinished: false,
       superStreakBanner: false,
       tally: EMPTY_TALLY,
@@ -697,7 +700,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     const q = get().roundQuestions[get().currentIdx] ?? get().roundQuestions[0];
-    const qId = `q_${q.id}`;
+    const qId =
+      charId === "meethi_madam" && audioEngine.getEntry(`mq_${q.id}`)
+        ? `mq_${q.id}`
+        : `q_${q.id}`;
     const qEntry = audioEngine.getEntry(qId);
     const qText = qEntry?.text ?? q.prompt;
     const fx = detectSceneContext(`${q.prompt} ${qText}`);
@@ -746,6 +752,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       started: false,
       isBusy: false,
+      isExplaining: false,
       isFinished: false,
       selectedOption: null,
       lastWrongOption: null,
@@ -770,7 +777,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     const round = pickRoundQuestions(get().category, get().difficulty);
     const first = round[0];
     if (!first) return;
-    const qId = `q_${first.id}`;
+    const qId =
+      get().characterId === "meethi_madam" && audioEngine.getEntry(`mq_${first.id}`)
+        ? `mq_${first.id}`
+        : `q_${first.id}`;
     const qEntry = audioEngine.getEntry(qId);
     const qText = qEntry?.text ?? first.prompt;
     const fx = detectSceneContext(`${first.prompt} ${qText}`);
@@ -785,6 +795,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       selectedOption: null,
       lastWrongOption: null,
       isBusy: true,
+      isExplaining: false,
       isFinished: false,
       superStreakBanner: false,
       tally: EMPTY_TALLY,
@@ -822,7 +833,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     const q = state.roundQuestions[state.currentIdx];
     if (!q) return;
     const myToken = startNewTimeline();
-    const qId = `q_${q.id}`;
+    const qId =
+      state.characterId === "meethi_madam" && audioEngine.getEntry(`mq_${q.id}`)
+        ? `mq_${q.id}`
+        : `q_${q.id}`;
     const qEntry = audioEngine.getEntry(qId);
 
     set({
@@ -883,7 +897,10 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const nextQ = state.roundQuestions[nextIdx];
     if (!nextQ) return;
-    const nextQId = `q_${nextQ.id}`;
+    const nextQId =
+      state.characterId === "meethi_madam" && audioEngine.getEntry(`mq_${nextQ.id}`)
+        ? `mq_${nextQ.id}`
+        : `q_${nextQ.id}`;
     const nextQEntry = audioEngine.getEntry(nextQId);
     const nextQText = nextQEntry?.text ?? nextQ.prompt;
     const nextFx = detectSceneContext(`${nextQ.prompt} ${nextQText}`);
@@ -960,6 +977,12 @@ export const useGameStore = create<GameState>((set, get) => ({
     const q = state.roundQuestions[state.currentIdx];
     if (!q) return;
     // Allow 0ms instant reaction even while intro/question/explanation is playing!
+    // Anti-spam guard: while teacher is explaining a wrong answer, play gentle "टू-टू!" beep
+    // so kids hear the explanation instead of mashing all 4 options rapidly!
+    if (state.isExplaining) {
+      audioEngine.playSpamBeep();
+      return;
+    }
     // Only ignore duplicate taps after the correct answer for this question is already selected.
     if (state.selectedOption === q.answer) return;
     const myToken = startNewTimeline();
@@ -1047,7 +1070,10 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       const nextQ = state.roundQuestions[nextQuestionIdx];
       if (!nextQ) return;
-      const nextQId = `q_${nextQ.id}`;
+      const nextQId =
+      state.characterId === "meethi_madam" && audioEngine.getEntry(`mq_${nextQ.id}`)
+        ? `mq_${nextQ.id}`
+        : `q_${nextQ.id}`;
       const nextQEntry = audioEngine.getEntry(nextQId);
       const nextQText = nextQEntry?.text ?? nextQ.prompt;
       const nextFx = detectSceneContext(`${nextQ.prompt} ${nextQText}`);
@@ -1130,9 +1156,10 @@ export const useGameStore = create<GameState>((set, get) => ({
         : "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!");
     const angryFx = detectSceneContext(angryText);
 
-    // Step 1: Escalated comedic reaction + screen-shake + dizzy/context FX!
+    // Step 1: Escalated comedic reaction + screen-shake + dizzy/context FX + Anti-Spam Explanation Lock!
     set((s) => ({
       isBusy: true,
+      isExplaining: true,
       hadWrongOnCurrent: true,
       streak: 0,
       consecutiveWrongs: nextConsecutiveWrongs,
@@ -1235,12 +1262,13 @@ export const useGameStore = create<GameState>((set, get) => ({
     await sleep(650);
     if (timelineToken !== myToken) return;
 
-    // Step 5: Repeat all 4 options aloud with highlight so kids can hear & tap immediately!
+    // Step 5: Unlock anti-spam & repeat all 4 options aloud with highlight so kids can hear & tap!
     set({
       clip: "talking",
       faceMood: "happy",
       charFx: "none",
       isBusy: false,
+      isExplaining: false,
       lastWrongOption: null,
     });
     for (let i = 0; i < q.options.length; i++) {
