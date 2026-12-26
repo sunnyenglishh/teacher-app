@@ -6026,5 +6026,71 @@
     "text": "कौए का रंग काला यानी ब्लैक होता है!",
     "duration": 4.24,
     "mood": "normal"
+  },
+  "meethi_welcome_1": {
+    "file": "/audio/meethi_welcome_1.mp3",
+    "opus": "/audio/opus/meethi_welcome_1.opus",
+    "text": "नमस्ते प्यारे बच्चों! मैं हूँ आपकी मीठी मैडम! चलो आज खेल-खेल में मज़ेदार सवाल सीखते हैं!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_question_1": {
+    "file": "/audio/meethi_question_1.mp3",
+    "opus": "/audio/opus/meethi_question_1.opus",
+    "text": "प्यारे बच्चे, ध्यान से देखो और बताओ इसका सही जवाब क्या है?",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_correct_1": {
+    "file": "/audio/meethi_correct_1.mp3",
+    "opus": "/audio/opus/meethi_correct_1.opus",
+    "text": "वाह बेटा! बहुत प्यारा और बिल्कुल सही जवाब! शाबाश!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_correct_2": {
+    "file": "/audio/meethi_correct_2.mp3",
+    "opus": "/audio/opus/meethi_correct_2.opus",
+    "text": "अरे वाह! तुम तो बहुत होशियार हो! गोल्डन स्टार तुम्हारा!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_correct_3": {
+    "file": "/audio/meethi_correct_3.mp3",
+    "opus": "/audio/opus/meethi_correct_3.opus",
+    "text": "बहुत बढ़िया मेरे प्यारे बच्चे! ऐसे ही चमकते रहो!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_wrong_1": {
+    "file": "/audio/meethi_wrong_1.mp3",
+    "opus": "/audio/opus/meethi_wrong_1.opus",
+    "text": "कोई बात नहीं प्यारे बच्चे, फिर से आराम से सोचो! तुम कर सकते हो!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_wrong_2": {
+    "file": "/audio/meethi_wrong_2.mp3",
+    "opus": "/audio/opus/meethi_wrong_2.opus",
+    "text": "लगभग सही था बेटा! चलो एक बार और कोशिश करते हैं!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_wrong_3": {
+    "file": "/audio/meethi_wrong_3.mp3",
+    "opus": "/audio/opus/meethi_wrong_3.opus",
+    "text": "अरे कोई बात नहीं! मैडम साथ हैं, दोबारा सही ऑप्शन चुनो!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_late_1": {
+    "file": "/audio/meethi_late_1.mp3",
+    "opus": "/audio/opus/meethi_late_1.opus",
+    "text": "अरे मेरे प्यारे बच्चे, कहाँ खो गए? चलो जल्दी से सही बटन दबाओ!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_streak_1": {
+    "file": "/audio/meethi_streak_1.mp3",
+    "opus": "/audio/opus/meethi_streak_1.opus",
+    "text": "वाह! लगातार तीन सही जवाब! तुम तो सच में क्लास के सुपरस्टार हो!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
+  },
+  "meethi_farewell_1": {
+    "file": "/audio/meethi_farewell_1.mp3",
+    "opus": "/audio/opus/meethi_farewell_1.opus",
+    "text": "बहुत अच्छा खेले प्यारे बच्चे! अब थोड़ा आराम करो, कल फिर मिलेंगे!",
+    "voice": "meethi_madam_maya2_sweet_female_hi"
   }
 }

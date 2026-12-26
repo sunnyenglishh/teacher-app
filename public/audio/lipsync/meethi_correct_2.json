@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp4jrgq01g.wav",
+    "duration": 10.92
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.82, "value": "C" },
+    { "start": 0.82, "end": 1.24, "value": "A" },
+    { "start": 1.24, "end": 1.49, "value": "C" },
+    { "start": 1.49, "end": 1.68, "value": "X" },
+    { "start": 1.68, "end": 2.02, "value": "B" },
+    { "start": 2.02, "end": 2.09, "value": "C" },
+    { "start": 2.09, "end": 2.16, "value": "G" },
+    { "start": 2.16, "end": 2.83, "value": "X" },
+    { "start": 2.83, "end": 3.41, "value": "B" },
+    { "start": 3.41, "end": 3.48, "value": "C" },
+    { "start": 3.48, "end": 4.37, "value": "A" },
+    { "start": 4.37, "end": 4.61, "value": "B" },
+    { "start": 4.61, "end": 4.73, "value": "A" },
+    { "start": 4.73, "end": 4.93, "value": "F" },
+    { "start": 4.93, "end": 5.07, "value": "A" },
+    { "start": 5.07, "end": 5.25, "value": "F" },
+    { "start": 5.25, "end": 5.37, "value": "A" },
+    { "start": 5.37, "end": 5.54, "value": "F" },
+    { "start": 5.54, "end": 5.68, "value": "A" },
+    { "start": 5.68, "end": 6.07, "value": "B" },
+    { "start": 6.07, "end": 6.42, "value": "E" },
+    { "start": 6.42, "end": 6.63, "value": "B" },
+    { "start": 6.63, "end": 6.77, "value": "F" },
+    { "start": 6.77, "end": 7.19, "value": "B" },
+    { "start": 7.19, "end": 7.26, "value": "F" },
+    { "start": 7.26, "end": 7.47, "value": "C" },
+    { "start": 7.47, "end": 8.03, "value": "B" },
+    { "start": 8.03, "end": 8.10, "value": "C" },
+    { "start": 8.10, "end": 8.31, "value": "B" },
+    { "start": 8.31, "end": 8.80, "value": "C" },
+    { "start": 8.80, "end": 9.13, "value": "A" },
+    { "start": 9.13, "end": 9.79, "value": "C" },
+    { "start": 9.79, "end": 10.91, "value": "E" },
+    { "start": 10.91, "end": 10.92, "value": "X" }
+  ]
+}
