@@ -1,108 +1,64 @@
 {
   "id": "meethi_madam",
   "name": "मीठी मैडम",
-  "subtitle": "प्यारी और धीरज वाली टीचर",
+  "subtitle": "प्यारी, धैर्यवान दीदी-जैसी टीचर",
   "modelUrl": "/models/meethi_madam.glb",
+  "pointer": "फूल वाली डंडी",
+  "catchphrase": "अरे वाह, मेरे लड्डू!",
+  "catchphraseCadence": 3,
   "voice": {
     "engine": "maya2-native",
-    "speaker": "female_hi",
-    "style": "मीठी, धीमी, प्यार भरी"
+    "mayaVoice": "Ahana",
+    "alternateVoice": "Vaidehi",
+    "style": "धीमा, गर्मजोशी वाला, मुस्कुराता हुआ"
   },
   "rules": {
     "noConsecutiveRepeat": true,
-    "noInsultOrFear": true
+    "noInsultOrFear": true,
+    "maxWordsApprox": 8,
+    "praiseEffort": true
   },
   "states": {
     "welcome": [
-      {
-        "id": "meethi_welcome_1",
-        "text": "आ गए मेरे प्यारे बच्चे! मैं हूँ मीठी मैडम! चलो आज कुछ नया और मज़ेदार सीखें।",
-        "expression": "happy",
-        "animation": "talking",
-        "gesture": "प्यार से हाथ हिलाना"
-      }
+      { "id": "meethi_welcome_1", "text": "आओ बेटा, आज मज़े से सीखें।", "expression": "happy", "animation": "talking", "gesture": "प्यार से हाथ हिलाना" },
+      { "id": "meethi_welcome_2", "text": "नमस्ते प्यारे दोस्त, चलो खेलें और सीखें।", "expression": "happy", "animation": "talking", "gesture": "मुस्कुराना" },
+      { "id": "meethi_welcome_3", "text": "मीठी मैडम तैयार हैं, शुरू करें?", "expression": "happy", "animation": "talking", "gesture": "प्यार से बुलाना" },
+      { "id": "meethi_welcome_4", "text": "आओ, आज कुछ नया साथ में सीखें।", "expression": "happy", "animation": "talking", "gesture": "गाल पर हाथ" },
+      { "id": "meethi_welcome_5", "text": "बहुत खुशी हुई तुम्हें देखकर, चलो शुरू करें!", "expression": "happy", "animation": "talking", "gesture": "ताली बजाना" }
     ],
     "question": [
-      {
-        "id": "meethi_question_1",
-        "text": "आराम से सोचो बेटा, कोई जल्दी नहीं।",
-        "expression": "happy",
-        "animation": "talking",
-        "gesture": "बोर्ड की तरफ़ इशारा"
-      }
+      { "id": "meethi_question_1", "text": "आराम से सोचो, कोई जल्दी नहीं।", "expression": "happy", "animation": "talking", "gesture": "बोर्ड की तरफ़ इशारा" }
     ],
     "correct": [
-      {
-        "id": "meethi_correct_1",
-        "text": "शाबाश! तुमने कर दिखाया! बहुत प्यारा जवाब!",
-        "expression": "happy",
-        "animation": "happy_jump",
-        "gesture": "ताली बजाना"
-      },
-      {
-        "id": "meethi_correct_2",
-        "text": "वाह मेरे प्यारे बच्चे! तुम तो बहुत होशियार हो! गोल्डन स्टार तुम्हारा!",
-        "expression": "happy",
-        "animation": "celebrate",
-        "gesture": "गोल्डन स्टार"
-      },
-      {
-        "id": "meethi_correct_3",
-        "text": "बिल्कुल सही! मुझे तुम पर बहुत गर्व है बेटा!",
-        "expression": "happy",
-        "animation": "happy_jump",
-        "gesture": "प्यारी मुस्कान"
-      }
+      { "id": "meethi_correct_1", "text": "तुमने ध्यान से सोचा!", "expression": "happy", "animation": "happy_jump", "gesture": "ताली बजाना" },
+      { "id": "meethi_correct_2", "text": "बहुत बढ़िया कोशिश की तुमने!", "expression": "happy", "animation": "happy_jump", "gesture": "ताली बजाना" },
+      { "id": "meethi_correct_3", "text": "वाह, तुमने अच्छे से पहचाना!", "expression": "happy", "animation": "celebrate", "gesture": "प्यारी मुस्कान" },
+      { "id": "meethi_correct_4", "text": "शाबाश, ऐसे ही मेहनत करते रहो!", "expression": "happy", "animation": "happy_jump", "gesture": "ताली बजाना" },
+      { "id": "meethi_correct_5", "text": "देखा, ध्यान से सोचने पर सही हुआ!", "expression": "happy", "animation": "celebrate", "gesture": "गाल पर हाथ" }
     ],
     "wrong": [
-      {
-        "id": "meethi_wrong_1",
-        "text": "कोई बात नहीं बेटा, एक बार और आराम से सोचो।",
-        "expression": "happy",
-        "animation": "talking",
-        "gesture": "नरम मुस्कान"
-      },
-      {
-        "id": "meethi_wrong_2",
-        "text": "अरे प्यारे बच्चे, थोड़ा सा चूक गए! चलो साथ मिलकर सही जवाब ढूँढते हैं।",
-        "expression": "thinking",
-        "animation": "talking",
-        "gesture": "प्यार से समझाना"
-      },
-      {
-        "id": "meethi_wrong_3",
-        "text": "कोशिश बहुत अच्छी थी बेटा! इस बार पक्का सही होगा!",
-        "expression": "happy",
-        "animation": "talking",
-        "gesture": "हौसला बढ़ाना"
-      }
+      { "id": "meethi_wrong_1", "text": "कोई बात नहीं, साथ में गिनते हैं।", "expression": "thinking", "animation": "talking", "gesture": "प्यार से समझाना" },
+      { "id": "meethi_wrong_2", "text": "अच्छी कोशिश थी, चलो मिलकर देखें।", "expression": "thinking", "animation": "talking", "gesture": "झुककर सुनना" },
+      { "id": "meethi_wrong_3", "text": "घबराओ मत, मैं तुम्हारे साथ हूँ।", "expression": "thinking", "animation": "talking", "gesture": "नरम मुस्कान" },
+      { "id": "meethi_wrong_4", "text": "एक छोटा इशारा दूँ? साथ गिनें।", "expression": "thinking", "animation": "talking", "gesture": "फूल वाली डंडी" },
+      { "id": "meethi_wrong_5", "text": "लगभग सही था, चलो फिर गिनें।", "expression": "thinking", "animation": "talking", "gesture": "हौसला बढ़ाना" }
     ],
     "idle_late": [
-      {
-        "id": "meethi_late_1",
-        "text": "मदद चाहिए बेटा? एक छोटा सा इशारा दूँ?",
-        "expression": "thinking",
-        "animation": "idle",
-        "gesture": "प्यार से सिर झुकाना"
-      }
+      { "id": "meethi_late_1", "text": "आराम से, मैं यहीं हूँ।", "expression": "happy", "animation": "idle", "gesture": "झुककर सुनना" },
+      { "id": "meethi_late_2", "text": "कोई जल्दी नहीं, आराम से सोचो।", "expression": "happy", "animation": "idle", "gesture": "गाल पर हाथ" },
+      { "id": "meethi_late_3", "text": "मैं इंतज़ार कर रही हूँ, सोचो बेटा।", "expression": "happy", "animation": "idle", "gesture": "प्यारी मुस्कान" },
+      { "id": "meethi_late_4", "text": "इशारा चाहिए? एक बार फिर सुनो।", "expression": "thinking", "animation": "idle", "gesture": "झुककर सुनना" },
+      { "id": "meethi_late_5", "text": "आराम से देखो, तुम कर लोगे!", "expression": "happy", "animation": "idle", "gesture": "हौसला बढ़ाना" }
     ],
     "streak_3": [
-      {
-        "id": "meethi_streak_1",
-        "text": "वाह! आज तो तुम चमकते सितारे हो! लगातार तीन सही जवाब!",
-        "expression": "happy",
-        "animation": "celebrate",
-        "gesture": "खुशी से उछलना"
-      }
+      { "id": "meethi_streak_1", "text": "अरे वाह, मेरे लड्डू!", "expression": "happy", "animation": "celebrate", "gesture": "ताली बजाना" }
     ],
     "farewell": [
-      {
-        "id": "meethi_farewell_1",
-        "text": "बहुत अच्छा पढ़े आज मेरे प्यारे बच्चे। कल फिर मिलेंगे!",
-        "expression": "happy",
-        "animation": "celebrate",
-        "gesture": "हाथ हिलाना"
-      }
+      { "id": "meethi_farewell_1", "text": "आज बहुत अच्छी कोशिश की। फिर मिलेंगे!", "expression": "happy", "animation": "celebrate", "gesture": "हाथ हिलाना" },
+      { "id": "meethi_farewell_2", "text": "आज मज़ा आया! कल फिर सीखेंगे।", "expression": "happy", "animation": "celebrate", "gesture": "हाथ हिलाना" },
+      { "id": "meethi_farewell_3", "text": "तुमने आज मन लगाकर खेला। फिर मिलेंगे!", "expression": "happy", "animation": "celebrate", "gesture": "प्यारी मुस्कान" },
+      { "id": "meethi_farewell_4", "text": "शाबाश प्यारे दोस्त, अब थोड़ा आराम करो!", "expression": "happy", "animation": "celebrate", "gesture": "ताली बजाना" },
+      { "id": "meethi_farewell_5", "text": "बहुत बढ़िया मेहनत की। कल फिर मिलते हैं!", "expression": "happy", "animation": "celebrate", "gesture": "हाथ हिलाना" }
     ]
   }
 }

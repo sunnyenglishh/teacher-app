@@ -53,6 +53,46 @@ type StatusListener = (snapshot: AudioStatusSnapshot) => void;
 
 const AUDIO_CACHE_NAME = "teacher-audio-cache-v3";
 
+/**
+ * Monotonic single-channel playback lock.
+ * Every new cue calls begin() to invalidate prior tokens and cancel every pending timer.
+ */
+export class AudioChannelLock {
+  private token = 0;
+  private timers = new Set<ReturnType<typeof setTimeout>>();
+
+  begin(): number {
+    this.cancelAll();
+    return ++this.token;
+  }
+
+  current(): number {
+    return this.token;
+  }
+
+  isActive(token: number): boolean {
+    return this.token === token;
+  }
+
+  schedule(fn: () => void, ms: number, token: number): ReturnType<typeof setTimeout> {
+    const timer = setTimeout(() => {
+      this.timers.delete(timer);
+      if (this.isActive(token)) {
+        fn();
+      }
+    }, ms);
+    this.timers.add(timer);
+    return timer;
+  }
+
+  cancelAll(): void {
+    for (const timer of this.timers) {
+      clearTimeout(timer);
+    }
+    this.timers.clear();
+  }
+}
+
 function getNetworkProfile(): { saveData: boolean; allowPrefetch: boolean; isSlow: boolean } {
   if (typeof navigator === "undefined") {
     return { saveData: false, allowPrefetch: true, isSlow: false };
@@ -119,6 +159,7 @@ class LabAudioEngine {
   private activeClipId: string | null = null;
   private activeMode: "stream" | "buffer" | "none" = "none";
   private voiceToken = 0;
+  private readonly channelLock = new AudioChannelLock();
 
   private voiceMuted = false;
   private bgmMuted = true;
@@ -139,9 +180,10 @@ class LabAudioEngine {
     totalBytesPrefetched: 0,
   };
 
-  private static readonly ASSET_VERSION = "9";
+  private static readonly ASSET_VERSION = "10";
   private static readonly STALL_TIMEOUT_MS = 7500;
   private static readonly MAX_RETRIES = 2;
+  private lastSpamBeepAt = 0;
 
   constructor() {
     if (typeof window !== "undefined") {
@@ -352,51 +394,12 @@ class LabAudioEngine {
   }
 
   /**
-   * Unlocks AudioContext immediately inside the user gesture and starts lightweight streaming BGM
-   * in the background WITHOUT blocking teacher intro playback!
+   * Unlocks AudioContext synchronously inside the user gesture (BGM permanently removed).
    */
   unlockAndStartBgm(): void {
     void this.loadManifest();
     this.ensureContext();
     this.ensureVoiceElement();
-
-    if (this.bgmStarted || this.bgmLoading || typeof Audio === "undefined") return;
-    this.bgmLoading = true;
-
-    const startBgm = (forceMp3: boolean) => {
-      const { url } = this.resolveUrl("/audio/bgm.mp3", forceMp3);
-      const bgm = this.bgmAudio ?? new Audio();
-      bgm.loop = true;
-      bgm.preload = "auto";
-      bgm.volume = this.bgmMuted ? 0 : 0.04;
-      bgm.setAttribute("playsinline", "true");
-      bgm.src = url;
-      this.bgmAudio = bgm;
-
-      const onError = () => {
-        bgm.removeEventListener("error", onError);
-        if (!forceMp3 && this.detectOpusSupport()) {
-          startBgm(true);
-        } else {
-          this.bgmLoading = false;
-        }
-      };
-      bgm.addEventListener("error", onError, { once: true });
-
-      bgm
-        .play()
-        .then(() => {
-          this.bgmStarted = true;
-        })
-        .catch(() => {
-          // Autoplay blocked until next gesture; safe non-blocking no-op
-        })
-        .finally(() => {
-          this.bgmLoading = false;
-        });
-    };
-
-    startBgm(false);
   }
 
   private async warmUrlCache(mp3Url: string): Promise<void> {
@@ -530,6 +533,7 @@ class LabAudioEngine {
 
   private haltActiveSource(): void {
     this.clearVoiceTimers();
+    this.channelLock.cancelAll();
     if (this.activeCleanup) {
       const cleanup = this.activeCleanup;
       this.activeCleanup = null;
@@ -545,11 +549,12 @@ class LabAudioEngine {
       }
       this.activeSource = null;
     }
-    if (this.voiceAudio && !this.voiceAudio.paused) {
+    if (this.voiceAudio) {
       try {
         this.voiceAudio.pause();
+        this.voiceAudio.currentTime = 0;
       } catch {
-        // Ignore pause error
+        // Ignore pause/seek error
       }
     }
     this.isPlayingVoice = false;
@@ -565,7 +570,7 @@ class LabAudioEngine {
   }
 
   stopVoice(): void {
-    this.voiceToken++;
+    this.voiceToken = this.channelLock.begin();
     this.haltActiveSource();
     this.setStatus("idle", 0, null);
   }
@@ -597,13 +602,13 @@ class LabAudioEngine {
   }
 
   private waitCancelable(ms: number, token: number): Promise<void> {
-    if (this.voiceToken !== token) return Promise.resolve();
+    if (!this.channelLock.isActive(token) || this.voiceToken !== token) return Promise.resolve();
     return new Promise<void>((resolve) => {
-      const timer = setTimeout(() => {
+      const timer = this.channelLock.schedule(() => {
         if (this.activeFallbackTimer === timer) this.activeFallbackTimer = null;
         if (this.activeResolve === finish) this.activeResolve = null;
         resolve();
-      }, ms);
+      }, ms, token);
       const finish = () => {
         clearTimeout(timer);
         if (this.activeFallbackTimer === timer) this.activeFallbackTimer = null;
@@ -942,12 +947,13 @@ class LabAudioEngine {
   }
 
   async playClip(id: string): Promise<void> {
-    // Claim unique playback slot BEFORE any await so concurrent/next clicks NEVER overlap!
-    const myToken = ++this.voiceToken;
+    // Claim unique monotonic playback token BEFORE any await so concurrent cues NEVER overlap!
+    const myToken = this.channelLock.begin();
+    this.voiceToken = myToken;
     this.haltActiveSource();
 
     await this.loadManifest();
-    if (this.voiceToken !== myToken) return;
+    if (!this.channelLock.isActive(myToken) || this.voiceToken !== myToken) return;
 
     const entry = this.manifest[id];
     const fallbackMs = Math.max(600, Math.round((entry?.duration ?? 1.2) * 1000));
@@ -1003,24 +1009,9 @@ class LabAudioEngine {
   }
 
   playSpamBeep(): void {
-    if (this.voiceMuted) return;
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    // Cute gentle double "टू-टू!" tone so kids pause and listen to explanation
-    [0, 0.14].forEach((offset, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(i === 0 ? 520 : 410, now + offset);
-      gain.gain.setValueAtTime(0.001, now + offset);
-      gain.gain.exponentialRampToValueAtTime(0.18, now + offset + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + offset);
-      osc.stop(now + offset + 0.12);
-    });
+    // Disabled intentionally: harsh beeps feel like scolding to young children.
+    // Option buttons stay gently paused during explanation instead.
+    return;
   }
 
   async playSfx(url: string, volume = 0.45): Promise<void> {

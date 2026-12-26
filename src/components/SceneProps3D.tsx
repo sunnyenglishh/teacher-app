@@ -560,6 +560,8 @@ function RenderProp({ prop }: { prop: SceneProp3D }) {
  */
 export function SceneProps3D() {
   const sceneProp3D = useGameStore((s) => s.sceneProp3D);
+  const tallyVisible = useGameStore((s) => s.tally.visible);
+  const clip = useGameStore((s) => s.clip);
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame((state) => {
@@ -569,7 +571,8 @@ export function SceneProps3D() {
     groupRef.current.rotation.y = Math.sin(t * 1.1) * 0.45;
   });
 
-  if (!sceneProp3D) return null;
+  // Hide floating props/balls during counting so the 3D board & pointer stay 100% distraction-free!
+  if (!sceneProp3D || tallyVisible || clip === "counting") return null;
 
   return (
     <group ref={groupRef} position={[1.15, 1.25, 0.4]}>

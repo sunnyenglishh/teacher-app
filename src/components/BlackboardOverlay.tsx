@@ -5,6 +5,10 @@ import { useGameStore } from "@/store/gameStore";
 
 export function BlackboardOverlay() {
   const tally = useGameStore((s) => s.tally);
+  const characterId = useGameStore((s) => s.characterId);
+
+  // Meethi Madam counts directly on her 3D classroom board with real arm-IK pointer!
+  if (characterId === "meethi_madam") return null;
 
   return (
     <AnimatePresence>

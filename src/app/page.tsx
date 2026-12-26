@@ -27,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
+import { OptionArtwork, getAliveWrongReaction, stripOptionEmoji } from "@/components/OptionArtwork";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { toggleReducedMotion, useReducedMotion } from "@/character/core/reducedMotionStore";
@@ -70,10 +71,28 @@ const COLOR_OPTION_SWATCHES: Record<string, { hex: string; tileClass: string }> 
   brown: { hex: "#92400e", tileClass: "bg-gradient-to-b from-amber-700 to-amber-900 [--toy-shadow:#451a03] text-white" },
 };
 
+const HINDI_COLOR_MAP: Record<string, keyof typeof COLOR_OPTION_SWATCHES> = {
+  लाल: "red",
+  नीला: "blue",
+  हरा: "green",
+  पीला: "yellow",
+  नारंगी: "orange",
+  गुलाबी: "pink",
+  बैंगनी: "purple",
+  सफ़ेद: "white",
+  सफेद: "white",
+  काला: "black",
+  भूरा: "brown",
+};
+
 function getColorOptionStyle(optText: string): { hex: string; tileClass: string } | null {
   const lower = optText.toLowerCase();
   for (const [key, val] of Object.entries(COLOR_OPTION_SWATCHES)) {
-    if (lower.includes(key)) return val;
+    const re = new RegExp(`(^|[^a-z])${key}([^a-z]|$)`, "i");
+    if (re.test(lower)) return val;
+  }
+  for (const [hi, key] of Object.entries(HINDI_COLOR_MAP)) {
+    if (optText.includes(hi)) return COLOR_OPTION_SWATCHES[key];
   }
   return null;
 }
@@ -131,14 +150,14 @@ const TEACHER_META = {
     badgeClass: "bg-emerald-300 text-slate-950",
   },
   danda_sir: {
-    name: "डंडा सर",
-    nameEn: "Danda Sir",
-    tagline: "गुस्से वाले, दिल के नरम",
-    taglineEn: "Strict Outside, Soft Heart",
+    name: "जादू सर",
+    nameEn: "Jadu Sir",
+    tagline: "जादुई छड़ी वाले मज़ेदार सर",
+    taglineEn: "Funny Magic Wand Teacher",
     modelUrl: "/models/danda_sir.glb",
     activeClass:
-      "border-rose-300/80 bg-rose-400/15 text-rose-100 shadow-[0_12px_30px_rgba(244,63,94,0.18)]",
-    badgeClass: "bg-rose-300 text-slate-950",
+      "border-violet-300/80 bg-violet-400/15 text-violet-100 shadow-[0_12px_30px_rgba(139,92,246,0.22)]",
+    badgeClass: "bg-violet-300 text-slate-950",
   },
   meethi_madam: {
     name: "मीठी मैडम",
@@ -166,8 +185,10 @@ export default function VaigyanikUnclePage() {
     lastWrongOption,
     highlightedOptionIdx,
     isBusy,
+    phase,
     isFinished,
     superStreakBanner,
+    prankUnlocked,
     subtitle,
     topicProp,
     screenShake,
@@ -184,6 +205,7 @@ export default function VaigyanikUnclePage() {
     selectOption,
     skipToNext,
     replayQuestion,
+    triggerPrankReward,
     toggleVoiceMute,
     toggleBgmMute,
   } = useGameStore();
@@ -672,210 +694,200 @@ export default function VaigyanikUnclePage() {
         />
       </div>
 
-      {/* Fluid Aspect-Ratio Split Grid */}
-      <main className="lab-split-main">
-        {/* 3D Character Stage (size container query host) */}
-        <section className="lab-stage-pane">
-          <LabScene3D />
-
-          {/* Blackboard Counting Overlay + Super Streak Banner */}
-          <div className="pointer-events-none absolute inset-x-0 top-[clamp(6px,2cqh,14px)] z-10 flex flex-col items-center gap-[clamp(4px,1.4cqh,10px)] px-[clamp(6px,2cqi,16px)]">
-            <BlackboardOverlay />
-
-            <AnimatePresence>
-              {superStreakBanner && (
-                <motion.div
-                  initial={{ y: -12, scale: 0.9, opacity: 0 }}
-                  animate={{ y: 0, scale: 1, opacity: 1 }}
-                  exit={{ y: -8, scale: 0.92, opacity: 0 }}
-                  className="rounded-full border border-white/40 bg-gradient-to-r from-amber-400 to-orange-500 px-[clamp(10px,3cqi,18px)] py-[clamp(3px,1cqh,6px)] text-[clamp(0.68rem,2.1cqi,0.92rem)] font-extrabold text-slate-950 shadow-lg text-center"
-                >
-                  सुपर स्ट्रीक! लगातार 3 सही जवाब!
-                </motion.div>
-              )}
-            </AnimatePresence>
+      {/* Full-Screen Single-Classroom Mode rolled out globally for ALL teachers */}
+      <main className="relative flex-1 min-h-0 w-full overflow-hidden">
+          {/* Full-screen 3D Classroom Stage */}
+          <div className="absolute inset-0">
+            <LabScene3D />
           </div>
 
-          {/* Adaptive Contextual Prop Badge */}
+          {/* Top-Center Classroom Blackboard (Question + Listen + Next ONLY after solved) */}
+          {!isFinished && currentQ && (
+            <div className="pointer-events-none absolute inset-x-0 top-2 sm:top-3 z-20 flex flex-col items-center gap-1.5 px-3">
+              <div className="pointer-events-auto w-full max-w-2xl rounded-2xl border-[3px] border-amber-600/90 bg-emerald-950/92 px-3.5 py-2 sm:px-5 sm:py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    {currentQ.colorSwatch && (
+                      <span
+                        aria-label="Color preview"
+                        className="h-8 w-8 shrink-0 rounded-full border-2 border-white/90 shadow-md"
+                        style={{ backgroundColor: currentQ.colorSwatch }}
+                      />
+                    )}
+                    <h2 className="text-[clamp(1rem,3.6vw,1.45rem)] font-black leading-snug text-amber-50 drop-shadow-sm">
+                      {lang === "en"
+                        ? (currentQ.promptEn ?? currentQ.prompt)
+                        : currentQ.prompt.replace(/से क्या होता है\?/g, "से कौन-सी चीज़ है?")}
+                    </h2>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={replayQuestion}
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald-300/40 bg-emerald-800/80 px-2.5 py-1 text-xs font-extrabold text-emerald-50 hover:bg-emerald-700/90"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{lang === "hi" ? "सुनो" : "Listen"}</span>
+                    </button>
+                    {phase === "solved" && (
+                      <button
+                        type="button"
+                        onClick={skipToNext}
+                        className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-400 px-3 py-1 text-xs font-black text-slate-950 shadow-md hover:bg-amber-300"
+                      >
+                        <span>{lang === "hi" ? "अगला" : "Next"}</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Compact Speech Pill tucked right beneath the blackboard (NEVER covers Meethi Madam!) */}
+              {subtitle && (
+                <motion.div
+                  key={subtitle}
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="max-w-xl rounded-full border border-white/20 bg-slate-950/82 px-3.5 py-1 text-center text-[clamp(0.76rem,2.4vw,0.95rem)] font-bold text-amber-100 shadow-lg backdrop-blur-md"
+                >
+                  {subtitle}
+                </motion.div>
+              )}
+
+              <AnimatePresence>
+                {superStreakBanner && (
+                  <motion.div
+                    initial={{ y: -8, scale: 0.9, opacity: 0 }}
+                    animate={{ y: 0, scale: 1, opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="rounded-full border border-white/40 bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-1 text-xs font-black text-slate-950 shadow-lg"
+                  >
+                    अरे वाह, मेरे लड्डू! लगातार 3 सही जवाब!
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* 3-Streak Mischief Reward ("शरारत बटन"): Balloon Pop or 3D Joker Hat! */}
+              <AnimatePresence>
+                {prankUnlocked && (
+                  <motion.div
+                    initial={{ scale: 0.7, y: -6, opacity: 0 }}
+                    animate={{ scale: 1, y: 0, opacity: 1 }}
+                    exit={{ scale: 0.7, opacity: 0 }}
+                    className="pointer-events-auto flex items-center gap-2 pt-1"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => triggerPrankReward("balloon")}
+                      className="toy-btn animate-bounce rounded-full border-2 border-pink-200 bg-gradient-to-r from-pink-500 to-rose-500 [--toy-shadow:#9d174d] px-3.5 py-1.5 text-xs sm:text-sm font-black text-white shadow-xl cursor-pointer"
+                    >
+                      {lang === "hi" ? "शरारत: गुब्बारा फोड़ो!" : "Prank: Pop Balloon!"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => triggerPrankReward("joker_hat")}
+                      className="toy-btn animate-bounce rounded-full border-2 border-amber-200 bg-gradient-to-r from-purple-500 to-indigo-600 [--toy-shadow:#4c1d95] px-3.5 py-1.5 text-xs sm:text-sm font-black text-white shadow-xl cursor-pointer"
+                    >
+                      {lang === "hi" ? "शरारत: जोकर टोपी!" : "Prank: Joker Hat!"}
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+
+          {/* 2-Second Alive Wrong-Card Animation beside Meethi Madam's ear (e.g. Clock "टिक-टिक!") */}
           <AnimatePresence>
-            {topicProp && (
+            {phase === "explaining" && lastWrongOption && !currentQ?.a && (
               <motion.div
-                key={topicProp.label}
-                initial={{ scale: 0.75, y: 8, opacity: 0 }}
-                animate={{ scale: 1, y: 0, opacity: 1 }}
-                exit={{ scale: 0.85, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                className="pointer-events-none stage-prop-badge border border-white/20 bg-slate-950/78 shadow-xl backdrop-blur-md"
+                key={`alive-${lastWrongOption}`}
+                initial={{ scale: 0.2, y: 90, opacity: 0, rotate: -18 }}
+                animate={{
+                  scale: [0.3, 1.18, 1.04, 1.12, 1.0],
+                  y: [90, -10, 0, -8, 0],
+                  rotate: [-16, 14, -12, 10, 0],
+                  opacity: 1,
+                }}
+                exit={{ scale: 0.4, opacity: 0 }}
+                transition={{ duration: 1.8, ease: "easeOut" }}
+                className="pointer-events-none absolute right-[8%] sm:right-[22%] top-[34%] z-20 flex flex-col items-center gap-1 rounded-3xl border-2 border-amber-300/80 bg-white/95 px-4 py-3 shadow-[0_14px_38px_rgba(0,0,0,0.35)]"
               >
-                <span className="stage-prop-emoji">{topicProp.emoji}</span>
-                <span className="stage-prop-label text-amber-100">{topicProp.label}</span>
+                <span className="rounded-full bg-rose-500 px-2.5 py-0.5 text-xs font-black text-white shadow">
+                  {getAliveWrongReaction(lastWrongOption, lang).soundTag}
+                </span>
+                <OptionArtwork label={lastWrongOption} size={58} />
+                <span className="text-sm font-black text-slate-900">
+                  {stripOptionEmoji(lastWrongOption)}
+                </span>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Adaptive Frosted Subtitle Bar */}
-          <div className="pointer-events-none absolute inset-x-[clamp(6px,2.2cqi,18px)] bottom-[clamp(6px,2cqh,16px)] z-10 flex justify-center">
-            <motion.div
-              key={subtitle}
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.22 }}
-              className="stage-subtitle-pill border border-white/15 bg-slate-950/86 text-center text-slate-50 line-clamp-2 backdrop-blur-md shadow-xl"
-            >
-              {subtitle}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Single-Elevation Adaptive Quiz Workspace (inline-size container query host) */}
-        <section className="lab-quiz-pane">
+          {/* Bottom 4 Large Picture Cards (2x2 on Portrait Phone, 4-across on Laptop, ZERO क ख ग घ labels, ZERO emojis!) */}
           {!isFinished && currentQ && (
-            <div className="quiz-inner">
-              <div className="flex flex-col gap-[clamp(8px,2.2cqi,16px)]">
-                {currentQ.colorSwatch && (
-                  <div className="flex justify-center">
-                    <div
-                      aria-label="Color preview"
-                      className="h-16 w-16 sm:h-20 sm:w-20 rounded-full border-4 border-white/80 shadow-[0_0_28px_rgba(255,255,255,0.28)]"
-                      style={{ backgroundColor: currentQ.colorSwatch }}
-                    />
-                  </div>
-                )}
-                <h2 className="quiz-prompt">
-                  {lang === "en" ? (currentQ.promptEn ?? currentQ.prompt) : currentQ.prompt}
-                </h2>
-                <div className="quiz-actions">
-                  <button
-                    type="button"
-                    onClick={replayQuestion}
-                    className={`quiz-action-btn relative overflow-hidden border ${
-                      audioStatus.status === "error"
-                        ? "border-rose-300/50 bg-rose-500/20 hover:bg-rose-500/30 text-rose-100"
-                        : audioStatus.status === "playing"
-                          ? "border-emerald-300/50 bg-emerald-500/20 text-emerald-100"
-                          : "border-sky-300/30 bg-sky-500/15 hover:bg-sky-500/25 text-sky-100"
-                    }`}
-                  >
-                    {(audioStatus.status === "loading" || audioStatus.status === "buffering") && (
-                      <span
-                        aria-hidden="true"
-                        className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-sky-200 border-t-transparent"
-                      />
-                    )}
-                    {audioStatus.status !== "loading" && audioStatus.status !== "buffering" && (
-                      audioStatus.status === "error" ? (
-                        <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      ) : (
-                        <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      )
-                    )}
-                    <span>
-                      {audioStatus.status === "loading" || audioStatus.status === "buffering"
-                        ? lang === "hi"
-                          ? "लोड हो रहा है..."
-                          : "Loading..."
-                        : audioStatus.status === "playing"
-                          ? lang === "hi"
-                            ? "बोल रहे हैं"
-                            : "Speaking"
-                          : audioStatus.status === "error"
-                            ? lang === "hi"
-                              ? "फिर सुनो"
-                              : "Retry"
-                            : lang === "hi"
-                              ? "सुनो"
-                              : "Listen"}
-                    </span>
-                    {(audioStatus.status === "loading" || audioStatus.status === "buffering") && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-0 left-0 h-[2px] bg-sky-300 transition-[width] duration-150"
-                        style={{ width: `${Math.max(10, Math.round(audioStatus.progress * 100))}%` }}
-                      />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={skipToNext}
-                    className="quiz-action-btn inline-flex items-center gap-1.5 border border-white/14 bg-white/[0.06] hover:bg-white/[0.12] text-amber-200"
-                  >
-                    <span>{lang === "hi" ? "अगला" : "Next"}</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
-                  {audioStatus.status === "error" && audioStatus.error && (
-                    <span
-                      role="status"
-                      className="text-[clamp(0.68rem,2cqi,0.84rem)] font-semibold text-rose-200"
-                    >
-                      {audioStatus.error}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="options-grid">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2">
+              <div className="pointer-events-auto mx-auto grid w-full max-w-4xl grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
                 {currentQ.options.map((opt, idx) => {
-                  const isCorrectPicked =
-                    selectedOption === opt && opt === currentQ.answer;
+                  const isCorrectPicked = selectedOption === opt && opt === currentQ.answer;
                   const isWrongPicked = lastWrongOption === opt;
                   const isSpokenHighlight = highlightedOptionIdx === idx;
-                  const trueColor =
-                    currentQ.category === "colors"
-                      ? getColorOptionStyle(`${opt} ${currentQ.optionsEn?.[idx] ?? ""}`)
-                      : null;
-                  const isDarkText =
-                    !isCorrectPicked &&
-                    !isWrongPicked &&
-                    (trueColor ? trueColor.tileClass.includes("text-slate-950") : idx % 4 === 2);
+                  const isColorQuestion =
+                    currentQ.category === "colors" ||
+                    currentQ.options.filter((o, i) =>
+                      Boolean(getColorOptionStyle(`${o} ${currentQ.optionsEn?.[i] ?? ""}`))
+                    ).length >= 2;
+                  const trueColor = isColorQuestion
+                    ? getColorOptionStyle(`${opt} ${currentQ.optionsEn?.[idx] ?? ""}`)
+                    : null;
+                  const displayRaw = lang === "en" ? (currentQ.optionsEn?.[idx] ?? opt) : opt;
+                  const cleanText = stripOptionEmoji(displayRaw);
 
                   return (
                     <motion.div
                       key={`${currentQ.id}-${opt}`}
                       animate={
                         isWrongPicked
-                          ? { x: [0, -7, 7, -4, 4, 0] }
+                          ? { x: [0, -6, 6, -4, 4, 0] }
                           : isCorrectPicked
-                            ? { scale: [1, 1.05, 1] }
+                            ? { scale: [1, 1.06, 1] }
                             : isSpokenHighlight
-                              ? { scale: 1.02 }
+                              ? { scale: 1.03 }
                               : { scale: 1 }
                       }
-                      transition={{ duration: 0.28 }}
-                      className={isSpokenHighlight ? "option-spoken-active" : ""}
+                      transition={{ duration: 0.25 }}
                     >
                       <button
                         type="button"
-                        disabled={selectedOption === currentQ.answer}
+                        disabled={
+                          selectedOption === currentQ.answer ||
+                          phase === "solved" ||
+                          phase === "explaining" ||
+                          (phase === "guide" && opt !== currentQ.answer)
+                        }
                         onClick={() => selectOption(opt)}
-                        className={`toy-btn option-tile cursor-pointer ${
+                        className={`toy-btn flex w-full min-h-[82px] sm:min-h-[92px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition ${
+                          phase === "guide" && opt === currentQ.answer
+                            ? "animate-pulse ring-4 ring-emerald-300 shadow-[0_0_28px_rgba(52,211,153,0.75)] "
+                            : phase === "guide" && opt !== currentQ.answer
+                              ? "opacity-40 cursor-not-allowed "
+                              : phase === "explaining"
+                                ? "opacity-75 cursor-wait "
+                                : "cursor-pointer "
+                        }${
                           isCorrectPicked
                             ? "bg-gradient-to-b from-emerald-400 to-green-600 [--toy-shadow:#14532d] text-white ring-2 ring-emerald-200"
                             : isWrongPicked
-                              ? "bg-gradient-to-b from-rose-600 to-red-700 [--toy-shadow:#7f1d1d] text-white ring-2 ring-rose-300"
+                              ? "bg-gradient-to-b from-rose-500 to-rose-700 [--toy-shadow:#7f1d1d] text-white ring-2 ring-rose-300"
                               : trueColor
                                 ? trueColor.tileClass
                                 : OPTION_STYLES[idx % OPTION_STYLES.length]
                         }`}
                       >
-                        <span
-                          aria-hidden="true"
-                          className={`option-corner-idx ${
-                            isDarkText ? "text-slate-900/60" : "text-white/70"
-                          }`}
-                        >
-                          {(lang === "hi" ? OPTION_INDEX_LABELS : ["A", "B", "C", "D"])[idx % 4]}
-                        </span>
-                        {(isCorrectPicked || isWrongPicked) && (
-                          <span aria-hidden="true" className="option-corner-mark inline-flex items-center justify-center">
-                            {isCorrectPicked ? (
-                              <Check className="h-4 w-4 stroke-[3]" />
-                            ) : (
-                              <X className="h-4 w-4 stroke-[3]" />
-                            )}
-                          </span>
-                        )}
-                        <span className="px-2">
-                          {lang === "en" ? (currentQ.optionsEn?.[idx] ?? opt) : opt}
+                        <OptionArtwork label={displayRaw} size={42} />
+                        <span className="text-[clamp(0.92rem,3vw,1.12rem)] font-black leading-tight">
+                          {cleanText}
                         </span>
                       </button>
                     </motion.div>
@@ -885,59 +897,37 @@ export default function VaigyanikUnclePage() {
             </div>
           )}
 
+          {/* Round Complete Overlay */}
           {isFinished && (
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="quiz-inner items-center text-center"
-            >
-              <div className="flex items-center justify-center text-amber-300">
-                <Trophy className="h-14 w-14 stroke-[2.2]" aria-hidden="true" />
-              </div>
-
-              <div
-                className="flex items-center gap-[clamp(4px,1.4cqi,10px)] text-[clamp(1.4rem,6cqi,2.2rem)] text-amber-300"
-                aria-label={`${starCount} में से 3 स्टार`}
-              >
-                {[1, 2, 3].map((n) => (
-                  <span key={n} className={n <= starCount ? "opacity-100" : "opacity-25"}>
-                    ★
-                  </span>
-                ))}
-              </div>
-
-              <div>
-                <h2 className="quiz-prompt text-amber-200 text-center">राउंड पूरा हुआ!</h2>
-                <p className="mt-1.5 text-[clamp(0.9rem,3.1cqi,1.25rem)] font-semibold text-slate-200 tabular-nums">
-                  तुम्हारा स्कोर:{" "}
-                  <span className="font-extrabold text-emerald-300">
-                    {score} / {roundQuestions.length}
-                  </span>{" "}
-                  <span className="text-[0.82em] text-slate-400">({accuracyPct}%)</span>
+            <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
+              <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border border-amber-300/30 bg-slate-900/95 p-6 text-center shadow-2xl">
+                <Trophy className="h-14 w-14 text-amber-300" aria-hidden="true" />
+                <h2 className="text-2xl font-black text-amber-200">
+                  {lang === "hi" ? "आज बहुत अच्छी कोशिश की!" : "Great effort today!"}
+                </h2>
+                <p className="text-base font-bold text-slate-200">
+                  {score} / {roundQuestions.length} ({accuracyPct}%)
                 </p>
+                <div className="grid w-full grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={restartRound}
+                    className="toy-btn rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 [--toy-shadow:#b45309] py-3 font-black text-slate-950"
+                  >
+                    फिर खेलें
+                  </button>
+                  <button
+                    type="button"
+                    onClick={exitToMenu}
+                    className="toy-btn rounded-2xl border border-white/15 bg-white/10 [--toy-shadow:#0f172a] py-3 font-black text-white"
+                  >
+                    ← मेनू
+                  </button>
+                </div>
               </div>
-
-              <div className="options-grid w-full">
-                <button
-                  type="button"
-                  onClick={restartRound}
-                  className="toy-btn option-tile [--toy-shadow:#b45309] bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 text-[clamp(0.9rem,3cqi,1.18rem)] min-h-[clamp(46px,10cqi,64px)]"
-                >
-                  फिर खेलें
-                </button>
-                <button
-                  type="button"
-                  onClick={exitToMenu}
-                  className="toy-btn option-tile [--toy-shadow:#0f172a] border border-white/15 bg-white/[0.1] hover:bg-white/[0.16] text-white text-[clamp(0.9rem,3cqi,1.18rem)] min-h-[clamp(46px,10cqi,64px)]"
-                >
-                  ← मेनू
-                </button>
-              </div>
-            </motion.div>
+            </div>
           )}
-        </section>
-      </main>
+        </main>
     </motion.div>
   );
 }

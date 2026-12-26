@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { WRONG_EXPRESSION_CAP } from "@/lib/morphGuard";
 import type { EmotionName, EmotionVector, SkillContext } from "../core/types";
 
 const EMOTION_TARGETS: Record<EmotionName, { valence: number; arousal: number; intensity: number }> = {
@@ -9,10 +10,10 @@ const EMOTION_TARGETS: Record<EmotionName, { valence: number; arousal: number; i
   curious: { valence: 0.45, arousal: 0.55, intensity: 0.7 },
   surprised: { valence: 0.15, arousal: 0.92, intensity: 0.95 },
   thinking: { valence: 0.1, arousal: 0.35, intensity: 0.65 },
-  confused: { valence: -0.2, arousal: 0.48, intensity: 0.72 },
-  concerned: { valence: -0.45, arousal: 0.52, intensity: 0.75 },
-  sad: { valence: -0.75, arousal: 0.22, intensity: 0.8 },
-  angry: { valence: -0.82, arousal: 0.95, intensity: 1.0 },
+  confused: { valence: -0.2, arousal: 0.48, intensity: WRONG_EXPRESSION_CAP },
+  concerned: { valence: -0.45, arousal: 0.52, intensity: WRONG_EXPRESSION_CAP },
+  sad: { valence: -0.75, arousal: 0.22, intensity: WRONG_EXPRESSION_CAP },
+  angry: { valence: -0.82, arousal: 0.72, intensity: WRONG_EXPRESSION_CAP },
 };
 
 /**

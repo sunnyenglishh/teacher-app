@@ -13314,7 +13314,7 @@
   "en_mexp_8009": {
     "file": "/audio/en_mexp_8009.mp3",
     "opus": "/audio/opus/en_mexp_8009.opus",
-    "text": "The right answer is Carbon Dioxide (CO )!",
+    "text": "The right answer is Carbon Dioxide (CO2)!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "exp_8009": {
@@ -13356,7 +13356,7 @@
   "en_exp_8009": {
     "file": "/audio/en_exp_8009.mp3",
     "opus": "/audio/opus/en_exp_8009.opus",
-    "text": "The right answer is Carbon Dioxide (CO )!",
+    "text": "The right answer is Carbon Dioxide (CO2)!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_8010": {
@@ -16500,13 +16500,13 @@
   "en_opt_53a539e43b": {
     "file": "/audio/en_opt_53a539e43b.mp3",
     "opus": "/audio/opus/en_opt_53a539e43b.opus",
-    "text": "Oxygen (O )",
+    "text": "Oxygen (O2)",
     "voice": "en-IN-NeerjaNeural"
   },
   "en_opt_a9353db102": {
     "file": "/audio/en_opt_a9353db102.mp3",
     "opus": "/audio/opus/en_opt_a9353db102.opus",
-    "text": "Carbon Dioxide (CO )",
+    "text": "Carbon Dioxide (CO2)",
     "voice": "en-IN-NeerjaNeural"
   },
   "en_opt_63ebb9250f": {
@@ -21126,13 +21126,13 @@
   "en_opt_m_a9353db102": {
     "file": "/audio/en_opt_m_a9353db102.mp3",
     "opus": "/audio/opus/en_opt_m_a9353db102.opus",
-    "text": "Carbon Dioxide (CO )",
+    "text": "Carbon Dioxide (CO2)",
     "voice": "en-IN-PrabhatNeural"
   },
   "en_opt_m_53a539e43b": {
     "file": "/audio/en_opt_m_53a539e43b.mp3",
     "opus": "/audio/opus/en_opt_m_53a539e43b.opus",
-    "text": "Oxygen (O )",
+    "text": "Oxygen (O2)",
     "voice": "en-IN-PrabhatNeural"
   },
   "hi_opt_f_9db8d85640": {

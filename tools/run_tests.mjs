@@ -102,8 +102,8 @@ test("All required system & counting MP3s (intro, intro_aryabhata, count_1..10, 
     const mp3Path = path.join(ROOT, "public", manifest[id].file);
     assert.ok(fs.existsSync(mp3Path), `Missing MP3: ${mp3Path}`);
   }
-  const bgmPath = path.join(ROOT, "public/audio/bgm.mp3");
-  assert.ok(fs.existsSync(bgmPath) && fs.statSync(bgmPath).size > 1000, "Missing bgm.mp3");
+  // Background music files must stay permanently deleted so mobile/iPhone never plays BGM
+  assert.ok(!fs.existsSync(path.join(ROOT, "public/audio/bgm.mp3")), "bgm.mp3 must stay deleted!");
 });
 
 // 3. 3D GLB Models Verification (Both Characters + Lab)
@@ -187,10 +187,12 @@ test("UI & Store Guardrails: zero speechSynthesis, zero debug labels, zero broke
     assert.ok(!content.includes("🪴"), `Found Windows-broken emoji 🪴 in ${file}`);
   }
   const pageSrc = fs.readFileSync(path.join(ROOT, "src/app/page.tsx"), "utf-8");
-  assert.ok(pageSrc.includes("डंडा सर") && pageSrc.includes("आर्यभट्ट जी") && pageSrc.includes("वैज्ञानिक अंकल") && pageSrc.includes("मीठी मैडम"), "Missing teacher labels in page.tsx");
+  assert.ok(pageSrc.includes("जादू सर") && pageSrc.includes("आर्यभट्ट जी") && pageSrc.includes("वैज्ञानिक अंकल") && pageSrc.includes("मीठी मैडम"), "Missing teacher labels in page.tsx");
   const storeSrc = fs.readFileSync(path.join(ROOT, "src/store/gameStore.ts"), "utf-8");
   assert.ok(storeSrc.includes("danda_welcome_1") && storeSrc.includes("clearSceneCache"), "Missing Danda Sir audio isolation or cache clearing in gameStore.ts");
-  assert.ok(storeSrc.includes("isExplaining") && storeSrc.includes("playSpamBeep"), "Missing anti-spam explanation lock in gameStore.ts");
+  assert.ok(storeSrc.includes("isExplaining") && storeSrc.includes('phase === "guide"'), "Missing anti-spam lock & guide phase in gameStore.ts");
+  assert.ok(!storeSrc.includes("OPT_AUDIO_MAP_HI_FEMALE[hiLabel] ?? OPT_AUDIO_MAP"), "Meethi Madam must NEVER fall back to male Hindi option clips!");
+  assert.ok(storeSrc.includes('resolveFarewellClip') && storeSrc.includes('state.characterId !== "meethi_madam" && zone === "nose"'), "Meethi Madam must NEVER fall back to male outro/sneeze clips!");
   assert.ok(storeSrc.includes("resolveOptionClip") && storeSrc.includes("OPT_AUDIO_MAP_EN"), "English & Hindi option audio routing must be wired in gameStore.ts!");
   const engineSrc = fs.readFileSync(path.join(ROOT, "src/lib/audioEngine.ts"), "utf-8");
   assert.ok(engineSrc.includes('cache: "no-cache"'), "manifest.json must not use force-cache!");
@@ -258,6 +260,36 @@ test("PWA & Play Store Readiness (manifest.json, sw.js, 192/512 icons, /privacy)
   assert.ok(fs.existsSync(path.join(ROOT, "public/icons/icon-192.png")), "Missing icon-192.png");
   assert.ok(fs.existsSync(path.join(ROOT, "public/icons/icon-512.png")), "Missing icon-512.png");
   assert.ok(fs.existsSync(path.join(ROOT, "src/app/privacy/page.tsx")), "Missing /privacy page");
+});
+
+// 8. Strict Meethi Madam Voice Isolation, Guide-Phase Anti-Loop & Clean Text Guardrails
+test("Meethi Madam isolation (no male fallback, no explanation loop, no beep, clean CO2/O2, ASSET_VERSION >= 10)", () => {
+  const storeSrc = fs.readFileSync(path.join(ROOT, "src/store/gameStore.ts"), "utf-8");
+  const engineSrc = fs.readFileSync(path.join(ROOT, "src/lib/audioEngine.ts"), "utf-8");
+  const pageSrc = fs.readFileSync(path.join(ROOT, "src/app/page.tsx"), "utf-8");
+
+  // 1) Never fall back to male clips for Meethi Madam
+  assert.ok(storeSrc.includes("resolveCountClip") && storeSrc.includes('if (charId === "meethi_madam")'), "Missing strict Meethi counting guard");
+  assert.ok(storeSrc.includes("resolveFarewellClip"), "Missing strict Meethi farewell resolver");
+  assert.ok(!storeSrc.includes("OPT_AUDIO_MAP_HI_FEMALE[hiLabel] ?? OPT_AUDIO_MAP"), "Meethi HI option must not fall back to male map");
+  assert.ok(!storeSrc.includes('if (charId === "meethi_madam" && audioEngine.getEntry(`mq_${qId}`)) return `mq_${qId}`;'), "Meethi question must not fall back to male q_");
+
+  // 2) No endless wrong-answer explanation loop
+  assert.ok(storeSrc.includes('state.phase === "guide" && value !== q.answer'), "Missing guide-phase anti-loop guard in gameStore.ts");
+  assert.ok(pageSrc.includes('phase === "guide" && opt === currentQ.answer'), "Missing pulsing right-answer guide state in page.tsx");
+
+  // 3) No harsh audible spam beep
+  assert.ok(!engineSrc.includes("createOscillator"), "Audible spam beep oscillator must stay removed");
+
+  // 4) ASSET_VERSION >= 10 so stale cached audio never plays
+  const verMatch = engineSrc.match(/ASSET_VERSION\s*=\s*"(\d+)"/);
+  assert.ok(verMatch && Number(verMatch[1]) >= 10, `ASSET_VERSION must be >= 10, got ${verMatch?.[1]}`);
+
+  // 5) No broken chemical formula text like "(CO )" or "(O )"
+  for (const [k, v] of Object.entries(manifest)) {
+    const t = v.text || "";
+    assert.ok(!/\(CO\s*\)|\(O\s*\)/.test(t), `Broken chemical text in ${k}: "${t}"`);
+  }
 });
 
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);

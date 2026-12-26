@@ -1,3 +1,4 @@
+import { clampVisemeMorph } from "@/lib/morphGuard";
 import type { CharacterSkill, MorphChannel, SkillContext, SkillOutput } from "../core/types";
 
 const CUE_TO_CHANNEL: Record<string, MorphChannel> = {
@@ -28,13 +29,23 @@ export class LipSyncSkill implements CharacterSkill {
     if (!lip.isSpeaking || lip.cue === "X" || lip.weight < 0.02) {
       this.silenceTimer += ctx.delta;
       return {
-        morphs: { viseme_X: 1.0 },
+        morphs: {
+          viseme_A: 0,
+          viseme_B: 0,
+          viseme_C: 0,
+          viseme_D: 0,
+          viseme_E: 0,
+          viseme_F: 0,
+          viseme_G: 0,
+          viseme_H: 0,
+          viseme_X: 1.0,
+        },
         bones: { jaw: { rx: 0 } },
       };
     }
 
     this.silenceTimer = 0;
-    const w = Math.max(0, Math.min(1, lip.weight));
+    const w = clampVisemeMorph(lip.weight);
     const channel = CUE_TO_CHANNEL[lip.cue] ?? "viseme_D";
 
     // Subtle jaw opening proportional to vowel openness (bilabials A/X stay closed!)

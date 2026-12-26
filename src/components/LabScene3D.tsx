@@ -4,6 +4,13 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNo
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { audioEngine } from "@/lib/audioEngine";
+import {
+  BOARD_STICK_Z,
+  computeTallyBoardLayout,
+  getActiveStickWorldPos,
+  ROW_B_Y,
+} from "@/lib/countingBoardLayout";
+import { clampExpressionMorph, clampVisemeMorph, getSafeFaceTint } from "@/lib/morphGuard";
 import { useGameStore } from "@/store/gameStore";
 import {
   detectDeviceProfile,
@@ -41,7 +48,7 @@ function Fallback2DTeacherStage({
   const palette: Record<CharacterId, { bg: string; label: string; emoji: string; accent: string }> = {
     scientist: { bg: "from-sky-900 via-indigo-900 to-slate-900", label: "वैज्ञानिक अंकल", emoji: "👨‍🔬", accent: "border-sky-300/40" },
     aryabhata: { bg: "from-amber-900 via-orange-900 to-slate-900", label: "आर्यभट्ट जी", emoji: "🧙‍♂️", accent: "border-amber-300/40" },
-    danda_sir: { bg: "from-rose-900 via-amber-900 to-slate-900", label: "डंडा सर", emoji: "👨‍🏫", accent: "border-rose-300/40" },
+    danda_sir: { bg: "from-violet-900 via-amber-900 to-slate-900", label: "जादू सर", emoji: "🪄", accent: "border-violet-300/40" },
     meethi_madam: { bg: "from-pink-900 via-fuchsia-900 to-slate-900", label: "मीठी मैडम", emoji: "👩‍🏫", accent: "border-pink-300/40" },
   };
   const info = palette[characterId] ?? palette.scientist;
@@ -89,9 +96,11 @@ function polishCharacterMaterials(
 ): {
   morphMeshes: (THREE.SkinnedMesh | THREE.Mesh)[];
   skinMats: THREE.MeshStandardMaterial[];
+  usesVertexColorSkin: boolean;
 } {
   const morphMeshes: (THREE.SkinnedMesh | THREE.Mesh)[] = [];
   const skinMats: THREE.MeshStandardMaterial[] = [];
+  let usesVertexColorSkin = false;
 
   scene.traverse((obj) => {
     const mesh = obj as THREE.Mesh;
@@ -108,16 +117,27 @@ function polishCharacterMaterials(
     for (const m of mats) {
       if (!(m instanceof THREE.MeshStandardMaterial)) continue;
       const n = (m.name || "").toLowerCase();
-      if (n.includes("skin")) {
+      if (n.includes("clay_skin")) {
+        // Vertex-color clay skin: keep base tint pure white so vertex colours render accurately!
+        m.roughness = 0.56;
+        m.metalness = 0.0;
+        m.color.setRGB(1, 1, 1);
+        m.vertexColors = true;
+        skinMats.push(m);
+        usesVertexColorSkin = true;
+      } else if (n === "clay") {
+        m.color.setRGB(1, 1, 1);
+        m.vertexColors = true;
+      } else if (n.includes("skin")) {
         m.roughness = 0.52;
         m.metalness = 0.02;
         skinMats.push(m);
       } else if (n.includes("eye") || n.includes("iris") || n.includes("pupil")) {
-        m.roughness = 0.12;
-        m.metalness = 0.05;
+        m.roughness = 0.14;
+        m.metalness = 0.04;
       } else if (n.includes("glass") || n.includes("gold") || n.includes("button")) {
         m.roughness = 0.22;
-        m.metalness = 0.78;
+        m.metalness = 0.84;
       } else if (n.includes("lip") || n.includes("tongue") || n.includes("teeth")) {
         m.roughness = 0.24;
       } else if (n.includes("hair")) {
@@ -126,7 +146,7 @@ function polishCharacterMaterials(
     }
   });
 
-  return { morphMeshes, skinMats };
+  return { morphMeshes, skinMats, usesVertexColorSkin };
 }
 
 /**
@@ -167,25 +187,48 @@ function CharacterGLB({
   const prevActionRef = useRef<THREE.AnimationAction | null>(null);
   const morphMeshesRef = useRef<(THREE.SkinnedMesh | THREE.Mesh)[]>([]);
   const skinMatsRef = useRef<THREE.MeshStandardMaterial[]>([]);
+  const usesVcSkinRef = useRef(false);
+  const armLBoneRef = useRef<THREE.Object3D | null>(null);
+  const headBoneRef = useRef<THREE.Object3D | null>(null);
+  const pointerGroupRef = useRef<THREE.Group | null>(null);
+  const pointerShaftRef = useRef<THREE.Mesh | null>(null);
+  const pointerTipRef = useRef<THREE.Object3D | null>(null);
+  const ikArmQuatRef = useRef(new THREE.Quaternion());
+  const ikBlendRef = useRef(0);
+  const ikHeadYawRef = useRef(0);
+  const ikHeadPitchRef = useRef(0);
+  const tmpVecA = useMemo(() => new THREE.Vector3(), []);
+  const tmpVecB = useMemo(() => new THREE.Vector3(), []);
+  const tmpVecC = useMemo(() => new THREE.Vector3(), []);
+  const tmpQuatA = useMemo(() => new THREE.Quaternion(), []);
+  const tmpQuatB = useMemo(() => new THREE.Quaternion(), []);
+  const upAxis = useMemo(() => new THREE.Vector3(0, 1, 0), []);
 
   const clip = useGameStore((s) => s.clip);
   const faceMood = useGameStore((s) => s.faceMood);
   const rareEvent = useGameStore((s) => s.rareEvent);
   const charFx = useGameStore((s) => s.charFx);
   const tally = useGameStore((s) => s.tally);
+  const activePrank = useGameStore((s) => s.activePrank);
   const triggerTouchReaction = useGameStore((s) => s.triggerTouchReaction);
   const touchBounceAt = useGameStore((s) => s.touchBounceAt);
   const setCharacterLoaded = useGameStore((s) => s.setCharacterLoaded);
 
   const profile = useMemo(() => getCharacterProfile(characterId), [characterId]);
+  const whiteColor = useMemo(() => new THREE.Color("#ffffff"), []);
+  const wasSpeakingRef = useRef(false);
+  const wrongTintColor = useMemo(() => {
+    const safe = getSafeFaceTint(characterId, "wrong");
+    return new THREE.Color("#ffffff").lerp(new THREE.Color(safe.colorHex), safe.intensity);
+  }, [characterId]);
   const baseSkinColor = useMemo(
     () => new THREE.Color().setRGB(...profile.baseSkinRgb, THREE.SRGBColorSpace),
     [profile]
   );
-  const angrySkinColor = useMemo(
-    () => new THREE.Color().setRGB(...profile.angrySkinRgb, THREE.SRGBColorSpace),
-    [profile]
-  );
+  const safeLegacyWrongColor = useMemo(() => {
+    const safe = getSafeFaceTint(characterId, "wrong");
+    return baseSkinColor.clone().lerp(new THREE.Color(safe.colorHex), safe.intensity);
+  }, [characterId, baseSkinColor]);
 
   const blinkTimerRef = useRef(1.6);
   const gazeTimerRef = useRef(1.2);
@@ -224,9 +267,10 @@ function CharacterGLB({
         // Skip preloading all other 3D rigs on low-RAM ₹10K Android phones to prevent GPU OOM
         if (preloadOthers && detectDeviceProfile().tier !== "low") {
           const others = [
-            "/models/scientist.glb",
-            "/models/aryabhata.glb",
-            "/models/danda_sir.glb",
+            "/models/scientist.glb?v=5",
+            "/models/aryabhata.glb?v=5",
+            "/models/danda_sir.glb?v=5",
+            "/models/meethi_madam.glb?v=5",
             "/models/lab.glb",
           ].filter((u) => u !== modelUrl);
           sharedAssetManager.preloadInBackground(others);
@@ -244,9 +288,100 @@ function CharacterGLB({
   useEffect(() => {
     if (!loadedAsset) return;
     const { scene, animations } = loadedAsset;
-    const { morphMeshes, skinMats } = polishCharacterMaterials(scene, shadowsEnabled);
+    const { morphMeshes, skinMats, usesVertexColorSkin } = polishCharacterMaterials(scene, shadowsEnabled);
     morphMeshesRef.current = morphMeshes;
     skinMatsRef.current = skinMats;
+    usesVcSkinRef.current = usesVertexColorSkin;
+
+    // Locate Arm_L & Head bones and mount a 3D wooden classroom pointer on Meethi Madam's hand!
+    const armL = scene.getObjectByName("Arm_L") ?? null;
+    const headB = scene.getObjectByName("Head") ?? null;
+    armLBoneRef.current = armL;
+    headBoneRef.current = headB;
+    ikBlendRef.current = 0;
+
+    let mountedPointer: THREE.Group | null = null;
+    if (armL) {
+      const existing = armL.getObjectByName("TeacherCountingPointer");
+      if (existing) armL.remove(existing);
+      const ptrGroup = new THREE.Group();
+      ptrGroup.name = "TeacherCountingPointer";
+      ptrGroup.position.set(0, 0.54, 0);
+      ptrGroup.visible = false;
+
+      const shaftColor =
+        characterId === "scientist"
+          ? "#cbd5e1"
+          : characterId === "danda_sir"
+            ? "#6d28d9"
+            : "#b45309";
+      const shaftGeo = new THREE.CylinderGeometry(0.011, 0.016, 1.0, 10);
+      shaftGeo.translate(0, 0.5, 0);
+      const shaftMat = new THREE.MeshStandardMaterial({
+        color: shaftColor,
+        roughness: characterId === "scientist" ? 0.25 : 0.45,
+        metalness: characterId === "scientist" ? 0.65 : 0.1,
+      });
+      const shaft = new THREE.Mesh(shaftGeo, shaftMat);
+      ptrGroup.add(shaft);
+
+      // Unique per-teacher pointer tip per Character Bible!
+      const tipGroup = new THREE.Group();
+      tipGroup.position.set(0, 0.55, 0);
+      if (characterId === "meethi_madam") {
+        // फूल वाली डंडी (5-petal pink blossom + golden center)
+        tipGroup.add(
+          new THREE.Mesh(
+            new THREE.SphereGeometry(0.026, 12, 10),
+            new THREE.MeshStandardMaterial({ color: "#fde047", emissive: "#f59e0b", emissiveIntensity: 1.35, roughness: 0.25 })
+          )
+        );
+        const petalGeo = new THREE.SphereGeometry(0.024, 10, 8);
+        const petalMat = new THREE.MeshStandardMaterial({ color: "#f472b6", emissive: "#ec4899", emissiveIntensity: 0.55, roughness: 0.35 });
+        for (let p = 0; p < 5; p++) {
+          const ang = (p * Math.PI * 2) / 5;
+          const petal = new THREE.Mesh(petalGeo, petalMat);
+          petal.position.set(Math.cos(ang) * 0.036, 0, Math.sin(ang) * 0.036);
+          petal.scale.set(1.15, 0.55, 0.85);
+          tipGroup.add(petal);
+        }
+      } else if (characterId === "scientist") {
+        // रोशनी वाला antenna (glowing cyan sphere tip)
+        tipGroup.add(
+          new THREE.Mesh(
+            new THREE.SphereGeometry(0.044, 14, 12),
+            new THREE.MeshStandardMaterial({ color: "#38bdf8", emissive: "#0ea5e9", emissiveIntensity: 1.7, roughness: 0.15 })
+          )
+        );
+      } else if (characterId === "aryabhata") {
+        // लकड़ी की कलम (carved golden-wood nib)
+        tipGroup.add(
+          new THREE.Mesh(
+            new THREE.ConeGeometry(0.026, 0.09, 10),
+            new THREE.MeshStandardMaterial({ color: "#fbbf24", emissive: "#d97706", emissiveIntensity: 0.5, roughness: 0.4 })
+          )
+        );
+      } else {
+        // जादू सर: तारे वाली जादुई छड़ी (glowing golden star wand!)
+        tipGroup.add(
+          new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.056, 0),
+            new THREE.MeshStandardMaterial({ color: "#fde047", emissive: "#f59e0b", emissiveIntensity: 1.8, roughness: 0.18 })
+          )
+        );
+      }
+      ptrGroup.add(tipGroup);
+
+      armL.add(ptrGroup);
+      mountedPointer = ptrGroup;
+      pointerGroupRef.current = ptrGroup;
+      pointerShaftRef.current = shaft;
+      pointerTipRef.current = tipGroup;
+    } else {
+      pointerGroupRef.current = null;
+      pointerShaftRef.current = null;
+      pointerTipRef.current = null;
+    }
 
     const mixer = new THREE.AnimationMixer(scene);
     const acts: Record<string, THREE.AnimationAction> = {};
@@ -263,14 +398,38 @@ function CharacterGLB({
       prevActionRef.current = initial;
     }
 
+    // Immediately reset lip-sync targets to closed rest pose (X) on audio stop/error/cancel!
+    const unsub = audioEngine.subscribeStatus((snap) => {
+      if (snap.status !== "idle" && snap.status !== "error") return;
+      const RHUBARB_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H", "X"] as const;
+      for (const mesh of morphMeshesRef.current) {
+        const dict = mesh.morphTargetDictionary;
+        const inf = mesh.morphTargetInfluences;
+        if (!dict || !inf) continue;
+        for (const k of RHUBARB_KEYS) {
+          const idx = dict[k];
+          if (idx === undefined) continue;
+          inf[idx] = k === "X" ? 1 : 0;
+        }
+      }
+      wasSpeakingRef.current = false;
+    });
+
     return () => {
+      unsub();
+      if (mountedPointer && armL) {
+        armL.remove(mountedPointer);
+      }
+      pointerGroupRef.current = null;
+      pointerShaftRef.current = null;
+      pointerTipRef.current = null;
       mixer.stopAllAction();
       mixer.uncacheRoot(scene);
       mixerRef.current = null;
       actionsRef.current = {};
       prevActionRef.current = null;
     };
-  }, [loadedAsset, shadowsEnabled]);
+  }, [loadedAsset, shadowsEnabled, characterId]);
 
   // Smooth crossFadeTo between baked Blender NLA clips
   useEffect(() => {
@@ -300,65 +459,178 @@ function CharacterGLB({
       mixerRef.current.update(delta);
     }
 
+    const isMeethi = characterId === "meethi_madam";
+    const isMeethiCounting = tally.visible;
+    const activeStickPos = isMeethiCounting ? getActiveStickWorldPos(tally) : null;
+
     if (groupRef.current) {
       const countProgress =
         clip === "counting"
           ? Math.min(1, (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b))
           : 0;
 
-      const targetZ = clip === "angry" ? 0.55 : clip === "counting" ? -0.1 : 0.0;
-      const targetX =
-        charFx === "fall"
-          ? -0.12
+      // During 3D counting, Meethi Madam stands cleanly on the LEFT of the board (zero sticks covered!)
+      const rawTargetZ = isMeethiCounting
+        ? -0.60
+        : clip === "angry"
+          ? 0.18
           : clip === "counting"
-            ? -0.55 + countProgress * 0.55
+            ? -0.08
+            : 0.0;
+      const targetZ = isMeethiCounting
+        ? rawTargetZ
+        : THREE.MathUtils.clamp(rawTargetZ, -0.14, 0.22);
+      const rawTargetX = isMeethiCounting
+        ? -1.00
+        : charFx === "fall"
+          ? -0.10
+          : clip === "counting"
+            ? -0.26 + countProgress * 0.26
             : charFx === "steam"
-              ? Math.sin(t * 36) * 0.04
+              ? Math.sin(t * 36) * 0.03
               : 0;
+      const targetX = isMeethiCounting
+        ? rawTargetX
+        : THREE.MathUtils.clamp(rawTargetX, -0.32, 0.32);
       const targetY =
         charFx === "fall"
           ? -0.14 + Math.abs(Math.sin(t * 7)) * 0.05
           : charFx === "hop"
             ? Math.abs(Math.sin(t * 10)) * 0.22
             : Math.sin(t * 1.9) * 0.012; // subtle organic breathing float
-      const targetRotY =
+      const targetRotY = isMeethiCounting
+        ? activeStickPos
+          ? 0.22
+          : 0.06
+        : THREE.MathUtils.clamp(
+            charFx === "dizzy"
+              ? Math.sin(t * 3.8) * 0.22
+              : clip === "counting"
+                ? 0.16 - countProgress * 0.32
+                : gazeTargetRef.current.x * 0.08 +
+                  pointerGazeRef.current.x * 0.06 +
+                  Math.sin(t * 0.7) * 0.025,
+            -0.28,
+            0.28
+          );
+      const targetRotX = THREE.MathUtils.clamp(
         charFx === "dizzy"
-          ? Math.sin(t * 3.8) * 0.42
-          : clip === "counting"
-            ? 0.25 - countProgress * 0.45
-            : gazeTargetRef.current.x * 0.12 +
-              pointerGazeRef.current.x * 0.08 +
-              Math.sin(t * 0.7) * 0.03;
-      const targetRotX =
-        charFx === "dizzy"
-          ? Math.cos(t * 6.5) * 0.14
-          : -gazeTargetRef.current.y * 0.05 + Math.sin(t * 1.1) * 0.02;
-      const targetRotZ =
-        charFx === "fall"
-          ? -0.78 + Math.sin(t * 8) * 0.08
-          : charFx === "dizzy"
-            ? Math.sin(t * 6.5) * 0.26
-            : rareEvent === "chair_tip"
-              ? Math.sin(t * 14) * 0.28
-              : 0;
+          ? Math.cos(t * 5.2) * 0.06
+          : -gazeTargetRef.current.y * 0.03 + Math.sin(t * 1.1) * 0.015,
+        -0.10,
+        0.10
+      );
+      // Keep Meethi Madam's body upright on wrong answers — only a gentle head tilt!
+      const targetRotZ = isMeethi
+        ? 0
+        : THREE.MathUtils.clamp(
+            charFx === "fall"
+              ? -0.09 + Math.sin(t * 6) * 0.025
+              : charFx === "dizzy"
+                ? Math.sin(t * 5.0) * 0.08
+                : rareEvent === "chair_tip"
+                  ? Math.sin(t * 9) * 0.08
+                  : 0,
+            -0.10,
+            0.10
+          );
 
-      groupRef.current.position.z = THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, Math.min(delta * 5, 1));
-      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, Math.min(delta * 6, 1));
+      const posAlpha = 1 - Math.exp(-8 * delta);
+      groupRef.current.position.z = isMeethiCounting
+        ? THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, posAlpha)
+        : THREE.MathUtils.clamp(
+            THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, Math.min(delta * 5, 1)),
+            -0.18,
+            0.24
+          );
+      groupRef.current.position.x = isMeethiCounting
+        ? THREE.MathUtils.lerp(groupRef.current.position.x, targetX, posAlpha)
+        : THREE.MathUtils.clamp(
+            THREE.MathUtils.lerp(groupRef.current.position.x, targetX, Math.min(delta * 6, 1)),
+            -0.34,
+            0.34
+          );
       groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, Math.min(delta * 7, 1));
       groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, Math.min(delta * 6, 1));
       groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, Math.min(delta * 7, 1));
       groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetRotZ, Math.min(delta * 8, 1));
+      groupRef.current.updateMatrixWorld(true);
     }
 
-    // Angry red face tint
+    // Real Arm_L Bone IK Aim + Dynamic Pointer Tip Touching Active 3D Tally Stick!
+    const armL = armLBoneRef.current;
+    const headB = headBoneRef.current;
+    const ptrGroup = pointerGroupRef.current;
+    const ptrShaft = pointerShaftRef.current;
+    const ptrTip = pointerTipRef.current;
+    if (armL && ptrGroup && ptrShaft && ptrTip) {
+      const wantPoint = Boolean(activeStickPos);
+      ikBlendRef.current = THREE.MathUtils.damp(ikBlendRef.current, wantPoint ? 1 : 0, wantPoint ? 16 : 10, delta);
+      ptrGroup.visible = ikBlendRef.current > 0.04;
+
+      if (activeStickPos && armL.parent) {
+        armL.parent.updateMatrixWorld(true);
+        armL.getWorldPosition(tmpVecA); // shoulder world pos
+        tmpVecB.set(activeStickPos[0], activeStickPos[1], activeStickPos[2]); // stick world pos
+        tmpVecC.copy(tmpVecB).sub(tmpVecA);
+        const dist = tmpVecC.length();
+        if (dist > 0.05) {
+          tmpVecC.divideScalar(dist); // desired world direction
+          armL.parent.getWorldQuaternion(tmpQuatA);
+          tmpQuatA.invert();
+          tmpVecC.applyQuaternion(tmpQuatA).normalize(); // direction in Arm_L parent local space
+          tmpQuatB.setFromUnitVectors(upAxis, tmpVecC);
+          if (ikBlendRef.current < 0.08) {
+            ikArmQuatRef.current.copy(armL.quaternion);
+          }
+          ikArmQuatRef.current.slerp(tmpQuatB, 1 - Math.exp(-18 * delta));
+        }
+        // Extend pointer shaft so star tip touches the exact active stick cleanly!
+        const shaftLen = THREE.MathUtils.clamp(dist - 0.54, 0.22, 1.65);
+        ptrShaft.scale.set(1, shaftLen, 1);
+        ptrTip.position.set(0, shaftLen, 0);
+        ptrTip.rotation.y = t * 4.5;
+      }
+
+      if (ikBlendRef.current > 0.005) {
+        armL.quaternion.slerp(ikArmQuatRef.current, ikBlendRef.current);
+      }
+    }
+
+    // Subtle Head Aim toward active stick while counting — periodically glancing back at child!
+    if (headB) {
+      const glanceAtChild =
+        !activeStickPos ||
+        (tally.activeStickIndex != null && tally.activeStickIndex % 3 === 0) ||
+        Math.sin(t * 1.25) > 0.72;
+      const desiredYaw =
+        activeStickPos && !glanceAtChild
+          ? THREE.MathUtils.clamp((activeStickPos[0] + 0.84) * 0.26, 0.08, 0.42)
+          : 0;
+      const desiredPitch =
+        activeStickPos && !glanceAtChild
+          ? THREE.MathUtils.clamp((activeStickPos[1] - 1.65) * 0.22, -0.14, 0.16)
+          : 0;
+      ikHeadYawRef.current = THREE.MathUtils.damp(ikHeadYawRef.current, desiredYaw, 7, delta);
+      ikHeadPitchRef.current = THREE.MathUtils.damp(ikHeadPitchRef.current, desiredPitch, 7, delta);
+      if (Math.abs(ikHeadYawRef.current) > 0.002 || Math.abs(ikHeadPitchRef.current) > 0.002) {
+        headB.rotation.y += ikHeadYawRef.current;
+        headB.rotation.x -= ikHeadPitchRef.current;
+      }
+    }
+
+    // Safe gentle blush tint on wrong answers only (never bright tomato-red!)
+    const isWrongTint = faceMood === "angry" && useGameStore.getState().hadWrongOnCurrent;
+    const targetNormal = usesVcSkinRef.current ? whiteColor : baseSkinColor;
+    const targetWrong = usesVcSkinRef.current ? wrongTintColor : safeLegacyWrongColor;
     for (const sm of skinMatsRef.current) {
-      sm.color.lerp(faceMood === "angry" ? angrySkinColor : baseSkinColor, Math.min(delta * 6, 1));
+      sm.color.lerp(isWrongTint ? targetWrong : targetNormal, Math.min(delta * 6, 1));
     }
 
-    // Morph Targets: Exact Rhubarb A-H/X Lip-Sync + 3D Eyelid Blinking + Eye Saccades + Vivid Moods
+    // Morph Targets: Exponential-damped Rhubarb A-H/X Lip-Sync + Clamped Moods + 3D Eyelid Blinking
     const morphMeshes = morphMeshesRef.current;
     if (morphMeshes.length > 0) {
-      const dampKey = (names: string[], targetVal: number, lambda = 16) => {
+      const dampKey = (names: string[], rawTarget: number, lambda = 16) => {
         for (const mesh of morphMeshes) {
           const dict = mesh.morphTargetDictionary;
           const inf = mesh.morphTargetInfluences;
@@ -366,14 +638,20 @@ function CharacterGLB({
           for (const name of names) {
             const idx = dict[name];
             if (idx !== undefined) {
-              inf[idx] = THREE.MathUtils.damp(inf[idx], targetVal, lambda, delta);
+              const targetVal = clampExpressionMorph(name, rawTarget);
+              const next = THREE.MathUtils.damp(inf[idx], targetVal, lambda, delta);
+              inf[idx] = next < 0.005 ? 0 : next;
             }
           }
         }
       };
 
       const lip = audioEngine.getLipSyncFrame();
-      const lerpAlpha = Math.min(1, delta * 21);
+      const clampedDelta = Math.min(delta, 0.05);
+      const lerpSpeed = lip.isSpeaking ? 18 : 24;
+      const alpha = 1 - Math.exp(-lerpSpeed * clampedDelta);
+      const justStopped = wasSpeakingRef.current && !lip.isSpeaking;
+      wasSpeakingRef.current = lip.isSpeaking;
 
       const RHUBARB_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H", "X"] as const;
       for (const mesh of morphMeshes) {
@@ -383,8 +661,18 @@ function CharacterGLB({
         for (const key of RHUBARB_KEYS) {
           const idx = dict[key];
           if (idx === undefined) continue;
-          const target = lip.isSpeaking && lip.cue === key && key !== "X" ? lip.weight : 0;
-          inf[idx] = THREE.MathUtils.lerp(inf[idx], target, lerpAlpha);
+          if (justStopped) {
+            inf[idx] = key === "X" ? 1 : 0;
+            continue;
+          }
+          const target =
+            lip.isSpeaking && lip.cue === key && key !== "X"
+              ? clampVisemeMorph(lip.weight)
+              : key === "X" && !lip.isSpeaking
+                ? 1
+                : 0;
+          const next = inf[idx] + (target - inf[idx]) * alpha;
+          inf[idx] = next < 0.005 ? 0 : next;
         }
       }
 
@@ -406,16 +694,28 @@ function CharacterGLB({
         else if (r < 0.80) gazeTargetRef.current = { x: 0, y: 1 };
         else gazeTargetRef.current = { x: 0, y: 0 };
       }
-      const gx = faceMood === "thinking" ? 0.85 : gazeTargetRef.current.x;
-      const gy = faceMood === "thinking" ? 0.9 : gazeTargetRef.current.y;
+      const gx = isMeethiCounting
+        ? activeStickPos && !(tally.activeStickIndex != null && tally.activeStickIndex % 3 === 0)
+          ? 0.55
+          : 0
+        : faceMood === "thinking"
+          ? 0.45
+          : gazeTargetRef.current.x * 0.6;
+      const gy = isMeethiCounting
+        ? activeStickPos && activeStickPos[1] > 1.8
+          ? 0.35
+          : 0
+        : faceMood === "thinking"
+          ? 0.45
+          : gazeTargetRef.current.y * 0.55;
       dampKey(["look_left"], gx < -0.1 ? Math.abs(gx) : 0, 14);
       dampKey(["look_right"], gx > 0.1 ? gx : 0, 14);
       dampKey(["look_up"], gy > 0.1 ? gy : 0, 14);
 
-      // Vivid facial moods (clamp angry eyelid weight while blinking so lids never double-displace!)
-      dampKey(["angry"], faceMood === "angry" ? (isBlinking ? 0.45 : 1.0) : 0, 11);
+      // Vivid facial moods (negative expressions clamped strictly <= 0.50 via morphGuard!)
+      dampKey(["angry"], faceMood === "angry" ? (isBlinking ? 0.25 : 0.5) : 0, 11);
       dampKey(["happy"], faceMood === "happy" ? 1.0 : 0, 11);
-      dampKey(["surprised"], faceMood === "surprised" ? 1.0 : 0, 11);
+      dampKey(["surprised"], faceMood === "surprised" ? 0.85 : 0, 11);
     }
 
     // Playful 220ms Squash & Stretch spring bounce on direct teacher touch!
@@ -444,9 +744,39 @@ function CharacterGLB({
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
       <primitive object={loadedAsset.scene} />
+      {/* 3-Streak Prank Reward: 3D Colorful Joker / Party Hat on any teacher's head! */}
+      {activePrank === "joker_hat" && (
+        <group position={[0, 2.08, 0.02]} rotation={[0.08, 0, 0.14]}>
+          <mesh position={[0, 0.24, 0]}>
+            <coneGeometry args={[0.26, 0.52, 16]} />
+            <meshStandardMaterial color="#a855f7" roughness={0.4} />
+          </mesh>
+          <mesh position={[0, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.26, 0.045, 10, 24]} />
+            <meshStandardMaterial color="#fde047" roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 0.52, 0]}>
+            <sphereGeometry args={[0.075, 12, 12]} />
+            <meshStandardMaterial color="#f43f5e" emissive="#fb7185" emissiveIntensity={0.6} />
+          </mesh>
+        </group>
+      )}
+      {/* 3-Streak Prank Reward: Floating Balloon above teacher! */}
+      {activePrank === "balloon" && (
+        <group position={[0.45, 2.25, 0.18]}>
+          <mesh>
+            <sphereGeometry args={[0.22, 16, 16]} />
+            <meshStandardMaterial color="#ec4899" emissive="#f472b6" emissiveIntensity={0.45} roughness={0.2} />
+          </mesh>
+          <mesh position={[0, -0.32, 0]}>
+            <cylinderGeometry args={[0.008, 0.008, 0.35, 6]} />
+            <meshStandardMaterial color="#fef08a" />
+          </mesh>
+        </group>
+      )}
       {/* 1. Nose hit-zone (highest priority playful poke) */}
       <mesh
-        position={[0, 1.76, 0.34]}
+        position={[0, 1.46, 0.50]}
         onPointerDown={handleZonePointerDown("nose")}
         onPointerOver={() => {
           document.body.style.cursor = "pointer";
@@ -455,12 +785,12 @@ function CharacterGLB({
           document.body.style.cursor = "auto";
         }}
       >
-        <sphereGeometry args={[0.14, 10, 10]} />
+        <sphereGeometry args={[0.16, 10, 10]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
       {/* 2. Head / hair / glasses hit-zone */}
       <mesh
-        position={[0, 1.98, 0.05]}
+        position={[0, 1.88, 0.05]}
         onPointerDown={handleZonePointerDown("head")}
         onPointerOver={() => {
           document.body.style.cursor = "pointer";
@@ -469,12 +799,12 @@ function CharacterGLB({
           document.body.style.cursor = "auto";
         }}
       >
-        <sphereGeometry args={[0.28, 10, 10]} />
+        <sphereGeometry args={[0.38, 10, 10]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
       {/* 3. Body / chest / belly / saree hit-zone */}
       <mesh
-        position={[0, 1.15, 0.08]}
+        position={[0, 0.78, 0.10]}
         onPointerDown={handleZonePointerDown("body")}
         onPointerOver={() => {
           document.body.style.cursor = "pointer";
@@ -483,7 +813,7 @@ function CharacterGLB({
           document.body.style.cursor = "auto";
         }}
       >
-        <sphereGeometry args={[0.34, 10, 10]} />
+        <sphereGeometry args={[0.40, 10, 10]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
     </group>
@@ -771,39 +1101,165 @@ function KindergartenClassroomProps({ shadowsEnabled }: { shadowsEnabled: boolea
   );
 }
 
-function PlaceholderCharacter() {
+const boardLabelTextureCache = new Map<string, THREE.CanvasTexture>();
+
+function getBoardLabelTexture(text: string, color: string, bg?: string): THREE.CanvasTexture {
+  const key = `${text}|${color}|${bg ?? ""}`;
+  const cached = boardLabelTextureCache.get(key);
+  if (cached) return cached;
+  const canvas = document.createElement("canvas");
+  canvas.width = 160;
+  canvas.height = 160;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.clearRect(0, 0, 160, 160);
+    if (bg) {
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.arc(80, 80, 68, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = "#86efac";
+      ctx.stroke();
+    }
+    ctx.fillStyle = color;
+    ctx.font = "900 84px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, 80, 86);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  boardLabelTextureCache.set(key, tex);
+  return tex;
+}
+
+/**
+ * 3D Chalk Tally Sticks mounted directly on Meethi Madam's green classroom board.
+ * Each stick glows & scales smoothly in exact sync with her arm-IK pointer and audio!
+ */
+function CountingBoard3D() {
+  const tally = useGameStore((s) => s.tally);
+  const characterId = useGameStore((s) => s.characterId);
+  const pulseRingRef = useRef<THREE.Mesh>(null);
+
+  useFrame((state) => {
+    if (pulseRingRef.current) {
+      const s = 1 + Math.sin(state.clock.getElapsedTime() * 8) * 0.14;
+      pulseRingRef.current.scale.set(s, s, 1);
+    }
+  });
+
+  if (!tally.visible) return null;
+
+  const items = computeTallyBoardLayout(tally);
+
   return (
-    <mesh position={[0, 1.2, 0]}>
-      <capsuleGeometry args={[0.28, 0.85, 8, 16]} />
-      <meshStandardMaterial color="#f8fafc" roughness={0.5} />
-    </mesh>
+    <group>
+      {items.map((item) => {
+        const isActive = tally.activeStickIndex === item.index;
+        const baseColor = item.group === "a" ? "#fde047" : "#38bdf8";
+        const labelTex = getBoardLabelTexture(
+          String(item.index),
+          isActive ? "#ffffff" : baseColor
+        );
+        return (
+          <group key={item.index} position={[item.x, item.y, item.z]}>
+            {/* Glowing 3D chalk tally rod */}
+            <mesh scale={isActive ? [1.28, 1.18, 1.28] : [1, 1, 1]}>
+              <capsuleGeometry args={[0.028, 0.24, 6, 12]} />
+              <meshStandardMaterial
+                color={isActive ? "#ffffff" : baseColor}
+                emissive={baseColor}
+                emissiveIntensity={isActive ? 1.8 : 0.45}
+                roughness={0.35}
+              />
+            </mesh>
+            {/* Active stick halo ring right where the pointer tip touches */}
+            {isActive && (
+              <mesh ref={pulseRingRef} position={[0, 0, 0.025]}>
+                <ringGeometry args={[0.08, 0.125, 24]} />
+                <meshBasicMaterial color="#fef08a" transparent opacity={0.92} side={THREE.DoubleSide} />
+              </mesh>
+            )}
+            {/* Crisp number below each 3D stick */}
+            <sprite position={[0, -0.22, 0.03]} scale={isActive ? [0.22, 0.22, 1] : [0.16, 0.16, 1]}>
+              <spriteMaterial map={labelTex} transparent depthWrite={false} />
+            </sprite>
+          </group>
+        );
+      })}
+
+      {/* 3D Plus sign (+) between Row A and Row B, clear of Meethi's head/ear */}
+      {tally.showPlus && (
+        <group position={[-0.04, ROW_B_Y, BOARD_STICK_Z + 0.01]}>
+          <mesh>
+            <boxGeometry args={[0.14, 0.038, 0.025]} />
+            <meshStandardMaterial color="#ffffff" emissive="#fef08a" emissiveIntensity={0.6} />
+          </mesh>
+          <mesh>
+            <boxGeometry args={[0.038, 0.14, 0.025]} />
+            <meshStandardMaterial color="#ffffff" emissive="#fef08a" emissiveIntensity={0.6} />
+          </mesh>
+        </group>
+      )}
+
+      {/* Glowing 3D Result Badge (= 9) when counting completes */}
+      {tally.showResult && (
+        <sprite position={[1.22, ROW_B_Y, BOARD_STICK_Z + 0.04]} scale={[0.42, 0.42, 1]}>
+          <spriteMaterial
+            map={getBoardLabelTexture(`=${tally.answer}`, "#ffffff", "#059669")}
+            transparent
+            depthWrite={false}
+          />
+        </sprite>
+      )}
+    </group>
   );
+}
+
+function PlaceholderCharacter() {
+  // No white capsule flash — let the gradient stage + loader pill show cleanly until GLB mounts.
+  return null;
 }
 
 function CameraRig() {
   const { camera, size } = useThree();
   const screenShake = useGameStore((s) => s.screenShake);
   const clip = useGameStore((s) => s.clip);
+  const characterId = useGameStore((s) => s.characterId);
+  const tallyVisible = useGameStore((s) => s.tally.visible);
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     const isAngry = clip === "angry";
-    // Responsive Z pullback on narrow portrait mobile viewports (360x740) so head/hands never clip!
+    const isMeethiCounting = tallyVisible;
+    // Frame full classroom & teacher cleanly above bottom picture cards on both desktop and mobile!
     const aspect = size.width / Math.max(1, size.height);
     const portraitPullback = aspect < 0.85 ? THREE.MathUtils.clamp((0.85 - aspect) * 1.45, 0, 0.85) : 0;
-    const baseZ = (isAngry ? 2.68 : 3.28) + portraitPullback;
-    let cx = Math.sin(t * 0.45) * (isAngry ? 0.05 : 0.09);
-    let cy = (isAngry ? 1.62 : 1.56) + Math.sin(t * 0.7) * 0.025;
+    const baseZ = isMeethiCounting
+      ? (aspect < 0.85 ? 4.45 + portraitPullback * 0.45 : 3.95)
+      : (aspect < 0.85 ? 4.35 + portraitPullback * 0.35 : 4.25);
+    let cx = isMeethiCounting
+      ? 0.08
+      : Math.sin(t * 0.45) * (isAngry ? 0.04 : 0.08);
+    let cy = isMeethiCounting
+      ? 1.56
+      : 1.24;
 
     if (screenShake) {
-      cx += (Math.random() - 0.5) * 0.16;
-      cy += (Math.random() - 0.5) * 0.12;
+      cx += (Math.random() - 0.5) * 0.08;
+      cy += (Math.random() - 0.5) * 0.06;
     }
 
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, cx, 0.14);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.14);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.12);
-    camera.lookAt(0, isAngry ? 1.54 : 1.38, 0);
+    camera.lookAt(
+      isMeethiCounting ? 0.08 : 0,
+      isMeethiCounting ? 1.48 : 1.02,
+      isMeethiCounting ? -0.95 : 0
+    );
   });
 
   return null;
@@ -1065,7 +1521,7 @@ export function LabScene3D() {
           args={[
             isNight ? "#94a3b8" : "#ffffff",
             isAryabhata ? "#22c55e" : "#d97706",
-            isNight ? 0.65 : 1.15,
+            isNight ? 0.72 : 1.28,
           ]}
         />
         <directionalLight
@@ -1086,9 +1542,8 @@ export function LabScene3D() {
         <directionalLight
           position={[-2.6, 3.0, -3.0]}
           intensity={0.75}
-          color={isAngry ? "#fda4af" : "#e0f2fe"}
+          color={isAngry ? "#ffe4dc" : "#e0f2fe"}
         />
-        {isAngry && <pointLight position={[0, 2.1, 2.2]} intensity={3.2} color="#ef4444" distance={6} />}
 
         {/* Walls for Scientist Lab & Danda Sir School Classroom */}
         {!isAryabhata && (
@@ -1140,6 +1595,7 @@ export function LabScene3D() {
               <LabRoomProps shadowsEnabled={shadowsEnabled} />
             )}
             <DynamicSceneEffects />
+            <CountingBoard3D />
             <SceneProps3D />
             <CharacterGLB
               key={modelUrl}
