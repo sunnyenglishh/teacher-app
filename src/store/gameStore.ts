@@ -381,7 +381,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   tally: EMPTY_TALLY,
 
   voiceMuted: false,
-  bgmMuted: false,
+  bgmMuted: true,
   characterLoaded: false,
 
   setCharacterId: (id) => {
@@ -807,10 +807,13 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   selectOption: async (value: string) => {
     const state = get();
-    if (!state.started || state.isBusy || state.isFinished) return;
+    if (!state.started || state.isFinished) return;
 
     const q = state.roundQuestions[state.currentIdx];
     if (!q) return;
+    // Allow 0ms instant reaction even while intro/question/explanation is playing!
+    // Only ignore duplicate taps after the correct answer for this question is already selected.
+    if (state.selectedOption === q.answer) return;
     const myToken = startNewTimeline();
     set({ highlightedOptionIdx: null });
 
@@ -1052,17 +1055,32 @@ export const useGameStore = create<GameState>((set, get) => ({
     if (timelineToken !== myToken) return;
 
     set({ clip: "facepalm", faceMood: "thinking" });
-    await sleep(950);
+    await sleep(650);
     if (timelineToken !== myToken) return;
 
-    // Step 5: Same question ready to retry (keep tally visible as hint!)
+    // Step 5: Repeat all 4 options aloud with highlight so kids can hear & tap immediately!
     set({
-      clip: "idle",
-      faceMood: "neutral",
+      clip: "talking",
+      faceMood: "happy",
       charFx: "none",
       isBusy: false,
       lastWrongOption: null,
     });
+    for (let i = 0; i < q.options.length; i++) {
+      if (timelineToken !== myToken) return;
+      const optClip = OPT_AUDIO_MAP[q.options[i]];
+      set({ clip: "talking", highlightedOptionIdx: i });
+      if (optClip) {
+        await audioEngine.playClip(optClip);
+      } else {
+        await sleep(550);
+      }
+      if (timelineToken !== myToken) return;
+      await sleep(140);
+      if (timelineToken !== myToken) return;
+    }
+    if (timelineToken !== myToken) return;
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   toggleVoiceMute: () => {

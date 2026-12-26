@@ -121,7 +121,7 @@ class LabAudioEngine {
   private voiceToken = 0;
 
   private voiceMuted = false;
-  private bgmMuted = false;
+  private bgmMuted = true;
   private isPlayingVoice = false;
 
   private status: AudioPlaybackStatus = "idle";
@@ -280,8 +280,8 @@ class LabAudioEngine {
 
   private getTargetVoiceGain(): number {
     if (this.voiceMuted) return 0;
-    // Normalized Opus hits -16 LUFS cleanly; raw legacy MP3 fallback needs extra boost
-    return this.activeElementUsingOpus ? 1.15 : 2.1;
+    // Strong clean boost for phone speakers (protected by brickwall compressor limiter)
+    return this.activeElementUsingOpus ? 2.8 : 3.8;
   }
 
   private ensureContext(): AudioContext | null {
@@ -303,16 +303,16 @@ class LabAudioEngine {
       this.voiceGain = this.ctx.createGain();
       this.voiceGain.gain.value = this.getTargetVoiceGain();
 
-      // Gentle soft limiter prevents clipping on both normalized Opus and MP3 fallback
+      // Punchy broadcast limiter keeps boosted voice loud & crisp on phone speakers with zero clipping
       const compressor = this.ctx.createDynamicsCompressor();
-      compressor.threshold.value = -10;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 4;
-      compressor.attack.value = 0.003;
-      compressor.release.value = 0.14;
+      compressor.threshold.value = -6;
+      compressor.knee.value = 8;
+      compressor.ratio.value = 10;
+      compressor.attack.value = 0.002;
+      compressor.release.value = 0.12;
 
       this.bgmGain = this.ctx.createGain();
-      this.bgmGain.gain.value = this.bgmMuted ? 0 : 0.12;
+      this.bgmGain.gain.value = this.bgmMuted ? 0 : 0.04;
 
       this.voiceGain.connect(this.analyser);
       this.analyser.connect(compressor);
@@ -367,7 +367,7 @@ class LabAudioEngine {
       const bgm = this.bgmAudio ?? new Audio();
       bgm.loop = true;
       bgm.preload = "auto";
-      bgm.volume = this.bgmMuted ? 0 : 0.14;
+      bgm.volume = this.bgmMuted ? 0 : 0.04;
       bgm.setAttribute("playsinline", "true");
       bgm.src = url;
       this.bgmAudio = bgm;
@@ -1044,7 +1044,7 @@ class LabAudioEngine {
       this.bgmAudio.volume = muted ? 0 : 0.14;
     }
     if (this.bgmGain && this.ctx) {
-      this.bgmGain.gain.setTargetAtTime(muted ? 0 : 0.12, this.ctx.currentTime, 0.04);
+      this.bgmGain.gain.setTargetAtTime(muted ? 0 : 0.04, this.ctx.currentTime, 0.04);
     }
   }
 

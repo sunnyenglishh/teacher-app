@@ -1,8 +1,6 @@
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import type * as THREE from "three/webgpu";
+import type * as THREE from "three";
 
 const GLB_CACHE_NAME = "teacher-glb-cache-v2";
 
@@ -87,8 +85,6 @@ function toFallbackApiUrl(url: string): string {
  */
 class SharedAssetManager {
   private loader: GLTFLoader | null = null;
-  private dracoLoader: DRACOLoader | null = null;
-  private ktx2Loader: KTX2Loader | null = null;
   private cache = new Map<string, LoadedCharacterAsset>();
   private rawBufferCache = new Map<string, ArrayBuffer>();
   private inflight = new Map<string, Promise<LoadedCharacterAsset>>();
@@ -101,7 +97,7 @@ class SharedAssetManager {
 
     const loader = new GLTFLoader();
 
-    // Shared MeshoptDecoder (tiny bundled WASM decoder, zero network calls)
+    // Shared MeshoptDecoder (tiny bundled WASM decoder, zero external CDN requests!)
     try {
       if (MeshoptDecoder) {
         loader.setMeshoptDecoder(MeshoptDecoder);
@@ -110,19 +106,7 @@ class SharedAssetManager {
       // Safe fallback when running in restricted environments
     }
 
-    // Lazily attach DRACOLoader (WASM for 3-5x faster decode, JS fallback for older WebViews) & KTX2Loader
-    const draco = new DRACOLoader();
-    draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
-    const supportsWasm = typeof WebAssembly !== "undefined" && typeof WebAssembly.instantiate === "function";
-    draco.setDecoderConfig({ type: supportsWasm ? "wasm" : "js" });
-    draco.preload();
-    loader.setDRACOLoader(draco);
-    this.dracoLoader = draco;
     cleanupStaleCaches();
-
-    this.ktx2Loader = new KTX2Loader();
-    this.ktx2Loader.setTranscoderPath("https://unpkg.com/three@0.188.0/examples/jsm/libs/basis/");
-
     this.loader = loader;
     return loader;
   }
@@ -134,27 +118,8 @@ class SharedAssetManager {
     return this.cache.get(url) ?? null;
   }
 
-  /**
-   * Optional renderer binding for KTX2Loader GPU format detection once WebGPURenderer initializes.
-   */
-  attachRendererForKTX2(renderer: unknown): void {
-    if (!this.ktx2Loader || !this.loader) return;
-    try {
-      if (
-        renderer &&
-        typeof (this.ktx2Loader as { detectSupport?: unknown }).detectSupport === "function"
-      ) {
-        const r = renderer as { isWebGPURenderer?: boolean };
-        if (!r.isWebGPURenderer) {
-          this.ktx2Loader.detectSupport(
-            renderer as Parameters<KTX2Loader["detectSupport"]>[0]
-          );
-          this.loader.setKTX2Loader(this.ktx2Loader);
-        }
-      }
-    } catch {
-      // Safe no-op for current untextured GLBs
-    }
+  attachRendererForKTX2(_renderer: unknown): void {
+    // No-op: our GLBs use bundled Meshopt (zero external KTX2/Draco CDN downloads!)
   }
 
   /**
@@ -461,10 +426,6 @@ class SharedAssetManager {
   disposeDecoders(): void {
     this.cancelBackgroundPreloads();
     this.rawBufferCache.clear();
-    this.dracoLoader?.dispose();
-    this.ktx2Loader?.dispose();
-    this.dracoLoader = null;
-    this.ktx2Loader = null;
     this.loader = null;
   }
 }

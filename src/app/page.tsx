@@ -3,6 +3,28 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookOpen,
+  Calculator,
+  Check,
+  Flame,
+  FlaskConical,
+  Globe,
+  Languages,
+  LayoutGrid,
+  Leaf,
+  Music,
+  Play,
+  RotateCcw,
+  Sparkles,
+  Trophy,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
@@ -34,18 +56,28 @@ const OPTION_STYLES = [
 
 const OPTION_INDEX_LABELS = ["क", "ख", "ग", "घ"];
 
-const CATEGORIES: { id: SubjectCategory; label: string; count: string }[] = [
-  { id: "all", label: "सभी विषय", count: "60" },
-  { id: "math", label: "गणित", count: "15" },
-  { id: "english", label: "अंग्रेज़ी", count: "15" },
-  { id: "hindi", label: "हिंदी", count: "15" },
-  { id: "science", label: "विज्ञान", count: "15" },
+type AppLanguage = "hi" | "en";
+const LANG_STORAGE_KEY = "teacher_app_lang_v1";
+
+const CATEGORIES: {
+  id: SubjectCategory;
+  labelHi: string;
+  labelEn: string;
+  Icon: typeof LayoutGrid;
+}[] = [
+  { id: "all", labelHi: "सभी विषय", labelEn: "All Subjects", Icon: LayoutGrid },
+  { id: "math", labelHi: "गणित", labelEn: "Math", Icon: Calculator },
+  { id: "english", labelHi: "अंग्रेज़ी", labelEn: "English", Icon: BookOpen },
+  { id: "hindi", labelHi: "हिंदी", labelEn: "Hindi", Icon: Languages },
+  { id: "science", labelHi: "विज्ञान", labelEn: "Science", Icon: FlaskConical },
 ];
 
 const TEACHER_META = {
   scientist: {
     name: "वैज्ञानिक अंकल",
+    nameEn: "Scientist Uncle",
     tagline: "साइंस लैब में मज़ेदार पढ़ाई",
+    taglineEn: "Fun Learning in Science Lab",
     modelUrl: "/models/scientist.glb",
     activeClass:
       "border-amber-300/80 bg-amber-400/15 text-amber-100 shadow-[0_12px_30px_rgba(245,158,11,0.18)]",
@@ -53,7 +85,9 @@ const TEACHER_META = {
   },
   aryabhata: {
     name: "आर्यभट्ट जी",
+    nameEn: "Aryabhata Ji",
     tagline: "गुरुकुल में मज़ेदार पढ़ाई",
+    taglineEn: "Fun Learning in Gurukul",
     modelUrl: "/models/aryabhata.glb",
     activeClass:
       "border-emerald-300/80 bg-emerald-400/15 text-emerald-100 shadow-[0_12px_30px_rgba(16,185,129,0.18)]",
@@ -61,7 +95,9 @@ const TEACHER_META = {
   },
   danda_sir: {
     name: "डंडा सर",
+    nameEn: "Danda Sir",
     tagline: "गुस्से वाले, दिल के नरम",
+    taglineEn: "Strict Outside, Soft Heart",
     modelUrl: "/models/danda_sir.glb",
     activeClass:
       "border-rose-300/80 bg-rose-400/15 text-rose-100 shadow-[0_12px_30px_rgba(244,63,94,0.18)]",
@@ -102,9 +138,28 @@ export default function VaigyanikUnclePage() {
     toggleBgmMute,
   } = useGameStore();
   const reducedMotion = useReducedMotion();
+  const [lang, setLang] = useState<AppLanguage>("hi");
   const [audioStatus, setAudioStatus] = useState<AudioStatusSnapshot>(() =>
     audioEngine.getPlaybackState()
   );
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "en" || saved === "hi") setLang(saved);
+    } catch {
+      // Ignore storage read errors
+    }
+  }, []);
+
+  const changeLanguage = (next: AppLanguage) => {
+    setLang(next);
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage write errors
+    }
+  };
 
   useEffect(() => {
     return audioEngine.subscribeStatus(setAudioStatus);
@@ -165,8 +220,46 @@ export default function VaigyanikUnclePage() {
           className="start-card"
         >
           <div className="mx-auto max-w-[38ch]">
-            <h1 className="start-title">अपना टीचर चुनें और खेलें</h1>
-            <p className="start-subtitle">सुनो, समझो और सही जवाब चुनकर स्टार जीतो</p>
+            {/* Start-Screen Language Switcher (persisted in localStorage) */}
+            <div className="mb-3 flex justify-center">
+              <div
+                role="group"
+                aria-label="Language"
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] p-1"
+              >
+                <Globe className="ml-2 h-4 w-4 text-amber-300" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() => changeLanguage("hi")}
+                  className={`rounded-full px-3 py-1 text-xs font-extrabold transition cursor-pointer ${
+                    lang === "hi"
+                      ? "bg-amber-400 text-slate-950 shadow-sm"
+                      : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  हिंदी
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeLanguage("en")}
+                  className={`rounded-full px-3 py-1 text-xs font-extrabold transition cursor-pointer ${
+                    lang === "en"
+                      ? "bg-amber-400 text-slate-950 shadow-sm"
+                      : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  English
+                </button>
+              </div>
+            </div>
+            <h1 className="start-title">
+              {lang === "hi" ? "अपना टीचर चुनें और खेलें" : "Choose Your Teacher & Play"}
+            </h1>
+            <p className="start-subtitle">
+              {lang === "hi"
+                ? "सुनो, समझो और सही जवाब चुनकर स्टार जीतो"
+                : "Listen, learn, and win stars with every answer"}
+            </p>
           </div>
 
           {/* Container-Query Responsive Character Cards */}
@@ -194,9 +287,9 @@ export default function VaigyanikUnclePage() {
                   {isSelected && (
                     <span
                       aria-hidden="true"
-                      className={`absolute top-2.5 right-2.5 flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-black shadow-sm ${meta.badgeClass}`}
+                      className={`absolute top-2.5 right-2.5 flex h-5 w-5 items-center justify-center rounded-full shadow-sm ${meta.badgeClass}`}
                     >
-                      ✓
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
                     </span>
                   )}
 
@@ -296,8 +389,8 @@ export default function VaigyanikUnclePage() {
                   )}
 
                   <div className="teacher-text">
-                    <span className="teacher-name">{meta.name}</span>
-                    <span className="teacher-tagline">{meta.tagline}</span>
+                    <span className="teacher-name">{lang === "hi" ? meta.name : meta.nameEn}</span>
+                    <span className="teacher-tagline">{lang === "hi" ? meta.tagline : meta.taglineEn}</span>
                   </div>
                 </button>
               );
@@ -308,26 +401,21 @@ export default function VaigyanikUnclePage() {
           <div role="group" aria-label="विषय चुनें" className="category-tray">
             {CATEGORIES.map((cat) => {
               const isSelected = category === cat.id;
+              const CatIcon = cat.Icon;
               return (
                 <button
                   key={cat.id}
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setCategory(cat.id)}
-                  className={`category-btn ${
+                  className={`category-btn inline-flex items-center gap-1.5 ${
                     isSelected
                       ? "bg-amber-400 text-slate-950 shadow-sm"
                       : "text-slate-300 hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
-                  <span>{cat.label}</span>
-                  <span
-                    className={`tabular-nums text-[0.75em] font-semibold ${
-                      isSelected ? "text-slate-900/75" : "text-slate-400"
-                    }`}
-                  >
-                    {cat.count}
-                  </span>
+                  <CatIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{lang === "hi" ? cat.labelHi : cat.labelEn}</span>
                 </button>
               );
             })}
@@ -336,9 +424,18 @@ export default function VaigyanikUnclePage() {
           <button
             type="button"
             onClick={startGame}
-            className="toy-btn start-cta-btn [--toy-shadow:#0f766e] bg-gradient-to-b from-emerald-400 to-teal-500 text-slate-950"
+            className="toy-btn start-cta-btn inline-flex items-center justify-center gap-2 [--toy-shadow:#0f766e] bg-gradient-to-b from-emerald-400 to-teal-500 text-slate-950"
           >
-            {currentIdx > 0 ? `जारी रखें · सवाल ${currentIdx + 1}` : "शुरू करो"}
+            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+            <span>
+              {currentIdx > 0
+                ? lang === "hi"
+                  ? "जारी रखें"
+                  : "Continue"
+                : lang === "hi"
+                  ? "शुरू करो"
+                  : "Start Game"}
+            </span>
           </button>
         </motion.div>
       </div>
@@ -363,39 +460,29 @@ export default function VaigyanikUnclePage() {
             <button
               type="button"
               onClick={exitToMenu}
-              className="header-back-btn border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] text-slate-100"
+              className="header-back-btn inline-flex items-center gap-1.5 border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] text-slate-100"
             >
-              <span aria-hidden="true">←</span>
-              <span>मेनू</span>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>{lang === "hi" ? "मेनू" : "Menu"}</span>
             </button>
 
-            <span className="header-teacher-name">{activeTeacher.name}</span>
+            <span className="header-teacher-name">
+              {lang === "hi" ? activeTeacher.name : activeTeacher.nameEn}
+            </span>
 
             <div className="header-stats">
-              <span className="inline-flex items-center gap-1 text-amber-300">
-                <span aria-hidden="true">★</span>
-                <span>
-                  {score}/{roundQuestions.length}
-                </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-gradient-to-r from-amber-400/20 to-yellow-500/15 px-2.5 py-0.5 text-amber-300 shadow-sm">
+                <Award className="h-4 w-4 stroke-[2.4] text-amber-300" aria-hidden="true" />
+                <span className="font-extrabold tabular-nums">{score}</span>
               </span>
-              {!isFinished && (
-                <>
-                  <span aria-hidden="true" className="text-white/25">
-                    ·
-                  </span>
-                  <span className="text-slate-300">
-                    <span className="header-question-label">सवाल </span>
-                    {currentIdx + 1}/{roundQuestions.length}
-                  </span>
-                </>
-              )}
               {streak >= 2 && (
                 <motion.span
                   initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="header-streak"
+                  className="header-streak inline-flex items-center gap-1"
                 >
-                  · {streak} लगातार
+                  <Flame className="h-3.5 w-3.5 text-orange-400 fill-orange-400" aria-hidden="true" />
+                  <span>{lang === "hi" ? `${streak} लगातार` : `${streak} streak`}</span>
                 </motion.span>
               )}
             </div>
@@ -404,41 +491,50 @@ export default function VaigyanikUnclePage() {
           <div className="flex shrink-0 items-center gap-[clamp(4px,0.9vw,10px)]">
             <button
               type="button"
+              onClick={() => changeLanguage(lang === "hi" ? "en" : "hi")}
+              title={lang === "hi" ? "Switch to English" : "हिंदी में बदलें"}
+              className="header-icon-btn inline-flex items-center gap-1 border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] px-2 text-xs font-extrabold text-amber-200"
+            >
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{lang === "hi" ? "EN" : "हिं"}</span>
+            </button>
+            <button
+              type="button"
               onClick={toggleReducedMotion}
               aria-pressed={reducedMotion}
               aria-label={reducedMotion ? "पूरा एनिमेशन चालू करें" : "कम एनिमेशन मोड चालू करें"}
               title={reducedMotion ? "कम एनिमेशन चालू है" : "कम एनिमेशन मोड"}
-              className={`header-icon-btn border ${
+              className={`header-icon-btn inline-flex items-center justify-center border ${
                 reducedMotion
                   ? "bg-amber-400/25 border-amber-300/60 text-amber-100"
                   : "bg-white/[0.06] hover:bg-white/[0.12] border-white/12 text-slate-100"
               }`}
             >
-              {reducedMotion ? "🌿" : "✨"}
+              {reducedMotion ? <Leaf className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={toggleVoiceMute}
               aria-label={voiceMuted ? "आवाज़ चालू करें" : "आवाज़ बंद करें"}
-              className={`header-icon-btn border ${
+              className={`header-icon-btn inline-flex items-center justify-center border ${
                 voiceMuted
                   ? "bg-rose-500/20 border-rose-300/40 text-rose-100"
                   : "bg-white/[0.06] hover:bg-white/[0.12] border-white/12 text-slate-100"
               }`}
             >
-              {voiceMuted ? "🔇" : "🔊"}
+              {voiceMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={toggleBgmMute}
               aria-label={bgmMuted ? "संगीत चालू करें" : "संगीत बंद करें"}
-              className={`header-icon-btn border ${
+              className={`header-icon-btn inline-flex items-center justify-center border ${
                 bgmMuted
                   ? "bg-rose-500/20 border-rose-300/40 text-rose-100"
                   : "bg-white/[0.06] hover:bg-white/[0.12] border-white/12 text-slate-100"
               }`}
             >
-              {bgmMuted ? "🔕" : "🎵"}
+              <Music className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -523,9 +619,8 @@ export default function VaigyanikUnclePage() {
                 <div className="quiz-actions">
                   <button
                     type="button"
-                    disabled={isBusy}
                     onClick={replayQuestion}
-                    className={`quiz-action-btn relative overflow-hidden border disabled:opacity-45 ${
+                    className={`quiz-action-btn relative overflow-hidden border ${
                       audioStatus.status === "error"
                         ? "border-rose-300/50 bg-rose-500/20 hover:bg-rose-500/30 text-rose-100"
                         : audioStatus.status === "playing"
@@ -540,18 +635,28 @@ export default function VaigyanikUnclePage() {
                       />
                     )}
                     {audioStatus.status !== "loading" && audioStatus.status !== "buffering" && (
-                      <span aria-hidden="true">
-                        {audioStatus.status === "error" ? "↻" : "🔊"}
-                      </span>
+                      audioStatus.status === "error" ? (
+                        <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      ) : (
+                        <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      )
                     )}
                     <span>
                       {audioStatus.status === "loading" || audioStatus.status === "buffering"
-                        ? "लोड हो रहा है..."
+                        ? lang === "hi"
+                          ? "लोड हो रहा है..."
+                          : "Loading..."
                         : audioStatus.status === "playing"
-                          ? "बोल रहे हैं"
+                          ? lang === "hi"
+                            ? "बोल रहे हैं"
+                            : "Speaking"
                           : audioStatus.status === "error"
-                            ? "फिर सुनो"
-                            : "सुनो"}
+                            ? lang === "hi"
+                              ? "फिर सुनो"
+                              : "Retry"
+                            : lang === "hi"
+                              ? "सुनो"
+                              : "Listen"}
                     </span>
                     {(audioStatus.status === "loading" || audioStatus.status === "buffering") && (
                       <span
@@ -564,10 +669,10 @@ export default function VaigyanikUnclePage() {
                   <button
                     type="button"
                     onClick={skipToNext}
-                    className="quiz-action-btn border border-white/14 bg-white/[0.06] hover:bg-white/[0.12] text-amber-200"
+                    className="quiz-action-btn inline-flex items-center gap-1.5 border border-white/14 bg-white/[0.06] hover:bg-white/[0.12] text-amber-200"
                   >
-                    <span>अगला</span>
-                    <span aria-hidden="true">→</span>
+                    <span>{lang === "hi" ? "अगला" : "Next"}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                   {audioStatus.status === "error" && audioStatus.error && (
                     <span
@@ -606,9 +711,9 @@ export default function VaigyanikUnclePage() {
                     >
                       <button
                         type="button"
-                        disabled={isBusy}
+                        disabled={selectedOption === currentQ.answer}
                         onClick={() => selectOption(opt)}
-                        className={`toy-btn option-tile disabled:opacity-55 disabled:cursor-not-allowed ${
+                        className={`toy-btn option-tile cursor-pointer ${
                           isCorrectPicked
                             ? "bg-gradient-to-b from-emerald-400 to-green-600 [--toy-shadow:#14532d] text-white ring-2 ring-emerald-200"
                             : isWrongPicked
@@ -622,11 +727,15 @@ export default function VaigyanikUnclePage() {
                             isDarkText ? "text-slate-900/60" : "text-white/70"
                           }`}
                         >
-                          {OPTION_INDEX_LABELS[idx % OPTION_INDEX_LABELS.length]}
+                          {(lang === "hi" ? OPTION_INDEX_LABELS : ["A", "B", "C", "D"])[idx % 4]}
                         </span>
                         {(isCorrectPicked || isWrongPicked) && (
-                          <span aria-hidden="true" className="option-corner-mark">
-                            {isCorrectPicked ? "✓" : "✕"}
+                          <span aria-hidden="true" className="option-corner-mark inline-flex items-center justify-center">
+                            {isCorrectPicked ? (
+                              <Check className="h-4 w-4 stroke-[3]" />
+                            ) : (
+                              <X className="h-4 w-4 stroke-[3]" />
+                            )}
                           </span>
                         )}
                         <span className="px-2">{opt}</span>
@@ -645,7 +754,9 @@ export default function VaigyanikUnclePage() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="quiz-inner items-center text-center"
             >
-              <div className="text-[clamp(2.5rem,11cqi,4.4rem)] leading-none">🏆</div>
+              <div className="flex items-center justify-center text-amber-300">
+                <Trophy className="h-14 w-14 stroke-[2.2]" aria-hidden="true" />
+              </div>
 
               <div
                 className="flex items-center gap-[clamp(4px,1.4cqi,10px)] text-[clamp(1.4rem,6cqi,2.2rem)] text-amber-300"

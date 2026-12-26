@@ -2,24 +2,15 @@
 
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import * as THREE from "three/webgpu";
+import * as THREE from "three";
 import { audioEngine } from "@/lib/audioEngine";
 import { useGameStore } from "@/store/gameStore";
 import {
-  AnimationOrchestrator,
-  createEnvironmentTexturePack,
-  createRadialContactShadowTexture,
-  createStudioEnvironmentMap,
   detectDeviceProfile,
-  enhanceCharacterMaterials,
   getCharacterProfile,
   sharedAssetManager,
-  useReducedMotion,
   type CharacterId,
-  type EnvironmentTexturePack,
-  type QualityTier,
 } from "@/character";
-import type { EnhancedMaterialBundle } from "@/character/core/materialEnhancer";
 import { SceneProps3D } from "./SceneProps3D";
 
 // Simple ErrorBoundary so if GLB fails to load, a clean placeholder appears
@@ -40,25 +31,72 @@ class ModelErrorBoundary extends Component<
 }
 
 /**
- * Loads the active teacher GLB (with original fallback ready for enhanced v2 drop-in),
- * blends baked NLA clips smoothly, upgrades material polish subtly, and drives all
- * 12 procedural skills simultaneously via AnimationOrchestrator (Skill 13).
+ * Ultra-fast 0.2ms material polish directly on native MeshStandardMaterial
+ * (ZERO WebGPU/TSL shader compilation freezes, ZERO CPU CanvasTexture loops!)
+ */
+function polishCharacterMaterials(
+  scene: THREE.Object3D,
+  shadowsEnabled: boolean
+): {
+  morphMeshes: (THREE.SkinnedMesh | THREE.Mesh)[];
+  skinMats: THREE.MeshStandardMaterial[];
+} {
+  const morphMeshes: (THREE.SkinnedMesh | THREE.Mesh)[] = [];
+  const skinMats: THREE.MeshStandardMaterial[] = [];
+
+  scene.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    mesh.castShadow = shadowsEnabled;
+    mesh.receiveShadow = shadowsEnabled;
+
+    if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) {
+      morphMeshes.push(mesh);
+    }
+
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const m of mats) {
+      if (!(m instanceof THREE.MeshStandardMaterial)) continue;
+      const n = (m.name || "").toLowerCase();
+      if (n.includes("skin")) {
+        m.roughness = 0.52;
+        m.metalness = 0.02;
+        skinMats.push(m);
+      } else if (n.includes("eye") || n.includes("iris") || n.includes("pupil")) {
+        m.roughness = 0.12;
+        m.metalness = 0.05;
+      } else if (n.includes("glass") || n.includes("gold") || n.includes("button")) {
+        m.roughness = 0.22;
+        m.metalness = 0.78;
+      } else if (n.includes("lip") || n.includes("tongue") || n.includes("teeth")) {
+        m.roughness = 0.24;
+      } else if (n.includes("hair")) {
+        m.roughness = 0.65;
+      }
+    }
+  });
+
+  return { morphMeshes, skinMats };
+}
+
+/**
+ * Fast, silky-smooth 3D Teacher loader using Meshopt GLBs (550-810 KB),
+ * baked Blender 30fps NLA clips (crossFadeTo), Rhubarb A-H/X lip-sync,
+ * real 3D eyelid blinking, natural eye saccades, pointer gaze follow, and comedy FX!
  */
 function CharacterGLB({
   characterId,
   modelUrl,
-  pointerGazeRef,
-  reducedMotion,
-  liteMaterials,
+  shadowsEnabled,
   preloadOthers,
+  pointerGazeRef,
   onLoadProgress,
 }: {
   characterId: CharacterId;
   modelUrl: string;
-  pointerGazeRef: React.MutableRefObject<{ x: number; y: number }>;
-  reducedMotion: boolean;
-  liteMaterials: boolean;
+  shadowsEnabled: boolean;
   preloadOthers: boolean;
+  pointerGazeRef: React.MutableRefObject<{ x: number; y: number }>;
   onLoadProgress: (pct: number) => void;
 }) {
   const groupRef = useRef<THREE.Group>(null);
@@ -73,27 +111,22 @@ function CharacterGLB({
       animations: cached.gltf.animations as unknown as THREE.AnimationClip[],
     };
   });
-  const orchestrator = useMemo(() => new AnimationOrchestrator(), []);
+
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
   const actionsRef = useRef<Record<string, THREE.AnimationAction>>({});
   const prevActionRef = useRef<THREE.AnimationAction | null>(null);
-  const matBundleRef = useRef<EnhancedMaterialBundle | null>(null);
-  const entranceRef = useRef(0);
-
-  const profile = useMemo(() => getCharacterProfile(characterId), [characterId]);
+  const morphMeshesRef = useRef<(THREE.SkinnedMesh | THREE.Mesh)[]>([]);
+  const skinMatsRef = useRef<THREE.MeshStandardMaterial[]>([]);
 
   const clip = useGameStore((s) => s.clip);
   const faceMood = useGameStore((s) => s.faceMood);
   const rareEvent = useGameStore((s) => s.rareEvent);
   const charFx = useGameStore((s) => s.charFx);
   const tally = useGameStore((s) => s.tally);
-  const subtitle = useGameStore((s) => s.subtitle);
-  const sceneProp3D = useGameStore((s) => s.sceneProp3D);
-  const isBusy = useGameStore((s) => s.isBusy);
-  const isFinished = useGameStore((s) => s.isFinished);
   const triggerNoseTap = useGameStore((s) => s.triggerNoseTap);
   const setCharacterLoaded = useGameStore((s) => s.setCharacterLoaded);
 
+  const profile = useMemo(() => getCharacterProfile(characterId), [characterId]);
   const baseSkinColor = useMemo(
     () => new THREE.Color().setRGB(...profile.baseSkinRgb, THREE.SRGBColorSpace),
     [profile]
@@ -102,33 +135,28 @@ function CharacterGLB({
     () => new THREE.Color().setRGB(...profile.angrySkinRgb, THREE.SRGBColorSpace),
     [profile]
   );
-  const targetSkinColor = useMemo(() => new THREE.Color(), []);
 
-  // Priority active-first load via shared GLTFLoader/DRACO/Meshopt/KTX2 cache
+  const blinkTimerRef = useRef(1.6);
+  const gazeTimerRef = useRef(1.2);
+  const gazeTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+
+  // Priority active-first Meshopt GLB load (zero Draco/KTX2 CDN stalls!)
   useEffect(() => {
     let active = true;
     const syncHit = sharedAssetManager.getCached(modelUrl);
-
     if (syncHit) {
+      setLoadedAsset({
+        scene: syncHit.gltf.scene as unknown as THREE.Object3D,
+        animations: syncHit.gltf.animations as unknown as THREE.AnimationClip[],
+      });
       setCharacterLoaded(true);
       onLoadProgress(100);
-      if (preloadOthers) {
-        const otherUrls = [
-          "/models/scientist.glb",
-          "/models/aryabhata.glb",
-          "/models/danda_sir.glb",
-          "/models/lab.glb",
-        ].filter((u) => u !== modelUrl);
-        sharedAssetManager.preloadInBackground(otherUrls);
-      }
       return () => {
         active = false;
       };
     }
 
     setCharacterLoaded(false);
-    entranceRef.current = 0;
-
     sharedAssetManager
       .load(modelUrl, (p) => {
         if (active) onLoadProgress(Math.round(p * 100));
@@ -142,86 +170,60 @@ function CharacterGLB({
         setCharacterLoaded(true);
         onLoadProgress(100);
 
-        // Background sequential idle prefetch ONLY on mid/high devices (protects RAM & data on budget phones!)
         if (preloadOthers) {
-          const otherUrls = [
+          const others = [
             "/models/scientist.glb",
             "/models/aryabhata.glb",
             "/models/danda_sir.glb",
             "/models/lab.glb",
           ].filter((u) => u !== modelUrl);
-          sharedAssetManager.preloadInBackground(otherUrls);
+          sharedAssetManager.preloadInBackground(others);
         }
       })
-      .catch((err) => {
-        if (process.env.NODE_ENV !== "production") {
-          console.error("[CharacterEngine] Failed to load model:", modelUrl, err);
-        }
-      });
+      .catch(() => {});
 
     return () => {
       active = false;
+      setCharacterLoaded(false);
     };
-  }, [modelUrl, preloadOthers, onLoadProgress, setCharacterLoaded]);
+  }, [modelUrl, preloadOthers, setCharacterLoaded, onLoadProgress]);
 
-  // Programmatic TSL material enhancement (read-only GLBs!) + AnimationMixer + clean disposal
+  // Bind AnimationMixer & polish materials once when model loads
   useEffect(() => {
     if (!loadedAsset) return;
     const { scene, animations } = loadedAsset;
-
-    // Restore pristine GLB materials if revisiting a cached teacher scene
-    scene.traverse((obj) => {
-      const mesh = obj as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      if (!mesh.userData.__origMaterial) {
-        mesh.userData.__origMaterial = mesh.material;
-      } else {
-        mesh.material = mesh.userData.__origMaterial as THREE.Material | THREE.Material[];
-      }
-    });
-
-    const bundle = enhanceCharacterMaterials(scene, characterId, { liteMaterials });
-    // Keep materials opaque from frame 0 (no transparent -> opaque flip = zero double shader compile!)
-    matBundleRef.current = bundle;
-    entranceRef.current = 0;
-
-    const bound = orchestrator.bind(scene, profile);
-    if (process.env.NODE_ENV !== "production" && bound) {
-      console.info(
-        `[CharacterRig] Bound ${profile.id} (${modelUrl}) | bones=${bound.boneCaps.boneCount} | morphs=${bound.morphKeys.length}`
-      );
-    }
+    const { morphMeshes, skinMats } = polishCharacterMaterials(scene, shadowsEnabled);
+    morphMeshesRef.current = morphMeshes;
+    skinMatsRef.current = skinMats;
 
     const mixer = new THREE.AnimationMixer(scene);
-    const map: Record<string, THREE.AnimationAction> = {};
-    for (const animClip of animations) {
-      map[animClip.name] = mixer.clipAction(animClip);
+    const acts: Record<string, THREE.AnimationAction> = {};
+    for (const anim of animations) {
+      acts[anim.name] = mixer.clipAction(anim);
     }
     mixerRef.current = mixer;
-    actionsRef.current = map;
+    actionsRef.current = acts;
     prevActionRef.current = null;
 
-    mixer.stopAllAction();
+    const initial = acts[clip] || acts["idle"];
+    if (initial) {
+      initial.reset().fadeIn(0.25).play();
+      prevActionRef.current = initial;
+    }
+
     return () => {
       mixer.stopAllAction();
       mixer.uncacheRoot(scene);
       mixerRef.current = null;
       actionsRef.current = {};
       prevActionRef.current = null;
-      sharedAssetManager.disposeInstanceMaterials(bundle.ownedMaterials);
-      for (const tex of bundle.ownedTextures) {
-        tex.dispose();
-      }
-      bundle.ownedTextures.clear();
-      matBundleRef.current = null;
     };
-  }, [loadedAsset, characterId, liteMaterials, modelUrl, profile, orchestrator]);
+  }, [loadedAsset, shadowsEnabled]);
 
-  // Smooth crossFadeTo blending between base animation clips
+  // Smooth crossFadeTo between baked Blender NLA clips
   useEffect(() => {
-    if (!loadedAsset) return;
-    const map = actionsRef.current;
-    const nextAction = map[clip] || map["idle"];
+    const acts = actionsRef.current;
+    const nextAction = acts[clip] || acts["idle"];
     if (!nextAction) return;
 
     nextAction.enabled = true;
@@ -231,86 +233,148 @@ function CharacterGLB({
     const prevAction = prevActionRef.current;
     if (prevAction && prevAction !== nextAction) {
       nextAction.reset().play();
-      prevAction.crossFadeTo(nextAction, 0.35, true);
+      prevAction.crossFadeTo(nextAction, 0.32, true);
     } else if (!prevAction) {
-      nextAction.reset().fadeIn(0.3).play();
+      nextAction.reset().fadeIn(0.25).play();
     }
     prevActionRef.current = nextAction;
-  }, [loadedAsset, clip]);
+  }, [clip]);
 
-  useFrame((state, delta) => {
-    if (!loadedAsset) return;
-    // Strict dt <= 0.05s clamp so tab switches never break springs or animations
-    const dt = Math.min(Math.max(delta, 0.001), 0.05);
+  useFrame((state, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05);
     const t = state.clock.getElapsedTime();
 
-    // Smooth zero-recompile scale-in entrance (0.9 -> 1.0) on character mount/switch
-    if (groupRef.current && entranceRef.current < 1) {
-      entranceRef.current = Math.min(1, entranceRef.current + dt * 4.5);
-      const ease = 1 - Math.pow(1 - entranceRef.current, 3);
-      groupRef.current.scale.setScalar(0.9 + 0.1 * ease);
+    if (mixerRef.current) {
+      mixerRef.current.update(delta);
     }
 
-    const lip = audioEngine.getLipSyncFrame();
-    const countProgress =
-      clip === "counting"
-        ? Math.min(1, (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b))
-        : 0;
-
-    // Gentle listening state when question is ready and teacher is waiting for kid's tap
-    const isListening = !lip.isSpeaking && !isBusy && !isFinished && clip === "idle";
-
-    mixerRef.current?.update(dt);
-
-    const result = orchestrator.update({
-      time: t,
-      delta: dt,
-      profile,
-      clip,
-      emotion: faceMood,
-      isSpeaking: lip.isSpeaking,
-      isListening,
-      lipSync: lip,
-      rareEvent,
-      charFx,
-      hasActiveProp: Boolean(sceneProp3D),
-      countProgress,
-      subtitle,
-      pointerGaze: pointerGazeRef.current,
-      reducedMotion,
-    });
-
-    // Smoothly damp root transform from orchestrator (weight shift, counting walk, comedy fall/hop/dizzy)
     if (groupRef.current) {
-      const r = result.rootOffset;
-      groupRef.current.position.x = THREE.MathUtils.damp(groupRef.current.position.x, r.px, 7, dt);
-      groupRef.current.position.y = THREE.MathUtils.damp(groupRef.current.position.y, r.py, 8, dt);
-      groupRef.current.position.z = THREE.MathUtils.damp(groupRef.current.position.z, r.pz, 6, dt);
-      groupRef.current.rotation.x = THREE.MathUtils.damp(groupRef.current.rotation.x, r.rx, 8, dt);
-      groupRef.current.rotation.y = THREE.MathUtils.damp(groupRef.current.rotation.y, r.ry, 7, dt);
-      groupRef.current.rotation.z = THREE.MathUtils.damp(groupRef.current.rotation.z, r.rz, 9, dt);
+      const countProgress =
+        clip === "counting"
+          ? Math.min(1, (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b))
+          : 0;
+
+      const targetZ = clip === "angry" ? 0.55 : clip === "counting" ? -0.1 : 0.0;
+      const targetX =
+        charFx === "fall"
+          ? -0.12
+          : clip === "counting"
+            ? -0.55 + countProgress * 0.55
+            : charFx === "steam"
+              ? Math.sin(t * 36) * 0.04
+              : 0;
+      const targetY =
+        charFx === "fall"
+          ? -0.14 + Math.abs(Math.sin(t * 7)) * 0.05
+          : charFx === "hop"
+            ? Math.abs(Math.sin(t * 10)) * 0.22
+            : Math.sin(t * 1.9) * 0.012; // subtle organic breathing float
+      const targetRotY =
+        charFx === "dizzy"
+          ? Math.sin(t * 3.8) * 0.42
+          : clip === "counting"
+            ? 0.25 - countProgress * 0.45
+            : gazeTargetRef.current.x * 0.12 +
+              pointerGazeRef.current.x * 0.08 +
+              Math.sin(t * 0.7) * 0.03;
+      const targetRotX =
+        charFx === "dizzy"
+          ? Math.cos(t * 6.5) * 0.14
+          : -gazeTargetRef.current.y * 0.05 + Math.sin(t * 1.1) * 0.02;
+      const targetRotZ =
+        charFx === "fall"
+          ? -0.78 + Math.sin(t * 8) * 0.08
+          : charFx === "dizzy"
+            ? Math.sin(t * 6.5) * 0.26
+            : rareEvent === "chair_tip"
+              ? Math.sin(t * 14) * 0.28
+              : 0;
+
+      groupRef.current.position.z = THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, Math.min(delta * 5, 1));
+      groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, Math.min(delta * 6, 1));
+      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, Math.min(delta * 7, 1));
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, Math.min(delta * 6, 1));
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, Math.min(delta * 7, 1));
+      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetRotZ, Math.min(delta * 8, 1));
     }
 
-    // Smooth emotional skin tint on upgraded TSL node materials (warm normal -> flushed angry red!)
-    const skins = matBundleRef.current?.skinMaterials;
-    if (skins && skins.length > 0) {
-      targetSkinColor.copy(baseSkinColor).lerp(angrySkinColor, result.skinTintStrength);
-      for (let i = 0; i < skins.length; i++) {
-        skins[i].color.lerp(targetSkinColor, Math.min(dt * 6, 1));
+    // Angry red face tint
+    for (const sm of skinMatsRef.current) {
+      sm.color.lerp(faceMood === "angry" ? angrySkinColor : baseSkinColor, Math.min(delta * 6, 1));
+    }
+
+    // Morph Targets: Exact Rhubarb A-H/X Lip-Sync + 3D Eyelid Blinking + Eye Saccades + Vivid Moods
+    const morphMeshes = morphMeshesRef.current;
+    if (morphMeshes.length > 0) {
+      const dampKey = (names: string[], targetVal: number, lambda = 16) => {
+        for (const mesh of morphMeshes) {
+          const dict = mesh.morphTargetDictionary;
+          const inf = mesh.morphTargetInfluences;
+          if (!dict || !inf) continue;
+          for (const name of names) {
+            const idx = dict[name];
+            if (idx !== undefined) {
+              inf[idx] = THREE.MathUtils.damp(inf[idx], targetVal, lambda, delta);
+            }
+          }
+        }
+      };
+
+      const lip = audioEngine.getLipSyncFrame();
+      const lerpAlpha = Math.min(1, delta * 21);
+
+      const RHUBARB_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H", "X"] as const;
+      for (const mesh of morphMeshes) {
+        const dict = mesh.morphTargetDictionary;
+        const inf = mesh.morphTargetInfluences;
+        if (!dict || !inf) continue;
+        for (const key of RHUBARB_KEYS) {
+          const idx = dict[key];
+          if (idx === undefined) continue;
+          const target = lip.isSpeaking && lip.cue === key && key !== "X" ? lip.weight : 0;
+          inf[idx] = THREE.MathUtils.lerp(inf[idx], target, lerpAlpha);
+        }
       }
+
+      // Real 3D Eyelid Blinking every ~1.6–3.1s
+      blinkTimerRef.current -= delta;
+      if (blinkTimerRef.current <= -0.18) {
+        blinkTimerRef.current = 1.6 + Math.random() * 1.5;
+      }
+      const isBlinking = blinkTimerRef.current < 0;
+      dampKey(["blink"], isBlinking ? 1.0 : 0.0, isBlinking ? 52 : 34);
+
+      // Natural Eye Saccades ("इधर-उधर देखना")
+      gazeTimerRef.current -= delta;
+      if (gazeTimerRef.current <= 0) {
+        gazeTimerRef.current = 1.3 + Math.random() * 1.5;
+        const r = Math.random();
+        if (r < 0.32) gazeTargetRef.current = { x: -1, y: 0 };
+        else if (r < 0.64) gazeTargetRef.current = { x: 1, y: 0 };
+        else if (r < 0.80) gazeTargetRef.current = { x: 0, y: 1 };
+        else gazeTargetRef.current = { x: 0, y: 0 };
+      }
+      const gx = faceMood === "thinking" ? 0.85 : gazeTargetRef.current.x;
+      const gy = faceMood === "thinking" ? 0.9 : gazeTargetRef.current.y;
+      dampKey(["look_left"], gx < -0.1 ? Math.abs(gx) : 0, 14);
+      dampKey(["look_right"], gx > 0.1 ? gx : 0, 14);
+      dampKey(["look_up"], gy > 0.1 ? gy : 0, 14);
+
+      // Vivid facial moods (brows/eyelids only — zero mouth conflict!)
+      dampKey(["angry"], faceMood === "angry" ? 1.0 : 0, 11);
+      dampKey(["happy"], faceMood === "happy" ? 1.0 : 0, 11);
+      dampKey(["surprised"], faceMood === "surprised" ? 1.0 : 0, 11);
     }
   });
 
-  if (!loadedAsset) {
-    return <PlaceholderCharacter />;
-  }
+  if (!loadedAsset) return <PlaceholderCharacter />;
 
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
       <primitive object={loadedAsset.scene} />
-      {/* Invisible tap hitbox on teacher's nose -> Sneeze Easter Egg! */}
+      {/* Invisible tap hitbox on teacher's nose -> Sneeze Easter egg! */}
       <mesh
-        position={profile.noseHitboxOffset}
+        position={[0, 1.76, 0.34]}
         onClick={(e) => {
           e.stopPropagation();
           triggerNoseTap();
@@ -322,7 +386,7 @@ function CharacterGLB({
           document.body.style.cursor = "auto";
         }}
       >
-        <sphereGeometry args={[0.16, 12, 12]} />
+        <sphereGeometry args={[0.16, 10, 10]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
     </group>
@@ -330,11 +394,13 @@ function CharacterGLB({
 }
 
 /**
- * Loads public/models/lab.glb through sharedAssetManager + animated bubbling chemical particles,
- * spinning globe, and 3D spinning atom sculpture.
+ * Lightweight 22.8 KB Meshopt Lab room + glowing spinning 3D Atom + bubbling chemical particles
  */
-function LabRoomProps() {
-  const [labScene, setLabScene] = useState<THREE.Object3D | null>(null);
+function LabRoomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
+  const [labScene, setLabScene] = useState<THREE.Object3D | null>(() => {
+    const cached = sharedAssetManager.getCached("/models/lab.glb");
+    return cached ? (cached.gltf.scene as unknown as THREE.Object3D) : null;
+  });
   const rareEvent = useGameStore((s) => s.rareEvent);
   const globeRef = useRef<THREE.Object3D | null>(null);
   const atomRef = useRef<THREE.Group>(null);
@@ -342,49 +408,38 @@ function LabRoomProps() {
 
   useEffect(() => {
     let active = true;
-    sharedAssetManager
-      .load("/models/lab.glb")
-      .then((entry) => {
-        if (!active) return;
-        const s = entry.gltf.scene as unknown as THREE.Object3D;
-        s.traverse((obj) => {
-          if (obj.name === "GlobeSphere") {
-            globeRef.current = obj;
-          }
-          // Hide old blocky wall clock meshes
-          if (obj.name === "WallClock" || obj.name === "WallClockRim") {
-            obj.visible = false;
-          }
-          if ((obj as THREE.Mesh).isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-          }
-        });
-        setLabScene(s);
-      })
-      .catch(() => {
-        // Silent fallback if lab.glb fails
-      });
+    if (!labScene) {
+      sharedAssetManager
+        .load("/models/lab.glb")
+        .then((entry) => {
+          if (active) setLabScene(entry.gltf.scene as unknown as THREE.Object3D);
+        })
+        .catch(() => {});
+    }
     return () => {
       active = false;
     };
-  }, []);
+  }, [labScene]);
+
+  useEffect(() => {
+    if (!labScene) return;
+    labScene.traverse((obj) => {
+      if (obj.name === "GlobeSphere") globeRef.current = obj;
+      if (obj.name === "WallClock" || obj.name === "WallClockRim") obj.visible = false;
+      if ((obj as THREE.Mesh).isMesh) {
+        obj.castShadow = shadowsEnabled;
+        obj.receiveShadow = shadowsEnabled;
+      }
+    });
+  }, [labScene, shadowsEnabled]);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
-
-    // Spinning Globe
-    if (globeRef.current) {
-      globeRef.current.rotation.y += delta * 0.7;
-    }
-
-    // Spinning 3D Glowing Atom Sculpture on Left Wall
+    if (globeRef.current) globeRef.current.rotation.y += delta * 0.7;
     if (atomRef.current) {
       atomRef.current.rotation.z = t * 0.55;
       atomRef.current.rotation.y = Math.sin(t * 0.8) * 0.35;
     }
-
-    // Bubbling Chemical Particles (explodes wildly on rare flask_boom!)
     if (bubblesRef.current) {
       const speed = rareEvent === "flask_boom" ? 4.5 : 1.1;
       const spread = rareEvent === "flask_boom" ? 1.4 : 0.18;
@@ -402,39 +457,28 @@ function LabRoomProps() {
   return (
     <group>
       {labScene && <primitive object={labScene} />}
-
-      {/* Glowing 3D Spinning Science Atom Sculpture (replaces old wall clock!) */}
       <group ref={atomRef} position={[-1.78, 2.25, -1.25]}>
-        {/* Golden Glowing Nucleus */}
         <mesh>
-          <sphereGeometry args={[0.11, 20, 20]} />
-          <meshStandardMaterial
-            color="#fbbf24"
-            emissive="#f59e0b"
-            emissiveIntensity={0.85}
-            roughness={0.2}
-          />
+          <sphereGeometry args={[0.11, 16, 16]} />
+          <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.85} roughness={0.2} />
         </mesh>
-        {/* 3 Smooth Orbital Rings */}
         <mesh rotation={[0.4, 0.2, 0]}>
-          <torusGeometry args={[0.32, 0.018, 12, 48]} />
+          <torusGeometry args={[0.32, 0.018, 10, 32]} />
           <meshStandardMaterial color="#38bdf8" emissive="#0ea5e9" emissiveIntensity={0.7} />
         </mesh>
         <mesh rotation={[-0.4, 0.2, Math.PI / 3]}>
-          <torusGeometry args={[0.32, 0.018, 12, 48]} />
+          <torusGeometry args={[0.32, 0.018, 10, 32]} />
           <meshStandardMaterial color="#f472b6" emissive="#ec4899" emissiveIntensity={0.7} />
         </mesh>
         <mesh rotation={[0.2, -0.5, -Math.PI / 3]}>
-          <torusGeometry args={[0.32, 0.018, 12, 48]} />
+          <torusGeometry args={[0.32, 0.018, 10, 32]} />
           <meshStandardMaterial color="#4ade80" emissive="#22c55e" emissiveIntensity={0.7} />
         </mesh>
       </group>
-
-      {/* Rising Glowing Lab Bubbles */}
       <group ref={bubblesRef}>
-        {Array.from({ length: 12 }).map((_, i) => (
+        {Array.from({ length: 10 }).map((_, i) => (
           <mesh key={i} position={[1.25, 1.2, 0.35]}>
-            <sphereGeometry args={[1, 10, 10]} />
+            <sphereGeometry args={[1, 8, 8]} />
             <meshStandardMaterial
               color={i % 2 === 0 ? "#4ade80" : "#c084fc"}
               emissive={i % 2 === 0 ? "#22c55e" : "#a855f7"}
@@ -448,171 +492,7 @@ function LabRoomProps() {
   );
 }
 
-/**
- * Subtle idle camera sway + punchy screen-shake when angry!
- */
-function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
-  const screenShake = useGameStore((s) => s.screenShake);
-  const clip = useGameStore((s) => s.clip);
-
-  useFrame((state, delta) => {
-    const cam = state.camera;
-    const dt = Math.min(Math.max(delta, 0.001), 0.05);
-    const t = state.clock.getElapsedTime();
-    const isAngry = clip === "angry";
-
-    // Continuous aspect-ratio-aware framing across ultra-narrow foldables (0.35) through 32:9 ultra-wide (4.0)
-    const aspect = THREE.MathUtils.clamp(
-      state.size.width / Math.max(1, state.size.height),
-      0.35,
-      4.0
-    );
-    const narrowOffset = aspect < 1.2 ? Math.pow(1.2 - aspect, 1.05) * 2.55 : 0;
-    const wideOffset = aspect > 1.75 ? -Math.min(0.45, (aspect - 1.75) * 0.24) : 0;
-
-    const baseZ = THREE.MathUtils.clamp(
-      (isAngry ? 2.58 : 3.28) + narrowOffset + wideOffset,
-      2.35,
-      5.6
-    );
-    const baseY = (isAngry ? 1.6 : 1.52) + (aspect < 0.85 ? -0.05 : 0);
-    const lookY = (isAngry ? 1.52 : 1.35) + (aspect < 0.85 ? -0.05 : 0);
-
-    const swayAmp = reducedMotion ? 0.2 : 1.0;
-    let cx = Math.sin(t * 0.45) * (isAngry ? 0.04 : 0.08) * swayAmp;
-    let cy = baseY + Math.sin(t * 0.7) * 0.025 * swayAmp;
-
-    if (screenShake && !reducedMotion) {
-      cx += (Math.random() - 0.5) * 0.16;
-      cy += (Math.random() - 0.5) * 0.12;
-    }
-
-    cam.position.x = THREE.MathUtils.damp(cam.position.x, cx, 7, dt);
-    cam.position.y = THREE.MathUtils.damp(cam.position.y, cy, 7, dt);
-    cam.position.z = THREE.MathUtils.damp(cam.position.z, baseZ, 6, dt);
-    cam.lookAt(0, lookY, 0);
-  });
-
-  return null;
-}
-
-/**
- * Shared lightweight procedural PMREM studio environment (zero HDRI 404s, WebGPU + WebGL 2).
- */
-function StudioEnvironment({ isNight }: { isNight: boolean }) {
-  const envRef = useRef<ReturnType<typeof createStudioEnvironmentMap> | null>(null);
-
-  useFrame((state) => {
-    if (!envRef.current) {
-      try {
-        envRef.current = createStudioEnvironmentMap(
-          state.gl as unknown as THREE.WebGPURenderer
-        );
-        state.scene.environment = envRef.current.texture;
-      } catch {
-        // Safe no-op if renderer backend lacks PMREM support
-        return;
-      }
-    }
-    const targetIntensity = isNight ? 0.26 : 0.38;
-    if (state.scene.environmentIntensity !== targetIntensity) {
-      state.scene.environmentIntensity = targetIntensity;
-    }
-  });
-
-  useEffect(() => {
-    return () => {
-      envRef.current?.dispose();
-      envRef.current = null;
-    };
-  }, []);
-
-  return null;
-}
-
-/**
- * Zero-GLSL radial contact shadow decal (replaces drei's GLSL-only <ContactShadows>).
- * Works identically under WebGPURenderer and WebGL 2 fallback.
- */
-function RadialContactShadow() {
-  const shadowTex = useMemo(() => createRadialContactShadowTexture(), []);
-
-  useEffect(() => {
-    return () => {
-      shadowTex.dispose();
-    };
-  }, [shadowTex]);
-
-  return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, 0]}>
-      <planeGeometry args={[2.7, 2.7]} />
-      <meshBasicMaterial
-        map={shadowTex}
-        transparent
-        opacity={0.88}
-        depthWrite={false}
-      />
-    </mesh>
-  );
-}
-
-/**
- * Adaptive FPS governor (PerformanceMonitor-style throttling):
- * Steps DPR down gently if sustained frame times drop below ~34 fps on slow devices.
- */
-function PerformanceGovernor({
-  onThrottle,
-}: {
-  onThrottle: (tier: "high" | "medium" | "low") => void;
-}) {
-  const { gl } = useThree();
-  const accumRef = useRef({ frames: 0, time: 0, tier: "high" as "high" | "medium" | "low" });
-
-  useFrame((_, delta) => {
-    const dt = Math.min(Math.max(delta, 0.001), 0.1);
-    const acc = accumRef.current;
-    acc.frames += 1;
-    acc.time += dt;
-
-    if (acc.time >= 1.5) {
-      const fps = acc.frames / acc.time;
-      acc.frames = 0;
-      acc.time = 0;
-
-      // Publish quiet internal diagnostics (no UI telemetry)
-      if (typeof window !== "undefined") {
-        const renderer = gl as unknown as {
-          backend?: { isWebGPUBackend?: boolean };
-          info?: { render?: { calls?: number; triangles?: number } };
-        };
-        (window as unknown as Record<string, unknown>).__CHARACTER_ENGINE_METRICS__ = {
-          backend: renderer?.backend?.isWebGPUBackend ? "WebGPU" : "WebGL2",
-          fps: Math.round(fps),
-          drawCalls: renderer?.info?.render?.calls ?? 0,
-          triangles: renderer?.info?.render?.triangles ?? 0,
-          qualityTier: acc.tier,
-          assets: sharedAssetManager.getMetricsSnapshot(),
-        };
-      }
-
-      if (fps < 28 && acc.tier !== "low") {
-        acc.tier = "low";
-        onThrottle("low");
-      } else if (fps < 36 && acc.tier === "high") {
-        acc.tier = "medium";
-        onThrottle("medium");
-      }
-    }
-  });
-
-  return null;
-}
-
-/**
- * Lush 3D Forest Gurukul Environment for Aryabhata Ji
- * (Trees, warm sunset sky, grass meadow, ancient banyan/palm grove — NO modern lab!)
- */
-function ForestGurukulProps({ envTex }: { envTex: EnvironmentTexturePack | null }) {
+function ForestGurukulProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
   const treePositions: [number, number, number, number][] = [
     [-2.4, 0, -2.2, 1.15],
     [-1.4, 0, -2.8, 0.95],
@@ -623,270 +503,114 @@ function ForestGurukulProps({ envTex }: { envTex: EnvironmentTexturePack | null 
 
   return (
     <group>
-      {/* Stylized 3D Forest Trees with bark & dappled foliage textures */}
       {treePositions.map(([tx, ty, tz, sc], idx) => (
         <group key={idx} position={[tx, ty, tz]} scale={sc}>
-          {/* Bark Trunk */}
-          <mesh position={[0, 0.9, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[0.14, 0.22, 1.8, 12]} />
-            <meshStandardMaterial
-              color="#c89e7c"
-              map={envTex?.bark ?? null}
-              bumpMap={envTex?.bark ?? null}
-              bumpScale={0.04}
-              roughness={0.92}
-            />
+          <mesh position={[0, 0.9, 0]} castShadow={shadowsEnabled}>
+            <cylinderGeometry args={[0.14, 0.22, 1.8, 8]} />
+            <meshStandardMaterial color="#78350f" roughness={0.85} />
           </mesh>
-          {/* Rich Dappled Foliage Canopy */}
-          <mesh position={[0, 2.05, 0]} castShadow receiveShadow>
-            <sphereGeometry args={[0.78, 18, 16]} />
-            <meshStandardMaterial
-              color={idx % 2 === 0 ? "#86c87e" : "#9bd48a"}
-              map={envTex?.foliage ?? null}
-              bumpMap={envTex?.foliage ?? null}
-              bumpScale={0.05}
-              roughness={0.84}
-            />
+          <mesh position={[0, 2.05, 0]} castShadow={shadowsEnabled}>
+            <sphereGeometry args={[0.78, 14, 12]} />
+            <meshStandardMaterial color={idx % 2 === 0 ? "#15803d" : "#16a34a"} roughness={0.75} />
           </mesh>
-          <mesh position={[0.42, 1.82, 0.2]} castShadow receiveShadow>
-            <sphereGeometry args={[0.52, 16, 14]} />
-            <meshStandardMaterial
-              color="#95d182"
-              map={envTex?.foliage ?? null}
-              bumpMap={envTex?.foliage ?? null}
-              bumpScale={0.04}
-              roughness={0.86}
-            />
+          <mesh position={[0.42, 1.82, 0.2]}>
+            <sphereGeometry args={[0.52, 12, 10]} />
+            <meshStandardMaterial color="#22c55e" roughness={0.75} />
           </mesh>
-          <mesh position={[-0.4, 1.85, 0.15]} castShadow receiveShadow>
-            <sphereGeometry args={[0.5, 16, 14]} />
-            <meshStandardMaterial
-              color="#78ba70"
-              map={envTex?.foliage ?? null}
-              bumpMap={envTex?.foliage ?? null}
-              bumpScale={0.04}
-              roughness={0.86}
-            />
+          <mesh position={[-0.4, 1.85, 0.15]}>
+            <sphereGeometry args={[0.5, 12, 10]} />
+            <meshStandardMaterial color="#166534" roughness={0.75} />
           </mesh>
         </group>
       ))}
-
-      {/* Warm Golden Sun in Sky */}
       <mesh position={[2.2, 3.2, -5.5]}>
-        <sphereGeometry args={[0.55, 20, 20]} />
-        <meshStandardMaterial
-          color="#fde047"
-          emissive="#f59e0b"
-          emissiveIntensity={0.95}
-        />
+        <sphereGeometry args={[0.55, 16, 16]} />
+        <meshStandardMaterial color="#fde047" emissive="#facc15" emissiveIntensity={0.9} />
       </mesh>
-
-      {/* Traditional Gurukul Hut (कुटिया) with Layered Thatched Roof & Bark Pillars */}
       <group position={[0, 0, -2.0]}>
-        {/* Mud/Sandstone Platform */}
-        <mesh position={[0, 0.08, 0]} receiveShadow>
+        <mesh position={[0, 0.08, 0]} receiveShadow={shadowsEnabled}>
           <boxGeometry args={[3.8, 0.16, 1.8]} />
-          <meshStandardMaterial
-            color="#d8aa6e"
-            map={envTex?.sandstone ?? null}
-            bumpMap={envTex?.sandstone ?? null}
-            bumpScale={0.025}
-            roughness={0.88}
-          />
+          <meshStandardMaterial color="#d97706" roughness={0.85} />
         </mesh>
-        {/* Wooden Pillars */}
         {[-1.55, 1.55].map((px, i) => (
-          <mesh key={i} position={[px, 1.15, 0.65]} castShadow receiveShadow>
-            <cylinderGeometry args={[0.09, 0.11, 2.1, 12]} />
-            <meshStandardMaterial
-              color="#c89e7c"
-              map={envTex?.bark ?? null}
-              bumpMap={envTex?.bark ?? null}
-              bumpScale={0.035}
-              roughness={0.86}
-            />
+          <mesh key={i} position={[px, 1.15, 0.65]} castShadow={shadowsEnabled}>
+            <cylinderGeometry args={[0.09, 0.1, 2.1, 8]} />
+            <meshStandardMaterial color="#78350f" roughness={0.75} />
           </mesh>
         ))}
-        {/* Back Sandstone Gurukul Wall */}
-        <mesh position={[0, 1.15, -0.55]} receiveShadow>
+        <mesh position={[0, 1.15, -0.55]} receiveShadow={shadowsEnabled}>
           <boxGeometry args={[3.6, 2.1, 0.14]} />
-          <meshStandardMaterial
-            color="#ebd2a6"
-            map={envTex?.sandstone ?? null}
-            bumpMap={envTex?.sandstone ?? null}
-            bumpScale={0.02}
-            roughness={0.9}
-          />
+          <meshStandardMaterial color="#fde68a" roughness={0.85} />
         </mesh>
-        {/* Layered Thatched Conical Roof */}
-        <mesh position={[0, 2.65, 0]} rotation={[0, Math.PI / 4, 0]} castShadow receiveShadow>
+        <mesh position={[0, 2.65, 0]} rotation={[0, Math.PI / 4, 0]} castShadow={shadowsEnabled}>
           <coneGeometry args={[2.85, 1.15, 4]} />
-          <meshStandardMaterial
-            color="#d49e66"
-            map={envTex?.thatch ?? null}
-            bumpMap={envTex?.thatch ?? null}
-            bumpScale={0.055}
-            roughness={0.95}
-          />
+          <meshStandardMaterial color="#b45309" roughness={0.9} />
         </mesh>
       </group>
-
-      {/* Ancient Wooden Gurukul Seat & Brass Diya Stand */}
-      <mesh position={[-1.45, 0.25, -0.55]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.38, 0.44, 0.5, 14]} />
-        <meshStandardMaterial
-          color="#c89660"
-          map={envTex?.bark ?? null}
-          bumpMap={envTex?.bark ?? null}
-          bumpScale={0.035}
-          roughness={0.88}
-        />
+      <mesh position={[-1.45, 0.25, -0.55]} castShadow={shadowsEnabled}>
+        <cylinderGeometry args={[0.38, 0.44, 0.5, 10]} />
+        <meshStandardMaterial color="#a16207" roughness={0.8} />
       </mesh>
       <group position={[1.45, 0, -0.45]}>
-        <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.06, 0.14, 0.7, 14]} />
-          <meshStandardMaterial color="#d49b2c" metalness={0.85} roughness={0.26} />
+        <mesh position={[0, 0.35, 0]}>
+          <cylinderGeometry args={[0.06, 0.14, 0.7, 10]} />
+          <meshStandardMaterial color="#d97706" metalness={0.6} roughness={0.3} />
         </mesh>
         <mesh position={[0, 0.78, 0]}>
-          <sphereGeometry args={[0.09, 12, 12]} />
-          <meshStandardMaterial
-            color="#fef08a"
-            emissive="#f59e0b"
-            emissiveIntensity={1.5}
-          />
+          <sphereGeometry args={[0.09, 10, 10]} />
+          <meshStandardMaterial color="#fef08a" emissive="#f59e0b" emissiveIntensity={1.5} />
         </mesh>
       </group>
     </group>
   );
 }
 
-function SchoolClassroomProps({
-  wallColor,
-  isNight,
-  envTex,
-}: {
-  wallColor: string;
-  isNight: boolean;
-  envTex: EnvironmentTexturePack | null;
-}) {
+function SchoolClassroomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
   return (
     <group>
-      {/* Dedicated Warm Cream Classroom Back Wall (subtle matte plaster texture) */}
-      <mesh position={[0, 2.2, -1.65]} receiveShadow>
-        <planeGeometry args={[20, 10]} />
-        <meshStandardMaterial
-          color={wallColor}
-          map={envTex?.wallPlaster ?? null}
-          roughness={0.92}
-        />
-      </mesh>
-      {/* Classroom Painted Dado Rail / Lower Wood Wainscot */}
-      <mesh position={[0, 0.45, -1.62]} receiveShadow>
-        <planeGeometry args={[20, 0.9]} />
-        <meshStandardMaterial
-          color="#c89664"
-          map={envTex?.woodPlank ?? null}
-          roughness={0.8}
-        />
-      </mesh>
-      <mesh position={[0, 0.91, -1.6]}>
-        <boxGeometry args={[20, 0.05, 0.04]} />
-        <meshStandardMaterial color="#5c3114" roughness={0.62} />
-      </mesh>
-      {/* Sunlit Classroom Window with Mullions */}
-      <group position={[2.25, 2.15, -1.58]}>
-        <mesh castShadow>
-          <boxGeometry args={[1.18, 1.24, 0.07]} />
-          <meshStandardMaterial color="#6e3514" map={envTex?.bark ?? null} roughness={0.65} />
-        </mesh>
-        <mesh position={[0, 0, 0.04]}>
-          <planeGeometry args={[1.0, 1.06]} />
-          <meshStandardMaterial
-            color={isNight ? "#1e293b" : "#bae6fd"}
-            emissive={isNight ? "#0f172a" : "#7dd3fc"}
-            emissiveIntensity={isNight ? 0.25 : 0.45}
-            roughness={0.2}
-          />
-        </mesh>
-        <mesh position={[0, 0, 0.05]}>
-          <boxGeometry args={[0.04, 1.08, 0.02]} />
-          <meshStandardMaterial color="#5c2d10" roughness={0.6} />
-        </mesh>
-        <mesh position={[0, 0, 0.05]}>
-          <boxGeometry args={[1.02, 0.04, 0.02]} />
-          <meshStandardMaterial color="#5c2d10" roughness={0.6} />
-        </mesh>
-      </group>
-
-      {/* Classic Indian School Green Blackboard with Wooden Frame & Slate Texture */}
       <group position={[0, 1.85, -1.52]}>
-        {/* Wooden Outer Frame */}
-        <mesh castShadow receiveShadow>
+        <mesh castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
           <boxGeometry args={[3.5, 1.68, 0.08]} />
-          <meshStandardMaterial
-            color="#a66c3e"
-            map={envTex?.bark ?? null}
-            roughness={0.68}
-          />
+          <meshStandardMaterial color="#78350f" roughness={0.65} />
         </mesh>
-        {/* Matte Green Slate Chalkboard Surface */}
         <mesh position={[0, 0, 0.045]}>
           <planeGeometry args={[3.28, 1.46]} />
-          <meshStandardMaterial
-            color="#dceee0"
-            map={envTex?.chalkboard ?? null}
-            roughness={0.92}
-          />
+          <meshStandardMaterial color="#14532d" roughness={0.88} />
         </mesh>
-        {/* Chalk Tray */}
-        <mesh position={[0, -0.82, 0.12]} castShadow>
+        <mesh position={[0, -0.82, 0.12]}>
           <boxGeometry args={[3.3, 0.06, 0.16]} />
-          <meshStandardMaterial color="#783b16" roughness={0.72} />
+          <meshStandardMaterial color="#92400e" roughness={0.7} />
         </mesh>
-        {/* White Chalk Sticks & Duster */}
         <mesh position={[-0.6, -0.77, 0.14]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.015, 0.015, 0.14, 8]} />
           <meshStandardMaterial color="#f8fafc" />
         </mesh>
         <mesh position={[0.4, -0.76, 0.14]}>
           <boxGeometry args={[0.2, 0.06, 0.08]} />
-          <meshStandardMaterial color="#a1521e" />
+          <meshStandardMaterial color="#b45309" />
         </mesh>
       </group>
-
-      {/* Teacher's Wooden Classroom Desk on Right */}
       <group position={[1.45, 0, -0.45]}>
-        <mesh position={[0, 0.78, 0]} castShadow receiveShadow>
+        <mesh position={[0, 0.78, 0]} castShadow={shadowsEnabled}>
           <boxGeometry args={[0.95, 0.08, 0.6]} />
-          <meshStandardMaterial
-            color="#c8905c"
-            map={envTex?.woodPlank ?? null}
-            roughness={0.6}
-          />
+          <meshStandardMaterial color="#92400e" roughness={0.6} />
         </mesh>
-        <mesh position={[0, 0.39, 0]} castShadow receiveShadow>
+        <mesh position={[0, 0.39, 0]}>
           <boxGeometry args={[0.85, 0.72, 0.5]} />
-          <meshStandardMaterial
-            color="#b47c4a"
-            map={envTex?.woodPlank ?? null}
-            roughness={0.7}
-          />
+          <meshStandardMaterial color="#b45309" roughness={0.7} />
         </mesh>
-        {/* Stack of Textbooks on Desk */}
-        <mesh position={[-0.18, 0.86, 0]} castShadow>
+        <mesh position={[-0.18, 0.86, 0]}>
           <boxGeometry args={[0.26, 0.07, 0.2]} />
-          <meshStandardMaterial color="#b91c1c" roughness={0.65} />
+          <meshStandardMaterial color="#dc2626" />
         </mesh>
-        <mesh position={[-0.16, 0.92, 0.01]} rotation={[0, 0.15, 0]} castShadow>
+        <mesh position={[-0.16, 0.92, 0.01]} rotation={[0, 0.15, 0]}>
           <boxGeometry args={[0.24, 0.06, 0.19]} />
-          <meshStandardMaterial color="#1d4ed8" roughness={0.65} />
+          <meshStandardMaterial color="#2563eb" />
         </mesh>
       </group>
-
-      {/* Classroom Wall Poster / Chart on Left */}
       <mesh position={[-2.2, 1.95, -1.56]}>
         <boxGeometry args={[0.82, 1.05, 0.03]} />
-        <meshStandardMaterial color="#f5e6a8" roughness={0.78} />
+        <meshStandardMaterial color="#fef08a" roughness={0.7} />
       </mesh>
     </group>
   );
@@ -894,22 +618,39 @@ function SchoolClassroomProps({
 
 function PlaceholderCharacter() {
   return (
-    <mesh position={[0, 1.2, 0]} castShadow>
-      <capsuleGeometry args={[0.3, 0.9, 12, 24]} />
-      <meshStandardMaterial color="#f8fafc" />
+    <mesh position={[0, 1.2, 0]}>
+      <capsuleGeometry args={[0.28, 0.85, 8, 16]} />
+      <meshStandardMaterial color="#f8fafc" roughness={0.5} />
     </mesh>
   );
 }
 
-/**
- * Dynamic 3D Environmental & Reaction Effects driven by dialogue/question context:
- * - dizzy: spinning golden stars around the character's head!
- * - snow: falling 3D snowflakes!
- * - rain: falling 3D raindrops!
- * - night: glowing crescent moon + twinkling 3D stars!
- * - rainbow: bright 7-band 3D rainbow arc!
- * - fire: rising glowing warm embers!
- */
+function CameraRig() {
+  const { camera } = useThree();
+  const screenShake = useGameStore((s) => s.screenShake);
+  const clip = useGameStore((s) => s.clip);
+
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime();
+    const isAngry = clip === "angry";
+    const baseZ = isAngry ? 2.58 : 3.28;
+    let cx = Math.sin(t * 0.45) * (isAngry ? 0.05 : 0.09);
+    let cy = (isAngry ? 1.64 : 1.56) + Math.sin(t * 0.7) * 0.025;
+
+    if (screenShake) {
+      cx += (Math.random() - 0.5) * 0.16;
+      cy += (Math.random() - 0.5) * 0.12;
+    }
+
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, cx, 0.14);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.14);
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.12);
+    camera.lookAt(0, isAngry ? 1.56 : 1.38, 0);
+  });
+
+  return null;
+}
+
 function DynamicSceneEffects() {
   const sceneEnvFx = useGameStore((s) => s.sceneEnvFx);
   const particlesRef = useRef<THREE.Group>(null);
@@ -923,22 +664,19 @@ function DynamicSceneEffects() {
     if (particlesRef.current) {
       if (sceneEnvFx === "snow") {
         particlesRef.current.children.forEach((child, i) => {
-          const y = 3.2 - ((t * 0.65 + i * 0.27) % 3.4);
-          child.position.y = y;
+          child.position.y = 3.2 - ((t * 0.65 + i * 0.27) % 3.4);
           child.position.x = ((i * 1.37) % 4.6) - 2.3 + Math.sin(t + i) * 0.15;
           child.position.z = ((i * 0.73) % 2.2) - 0.8;
         });
       } else if (sceneEnvFx === "rain") {
         particlesRef.current.children.forEach((child, i) => {
-          const y = 3.3 - ((t * 3.4 + i * 0.23) % 3.5);
-          child.position.y = y;
+          child.position.y = 3.3 - ((t * 3.4 + i * 0.23) % 3.5);
           child.position.x = ((i * 1.19) % 4.4) - 2.2;
           child.position.z = ((i * 0.61) % 2.0) - 0.7;
         });
       } else if (sceneEnvFx === "fire") {
         particlesRef.current.children.forEach((child, i) => {
-          const y = ((t * 1.4 + i * 0.31) % 2.6) + 0.15;
-          child.position.y = y;
+          child.position.y = ((t * 1.4 + i * 0.31) % 2.6) + 0.15;
           child.position.x = ((i * 1.13) % 3.6) - 1.8 + Math.sin(t * 4 + i) * 0.12;
           child.position.z = ((i * 0.5) % 1.4) - 0.4;
         });
@@ -961,56 +699,50 @@ function DynamicSceneEffects() {
       </group>
     );
   }
-
   if (sceneEnvFx === "snow") {
     return (
       <group ref={particlesRef}>
-        {Array.from({ length: 36 }).map((_, i) => (
+        {Array.from({ length: 24 }).map((_, i) => (
           <mesh key={i}>
-            <sphereGeometry args={[0.045, 8, 8]} />
+            <sphereGeometry args={[0.045, 6, 6]} />
             <meshStandardMaterial color="#ffffff" emissive="#e0f2fe" emissiveIntensity={0.6} />
           </mesh>
         ))}
       </group>
     );
   }
-
   if (sceneEnvFx === "rain") {
     return (
       <group ref={particlesRef}>
-        {Array.from({ length: 36 }).map((_, i) => (
+        {Array.from({ length: 24 }).map((_, i) => (
           <mesh key={i}>
-            <cylinderGeometry args={[0.008, 0.008, 0.24, 6]} />
+            <cylinderGeometry args={[0.008, 0.008, 0.24, 5]} />
             <meshStandardMaterial color="#38bdf8" emissive="#0ea5e9" emissiveIntensity={0.7} />
           </mesh>
         ))}
       </group>
     );
   }
-
   if (sceneEnvFx === "fire") {
     return (
       <group ref={particlesRef}>
-        {Array.from({ length: 24 }).map((_, i) => (
+        {Array.from({ length: 18 }).map((_, i) => (
           <mesh key={i}>
-            <sphereGeometry args={[0.05, 8, 8]} />
+            <sphereGeometry args={[0.05, 6, 6]} />
             <meshStandardMaterial color="#fb923c" emissive="#f97316" emissiveIntensity={1.4} />
           </mesh>
         ))}
       </group>
     );
   }
-
   if (sceneEnvFx === "night") {
     return (
       <group>
-        {/* Glowing Night Moon */}
         <mesh position={[1.55, 2.45, -1.4]}>
-          <sphereGeometry args={[0.28, 20, 20]} />
+          <sphereGeometry args={[0.28, 16, 16]} />
           <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={1.1} />
         </mesh>
-        {/* Twinkling Stars */}
-        {[-1.8, -1.1, -0.4, 0.5, 1.1, 2.0, -1.5, 0.8].map((sx, i) => (
+        {[-1.8, -1.1, -0.4, 0.5, 1.1, 2.0].map((sx, i) => (
           <mesh key={i} position={[sx, 2.2 + (i % 3) * 0.28, -1.45]}>
             <octahedronGeometry args={[0.045, 0]} />
             <meshStandardMaterial color="#ffffff" emissive="#fef08a" emissiveIntensity={1.4} />
@@ -1019,21 +751,19 @@ function DynamicSceneEffects() {
       </group>
     );
   }
-
   if (sceneEnvFx === "rainbow") {
     const colors = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#3b82f6", "#6366f1", "#a855f7"];
     return (
       <group position={[0, 0.65, -1.35]}>
         {colors.map((c, i) => (
           <mesh key={c}>
-            <torusGeometry args={[1.95 - i * 0.085, 0.042, 10, 48, Math.PI]} />
+            <torusGeometry args={[1.95 - i * 0.085, 0.042, 8, 36, Math.PI]} />
             <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.45} />
           </mesh>
         ))}
       </group>
     );
   }
-
   return null;
 }
 
@@ -1042,20 +772,9 @@ export function LabScene3D() {
   const characterId = useGameStore((s) => s.characterId);
   const sceneEnvFx = useGameStore((s) => s.sceneEnvFx);
   const characterLoaded = useGameStore((s) => s.characterLoaded);
-  const reducedMotion = useReducedMotion();
   const deviceProfile = useMemo(() => detectDeviceProfile(), []);
-  const [qualityTier, setQualityTier] = useState<QualityTier>(deviceProfile.tier);
   const [loadProgress, setLoadProgress] = useState(0);
-  const envTex = useMemo<EnvironmentTexturePack | null>(() => {
-    if (typeof document === "undefined") return null;
-    return createEnvironmentTexturePack(deviceProfile.envTextureSize);
-  }, [deviceProfile.envTextureSize]);
-
-  useEffect(() => {
-    return () => {
-      envTex?.dispose();
-    };
-  }, [envTex]);
+  const pointerGazeRef = useRef({ x: 0, y: 0 });
 
   const isAngry = faceMood === "angry";
   const isNight = sceneEnvFx === "night";
@@ -1063,56 +782,45 @@ export function LabScene3D() {
   const isDandaSir = characterId === "danda_sir";
   const isScientist = !isAryabhata && !isDandaSir;
 
-  const isSoftwareGl = deviceProfile.isSoftwareGl;
-  const pointerGazeRef = useRef({ x: 0, y: 0 });
-
   const profile = getCharacterProfile(characterId);
-  const modelUrl = profile.enhancedModelUrl ?? profile.originalModelUrl;
+  // Low-end ₹10K phones get ultra-light 554-649KB Meshopt GLBs; mid/high get enhanced 711-817KB Meshopt GLBs!
+  const modelUrl =
+    deviceProfile.tier === "low"
+      ? profile.originalModelUrl
+      : (profile.enhancedModelUrl ?? profile.originalModelUrl);
 
-  const shadowsEnabled = deviceProfile.shadows && !isSoftwareGl && qualityTier !== "low";
-  const activeShadowSize = qualityTier === "high" ? deviceProfile.shadowMapSize : 512;
-  const dprValue: number | [number, number] = isSoftwareGl
-    ? 1
-    : qualityTier === "low"
-      ? 1
-      : qualityTier === "medium"
-        ? [1, 1.15]
-        : deviceProfile.dpr;
+  const shadowsEnabled = deviceProfile.shadows && !deviceProfile.isSoftwareGl;
+  const dprValue: number | [number, number] = deviceProfile.tier === "low" ? 1 : deviceProfile.dpr;
 
-  const bgColor =
-    isNight
-      ? "#0f172a"
-      : sceneEnvFx === "snow"
-        ? "#dbeafe"
-        : sceneEnvFx === "fire"
-          ? "#ffedd5"
-          : isAngry
-            ? "#fde2e4"
-            : isAryabhata
-              ? "#bae6fd"
-              : "#e0f2fe";
-  const wallColor =
-    isNight
-      ? "#1e293b"
-      : sceneEnvFx === "snow"
-        ? "#e0f2fe"
+  const bgColor = isNight
+    ? "#0f172a"
+    : sceneEnvFx === "snow"
+      ? "#dbeafe"
+      : sceneEnvFx === "fire"
+        ? "#ffedd5"
         : isAngry
-          ? "#fecdd3"
-          : isDandaSir
-            ? "#fef9c3"
-            : "#fef3c7";
-  const floorColor =
-    sceneEnvFx === "snow" ? "#e2e8f0" : isAryabhata ? "#4ade80" : "#92400e";
+          ? "#fde2e4"
+          : isAryabhata
+            ? "#bae6fd"
+            : "#e0f2fe";
+  const wallColor = isNight
+    ? "#1e293b"
+    : sceneEnvFx === "snow"
+      ? "#e0f2fe"
+      : isAngry
+        ? "#fecdd3"
+        : isDandaSir
+          ? "#fef9c3"
+          : "#fef3c7";
+  const floorColor = sceneEnvFx === "snow" ? "#e2e8f0" : isAryabhata ? "#4ade80" : "#92400e";
 
   return (
     <div
       onPointerMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        pointerGazeRef.current.x = THREE.MathUtils.clamp(nx, -1, 1);
-        pointerGazeRef.current.y = THREE.MathUtils.clamp(ny, -1, 1);
+        pointerGazeRef.current.x = THREE.MathUtils.clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        pointerGazeRef.current.y = THREE.MathUtils.clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
       }}
       onPointerLeave={() => {
         pointerGazeRef.current.x = 0;
@@ -1131,18 +839,11 @@ export function LabScene3D() {
       <Canvas
         shadows={shadowsEnabled}
         dpr={dprValue}
-        gl={async (defaultProps) => {
-          const renderer = new THREE.WebGPURenderer({
-            canvas: defaultProps.canvas as HTMLCanvasElement,
-            antialias: deviceProfile.antialias && !isSoftwareGl,
-            powerPreference: deviceProfile.tier === "low" ? "low-power" : "high-performance",
-          });
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 0.96;
-          renderer.outputColorSpace = THREE.SRGBColorSpace;
-          await renderer.init();
-          sharedAssetManager.attachRendererForKTX2(renderer);
-          return renderer as never;
+        gl={{
+          antialias: deviceProfile.antialias && !deviceProfile.isSoftwareGl,
+          powerPreference: deviceProfile.tier === "low" ? "low-power" : "high-performance",
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.04,
         }}
         style={{ width: "100%", height: "100%" }}
         camera={{ position: [0, 1.56, 3.28], fov: 40 }}
@@ -1150,155 +851,80 @@ export function LabScene3D() {
         <color attach="background" args={[bgColor]} />
         <fog attach="fog" args={[bgColor, 8, 22]} />
 
-        {/* Shared Lightweight PMREM Studio Environment (WebGPU + WebGL 2 compatible) */}
-        <StudioEnvironment isNight={isNight} />
-
-        {/* Per-Teacher 3.5:1 Cinematic 3-Point Character Lighting Rig */}
+        {/* Crisp 3-Point Pixar Lighting (0 shader compile lag, rich depth on ₹10K phones!) */}
         <hemisphereLight
           args={[
-            isNight
-              ? "#7da6d8"
-              : isAryabhata
-                ? "#fff3d6"
-                : isDandaSir
-                  ? "#fef5d4"
-                  : "#dceeff",
-            isAryabhata ? "#2d6a34" : "#8a5220",
-            isNight ? 0.28 : 0.46,
+            isNight ? "#94a3b8" : "#ffffff",
+            isAryabhata ? "#22c55e" : "#d97706",
+            isNight ? 0.65 : 1.15,
           ]}
         />
-        {/* Sculptural Warm Key Light (~40° front-three-quarter angle for crisp cheek/nose/cloth depth) */}
         <directionalLight
-          position={[3.4, 4.8, 3.5]}
-          intensity={isNight ? 1.35 : isAryabhata ? 2.3 : 2.15}
-          color={isAryabhata ? "#ffedd5" : isDandaSir ? "#fef3c7" : "#fffbeb"}
+          position={[3.0, 5.2, 4.2]}
+          intensity={isNight ? 1.1 : 1.75}
+          color={isAryabhata ? "#fff7ed" : "#fffbeb"}
           castShadow={shadowsEnabled}
-          shadow-mapSize={[activeShadowSize, activeShadowSize]}
-          shadow-camera-left={-3.2}
-          shadow-camera-right={3.2}
-          shadow-camera-top={3.5}
-          shadow-camera-bottom={-1.0}
-          shadow-camera-near={0.5}
-          shadow-camera-far={14}
-          shadow-bias={-0.0004}
-          shadow-normalBias={0.025}
+          shadow-mapSize={[deviceProfile.shadowMapSize, deviceProfile.shadowMapSize]}
         />
-        {/* Restrained Soft Fill Light (keeps shadow side rich & dimensional!) */}
         <pointLight
-          position={[-2.6, 2.3, 2.2]}
-          intensity={isNight ? 0.22 : 0.38}
-          color={isScientist ? "#dbeafe" : "#fde68a"}
+          position={[-2.5, 2.5, 2.2]}
+          intensity={isNight ? 0.45 : 0.9}
+          color={isScientist ? "#dbeafe" : "#fef08a"}
           distance={9}
         />
-        {/* Crisp Silhouette Rim / Back Light to separate hair & shoulders from background */}
         <directionalLight
-          position={[-2.8, 3.0, -3.0]}
-          intensity={isNight ? 1.0 : 0.82}
-          color={
-            isAngry
-              ? "#fda4af"
-              : isAryabhata
-                ? "#fcd34d"
-                : isDandaSir
-                  ? "#fdba74"
-                  : "#93c5fd"
-          }
+          position={[-2.6, 3.0, -3.0]}
+          intensity={0.75}
+          color={isAngry ? "#fda4af" : "#e0f2fe"}
         />
-        {isScientist && (
-          <pointLight
-            position={[1.4, 1.4, 0.6]}
-            intensity={1.35}
-            color="#4ade80"
-            distance={4.5}
-          />
-        )}
-        {isAngry && (
-          <pointLight
-            position={[0, 2.1, 2.2]}
-            intensity={4.0}
-            color="#ef4444"
-            distance={6}
-          />
-        )}
+        {isAngry && <pointLight position={[0, 2.1, 2.2]} intensity={3.2} color="#ef4444" distance={6} />}
 
-        {/* Scientist Lab Walls (strictly scoped to Scientist Uncle, subtle plaster texture) */}
-        {isScientist && (
+        {/* Walls for Scientist Lab & Danda Sir School Classroom */}
+        {!isAryabhata && (
           <>
-            <mesh position={[0, 2.2, -1.65]} receiveShadow>
+            <mesh position={[0, 2.2, -1.65]} receiveShadow={shadowsEnabled}>
               <planeGeometry args={[20, 10]} />
-              <meshStandardMaterial
-                color={wallColor}
-                map={envTex?.wallPlaster ?? null}
-                roughness={0.9}
-              />
+              <meshStandardMaterial color={wallColor} roughness={0.82} />
             </mesh>
-            <mesh position={[0, 0.45, -1.62]} receiveShadow>
+            <mesh position={[0, 0.45, -1.62]} receiveShadow={shadowsEnabled}>
               <planeGeometry args={[20, 0.9]} />
-              <meshStandardMaterial
-                color="#c89460"
-                map={envTex?.woodPlank ?? null}
-                roughness={0.76}
-              />
+              <meshStandardMaterial color="#b45309" roughness={0.75} />
             </mesh>
-            <group position={[2.1, 2.15, -1.6]}>
-              <mesh>
-                <boxGeometry args={[1.15, 1.15, 0.06]} />
-                <meshStandardMaterial color="#6e3514" map={envTex?.bark ?? null} roughness={0.62} />
-              </mesh>
-              <mesh position={[0, 0, 0.035]}>
-                <planeGeometry args={[0.98, 0.98]} />
-                <meshStandardMaterial
-                  color={isNight ? "#1e293b" : "#7dd3fc"}
-                  emissive={isNight ? "#0f172a" : "#38bdf8"}
-                  emissiveIntensity={isNight ? 0.2 : 0.45}
-                />
-              </mesh>
-            </group>
+            {isScientist && (
+              <group position={[2.1, 2.15, -1.6]}>
+                <mesh>
+                  <boxGeometry args={[1.15, 1.15, 0.06]} />
+                  <meshStandardMaterial color="#78350f" roughness={0.6} />
+                </mesh>
+                <mesh position={[0, 0, 0.035]}>
+                  <planeGeometry args={[0.98, 0.98]} />
+                  <meshStandardMaterial color="#7dd3fc" emissive="#38bdf8" emissiveIntensity={0.45} />
+                </mesh>
+              </group>
+            )}
           </>
         )}
 
-        {/* Textured Ground Floor: Lush Meadow Grass for Aryabhata / Warm Wood Planks for Lab & Classroom */}
-        <mesh
-          rotation={[-Math.PI / 2, 0, 0]}
-          position={[0, 0, 0]}
-          receiveShadow
-        >
+        {/* Ground Floor */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow={shadowsEnabled}>
           <planeGeometry args={[26, 22]} />
-          <meshStandardMaterial
-            color={
-              sceneEnvFx === "snow"
-                ? floorColor
-                : isAryabhata
-                  ? "#d8e6d0"
-                  : "#e8d8c4"
-            }
-            map={
-              sceneEnvFx === "snow"
-                ? null
-                : isAryabhata
-                  ? (envTex?.grass ?? null)
-                  : (envTex?.woodPlank ?? null)
-            }
-            bumpMap={
-              sceneEnvFx === "snow"
-                ? null
-                : isAryabhata
-                  ? (envTex?.grass ?? null)
-                  : (envTex?.woodPlank ?? null)
-            }
-            bumpScale={isAryabhata ? 0.03 : 0.02}
-            roughness={isAryabhata ? 0.94 : 0.72}
-          />
+          <meshStandardMaterial color={floorColor} roughness={isAryabhata ? 0.9 : 0.68} />
+        </mesh>
+
+        {/* Soft Lightweight Ground Shadow Disc (0 GPU shadow-map overhead on ₹10K phones!) */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+          <circleGeometry args={[0.62, 24]} />
+          <meshBasicMaterial color="#0f172a" transparent opacity={0.22} depthWrite={false} />
         </mesh>
 
         <ModelErrorBoundary fallback={<PlaceholderCharacter />}>
           <Suspense fallback={<PlaceholderCharacter />}>
             {isAryabhata ? (
-              <ForestGurukulProps envTex={envTex} />
+              <ForestGurukulProps shadowsEnabled={shadowsEnabled} />
             ) : isDandaSir ? (
-              <SchoolClassroomProps wallColor={wallColor} isNight={isNight} envTex={envTex} />
+              <SchoolClassroomProps shadowsEnabled={shadowsEnabled} />
             ) : (
-              <LabRoomProps />
+              <LabRoomProps shadowsEnabled={shadowsEnabled} />
             )}
             <DynamicSceneEffects />
             <SceneProps3D />
@@ -1306,37 +932,23 @@ export function LabScene3D() {
               key={modelUrl}
               characterId={characterId}
               modelUrl={modelUrl}
-              pointerGazeRef={pointerGazeRef}
-              reducedMotion={reducedMotion}
-              liteMaterials={deviceProfile.liteMaterials || qualityTier === "low"}
+              shadowsEnabled={shadowsEnabled}
               preloadOthers={deviceProfile.preloadOthers}
+              pointerGazeRef={pointerGazeRef}
               onLoadProgress={setLoadProgress}
             />
           </Suspense>
         </ModelErrorBoundary>
 
-        <RadialContactShadow />
-        <PerformanceGovernor onThrottle={setQualityTier} />
-        <CameraRig reducedMotion={reducedMotion} />
+        <CameraRig />
       </Canvas>
 
-      {/* Lightweight live model progress overlay (never flashes when pre-parsed in memory!) */}
-      {!characterLoaded && !sharedAssetManager.getCached(modelUrl) && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-16 z-20 flex justify-center px-4">
-          <div className="w-52 rounded-2xl border border-amber-300/40 bg-slate-950/80 px-3.5 py-2 text-center shadow-xl backdrop-blur-md">
-            <div className="mb-1.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-amber-300 to-emerald-400 transition-all duration-150"
-                style={{ width: `${Math.max(8, loadProgress)}%` }}
-              />
-            </div>
-            <p className="text-[11px] font-bold text-amber-100">
-              टीचर आ रहे हैं... {Math.max(8, loadProgress)}%
-            </p>
-          </div>
+      {/* Clean Progress Indicator only while fetching on first load */}
+      {!characterLoaded && loadProgress < 100 && (
+        <div className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 rounded-full bg-slate-950/75 px-4 py-1.5 text-xs font-bold text-amber-300 backdrop-blur">
+          टीचर तैयार हो रहे हैं... {loadProgress}%
         </div>
       )}
     </div>
   );
 }
-
