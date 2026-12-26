@@ -139,7 +139,7 @@ class LabAudioEngine {
     totalBytesPrefetched: 0,
   };
 
-  private static readonly ASSET_VERSION = "4";
+  private static readonly ASSET_VERSION = "6";
   private static readonly STALL_TIMEOUT_MS = 7500;
   private static readonly MAX_RETRIES = 2;
 
@@ -262,7 +262,7 @@ class LabAudioEngine {
     this.manifestPromise = (async () => {
       try {
         const res = await fetch(`/audio/manifest.json?v=${LabAudioEngine.ASSET_VERSION}`, {
-          cache: "force-cache",
+          cache: "no-cache",
         });
         if (res.ok) {
           this.manifest = (await res.json()) as AudioManifest;
