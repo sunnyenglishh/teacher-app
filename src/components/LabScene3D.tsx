@@ -1204,9 +1204,9 @@ function CountingBoard3D() {
         </group>
       )}
 
-      {/* Glowing 3D Result Badge (= 9) when counting completes */}
+      {/* Glowing 3D Result Badge (= 8) cleanly to the right of all sticks (zero overlap even for 1+9=10!) */}
       {tally.showResult && (
-        <sprite position={[1.22, ROW_B_Y, BOARD_STICK_Z + 0.04]} scale={[0.42, 0.42, 1]}>
+        <sprite position={[1.36, 1.82, BOARD_STICK_Z + 0.04]} scale={[0.38, 0.38, 1]}>
           <spriteMaterial
             map={getBoardLabelTexture(`=${tally.answer}`, "#ffffff", "#059669")}
             transparent
@@ -1239,13 +1239,13 @@ function CameraRig() {
     const portraitPullback = aspect < 0.85 ? THREE.MathUtils.clamp((0.85 - aspect) * 1.45, 0, 0.85) : 0;
     const baseZ = isMeethiCounting
       ? (aspect < 0.85 ? 4.45 + portraitPullback * 0.45 : 3.95)
-      : (aspect < 0.85 ? 4.35 + portraitPullback * 0.35 : 4.25);
+      : (aspect < 0.85 ? 4.65 + portraitPullback * 0.35 : 4.55);
     let cx = isMeethiCounting
       ? 0.08
       : Math.sin(t * 0.45) * (isAngry ? 0.04 : 0.08);
     let cy = isMeethiCounting
       ? 1.56
-      : 1.24;
+      : 1.46;
 
     if (screenShake) {
       cx += (Math.random() - 0.5) * 0.08;
@@ -1257,7 +1257,7 @@ function CameraRig() {
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.12);
     camera.lookAt(
       isMeethiCounting ? 0.08 : 0,
-      isMeethiCounting ? 1.48 : 1.02,
+      isMeethiCounting ? 1.48 : 1.24,
       isMeethiCounting ? -0.95 : 0
     );
   });

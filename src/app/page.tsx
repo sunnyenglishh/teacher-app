@@ -706,19 +706,26 @@ export default function VaigyanikUnclePage() {
             <div className="pointer-events-none absolute inset-x-0 top-2 sm:top-3 z-20 flex flex-col items-center gap-1.5 px-3">
               <div className="pointer-events-auto w-full max-w-2xl rounded-2xl border-[3px] border-amber-600/90 bg-emerald-950/92 px-3.5 py-2 sm:px-5 sm:py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.45)] backdrop-blur-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    {currentQ.colorSwatch && (
-                      <span
-                        aria-label="Color preview"
-                        className="h-8 w-8 shrink-0 rounded-full border-2 border-white/90 shadow-md"
-                        style={{ backgroundColor: currentQ.colorSwatch }}
-                      />
+                  <div className="flex flex-col min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {currentQ.colorSwatch && (
+                        <span
+                          aria-label="Color preview"
+                          className="h-8 w-8 shrink-0 rounded-full border-2 border-white/90 shadow-md"
+                          style={{ backgroundColor: currentQ.colorSwatch }}
+                        />
+                      )}
+                      <h2 className="text-[clamp(0.98rem,3.4vw,1.38rem)] font-black leading-snug text-amber-50 drop-shadow-sm">
+                        {lang === "en"
+                          ? (currentQ.promptEn ?? currentQ.prompt)
+                          : currentQ.prompt.replace(/से क्या होता है\?/g, "से कौन-सी चीज़ है?")}
+                      </h2>
+                    </div>
+                    {subtitle && subtitle !== currentQ.prompt && subtitle !== currentQ.promptEn && (
+                      <p className="mt-0.5 truncate text-[clamp(0.72rem,2.1vw,0.88rem)] font-bold text-amber-200/90">
+                        {subtitle}
+                      </p>
                     )}
-                    <h2 className="text-[clamp(1rem,3.6vw,1.45rem)] font-black leading-snug text-amber-50 drop-shadow-sm">
-                      {lang === "en"
-                        ? (currentQ.promptEn ?? currentQ.prompt)
-                        : currentQ.prompt.replace(/से क्या होता है\?/g, "से कौन-सी चीज़ है?")}
-                    </h2>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
                     <button
@@ -742,19 +749,6 @@ export default function VaigyanikUnclePage() {
                   </div>
                 </div>
               </div>
-
-              {/* Compact Speech Pill tucked right beneath the blackboard (NEVER covers Meethi Madam!) */}
-              {subtitle && (
-                <motion.div
-                  key={subtitle}
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="max-w-xl rounded-full border border-white/20 bg-slate-950/82 px-3.5 py-1 text-center text-[clamp(0.76rem,2.4vw,0.95rem)] font-bold text-amber-100 shadow-lg backdrop-blur-md"
-                >
-                  {subtitle}
-                </motion.div>
-              )}
 
               <AnimatePresence>
                 {superStreakBanner && (

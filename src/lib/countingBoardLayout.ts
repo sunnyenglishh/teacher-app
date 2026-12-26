@@ -9,8 +9,8 @@ import type { TallyState } from "@/store/gameStore";
 export const BOARD_STICK_Z = -1.40;
 export const ROW_A_Y = 2.08;
 export const ROW_B_Y = 1.54;
-export const BOARD_LEFT_X = 0.16;
-export const BOARD_MAX_SPAN = 1.12;
+export const BOARD_LEFT_X = 0.12;
+export const BOARD_MAX_SPAN = 0.92;
 
 export interface StickLayoutItem {
   index: number; // 1-based global count (1..a+b)
