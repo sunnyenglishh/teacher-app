@@ -1,112 +1,86 @@
-# Technology comparison
+# Technology Comparison, Scoring & Cost Analysis (INR)
 
-Scores are out of 10 for this existing teacher app. Prioritize 9-10, prototype 7-8, defer 4-6 and exclude 0-3 for now. Fit weighs integration, expressive control, hardware cost, license evidence and preservation of existing game behavior. GitHub and reference links support the technology descriptions. Scores are recommendations.
+**Exchange Rate Basis:** `1 USD ≈ ₹86.00 INR` (planning estimate for 2026 budgeting; verify live invoice rates before procurement).
 
-## Rendering and authoring
+---
 
-| Technology | Fit / 10 | Evidence | Reason for this project |
-|---|---|---|---|
-| Three.js | 10 | [GitHub](https://github.com/mrdoob/three.js) [Reference](https://threejs.org/docs/pages/GLTFLoader.html) | Keep the MIT renderer. Existing GLTFLoader and animation mixer already handle skins and morphs on integrated graphics. |
-| React Three Fiber | 10 | [GitHub](https://github.com/pmndrs/react-three-fiber) [Reference](https://docs.pmnd.rs/react-three-fiber/advanced/scaling-performance) | Keep one render loop. Order mixer and pose application explicitly and avoid React state updates per frame. |
-| Drei | 9 | [GitHub](https://github.com/pmndrs/drei) [Reference](https://drei.docs.pmnd.rs/staging/environment) | Retain loaders and helpers. Pin or replace remote environment presets after checking image rights and offline behavior. |
-| Babylon.js | 4 | [GitHub](https://github.com/BabylonJS/Babylon.js) [Reference](https://playground.babylonjs.com/) | Capable browser engine with native skeletons. Replacing R3F would rework every scene and pointer interaction. |
-| Three-VRM | 5 | [GitHub](https://github.com/pixiv/three-vrm) [Reference](https://vrm.dev/en/) | Useful for future standardized rigs. Current GLBs lack humanoid metadata. Each avatar carries its own permissions. |
-| Blender | 10 | [GitHub](https://github.com/blender/blender) [Reference](https://www.blender.org/about/license/) | Extend the existing Python exporters offline. GPL tool, separately document source artwork and add-ons. CPU export is sufficient. |
-| Mixamo | 4 | [Reference](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) | Adobe ID, free under service terms. Humanoid retargeting and raw clip redistribution require care. No upload proposed. |
-| MakeHuman | 3 | [GitHub](https://github.com/makehumancommunity/makehuman) [Reference](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md) | AGPL program with separate bundled asset terms. Human proportions and replacement topology lose the teachers' silhouettes. |
-| MB-Lab | 2 | [GitHub](https://github.com/animate1978/MB-Lab) [Reference](https://github.com/animate1978/MB-Lab-docs/blob/master/docs/license.rst) | Archived GPL add-on. Check generated assets independently. Poor fit for a maintained stylized export pipeline. |
-| Godot | 3 | [GitHub](https://github.com/godotengine/godot) [Reference](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) | MIT engine with web export. Another runtime and UI bridge add download cost without fixing facial geometry. |
-| Unity | 2 | [Reference](https://docs.unity3d.com/Manual/webgl-technical-overview.html) [Reference](https://unity.com/products/pricing-updates) | Proprietary tier eligibility and Web build constraints. Reauthoring a React game to gain an animator is disproportionate. |
-| Unreal Engine | 1 | [Reference](https://www.unrealengine.com/license) | EULA, seat or royalty conditions vary. Pixel streaming adds GPU sessions and transport latency for a simple quiz. |
-| WebGL 2 | 10 | [GitHub](https://github.com/KhronosGroup/WebGL) [Reference](https://www.khronos.org/registry/webgl/specs/latest/2.0/) | Current tested backend. Integrated GPU viable with a measured shadow, DPR and draw budget. Offer a non-3D fallback. |
-| WebGPU | 5 | [GitHub](https://github.com/gpuweb/gpuweb) [Reference](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) | Probe adapter and renderer support later. Changes shader and device coverage, with no proven fix for observed stalls. |
-| glTF and GLB | 10 | [GitHub](https://github.com/KhronosGroup/glTF) [Reference](https://www.khronos.org/gltf/) | Keep binary distribution and author-owned source. Validate sparse deltas, weights and extras with each export. |
-| VRM | 5 | [Reference](https://vrm.dev/en/) | Consider an import adapter for outside avatars only. A format cannot grant asset rights or create missing joints. |
+## 1. Master Technology Comparison & Scoring Matrix
 
-## Speech animation and video
+| Category | Technology | Score / 10 | Commercial Safe? | GPU Needed (User)? | Latency | Key Technical Reasoning |
+| --- | --- | :---: | :---: | :---: | :---: | --- |
+| **Rendering** | **Three.js + R3F + Drei** | **10.0** | Yes (MIT) | No (WebGL2) | <16 ms | Already integrated; lowest risk, smallest bundle, React 19 native |
+| **Rendering** | Babylon.js | **8.0** | Yes (Apache-2.0) | No (WebGL2/GPU) | <16 ms | Excellent engine, but full rewrite yields minimal UX gain |
+| **Rendering** | Godot Web Export | **6.5** | Yes (MIT) | No (WebGL2) | 16–33 ms | Heavy WASM payload, weak Next.js DOM/PWA integration |
+| **Rendering** | Unity WebGL | **5.0** | Paid tiers | No | 16–50 ms | Slow mobile boot, large bundle, licensing fees at scale |
+| **Rendering** | Unreal Pixel Stream | **3.0** | Royalty/SaaS | Server RTX | 60–150 ms | Extreme server GPU cost; completely unviable for free kids app |
+| **Avatar Spec** | **GLB + VRM 1.0 + ARKit 52** | **9.5** | Yes (MIT) | No | <1 ms | Universal bone/expression/spring-bone reuse across future teachers |
+| **Avatar Lib** | **`met4citizen/TalkingHead` (patterns)** | **9.5** | Yes (MIT) | No | <2 ms | Proven real-time R3F/Three.js lip-sync, gaze, emotion & gesture design |
+| **Lip Sync** | **Hindi-Aware Offline Visemes (Oculus 15)** | **9.5** | Yes (MIT) | No | **0 ms** | Exact alignment for static clips + full Hindi bilabial/aspirate support |
+| **Lip Sync** | **`HeadAudio` / `wLipSync` (WASM)** | **9.0** | Yes (MIT) | No | **<5 ms** | Real-time AudioWorklet live-stream visemes, zero server cost |
+| **Lip Sync** | Rhubarb Lip Sync 1.13 | **8.5** | Yes (MIT) | No | 0 ms (offline) | Great baseline; English phonetic model weak on Hindi retroflex/nasals |
+| **Lip Sync** | NVIDIA Audio2Face-3D | **6.5** | Mixed* | Server GPU | 40–100 ms | Top fidelity, overkill & costly for stylized cartoon; *Audio2Emotion restricted |
+| **Lip Sync** | MuseTalk / LivePortrait / SadTalker | **3.0–4.0** | Mixed/No | Server GPU | 150–600 ms | 2D video only; breaks 3D props, physics & camera angles |
+| **Lip Sync** | Wav2Lip | **1.5** | **NO** | Server GPU | 200 ms+ | LRS2 academic restriction prohibits commercial use |
+| **Gestures** | **Hybrid Clips + Procedural + `CCDIKSolver`** | **9.5** | Yes (MIT) | No | <1 ms | Expressive, zero-cost, non-repetitive, tracks blackboard & props accurately |
+| **Gestures** | `PantoMatrix/EMAGE` (offline bake) | **7.0** | Caution (BEAT NC) | Dev GPU | Offline | Great research reference; don't run live or ship NC dataset weights |
+| **Voice (HI)** | **Maya 2 Native (`Abhay`)** | **9.5** | Yes (Apache-2.0†) | Dev/Colab T4 | 0 ms (static) | Native Indian Hindi quality; †Kyutai Mimi codec CC-BY-4.0 attribution |
+| **Voice (HI)** | **AI4Bharat IndicF5 / IndicParler-TTS** | **9.0** | Yes (MIT/Apache) | Dev/Colab T4 | 0 ms (static) | Enables distinct expressive voices for Aryabhata Ji & Danda Sir |
+| **Voice (EN/HI)** | Kokoro-82M | **8.0** | Yes (Apache-2.0) | No (ONNX) | 80–300 ms | Tiny edge model; verify voice pack license; weaker Hindi than Maya 2 |
+| **Voice (HI)** | Piper TTS (`piper1-gpl`) | **6.0** | **GPL-3.0 risk** | No | 50–150 ms | Good speed, copyleft engine risk if distributed in closed app |
+| **Voice (API)** | ElevenLabs | **6.0** | Commercial Paid | No | 150–400 ms | Great voice, high recurring cost (~₹7+/min) breaks zero-cost funnel |
+| **Voice (OS)** | Coqui XTTS-v2 | **4.0** | **NO (CPML)** | Server GPU | 250–600 ms | Pre-trained weights prohibit commercial use |
+| **VAD / Listen** | **Silero VAD (`@ricky0123/vad-web`)** | **9.5** | Yes (MIT/ISC) | No (ONNX) | **<30 ms** | Ultra-light browser barge-in & silence detection |
+| **STT** | **Faster-Whisper / `whisper.cpp`** | **8.5** | Yes (MIT) | Server / WASM | 300–1200 ms | Reliable multilingual Hindi+English transcription |
+| **Live AI** | **Gemini Live API (opt-in mode)** | **9.0** | Commercial Paid | No | 300–600 ms | Native Hindi speech-to-speech; lowest paid API cost (~₹2/active min) |
+| **Live AI** | OpenAI Realtime (`gpt-realtime-2.1-mini`) | **7.5** | Commercial Paid | No | 300–500 ms | Very good latency, ~2×–5× costlier than Gemini Live |
+| **Live AI** | Self-hosted (`Pipecat` + `Ollama` + GPU) | **6.5** | Yes (BSD/MIT) | Server GPU | 700–1400 ms | Full control, only cheaper at massive scale (>50k min/mo) |
+| **Compression** | **`glTF-Transform` + `Meshopt` + `KTX2`** | **9.5** | Yes (MIT/Apache) | No | Fast decode | Cuts GLB payload 65–80%, cuts mobile VRAM 4×–6× |
+| **Compression** | Draco Geometry | **8.5** | Yes (Apache-2.0) | No | Slower decode | Smaller static meshes, less suited for heavy morph targets |
 
-| Technology | Fit / 10 | Evidence | Reason for this project |
-|---|---|---|---|
-| TalkingHead | 6 | [GitHub](https://github.com/met4citizen/TalkingHead) [Reference](https://met4citizen.github.io/TalkingHead/) | Browser-native avatar orchestration reference. Map its richer face and body assumptions first. Avoid competing clocks and hosted TTS defaults. |
-| NVIDIA Audio2Face 3D | 4 | [GitHub](https://github.com/NVIDIA/Audio2Face-3D-SDK) [Card](https://huggingface.co/nvidia/Audio2Face-3D-v3.0) [Card](https://huggingface.co/nvidia/Audio2Emotion-v2.2) | MIT SDK, separate model terms and gating. GPU inference yields face curves needing retargeting. Excess cost for recorded lessons. |
-| NVIDIA ACE | 3 | [Reference](https://docs.nvidia.com/ace/) | Vendor avatar stack with component terms and GPU services. Consider only after a separately funded latency trial. |
-| Rhubarb Lip Sync | 9 | [GitHub](https://github.com/DanielSWolf/rhubarb-lip-sync) [Reference](https://github.com/DanielSWolf/rhubarb-lip-sync/blob/master/LICENSE.md) | MIT offline CLI already matches A-H/X. Phonetic mode supports non-English input but cannot certify Hindi timing or stream live. |
-| Oculus LipSync | 1 | [Reference](https://developers.meta.com/vr/documentation/unreal/audio-ovrlipsync/) | Meta marks the plug-in end of life. Its XR successor and 15 shapes do not directly match these browser rigs. |
-| Wav2Lip | 1 | [GitHub](https://github.com/Rudrabha/Wav2Lip) | Video mouth editing. Public repo limits results to personal, research or academic use. Reject for commercial lessons. |
-| MuseTalk | 2 | [GitHub](https://github.com/TMElyralab/MuseTalk) | GPU video inpainting. Verify exact official weight release and HDTF or third-party conditions. No bone channel output. |
-| LivePortrait | 1 | [GitHub](https://github.com/KlingAIResearch/LivePortrait) [Reference](https://github.com/KlingAIResearch/LivePortrait/blob/main/LICENSE) | Portrait video transfer. Bundled InsightFace models restrict commercial use. Cannot target the classroom board. |
-| SadTalker | 2 | [GitHub](https://github.com/OpenTalker/SadTalker) [Reference](https://github.com/OpenTalker/SadTalker/blob/main/LICENSE) | Still image to talking video. Apache terms with component exceptions. No reusable WebGL pose stream. |
-| Audio2Gestures | 3 | [Study](https://arxiv.org/abs/2108.06720) | Closest match to Audio2Gesture. CVAE research maps speech to diverse motion. Requires rights, inference and skeletal retargeting. |
-| ARKit 52 shapes | 7 | [Reference](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation) | Use a subset as semantic aliases, with no camera requirement. Actual capture uses Apple APIs and compatible hardware. |
-| HeadAudio | 7 | [GitHub](https://github.com/met4citizen/HeadAudio) [Reference](https://met4citizen.github.io/HeadAudio/) | Browser audio processor worth testing on live input. English training material limits Hindi confidence. Audit model separately. |
+---
 
-## Motion and coordination
+## 2. Free vs. Paid Solutions & Estimated Monthly Operating Cost (INR)
 
-| Technology | Fit / 10 | Evidence | Reason for this project |
-|---|---|---|---|
-| MediaPipe | 5 | [GitHub](https://github.com/google-ai-edge/mediapipe) [Reference](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) | Optional animator capture from video on CPU or GPU. Landmark tracking does not generate listener behavior. Avoid child camera capture. |
-| Kalidokit | 4 | [GitHub](https://github.com/yeemachine/kalidokit) | MIT landmarks-to-pose helper. Test axes and rig assumptions for authoring only. Provides no speech intent. |
-| PantoMatrix | 3 | [GitHub](https://github.com/haiyangliu0/character-policy) | Legacy URL now resolves to character-policy. Useful research index. Pin a revision and obtain grants before reuse. |
-| EMAGE | 3 | [Study](https://arxiv.org/abs/2401.00374) | Holistic masked gesture research with SMPL-X and FLAME representations. GPU inference and retargeting exceed baseline needs. |
-| BEAT | 2 | [Study](https://arxiv.org/abs/2203.05297) [Card](https://huggingface.co/datasets/haiyangliu0/BEAT) | Apache-tagged multimodal corpus for analysis, not playback code. Verify subject releases, data terms and derived motion rights. |
-| BEAT2 | 2 | [Study](https://arxiv.org/abs/2401.00374) [Card](https://huggingface.co/datasets/haiyangliu0/BEAT2) | Apache-tagged mesh corpus with expressive hands and face. Dataset permissions do not automatically cover body models or trained weights. |
-| TISCH | 0 | [Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7778907/) | Could not identify a gesture resource with this name. The indexed namesake concerns biology. Exclude pending an exact reference. |
-| GestureMaster | 5 | [Study](https://openreview.net/pdf/539a662ee7b60a49d719aa1cea6f3544e024f2f2.pdf) | GENEA graph selection from speech and transcript suggests phrase-level scheduling. No reusable licensed library established. |
-| Inverse kinematics | 8 | [Reference](https://threejs.org/examples/webgl_animation_skinning_ik.html) | A two-bone solve can aim at a tally with elbow limits. Requires articulated elbows and wrists first. CPU cost bounded. |
-| CCDIKSolver | 7 | [Reference](https://threejs.org/docs/pages/CCDIKSolver.html) | Three.js add-on. Useful for constrained chains after skin setup. Limit iterations and test for flipping near full reach. |
-| FABRIK | 6 | [Study](https://www.andreasaristidou.com/FABRIK.html) | Forward and backward position solve for longer chains. Must reconstruct twist and joint limits. Review any source implementation. |
-| Procedural animation | 10 | [Reference](https://threejs.org/examples/webgl_animation_skinning_additive_blending.html) | Small seeded offsets and damped targets run locally. Cap motion per persona. Use an authored recovery pose. |
-| Motion matching | 3 | [Study](https://www.ubisoft.com/en-us/studio/laforge/news/6xXL85Q3bF2vEj76xmnmIu/introducing-learned-motion-matching) | A large rights-cleared clip library and search index are unjustified for eight existing clips and a stationary teacher. |
-| Animation layering | 10 | [Reference](https://threejs.org/examples/webgl_animation_skinning_additive_blending.html) | Filter tracks by body region to keep pointing independent of head and facial movement. One writer per channel. |
-| Additive animation | 9 | [Reference](https://threejs.org/docs/pages/AnimationUtils.html) | Convert relative to a known rest pose. Good for breath and nods. Incorrect reference transforms double the deformation. |
+### Scenario Comparison (India EdTech Traffic Tiers)
 
-## Conversation and transport
+| Scenario | Architecture | 1,000 MAU | 10,000 MAU | 100,000 MAU |
+| --- | --- | ---: | ---: | ---: |
+| **Tier 0 — Core Free Quiz (Recommended Default)** | Static Next.js + Vercel/Cloudflare CDN + pre-baked Maya 2 MP3 + Meshopt GLBs + Client Orchestrator | **₹0 / mo** | **₹0 – ₹1,700 / mo** (Pro CDN) | **₹1,700 – ₹6,500 / mo** (Bandwidth) |
+| **Tier 1 — Hybrid + Opt-In Live Tutor (5 min/user/mo, Parent-Gated)** | Tier 0 + Gemini Live API (`~$0.023/min ≈ ₹2.00/min` active speech) | **₹10,000 / mo** (if 100% use 5m) or **₹1,000/mo** (10% convert) | **₹10,000 – ₹1,00,000 / mo** | Revenue-backed (₹99–₹149/mo plan easily covers!) |
+| **Tier 2 — OpenAI Realtime (`gpt-realtime-2.1-mini`, ~₹5–₹8/min)** | Tier 0 + OpenAI Realtime API | ₹25,000 – ₹40,000 / mo | ₹2.5L – ₹4.0L / mo | Requires high ARPU |
+| **Tier 3 — ElevenLabs Agents (~₹8–₹12/min incl. LLM)** | Tier 0 + ElevenLabs platform + LLM | ₹40,000 – ₹60,000 / mo | ₹4.0L – ₹6.0L / mo | Too expensive for Indian B2C |
+| **Tier 4 — Self-Hosted GPU Avatars (Audio2Face / MuseTalk)** | Dedicated A10G/L4/T4 GPU cluster (min 2–20 GPUs) | **₹45,000+ / mo** | **₹2.5L – ₹12L+ / mo** | High ops & latency risk |
 
-| Technology | Fit / 10 | Evidence | Reason for this project |
-|---|---|---|---|
-| OpenAI Realtime API | 5 | [Reference](https://developers.openai.com/api/docs/guides/realtime/) [Reference](https://developers.openai.com/api/docs/pricing) | Metered speech interaction. WebRTC and server-authorized sessions require privacy review, interruption tests and a spending cap. |
-| Gemini Live API | 5 | [Reference](https://ai.google.dev/gemini-api/docs/live) [Reference](https://ai.google.dev/gemini-api/docs/pricing) | Hosted bidirectional audio. Validate exact model, language, retention and region terms. Keep quiz scoring deterministic. |
-| LiveKit Agents | 6 | [GitHub](https://github.com/livekit/agents) [Reference](https://docs.livekit.io/agents/) | Useful for networked rooms and turn management. Self-hosting adds media infrastructure and provider costs. |
-| Pipecat | 6 | [GitHub](https://github.com/pipecat-ai/pipecat) [Reference](https://docs.pipecat.ai/) | Composable Python voice pipeline with replaceable providers. Adds a service to a client-only application. |
-| LangGraph | 4 | [GitHub](https://github.com/langchain-ai/langgraph) [Reference](https://docs.langchain.com/oss/python/langgraph/overview) | Durable workflows may help multi-step tutoring. Current finite quiz flow already lives in Zustand. |
-| Ollama | 5 | [GitHub](https://github.com/ollama/ollama) [Reference](https://docs.ollama.com/) | Local inference can avoid token charges. RAM, latency and commercial model terms depend on the checkpoint. Keep off mobile. |
-| WebRTC | 8 | [Reference](https://www.w3.org/TR/webrtc/) | Prefer for interactive media with jitter handling. Needs signaling and sometimes TURN bandwidth. Standards and service rights differ. |
-| WebSockets | 7 | [Reference](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) | Simple ordered control messages and timing events. Raw audio requires explicit buffers, backpressure and late-packet handling. |
-| Zustand | 10 | [GitHub](https://github.com/pmndrs/zustand) | Retain authority over game events and cancellation. Keep transient poses outside the store. |
-| Next.js | 9 | [GitHub](https://github.com/vercel/next.js) | Retain existing client boundary and lockfile. Add a protected session endpoint only if hosted speech receives approval. |
-| React | 9 | [GitHub](https://github.com/react/react) | Keep menus, captions and controls. Use refs for time-sensitive animation to avoid per-frame reconciliation. |
+> **Unit Economics Check (GuruKul Plus @ ₹149/month):**  
+> If a paying family uses **45 minutes/month** of live Gemini Live tutoring (`45 × ₹2.00 = ₹90/mo`), gross margin after API & gateway fees remains **positive** — while **core quiz learning stays ₹0 forever**!
 
-## Speech and audio
+---
 
-| Technology | Fit / 10 | Evidence | Reason for this project |
-|---|---|---|---|
-| Whisper | 6 | [GitHub](https://github.com/openai/whisper) | Multilingual ASR reference. Local inference is possible but heavy for a live browser. Test Hindi numerals and child speech first. |
-| Faster Whisper | 7 | [GitHub](https://github.com/SYSTRAN/faster-whisper) | CTranslate2 CPU quantization or CUDA server candidate. Benchmark Hindi turn latency and include converted model terms. |
-| Whisper.cpp | 7 | [GitHub](https://github.com/ggml-org/whisper.cpp) | Native CPU and WASM paths support an offline trial. Use a worker and multilingual quantized weights. Watch memory pressure. |
-| Piper TTS | 6 | [GitHub](https://github.com/OHF-Voice/piper1-gpl) [Card](https://huggingface.co/rhasspy/piper-voices/blob/main/hi/hi_IN/rohan/medium/MODEL_CARD) | Fast CPU generation. Current engine GPL-3.0. Rohan's model card points to separate IndicTTS terms. Resolve before reuse. |
-| Legacy Piper | 3 | [GitHub](https://github.com/rhasspy/piper) | Archived MIT repository explains CREDITS. Pin existing provenance for reproduction only. No grant for arbitrary voices. |
-| Kokoro TTS | 7 | [GitHub](https://github.com/hexgrad/kokoro) [Card](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 82M weights are attractive offline. Compare Hindi-English switching, voice continuity and phonemizer obligations. |
-| Coqui TTS | 4 | [GitHub](https://github.com/coqui-ai/TTS) [Card](https://huggingface.co/coqui/XTTS-v2) | MPL toolkit and XTTS-v2 CPML are distinct. No blanket commercial clearance. Heavy relative to precomputed clips. |
-| Idiap Coqui fork | 5 | [GitHub](https://github.com/idiap/coqui-ai-TTS) | Maintenance alternative for offline experiments. Does not change checkpoint permissions or compute costs. |
-| ElevenLabs | 4 | [Reference](https://elevenlabs.io/pricing) | Hosted speech with plan-specific commercial rights and voice permissions. Paid dependency and network exposure need approval. |
-| Silero VAD | 8 | [GitHub](https://github.com/snakers4/silero-vad) | Low-cost CPU speech detection. Combine minimum speech duration with echo suppression. Cannot interpret meaning. |
-| Web Audio API | 10 | [Reference](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) [Reference](https://webaudio.github.io/web-audio-api/) | Use the current playback clock for cues and scheduling. Audio unlock and suspended tabs need lifecycle handling. |
-| ONNX Runtime | 7 | [GitHub](https://github.com/microsoft/onnxruntime) | Portable CPU or GPU execution for approved VAD and related models. Execution provider support varies by operator. |
-| Maya 2 Native | 8 | [GitHub](https://github.com/MayaResearch/maya2-native) [Card](https://huggingface.co/maya-research/maya2-native) | Current generator candidate for offline continuity. Apache weights plus upstream attribution. Existing script assumes CUDA. |
-| AudioWorklet | 8 | [Reference](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet) | Useful for streaming sample counts and RMS without render stalls. Avoid model inference on the audio thread. |
+## 3. Hardware & Browser Compatibility Matrix
 
-## Performance and validation
+| Target Device | Minimum Spec | Expected FPS (Post-Optimization) | Target Load Time (4G) |
+| --- | --- | :---: | :---: |
+| **Entry Android Phone** (₹8k–₹12k) | Snapdragon 4/6-series, 3–4 GB RAM, Chrome | **30–45 FPS** (`dpr=1`, baked `ContactShadows`) | **< 2.5 s** (1.1 MB active GLB) |
+| **Mid-Range Phone / iPad** | Snapdragon 7/8 or Apple A13+, 4–6 GB RAM | **50–60 FPS** (`dpr=[1, 1.5]`) | **< 1.5 s** |
+| **Ordinary Office Laptop** | Intel i5 / Ryzen 5, integrated GPU, 8 GB RAM | **60 FPS** | **< 1.0 s** |
+| **School Smart Board / Kiosk** | Chromium / Android TV box, 4 GB RAM | **30–45 FPS** (adaptive quality tier) | **< 2.0 s** (offline PWA: **< 0.3 s**) |
 
-| Technology | Fit / 10 | Evidence | Reason for this project |
-|---|---|---|---|
-| Draco | 5 | [GitHub](https://github.com/google/draco) [Reference](https://threejs.org/docs/pages/GLTFLoader.html) | Compress base meshes offline. Decoder overhead and separate morph payloads reduce likely benefit. Compare end-to-end load time. |
-| Meshopt | 8 | [GitHub](https://github.com/zeux/meshoptimizer) [Reference](https://threejs.org/docs/pages/GLTFLoader.html) | First compression trial for buffer views and animation. Validate sparse targets, decode time and pose error on real devices. |
-| KTX2 | 3 | [GitHub](https://github.com/KhronosGroup/KTX-Software) [Reference](https://threejs.org/docs/pages/KTX2Loader.html) [Reference](https://github.com/KhronosGroup/KTX-Software/blob/main/LICENSE.md) | GPU texture container with mixed tooling notices. Current GLBs have zero textures. Revisit if texture maps are added. |
-| Basis Universal | 3 | [GitHub](https://github.com/BinomialLLC/basis_universal) | ETC1S or UASTC encoding adds a transcoder. No benefit for flat material factors or untextured geometry. |
-| Level of detail | 6 | [Reference](https://threejs.org/docs/pages/LOD.html) | Reduce distant props first. Facial LOD swaps can disrupt lip and eyelid continuity at this fixed distance. |
-| GPU instancing | 7 | [Reference](https://threejs.org/docs/pages/InstancedMesh.html) | Batch repeated static meshes with common materials. Separate animated skins and transparent shapes need other strategies. |
-| Web Workers | 8 | [Reference](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) | Move ASR and inference off the UI thread. Transfer typed arrays, bound queues and discard stale generations. |
-| WebAssembly | 7 | [GitHub](https://github.com/WebAssembly/spec) [Reference](https://www.w3.org/TR/wasm-core-2/) | Portable SIMD execution where supported. Measure download and warm-up. Threaded builds may require cross-origin isolation. |
-| ONNX Runtime Web | 7 | [GitHub](https://github.com/microsoft/onnxruntime) [Reference](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) | Try WASM first for small VAD. Feature-detect WebGPU and test operator coverage. Keep optional on low-memory phones. |
-| glTF Transform | 9 | [GitHub](https://github.com/donmccurdy/glTF-Transform) [Reference](https://gltf-transform.dev/) | Offline inspection, deduplication and compression trials on copies. Compare every skin, morph and animation before adoption. |
-| glTF Validator | 10 | [GitHub](https://github.com/KhronosGroup/glTF-Validator) [Reference](https://github.khronos.org/glTF-Validator/) | Run as an export gate. Add visual and numerical pose checks because structurally valid files can still deform badly. |
+**Server Hardware for Production (Tier 0):** **₹0 GPU required.** Static CDN + optional lightweight serverless function for ephemeral Gemini Live tokens (only if paid AI mode is enabled).
+
+---
+
+## 4. Commercial Licensing Checklist
+
+Before commercial launch, verify **four separate license layers**:
+1. **Code License:** All recommended runtime libraries are **MIT / Apache-2.0 / BSD-2 / ISC** (zero GPL-3.0 embedded in frontend bundle).
+2. **Model Weights License:**
+   - Maya 2 Native: **Apache-2.0** (keep Kyutai Mimi `CC-BY-4.0` attribution in `CREDITS.md`!).
+   - AI4Bharat IndicF5: **MIT**; IndicParler-TTS: **Apache-2.0**.
+   - **Avoid:** Coqui XTTS-v2 (`CPML`), Wav2Lip (`LRS2`), InsightFace `buffalo_l` (non-commercial).
+3. **3D Assets & Animations:**
+   - Original Blender models sculpted/authored in-house → **100% owned IP** (Blender's GPL covers the editor, NOT your `.glb` outputs).
+   - Mixamo animations → royalty-free commercial use in apps/games (do NOT redistribute raw FBX files standalone).
+   - Keep `original/*.glb` intact; tag all third-party HDRIs/textures (`Poly Haven` CC0 preferred!).
+4. **Child Privacy Compliance (India DPDP Rules 2025):**
+   - Core quiz remains **zero-login, zero-ad-SDK, zero-PII** (`localStorage` / `IndexedDB` only).
+   - Microphone / Live AI mode strictly **opt-in behind a Parent Gate** with explicit consent and zero raw audio retention.

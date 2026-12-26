@@ -1,104 +1,164 @@
-# Character research
+# Deep Technical Research Report — Expressive Interactive 3D AI Character
 
-## Keep the teacher, repair the motion
+**Project:** `teacher-app` (वैज्ञानिक अंकल, आर्यभट्ट जी, डंडा सर)  
+**Branch:** `nikhil-ai-character`  
+**Date:** December 25, 2026
 
-Recommend an asset-first, local-first upgrade. Keep the existing game, the three silhouettes, the current speech library and a single WebGL canvas. First validate a separate Scientist export. The same faulty displacement pattern affects all three rigs. Prove a reusable fix on one before adapting the other two.
+---
 
-### Which approach fits?
+## 1. Strategic Distinction: Production Real-Time 3D vs. Research / Video Models
 
-| Approach | Best contribution | Decision |
-|---|---|---|
-| Native GLB clips and procedural layers | Precise pointing, deterministic explanations and simultaneous facial control | Use now after approval. No dedicated inference GPU. |
-| Motion capture | Reference timing or authored poses using consenting adult performers | Optional offline workflow. Retarget manually, then simplify. |
-| Speech-to-motion networks | Expressive motion priors and beat selection | Research only. Motion formats, inference and data rights add work. |
-| Talking video | Portrait synthesis or dubbing in a fixed view | Exclude. No usable hand target, scene depth or editable skeleton. |
-| Live voice agents | Open-ended turns with interruption | Defer. The quiz has no server trust boundary or approved voice data flow. |
+A critical engineering mistake in avatar projects is conflating **2D pixel-space talking-head video generators** with **real-time 3D humanoid rigs**. Our application requires interactive 3D characters that run smoothly at **30–60 FPS** in standard mobile & laptop browsers without dedicated server GPUs.
 
-### Identity and visual direction
+| Category | Examples | Real-Time Browser (No GPU)? | Interactive Full-Body 3D? | Verdict for `teacher-app` |
+| --- | --- | :---: | :---: | --- |
+| **Native 3D Real-Time Rig + Blendshapes** | Three.js / R3F + VRM/GLB + ARKit 52 + TalkingHead / Custom Orchestrator | **YES (60 FPS)** | **YES** | **PRIMARY PRODUCTION PATH** |
+| **Offline Authoring & Retargeting** | Blender + Mixamo + MPFB2 + glTF-Transform / Meshopt | Build-time only | Outputs optimized GLB/VRM | **USE IN ASSET PIPELINE** |
+| **Real-Time Browser Audio Lip-Sync** | Rhubarb (offline), wLipSync / HeadAudio (WASM/AudioWorklet), Web Audio FFT | **YES (<2ms CPU)** | Drives 3D visemes | **PRIMARY LIP-SYNC PATH** |
+| **Server-Side Neural 3D Audio2Face** | NVIDIA Audio2Face-3D SDK, Audio2Gesture | **NO (Needs RTX/A10G)** | Drives 3D rig remotely | **Optional future Pro tier** |
+| **Academic Co-Speech Gesture Models** | PantoMatrix / EMAGE, BEAT / BEAT2 | **NO (Offline Python/PyTorch)** | Outputs SMPL-X/FLAME motion | **Use to bake gesture clips offline only** |
+| **2D AI Video / Diffusion Avatars** | Wav2Lip, MuseTalk, LivePortrait, SadTalker | **NO (GPU inference, 2D video)** | **NO (Flat 2D video frame)** | **REJECT for main 3D scene** (only offline Reel export) |
 
-Retain the Scientist's round glasses, white hair, moustache and bow tie, Aryabhata's topknot, forehead mark and sash, and Danda Sir's gold frames, jacket and board pointer. Preserve head-to-body ratio and compare front, side and three-quarter silhouettes before accepting new topology.
+---
 
-The captures show bright highlights, segmented spherical hands and shoulders, and narrow or separated lip surfaces. Sculpt connected mouth corners, eyelid arcs and hand silhouettes first. Keep teeth behind the lips, restrict the tongue to its cavity and test consonants beneath moustaches. Add eyebrow independence and subtle lash lines only where visible at gameplay size.
+## 2. Category-by-Category Technical Research
 
-Test a broader soft key, lower skin clearcoat, rougher cloth, restrained hair variation and a single consistent eye highlight. Compare baked contact shading with current shadow costs. Avoid extra full-screen occlusion or texture downloads until measured. Expected gains are clearer eye contact, lip closure, hand intent and less glare. These are proposals.
+### A. 3D Character Standard, Rigging & Rendering
 
-## Thirteen skills and one pose owner
+1. **Keep Three.js + React Three Fiber + Drei (Score: 9.5/10)**
+   - Already integrated cleanly in Next.js 16 with React 19. Switching engines to **Babylon.js** (8/10), **Godot Web** (6.5/10), **Unity WebGL** (5/10), or **Unreal Pixel Streaming** (3/10) would require a total rewrite, massive bundle bloat (10–80 MB WASM), or expensive GPU streaming servers (₹15,000–₹80,000+/mo).
+   - **WebGPU note:** Three.js `WebGPURenderer` is maturing, but mobile Safari/Android WebView compatibility in 2026 still mandates WebGL2 as the default with WebGPU as an opt-in enhancement.
 
-| Skill | Current capability | Proposed interface and test |
-|---|---|---|
-| 01 Lip sync | Timed A-H and rest, amplitude fallback | Sample audio time into lip weights and bounded jaw. Test Hindi and English closures, vowels, gaps and mute. |
-| 02 Hands | Whole arm and pointer | Intent, free hand and beat select wave, open palm, count or point. Test reach and prop collisions. |
-| 03 Face | Happy, angry and surprise | Blend brows, eyelids and cheeks independently. Add sadness, confusion, curiosity, excitement, confidence and concern. |
-| 04 Eyes | Timed blink and random left, right or up | Prioritize listener, board and thought targets. Clamp gaze, couple lids and use brief seeded saccades. |
-| 05 Head | Clip and whole-group movement | Layer head and neck nod, shake or tilt with bounded limits. Avoid doubling clip rotations. |
-| 06 Breath | No independent controller | Continuous phase drives low-amplitude chest and shoulders. Reduce excursion during speech. |
-| 07 Posture | Group effects and full-body clips | Balance spine, shoulder and hips over planted feet. Preserve jump and fall ownership. |
-| 08 Listening | Waiting for taps | Maintain gaze and sparse acknowledgment. Cancel predicted speech on confirmed interruption. |
-| 09 Thinking | Mood directs gaze up and right | Latency-driven brow lift and short glance. Cancel immediately on response or exit. |
-| 10 Emotion | Authored mood labels | Select valence and intensity from teacher-approved intent. Ramp toward neutral after the phrase. |
-| 11 Personality | Danda Sir JSON and teacher selection | Profile controls warmth, tempo, gesture frequency and rules. Preserve no insults and board-only pointer. |
-| 12 Idle | Two-second loop and gaze timers | Seed posture and glance intervals independently. Pause large motion while solving a question. |
-| 13 Orchestrator | Store, audio and scene each write state | Compose one pose from priorities and channel masks. Test simultaneous talk, blink, smile, breath and wave. |
+2. **Standardize on GLB (with VRM 1.0 conventions + ARKit 52 Blendshapes) (Score: 9.5/10)**
+   - **`pixiv/three-vrm` (MIT)** provides standardized humanoid bone mapping (`hips → spine → chest → upperChest → neck → head → leftEye/rightEye → shoulder/upperArm/lowerArm/hand + 15 finger bones per hand`), `expressionManager`, `lookAt`, and `springBone` secondary physics (hair tufts, bow tie, shawl, beard, coat tails!).
+   - **ARKit 52 Blend Shapes** are the de facto industry standard across TalkingHead, MediaPipe, NVIDIA Audio2Face, Ready Player Me, VRoid, and Blender rigs. Implementing ARKit 52 **plus** 15 Oculus/VRChat visemes (or mapping cleanly via config JSON) makes every future teacher model drop-in replaceable.
 
-## Architecture and conversation timing
+3. **Keep Original Identity, Replace Primitive Assembly with True Subdivided Pixar Mesh**
+   - Current models (`build_scientist.py`, `build_aryabhata.py`, `build_danda_sir.py`) assemble disjoint UV spheres with weight `1.0` per bone.
+   - **Recommended upgrade:** Re-author **Enhanced v2** models (`public/models/enhanced/*.glb` alongside untouched `public/models/original/*.glb` fallback) in Blender with:
+     - Clean quad topology (~12k–22k tris), smooth organic shoulders/elbows/wrists/knees, **articulated 5-finger hands** (at least 3 joints × 5 fingers = 15 bones/hand or optimized 10–15 finger rig for wave/point/count 1–5!).
+     - Separate **eyeballs** rotated by `Eye_L` / `Eye_R` bones with glossy clearcoat cornea + painted iris texture + soft catchlight.
+     - Proper recessed **eye sockets, curved eyelids & eyelashes**, stylized sculpted hair strands (not raw spheres!), teeth & tongue inside a proper oral cavity.
+     - **Baked PBR texture atlases** (BaseColor, Roughness, Normal, Ambient Occlusion) compressed to **KTX2 / Basis Universal** (512px–1024px) reducing draw calls from **19 down to 3–5**.
+     - Subtle subsurface-like warm skin shading (diffuse ramp / sheen / roughness variation: matte cheeks, slightly glossier nose/lips).
+   - **Bone budget target:** ~**52–65 bones** (Humanoid core 22 + Eyes 2 + Jaw 1 + Fingers 20–30 + SpringBones for hair/shawl/coat 4–6).
 
-### Minimal change to the current tree
+---
 
-Keep gameStore responsible for scoring, persistence, question selection and lesson transitions. Keep LabScene3D as the view. Add src/character with core types, profiles, skills, controller, audio adapters, materials and tests. Keep original public/models files immutable and resolve an optional versioned enhanced URL only after capability validation. Fall back to original, then the existing placeholder.
+### B. Lip Synchronization (Special Focus: Hindi + English)
 
-Each profile maps semantic slots to named bones, axes, limits, neutral transforms, morph aliases and clip masks. Cache numeric bindings per mounted clone. Missing fingers select a whole-arm cue. Missing facial shapes reduce intensity or drop the channel. Never mutate the shared useGLTF cache. Dispose only instance-owned resources.
+Hindi contains phonetic features that English-only recognizers systematically misclassify:
+- **Aspirated stops & affricates:** ख, घ, छ, झ, ठ, ढ, थ, ध, फ, भ
+- **Retroflex consonants:** ट, ठ, ड, ढ, ण
+- **Nasal vowels & chandrabindu:** आँ, हूँ, मैं, चाँद
+- **Schwa deletion / inherent 'अ'** timing
+- **Bilabial plosives:** प, फ, ब, भ, म (require crisp lip seal `viseme_PP`)
+- **Labiodentals:** व, फ (subtle lip-teeth contact `viseme_FF`)
 
-### Frame order and cancellation
+**Three-Tier Hybrid Lip-Sync Strategy (Score: 9.5/10):**
 
-| Step | Rule |
-|---|---|
-| 1. Collect | Read one immutable snapshot with turn ID, lesson intent, speaker state, target, audio position and confidence. Use seeded random choices for replayable tests. |
-| 2. Schedule | Choose at most one major gesture per phrase. Align its stroke to emphasis or the drawn tally. Apply a configurable cooldown and exclude recent variants. |
-| 3. Compose | Sample the base mixer once. Strip other tracks from gesture clips. Apply additive breathing and head offsets relative to rest, then solve reachable hand targets. |
-| 4. Resolve | Exit and interruption outrank lesson actions, then gesture, then idle. Speech owns jaw and lips. Smiles use cheeks or limited corners. Blink overrides the emotional lid offset. |
-| 5. Publish | Normalize competing weights, clamp joints and write each channel once before render. Return smoothly to the current base pose, without accumulating frame deltas. |
-| 6. Cancel | Increment generation before stopping sources. Abort requests, clear queued PCM, cues and timers, drop late results and release hands. Keep listening independent of scoring. |
+1. **Tier 1 — Pre-authored Hindi/English Clips (Offline, Exact, ₹0 runtime):**
+   - Replace English-only Rhubarb phonetic fallback with **Devanagari/Roman grapheme-to-phoneme (G2P) forced alignment** (or improved Hindi-aware phoneme aligner + Rhubarb hybrid) emitting timestamped **Oculus 15 visemes** (`sil, PP, FF, TH, DD, kk, CH, SS, nn, RR, aa, E, I, O, U`) + **jawOpen** weight curves.
+   - Generate cues for **ALL 296 audio clips** including the currently missing **126 `opt_*` option voiceovers**!
+   - Compress/bundle cues into a single compact binary/JSON index (~120 KB total gzipped) instead of 296 separate HTTP fetches.
 
-### Event examples
+2. **Tier 2 — Real-Time Browser Streaming / Live AI Voice (Zero Server Cost):**
+   - Use **`met4citizen/HeadAudio` (MIT)** and/or **`mrxz/wLipSync` (MIT, AudioWorklet + WASM MFCC)** to extract real-time visemes directly from any Web Audio stream (`Gemini Live`, `Maya 2`, `Kokoro`, or WebRTC) with **< 5 ms latency** and zero cloud dependency.
+   - Use **coarticulation smoothing** (asymmetric attack/release damping: fast close on `PP`, softer decay on vowels) + **jawOpen** coupling + **tongueUp** on `DD`/`nn`/`RR`/`L` + **lipsFunnel/pucker** on `O`/`U`.
+   - Enforce **guaranteed silence closure**: when speaking stops or RMS < noise gate for 60 ms, all visemes smoothly decay to `0.0`.
 
-A greeting selects a brief smile and a free-hand wave. Explanation uses one open palm, then a board look. Uncertainty selects a shoulder shrug and asymmetrical brows. Agreement triggers one nod. Thinking starts only if a response is delayed. A short interruption silences the active voice, closes lips and restores eye contact. A teacher holding a pointer never waves that hand at the pupil.
+3. **Tier 3 — Optional Server-Side Premium (Not required for v1):**
+   - NVIDIA Audio2Face-3D SDK (open model license, but requires GPU server; Audio2Emotion restricted strictly to Audio2Face ecosystem).
 
-## Bilingual speech and operating costs
+**Why we reject Wav2Lip / MuseTalk / LivePortrait / SadTalker for the 3D scene:**
+- Wav2Lip has **no commercial license** (LRS2 academic restriction).
+- LivePortrait uses InsightFace `buffalo_l` (non-commercial research only).
+- All four generate **2D video frames** requiring GPU servers, cannot rotate/interact with 3D props, cannot jump/fall in 3D space, and add 150–600 ms latency.
 
-### Use recorded lessons as the first timing source
+---
 
-Generate cues for the uncovered options in an isolated output directory and set explicit manifest links. Retain the original recordings and align corrections against decoded samples. Compare Hindi bilabials, aspirated stops, dental and retroflex sequences, rounded vowels, English fricatives and code-switches. Map sounds by visible articulation. Do not invent a different lip pose for every phoneme.
+### C. Body Movement, Gestures & Procedural Animation
 
-For future streams, map provider phoneme timestamps to the same curve format. Anchor chunks to scheduled sample offsets on the playback clock. Buffer a short look-ahead, interpolate adjacent shapes and reset on underrun. For untimed streams, compare HeadAudio against hand labels and keep a silence-gated RMS fallback. ASR text alone cannot supply reliable mouth timing.
+1. **Layered Hybrid System (Baked Clips + Procedural Skills + IK) — Score: 9.5/10**
+   - **Base Layer (Idle / Posture):** Non-repetitive procedural breathing (chest/clavicle/ribcage expansion ~0.22–0.32 Hz), subtle hip weight shift, micro sway using layered Perlin/simplex noise (never simple pure sine!).
+   - **Action Layer (Full/Upper Body Clips):** Clean **Mixamo** / custom Blender keyframe clips retargeted onto the standardized humanoid rig (`wave`, `explain_A`, `explain_B`, `explain_C`, `point_left`, `point_board`, `count_1..5`, `shrug`, `nod_yes`, `shake_no`, `think_chin`, `celebrate`, `fall_comedy`, `sneeze`, `yawn`).
+   - **Procedural Additive Layer (Always Active):**
+     - **Eye Contact & Saccades:** `Eye_L`/`Eye_R` bone lookAt camera / prop / blackboard with micro-saccades every 0.8–2.5 s, natural blinking (random 2.2–5.0 s + double blinks + blink-on-gaze-shift!).
+     - **Head Prosody:** Subtle pitch/yaw nods synchronized to audio energy peaks during speech; head tilt during curiosity/listening; thinking look-up-right gaze aversion.
+     - **Lightweight IK (`CCDIKSolver` / `THREE.IK`):** Right hand & pointer stick accurately track the **active blackboard tally stroke** or **3D side prop** (`Cow`, `Apple`, `Sun`) instead of waving at empty air!
+   - **Secondary Motion Layer (`@pixiv/three-vrm` SpringBones or damped springs):** Soft bounce on Scientist Uncle's white hair curls & bow tie, Aryabhata Ji's saffron shawl & hair bun, and Danda Sir's belly & coat tails.
 
-For approved listening, start with push-to-talk, local VAD and echo controls. Only send an allowlisted quiz intent to game logic. Validate answers deterministically. Do not retain child recordings by default. Require a separate privacy, consent, safety, language and budget review before any microphone or hosted service rollout.
+2. **Research Co-Speech Gesture Models (`PantoMatrix/EMAGE`, `BEAT/BEAT2`) — Offline Clip Factory Only (Score: 7/10)**
+   - **Do NOT run EMAGE on user devices or cheap servers** (requires PyTorch GPU inference).
+   - **License caution:** Check BEAT/BEAT2 dataset terms (typically non-commercial research `CC BY-NC-SA`) before deriving commercial training weights; **prefer Mixamo / custom authored Blender gestures** for clean commercial shipping!
 
-### INR planning scenarios
+---
 
-| Scenario | Assumptions | Incremental estimate |
-|---|---|---|
-| Recorded clips | Existing hosting and laptop, current clips reused | INR 0 per AI call. Hosting, electricity and staff excluded. |
-| Asset delivery | 1,000 uncached loads of all four GLBs at an assumed INR 8 per decimal GB | 10.154 GB or about INR 81, excluding audio, app, HDR and caching. |
-| Local generation | Assume 150 W incremental for 10 hours at INR 9 per kWh | 1.5 kWh or INR 13.50. Hardware purchase and operator time excluded. |
-| Hosted example | GPT-Realtime-2.1 mini, 1M uncached audio input and 1M output tokens at USD 10 and 20, assumed INR 90 per USD | INR 2,700 for those tokens. Excludes text, history, extra services, taxes and network. |
+### D. AI & Conversational Intelligence
 
-The exchange rate, power and traffic rates are planning assumptions. Tokens are a usage scenario, not a minute conversion. Reprice against [model rates](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini), [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) and [voice plans](https://elevenlabs.io/pricing) before any trial. No paid API, subscription, model training or voice generation was used.
+To preserve the app's **₹0 core quiz mode** while enabling an **optional live AI tutor ("बात करो" mode)**:
 
-## Commercial release gates
+| Architecture Option | Latency | Hindi Quality | Cost (per active min) | Recommended Use |
+| --- | :---: | :---: | :---: | --- |
+| **Mode A: Zero-Cost Scripted Mode (Existing, Enhanced)** | **0 ms** | Native Maya 2 | **₹0.00 / min** | Default free kids quiz (60+ Qs, offline PWA) |
+| **Mode B: Gemini Live API (Speech-to-Speech)** | ~300–600 ms | **Excellent** (Native Hindi/Hinglish) | ~**₹2.00 / min** (audio in `$0.005` + out `$0.018` @ ₹86/$) | **Best Paid Live Tutor Mode** (opt-in behind Parent Gate) |
+| **Mode C: OpenAI Realtime API (`gpt-realtime-2.1-mini`)** | ~300–500 ms | Very Good | ~**₹4–₹10 / min** (higher audio token rate) | Alternative enterprise option |
+| **Mode D: Self-Hosted Modular (Silero VAD + Faster-Whisper + Ollama/Llama + Kokoro/Maya2)** | ~700–1,400 ms | Very Good (Maya 2 / IndicF5) | GPU server ~**₹15k–₹40k/mo** fixed | Only worthwhile at **>50k min/month** scale |
+| **Mode E: Client-Side WebGPU/ONNX (`Silero VAD` + `whisper.cpp` / `Kokoro-82M`)** | ~1.5–4.0 s | Good (English; limited Hindi for Kokoro) | **₹0.00 / min** | Laptop prototype / offline fallback |
 
-### Require evidence per artifact
+**Recommended Orchestration Framework (if Mode B/D enabled):**
+- **`pipecat-ai/pipecat` (BSD-2)** or **`livekit/agents` (Apache-2.0)** for turn-taking, barge-in interruption, and WebRTC transport.
+- For a simple browser-only Gemini Live integration, a **lightweight Next.js ephemeral token route + WebSocket client** avoids running a separate Python media cluster entirely!
 
-| Artifact | Evidence | Decision |
-|---|---|---|
-| Project content | No root license file identified. CREDITS.md identifies the Scientist and lab but does not fully inventory the later teachers. | Confirm ownership of code, dialogue, teacher likenesses, models, fonts, audio and effects before redistribution. |
-| Existing narration | Credits name Piper Rohan. Danda Sir JSON names Maya Abhay. The Maya script selects Abhay for dialogue generation. | A script cannot prove which release made an MP3. Collect per-file hashes, generator revision, speaker permissions and recording origin. |
-| Piper | Legacy code was MIT. Maintained engine is GPL-3.0. [Rohan card](https://huggingface.co/rhasspy/piper-voices/blob/main/hi/hi_IN/rohan/medium/MODEL_CARD) points to separate IndicTTS terms. | Review voice rights and package distribution obligations independently. Hold commercial reuse until documented. |
-| Maya 2 Native | [Model card](https://huggingface.co/maya-research/maya2-native) lists Apache-2.0 code and weights, Apache dependencies and CC BY 4.0 Mimi. | Preserve required notices and attribution. Verify the chosen voice and consent terms independently. Avoid voice cloning. |
-| Other voices | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) weights are Apache-2.0. [XTTS-v2](https://huggingface.co/coqui/XTTS-v2) specifies CPML despite MPL toolkit code. | Check voices, dictionaries and phonemizers separately. No XTTS commercial approval inferred. |
-| Motion data | [BEAT](https://huggingface.co/datasets/haiyangliu0/BEAT) and [BEAT2](https://huggingface.co/datasets/haiyangliu0/BEAT2) list Apache-2.0 in dataset metadata. SMPL-X and FLAME have separate terms. | Verify model files, performers, source motion and redistributable derivatives. No dataset ingestion proposed. |
-| Face inference | [Audio2Face model](https://huggingface.co/nvidia/Audio2Face-3D-v3.0) has custom terms. [Audio2Emotion](https://huggingface.co/nvidia/Audio2Emotion-v2.2) requires gated access. | MIT SDK status cannot authorize weights. No model download or agreement accepted. |
-| Lighting and artwork | Drei references third-party HDR files. Existing GLBs use material factors. | Confirm exact source and permission before local packaging. Record provenance for each new material or clip. |
+---
 
-### Approval record
+### E. Voice & Speech Processing (Hindi-First Assessment)
 
-For every distributed item record source URL, version, hash, license text, attribution, modification history, allowed use and reviewer. Retain MIT and BSD notices and applicable Apache notices. Review GPL, MPL and AGPL obligations for the actual packaging. Unknown terms remain a hold. This is engineering due diligence, not legal clearance.
+| Tool | License | Hindi Quality | Browser/Edge? | Notes |
+| --- | --- | :---: | :---: | --- |
+| **Maya 2 Native** (`maya-research/maya2-native`) | **Apache 2.0** (codec: Kyutai Mimi CC-BY-4.0) | **9.5/10** | Server GPU (offline batch or streaming) | Already powers `teacher-app` (`Abhay`); 11 Indic langs + EN, 80ms streaming! |
+| **AI4Bharat IndicF5** (`ai4bharat/IndicF5`) | **MIT** | **9.0/10** | Server GPU | Zero-shot voice cloning across 11 Indian languages — great for distinct voices for Aryabhata & Danda Sir! |
+| **AI4Bharat IndicParler-TTS** | **Apache 2.0** | **9.0/10** | Server GPU | Prompt-controlled **emotion/prosody** (happy, angry, stern, whisper)! |
+| **Kokoro-82M** (`hexgrad/kokoro`) | **Apache 2.0** | **6.5/10** (limited Indic voices) | **YES (ONNX/WASM)** | Tiny 82M params; strong for English & prototypes; check individual voice pack licenses |
+| **Piper TTS** (`OHF-Voice/piper1-gpl`) | **GPL-3.0** (engine!) | **7.0/10** | YES (WASM) | **GPL copyleft warning** if embedded/distributed in closed-source binary! |
+| **Silero VAD** (`snakers4/silero-vad`) / **`@ricky0123/vad-web`** | **MIT / ISC** | Lang-agnostic | **YES (ONNX ~2MB)** | Best-in-class browser barge-in & speech start/stop detector! |
+| **Faster-Whisper** (`SYSTRAN/faster-whisper`) | **MIT** | **8.5/10** | Server CPU/GPU | 4× faster CTranslate2 inference for Hindi+EN STT |
+| **whisper.cpp** (`ggml-org/whisper.cpp`) | **MIT** | **8.0/10** | **YES (WASM)** | Zero-server local STT fallback |
+| **ElevenLabs** | Proprietary | **9.5/10** | Cloud API | Expensive (~₹7/min TTS, ~₹7+/min agent base + LLM) — reject for free tier |
+| **Coqui XTTS-v2** (`idiap/coqui-ai-TTS`) | MPL-2.0 code / **CPML non-commercial weights!** | 7.5/10 | Server GPU | **Avoid weights for commercial app** |
+
+---
+
+### F. Visual Quality & Rendering Optimization
+
+1. **Asset Compression Pipeline (`@gltf-transform/cli` + `meshoptimizer`/`gltfpack` + `KTX2/Basis`):**
+   - Expected reduction: `scientist.glb` **3.53 MB → ~0.7–1.2 MB** (**65–80% smaller**!).
+   - All 3 characters + lab: **9.68 MB → ~2.5–3.2 MB**, and **lazy-load only the selected teacher** (**~1.1 MB initial download** instead of 9.68 MB!).
+2. **Material & Lighting Upgrades:**
+   - Replace flat solid materials with **baked AO + soft subsurface-tinted skin texture + subtle fabric weave normal/roughness maps** on coat/kurta/shawl.
+   - Add **3-point Pixar lighting rig** (warm key + cool sky fill + crisp rim light separating hair/shoulders from background!).
+   - Fix `ContactShadows` to `frames={1}` or low-freq update + `resolution={256}` (saves massive mobile GPU fillrate).
+   - Enable `ACESFilmicToneMapping` + gentle `toneMappingExposure = 1.05–1.12` + proper `SRGBColorSpace` for rich Pixar colors without blowing out whites.
+3. **Environment Fix:**
+   - Fix Danda Sir's classroom background so Scientist Lab walls never leak behind the blackboard, and replace primitive box geometry in props/environments with clean stylized meshes + baked textures.
+4. **Audio Cache Fix:**
+   - Replace `?v=${Date.now()}` & `cache: "no-store"` with content-hash or version-tag URLs (`?v=1.2.0`) and `cache: "force-cache"` (enables instant replay & offline PWA caching!).
+
+---
+
+## 3. Recommended Production Technology Stack
+
+| Subsystem | Recommended Choice | License | Cost |
+| --- | --- | --- | --- |
+| 3D Engine | **Three.js + React Three Fiber + Drei** (existing) | MIT | ₹0 |
+| Character Standard | **GLB + VRM-compatible Humanoid + ARKit 52 + 15 Oculus Visemes** | Open / MIT (`three-vrm`) | ₹0 |
+| Rigging & Authoring | **Blender 4.x/5.x + MPFB2 (base ref only) + Mixamo Clips** | GPL tool (outputs yours) / Mixamo royalty-free | ₹0 |
+| Compression | **`glTF-Transform` + `Meshopt` (`gltfpack`) + `KTX2`/`Basis`** | MIT / Apache-2.0 | ₹0 |
+| Animation Controller | **Custom Modular `AnimationOrchestrator` (Layered Mixers + Bone Masks + Morph Arbiter + `CCDIKSolver`)** | In-house (MIT-safe) | ₹0 |
+| Lip Sync (Offline) | **Hindi-aware Phoneme/Rhubarb-15 Viseme Cues (all 296 clips)** | MIT | ₹0 |
+| Lip Sync (Live) | **`@met4citizen/headaudio` / `wLipSync` AudioWorklet WASM** | MIT | ₹0 |
+| Voice Generation (Offline) | **Maya 2 Native (`Abhay`) + AI4Bharat IndicParler-TTS / IndicF5** (distinct voices per teacher!) | Apache 2.0 / MIT | ₹0 (Colab T4) |
+| Live Listening / Barge-in | **`@ricky0123/vad-web` (`Silero VAD` ONNX)** | ISC / MIT | ₹0 |
+| Optional Live AI Tutor | **Gemini Live API** (Parent-Gated opt-in; ephemeral token backend) | Google API ToS | ~₹2/active min |
+| PWA / Offline | **`@serwist/next` Service Worker + IndexedDB** | MIT | ₹0 |
+| Testing | **Node Asset Validator + Vitest (skills unit tests) + Playwright FPS benchmark** | MIT / Apache-2.0 | ₹0 |

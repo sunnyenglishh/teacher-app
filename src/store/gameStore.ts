@@ -298,6 +298,29 @@ const HAPPY_IDS = ["happy_1", "happy_2", "happy_3", "happy_4", "happy_5"];
 let angryDeck: string[] = [];
 let lastHappyIdx = -1;
 let timelineToken = 0;
+const managedTimers = new Set<ReturnType<typeof setTimeout>>();
+
+function clearManagedTimers(): void {
+  for (const timer of managedTimers) {
+    clearTimeout(timer);
+  }
+  managedTimers.clear();
+}
+
+function scheduleManagedTimeout(fn: () => void, ms: number): ReturnType<typeof setTimeout> {
+  const timer = setTimeout(() => {
+    managedTimers.delete(timer);
+    fn();
+  }, ms);
+  managedTimers.add(timer);
+  return timer;
+}
+
+function startNewTimeline(): number {
+  clearManagedTimers();
+  audioEngine.stopVoice();
+  return ++timelineToken;
+}
 
 function nextUniqueAngryId(): string {
   if (angryDeck.length === 0) {
@@ -371,8 +394,22 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       category: cat,
       roundQuestions: round,
+      currentIdx: 0,
+      score: 0,
+      streak: 0,
+      hadWrongOnCurrent: false,
+      selectedOption: null,
+      lastWrongOption: null,
+      highlightedOptionIdx: null,
     });
-    saveProgressToStorage({ ...get(), category: cat, roundQuestions: round, currentIdx: 0 });
+    saveProgressToStorage({
+      ...get(),
+      category: cat,
+      roundQuestions: round,
+      currentIdx: 0,
+      score: 0,
+      streak: 0,
+    });
   },
 
   setCharacterLoaded: (loaded) => set({ characterLoaded: loaded }),
@@ -398,7 +435,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   startGame: async () => {
-    const myToken = ++timelineToken;
+    const myToken = startNewTimeline();
     const prev = get();
     const hasSavedRound = prev.currentIdx > 0 && prev.currentIdx < prev.roundQuestions.length;
     const round = hasSavedRound ? prev.roundQuestions : pickRoundQuestions(prev.category);
@@ -426,10 +463,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: "टीचर जी आ रहे हैं...",
     });
 
-    await audioEngine.unlockAndStartBgm();
-    if (timelineToken !== myToken) return;
+    // Unlock AudioContext synchronously & start streaming BGM without blocking intro audio!
+    audioEngine.unlockAndStartBgm();
 
-    // Preload counting clips (1..10) into Web Audio memory buffer -> zero gap while counting!
+    // Preload counting clips (1..10) into tiny AudioBuffers -> zero gap while counting!
     void audioEngine.preloadClips(
       Array.from({ length: 10 }, (_, i) => `count_${i + 1}`)
     );
@@ -487,10 +524,17 @@ export const useGameStore = create<GameState>((set, get) => ({
       await audioEngine.playClip("danda_question_1");
       if (timelineToken !== myToken) return;
       set({ isBusy: false, clip: "idle", faceMood: "neutral" });
-      // Idle-late state ("देर"): if kid doesn't tap within 9 seconds, Danda Sir yawns!
-      setTimeout(() => {
+      // Idle-late state ("देर"): managed timer, auto-canceled on next/skip/exit/answer!
+      scheduleManagedTimeout(() => {
         const cur = get();
-        if (timelineToken === myToken && cur.started && !cur.isBusy && !cur.isFinished && cur.characterId === "danda_sir") {
+        if (
+          timelineToken === myToken &&
+          cur.started &&
+          !cur.isBusy &&
+          !cur.isFinished &&
+          cur.characterId === "danda_sir" &&
+          !audioEngine.getIsSpeaking()
+        ) {
           const late = dandaSirData.states.idle_late[0];
           set({
             clip: late.animation as ScientistClip,
@@ -519,6 +563,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       topicProp: fx.topicProp,
       subtitle: qText,
     });
+    const nextAfterFirst = get().roundQuestions[get().currentIdx + 1];
+    void audioEngine.prefetchClipIds([
+      `exp_${q.id}`,
+      ...(nextAfterFirst ? [`q_${nextAfterFirst.id}`] : []),
+    ]);
     await audioEngine.playClip(qId);
     if (timelineToken !== myToken) return;
 
@@ -536,11 +585,14 @@ export const useGameStore = create<GameState>((set, get) => ({
       }
       if (timelineToken !== myToken) return;
       await sleep(160);
+      if (timelineToken !== myToken) return;
     }
+    if (timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   exitToMenu: () => {
+    clearManagedTimers();
     ++timelineToken;
     audioEngine.clearSceneCache();
     set({
@@ -565,10 +617,11 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   restartRound: async () => {
-    const myToken = ++timelineToken;
+    const myToken = startNewTimeline();
     audioEngine.clearSceneCache();
     const round = pickRoundQuestions(get().category);
     const first = round[0];
+    if (!first) return;
     const qId = `q_${first.id}`;
     const qEntry = audioEngine.getEntry(qId);
     const qText = qEntry?.text ?? first.prompt;
@@ -609,17 +662,18 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (optClip) await audioEngine.playClip(optClip);
       if (timelineToken !== myToken) return;
       await sleep(160);
+      if (timelineToken !== myToken) return;
     }
+    if (timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   replayQuestion: async () => {
     const state = get();
     if (!state.started || state.isBusy || state.isFinished) return;
-    const myToken = ++timelineToken;
-    audioEngine.stopVoice();
-    set({ highlightedOptionIdx: null });
     const q = state.roundQuestions[state.currentIdx];
+    if (!q) return;
+    const myToken = startNewTimeline();
     const qId = `q_${q.id}`;
     const qEntry = audioEngine.getEntry(qId);
 
@@ -641,36 +695,46 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (optClip) await audioEngine.playClip(optClip);
       if (timelineToken !== myToken) return;
       await sleep(160);
+      if (timelineToken !== myToken) return;
     }
+    if (timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   skipToNext: async () => {
     const state = get();
     if (!state.started || state.isFinished) return;
-    const myToken = ++timelineToken;
-    audioEngine.stopVoice();
+    const myToken = startNewTimeline();
 
     const nextIdx = state.currentIdx + 1;
     if (nextIdx >= state.roundQuestions.length) {
       const outroId = state.score >= 4 ? "outro_high" : "outro_mid";
       const outroEntry = audioEngine.getEntry(outroId);
+      const isDanda = state.characterId === "danda_sir";
+      const dandaBye = dandaSirData.states.farewell[0];
       set({
         isFinished: true,
         isBusy: false,
+        highlightedOptionIdx: null,
         superStreakBanner: false,
         tally: EMPTY_TALLY,
         rareEvent: "none",
+        sceneEnvFx: "default",
+        charFx: "none",
+        sceneProp3D: null,
+        topicProp: isDanda ? { emoji: "😊", label: dandaBye.gesture } : null,
         screenShake: false,
-        clip: "celebrate",
+        clip: isDanda ? (dandaBye.animation as ScientistClip) : "celebrate",
         faceMood: "happy",
-        subtitle: outroEntry?.text ?? "वाह! राउंड पूरा हुआ!",
+        subtitle: isDanda ? dandaBye.text : outroEntry?.text ?? "वाह! राउंड पूरा हुआ!",
       });
-      audioEngine.playClip(outroId);
+      await audioEngine.playClip(isDanda ? "danda_farewell_1" : outroId);
+      if (timelineToken !== myToken) return;
       return;
     }
 
     const nextQ = state.roundQuestions[nextIdx];
+    if (!nextQ) return;
     const nextQId = `q_${nextQ.id}`;
     const nextQEntry = audioEngine.getEntry(nextQId);
     const nextQText = nextQEntry?.text ?? nextQ.prompt;
@@ -695,6 +759,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: nextQText,
     });
     saveProgressToStorage(get());
+    const upcoming = state.roundQuestions[nextIdx + 1];
+    void audioEngine.prefetchClipIds([
+      `exp_${nextQ.id}`,
+      ...(upcoming ? [`q_${upcoming.id}`] : []),
+    ]);
     await audioEngine.playClip(nextQId);
     if (timelineToken !== myToken) return;
 
@@ -706,25 +775,28 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (optClip) await audioEngine.playClip(optClip);
       if (timelineToken !== myToken) return;
       await sleep(160);
+      if (timelineToken !== myToken) return;
     }
+    if (timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   triggerNoseTap: async () => {
     const state = get();
     if (!state.started || state.isBusy) return;
-    const myToken = ++timelineToken;
+    const myToken = startNewTimeline();
     const sneezeEntry = audioEngine.getEntry("sneeze");
 
     set({
       isBusy: true,
+      highlightedOptionIdx: null,
       clip: "sneeze",
       faceMood: "surprised",
       screenShake: true,
       subtitle:
         sneezeEntry?.text ?? "आछीं! अरे बेटा, मेरी नाक पर गुदगुदी मत करो!",
     });
-    setTimeout(() => {
+    scheduleManagedTimeout(() => {
       if (timelineToken === myToken) set({ screenShake: false });
     }, 550);
 
@@ -737,10 +809,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     const state = get();
     if (!state.started || state.isBusy || state.isFinished) return;
 
-    const myToken = ++timelineToken;
-    audioEngine.stopVoice();
-    set({ highlightedOptionIdx: null });
     const q = state.roundQuestions[state.currentIdx];
+    if (!q) return;
+    const myToken = startNewTimeline();
+    set({ highlightedOptionIdx: null });
 
     // ==================== CORRECT ANSWER FLOW ====================
     if (value === q.answer) {
@@ -801,11 +873,13 @@ export const useGameStore = create<GameState>((set, get) => ({
           subtitle: isDanda ? dandaBye.text : outroEntry?.text ?? "वाह! राउंड पूरा हुआ!",
         });
         confetti({ particleCount: 140, spread: 100, origin: { y: 0.55 } });
-        audioEngine.playClip(isDanda ? "danda_farewell_1" : outroId);
+        await audioEngine.playClip(isDanda ? "danda_farewell_1" : outroId);
+        if (timelineToken !== myToken) return;
         return;
       }
 
       const nextQ = state.roundQuestions[nextQuestionIdx];
+      if (!nextQ) return;
       const nextQId = `q_${nextQ.id}`;
       const nextQEntry = audioEngine.getEntry(nextQId);
       const nextQText = nextQEntry?.text ?? nextQ.prompt;
@@ -827,6 +901,11 @@ export const useGameStore = create<GameState>((set, get) => ({
         subtitle: nextQText,
       });
       saveProgressToStorage(get());
+      const afterNext = state.roundQuestions[nextQuestionIdx + 1];
+      void audioEngine.prefetchClipIds([
+        `exp_${nextQ.id}`,
+        ...(afterNext ? [`q_${afterNext.id}`] : []),
+      ]);
       await audioEngine.playClip(nextQId);
       if (timelineToken !== myToken) return;
 
@@ -838,7 +917,9 @@ export const useGameStore = create<GameState>((set, get) => ({
         if (optClip) await audioEngine.playClip(optClip);
         if (timelineToken !== myToken) return;
         await sleep(160);
+        if (timelineToken !== myToken) return;
       }
+      if (timelineToken !== myToken) return;
       set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
       return;
     }
@@ -890,7 +971,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: angryText,
     }));
 
-    setTimeout(() => {
+    scheduleManagedTimeout(() => {
       if (timelineToken === myToken) set({ screenShake: false });
     }, 800);
 
@@ -927,6 +1008,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         await audioEngine.playClip(cid);
         if (timelineToken !== myToken) return;
         await sleep(220);
+        if (timelineToken !== myToken) return;
       }
 
       set((s) => ({
@@ -946,6 +1028,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         await audioEngine.playClip(cid);
         if (timelineToken !== myToken) return;
         await sleep(220);
+        if (timelineToken !== myToken) return;
       }
     } else {
       set((s) => ({
