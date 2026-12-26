@@ -1,0 +1,35 @@
+{
+  "engine": "maya-research/maya2-native",
+  "loudnessTarget": "loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
+  "teachers": {
+    "scientist": {
+      "name": "वैज्ञानिक अंकल",
+      "mayaVoice": "Abhay",
+      "lang": "hi",
+      "ffmpegFilter": "asetrate=24000*1.04,aresample=24000,atempo=0.97,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
+      "tone": "lively, funny, playful male"
+    },
+    "aryabhata": {
+      "name": "आर्यभट्ट जी",
+      "mayaVoice": "Abhay",
+      "lang": "hi",
+      "ffmpegFilter": "asetrate=24000*0.95,aresample=24000,atempo=1.04,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
+      "tone": "calm, wise, serious Gurukul sage"
+    },
+    "danda_sir": {
+      "name": "डंडा सर",
+      "mayaVoice": "Abhay",
+      "lang": "hi",
+      "ffmpegFilter": "asetrate=24000*0.89,aresample=24000,atempo=1.10,bass=g=5:f=140,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
+      "tone": "deep, heavy, booming authoritative schoolmaster"
+    },
+    "meethi_madam": {
+      "name": "मीठी मैडम",
+      "mayaVoice": "auto_female_hi",
+      "lang": "hi",
+      "ffmpegFilter": "loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
+      "fallbackPitchFilter": "asetrate=24000*1.26,aresample=24000,atempo=0.81,highshelf=g=3:f=3000,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
+      "tone": "sweet, gentle, warm young Indian female teacher"
+    }
+  }
+}

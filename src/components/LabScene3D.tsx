@@ -616,6 +616,64 @@ function SchoolClassroomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
   );
 }
 
+function KindergartenClassroomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
+  return (
+    <group>
+      {/* Warm Pastel Learning Board with Soft Pink-Gold Frame */}
+      <group position={[0, 1.88, -1.52]}>
+        <mesh castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[3.4, 1.62, 0.08]} />
+          <meshStandardMaterial color="#f59e0b" roughness={0.5} />
+        </mesh>
+        <mesh position={[0, 0, 0.045]}>
+          <planeGeometry args={[3.18, 1.4]} />
+          <meshStandardMaterial color="#0f766e" roughness={0.85} />
+        </mesh>
+      </group>
+      {/* Colorful Classroom Bunting Pennants across top */}
+      {[-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5].map((bx, i) => (
+        <mesh key={i} position={[bx, 2.86, -1.42]} rotation={[0, 0, Math.PI]}>
+          <coneGeometry args={[0.14, 0.24, 3]} />
+          <meshStandardMaterial
+            color={["#f43f5e", "#facc15", "#38bdf8", "#a855f7", "#22c55e", "#fb923c", "#ec4899"][i]}
+            roughness={0.5}
+          />
+        </mesh>
+      ))}
+      {/* Warm Wooden Teacher Desk with Flower Vase & Red Apple */}
+      <group position={[1.42, 0, -0.45]}>
+        <mesh position={[0, 0.78, 0]} castShadow={shadowsEnabled}>
+          <boxGeometry args={[0.92, 0.08, 0.58]} />
+          <meshStandardMaterial color="#d97706" roughness={0.55} />
+        </mesh>
+        <mesh position={[0, 0.39, 0]}>
+          <boxGeometry args={[0.82, 0.72, 0.48]} />
+          <meshStandardMaterial color="#fde68a" roughness={0.7} />
+        </mesh>
+        {/* Flower Vase */}
+        <mesh position={[0.18, 0.94, 0]}>
+          <cylinderGeometry args={[0.06, 0.08, 0.24, 12]} />
+          <meshStandardMaterial color="#ec4899" roughness={0.3} />
+        </mesh>
+        <mesh position={[0.18, 1.12, 0]}>
+          <sphereGeometry args={[0.11, 12, 12]} />
+          <meshStandardMaterial color="#facc15" emissive="#eab308" emissiveIntensity={0.35} />
+        </mesh>
+        {/* Shiny Red Apple */}
+        <mesh position={[-0.18, 0.88, 0.08]}>
+          <sphereGeometry args={[0.07, 12, 12]} />
+          <meshStandardMaterial color="#ef4444" roughness={0.25} />
+        </mesh>
+      </group>
+      {/* Cute Rainbow Star Poster on Left Wall */}
+      <mesh position={[-2.18, 1.95, -1.56]}>
+        <boxGeometry args={[0.82, 1.05, 0.03]} />
+        <meshStandardMaterial color="#fbcfe8" roughness={0.65} />
+      </mesh>
+    </group>
+  );
+}
+
 function PlaceholderCharacter() {
   return (
     <mesh position={[0, 1.2, 0]}>
@@ -780,7 +838,8 @@ export function LabScene3D() {
   const isNight = sceneEnvFx === "night";
   const isAryabhata = characterId === "aryabhata";
   const isDandaSir = characterId === "danda_sir";
-  const isScientist = !isAryabhata && !isDandaSir;
+  const isMeethiMadam = characterId === "meethi_madam";
+  const isScientist = !isAryabhata && !isDandaSir && !isMeethiMadam;
 
   const profile = getCharacterProfile(characterId);
   // Low-end ₹10K phones get ultra-light 554-649KB Meshopt GLBs; mid/high get enhanced 711-817KB Meshopt GLBs!
@@ -809,9 +868,11 @@ export function LabScene3D() {
       ? "#e0f2fe"
       : isAngry
         ? "#fecdd3"
-        : isDandaSir
-          ? "#fef9c3"
-          : "#fef3c7";
+        : isMeethiMadam
+          ? "#fce7f3"
+          : isDandaSir
+            ? "#fef9c3"
+            : "#fef3c7";
   const floorColor = sceneEnvFx === "snow" ? "#e2e8f0" : isAryabhata ? "#4ade80" : "#92400e";
 
   return (
@@ -921,6 +982,8 @@ export function LabScene3D() {
           <Suspense fallback={<PlaceholderCharacter />}>
             {isAryabhata ? (
               <ForestGurukulProps shadowsEnabled={shadowsEnabled} />
+            ) : isMeethiMadam ? (
+              <KindergartenClassroomProps shadowsEnabled={shadowsEnabled} />
             ) : isDandaSir ? (
               <SchoolClassroomProps shadowsEnabled={shadowsEnabled} />
             ) : (

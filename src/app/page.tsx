@@ -117,6 +117,16 @@ const TEACHER_META = {
       "border-rose-300/80 bg-rose-400/15 text-rose-100 shadow-[0_12px_30px_rgba(244,63,94,0.18)]",
     badgeClass: "bg-rose-300 text-slate-950",
   },
+  meethi_madam: {
+    name: "मीठी मैडम",
+    nameEn: "Meethi Madam",
+    tagline: "प्यारी और धीरज वाली टीचर",
+    taglineEn: "Sweet & Caring Teacher",
+    modelUrl: "/models/meethi_madam.glb",
+    activeClass:
+      "border-pink-300/80 bg-pink-400/15 text-pink-100 shadow-[0_12px_30px_rgba(236,72,153,0.20)]",
+    badgeClass: "bg-pink-300 text-slate-950",
+  },
 } as const;
 
 export default function VaigyanikUnclePage() {
@@ -140,6 +150,7 @@ export default function VaigyanikUnclePage() {
     screenShake,
     voiceMuted,
     bgmMuted,
+    setLang: setStoreLang,
     setCharacterId,
     setCategory,
     setDifficulty,
@@ -162,7 +173,10 @@ export default function VaigyanikUnclePage() {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved === "en" || saved === "hi") setLang(saved);
+      if (saved === "en" || saved === "hi") {
+        setLang(saved);
+        setStoreLang(saved);
+      }
       const savedDiff = window.localStorage.getItem("teacher_app_diff_v1");
       if (savedDiff === "easy" || savedDiff === "medium" || savedDiff === "hard") {
         setDifficulty(savedDiff);
@@ -174,6 +188,7 @@ export default function VaigyanikUnclePage() {
 
   const changeLanguage = (next: AppLanguage) => {
     setLang(next);
+    setStoreLang(next);
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, next);
     } catch {
@@ -284,7 +299,7 @@ export default function VaigyanikUnclePage() {
 
           {/* Container-Query Responsive Character Cards */}
           <div className="teacher-grid">
-            {(["scientist", "aryabhata", "danda_sir"] as const).map((id) => {
+            {(["scientist", "aryabhata", "danda_sir", "meethi_madam"] as const).map((id) => {
               const meta = TEACHER_META[id];
               const isSelected = characterId === id;
               return (
@@ -405,6 +420,32 @@ export default function VaigyanikUnclePage() {
                       <circle cx="33" cy="36" r="2.2" fill="#0f172a" />
                       <circle cx="47" cy="36" r="2.2" fill="#0f172a" />
                       <path d="M27 45 Q40 39 53 45 Q40 50 27 45 Z" fill="#0f172a" />
+                    </svg>
+                  )}
+
+                  {id === "meethi_madam" && (
+                    <svg viewBox="0 0 80 80" className="teacher-avatar" aria-label="मीठी मैडम">
+                      {/* Magenta Saree + Gold Pallu */}
+                      <path d="M18 76 C18 58 28 52 40 52 C52 52 62 58 62 76 Z" fill="#db2777" stroke="#facc15" strokeWidth="2" />
+                      <path d="M25 54 L56 76" stroke="#facc15" strokeWidth="4" strokeLinecap="round" />
+                      {/* Black Hair Bun (Juda) + White Gajra */}
+                      <circle cx="57" cy="24" r="8" fill="#0f172a" />
+                      <circle cx="54" cy="24" r="7.5" fill="none" stroke="#fefce8" strokeWidth="2.4" strokeDasharray="3 2" />
+                      <path d="M21 36 C21 18 30 14 40 14 C50 14 59 18 59 36 Z" fill="#0f172a" />
+                      {/* Round Warm Face */}
+                      <circle cx="40" cy="36" r="17" fill="#f3be96" />
+                      {/* Red Bindi */}
+                      <circle cx="40" cy="27" r="2.3" fill="#dc2626" />
+                      {/* Big Expressive Eyes */}
+                      <circle cx="33" cy="36" r="3" fill="#0f172a" />
+                      <circle cx="47" cy="36" r="3" fill="#0f172a" />
+                      <circle cx="34" cy="35" r="1" fill="#ffffff" />
+                      <circle cx="48" cy="35" r="1" fill="#ffffff" />
+                      {/* Gold Jhumkas */}
+                      <circle cx="22" cy="41" r="2.6" fill="#facc15" />
+                      <circle cx="58" cy="41" r="2.6" fill="#facc15" />
+                      {/* Warm Smile */}
+                      <path d="M34 45 Q40 50 46 45" fill="none" stroke="#be123c" strokeWidth="2.4" strokeLinecap="round" />
                     </svg>
                   )}
 
@@ -670,7 +711,9 @@ export default function VaigyanikUnclePage() {
                     />
                   </div>
                 )}
-                <h2 className="quiz-prompt">{currentQ.prompt}</h2>
+                <h2 className="quiz-prompt">
+                  {lang === "en" ? (currentQ.promptEn ?? currentQ.prompt) : currentQ.prompt}
+                </h2>
                 <div className="quiz-actions">
                   <button
                     type="button"
@@ -793,7 +836,9 @@ export default function VaigyanikUnclePage() {
                             )}
                           </span>
                         )}
-                        <span className="px-2">{opt}</span>
+                        <span className="px-2">
+                          {lang === "en" ? (currentQ.optionsEn?.[idx] ?? opt) : opt}
+                        </span>
                       </button>
                     </motion.div>
                   );

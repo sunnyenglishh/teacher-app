@@ -3,6 +3,7 @@ import confetti from "canvas-confetti";
 import allQuestions from "../../data/questions.json";
 import optionAudioMap from "../../data/option_audio_map.json";
 import dandaSirData from "../../data/teachers/danda_sir.json";
+import meethiMadamData from "../../data/teachers/meethi_madam.json";
 import { audioEngine } from "@/lib/audioEngine";
 
 const OPT_AUDIO_MAP = optionAudioMap as Record<string, string>;
@@ -15,14 +16,16 @@ export interface MathQuestion {
   category: Exclude<SubjectCategory, "all">;
   difficulty?: DifficultyLevel;
   prompt: string;
+  promptEn?: string;
   colorSwatch?: string;
   a?: number;
   b?: number;
   options: string[];
+  optionsEn?: string[];
   answer: string;
 }
 
-export type CharacterId = "scientist" | "aryabhata" | "danda_sir";
+export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam";
 
 export type ScientistClip =
   | "idle"
@@ -193,6 +196,7 @@ export interface TallyState {
 
 interface GameState {
   started: boolean;
+  lang: "hi" | "en";
   characterId: CharacterId;
   category: SubjectCategory;
   difficulty: DifficultyLevel;
@@ -224,6 +228,7 @@ interface GameState {
   bgmMuted: boolean;
   characterLoaded: boolean;
 
+  setLang: (lang: "hi" | "en") => void;
   setCharacterId: (id: CharacterId) => void;
   setCategory: (cat: SubjectCategory) => void;
   setDifficulty: (diff: DifficultyLevel) => void;
@@ -303,6 +308,61 @@ const ARYA_HAPPY_IDS = ["arya_happy_1", "arya_happy_2", "arya_happy_3"];
 const ARYA_ANGRY_IDS = ["arya_angry_1", "arya_angry_2", "arya_angry_3"];
 const DANDA_HAPPY_IDS = ["danda_correct_1", "danda_happy_2", "danda_happy_3"];
 const DANDA_ANGRY_IDS = ["danda_wrong_1", "danda_wrong_2", "danda_wrong_3"];
+const MEETHI_HAPPY_IDS = ["meethi_correct_1", "meethi_correct_2", "meethi_correct_3"];
+const MEETHI_ANGRY_IDS = ["meethi_wrong_1", "meethi_wrong_2", "meethi_wrong_3"];
+
+const EN_WELCOME: Record<CharacterId, string> = {
+  scientist: "Hello kids! I'm Scientist Uncle! Let's play a super fun quiz in my lab!",
+  aryabhata: "Namaste young scholar! I am Aryabhata! Let's explore wisdom together!",
+  danda_sir: "Attention class! I'm Danda Sir! Answer sharply or my stick starts tapping!",
+  meethi_madam: "Hello sweethearts! I'm Meethi Madam! Let's learn and play together!",
+};
+
+const EN_CORRECT: Record<CharacterId, string[]> = {
+  scientist: [
+    "BOOM! Genius alert! Even my lab hair is cheering for you!",
+    "Brilliant! You just solved it faster than my super-computer!",
+    "Awesome job, champ! Golden Star unlocked!",
+  ],
+  aryabhata: [
+    "Magnificent! Your mind shines brighter than the stars!",
+    "Bravo, young scholar! Pure wisdom and accuracy!",
+    "Splendid answer! You make the Gurukul proud!",
+  ],
+  danda_sir: [
+    "Hmph! Not bad at all! You escaped my stick today — bravo!",
+    "Sharp mind! Even Danda Sir has to clap for that one!",
+    "Excellent! Keep that discipline up, superstar!",
+  ],
+  meethi_madam: [
+    "Yay! What a sweet, spot-on answer! Golden Star for you!",
+    "Wonderful job, sweetheart! Madam is so proud of you!",
+    "Amazing! Keep shining bright like a little star!",
+  ],
+};
+
+const EN_WRONG_SATIRE: Record<CharacterId, string[]> = {
+  scientist: [
+    "Whoa! My lab hair just stood straight up! Let's try again!",
+    "Oh my bubbling beaker! Almost blew up the lab — look closely!",
+    "Oopsie! My glasses nearly spun off — give it another shot!",
+  ],
+  aryabhata: [
+    "Aha! Even the stars winked at that one — let's think calmly!",
+    "Close, young scholar! Pause and look once more with wisdom!",
+    "Not quite yet — every great thinker tries again!",
+  ],
+  danda_sir: [
+    "Aha! My wooden stick is already twitching — focus and try again!",
+    "Whoa there! That answer nearly bent my cane! Look carefully!",
+    "Wake up, champ! Danda Sir is watching — pick the right one!",
+  ],
+  meethi_madam: [
+    "Aww, no worries sweetheart! Take a deep breath and try again!",
+    "So close, dear! Madam is right here — pick the right button!",
+    "It's okay! Even superstars learn by trying once more!",
+  ],
+};
 
 let angryDeck: string[] = [];
 let lastHappyIdx = -1;
@@ -422,6 +482,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export const useGameStore = create<GameState>((set, get) => ({
   started: false,
+  lang: "hi",
   characterId: "scientist",
   category: "all",
   difficulty: "easy",
@@ -452,6 +513,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   voiceMuted: false,
   bgmMuted: true,
   characterLoaded: false,
+
+  setLang: (lang) => set({ lang }),
 
   setCharacterId: (id) => {
     set({ characterId: id });
@@ -573,23 +636,38 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const charId = get().characterId;
     const introId =
-      charId === "danda_sir"
-        ? "danda_welcome_1"
-        : charId === "aryabhata"
-          ? "intro_aryabhata"
-          : "intro";
+      charId === "meethi_madam"
+        ? "meethi_welcome_1"
+        : charId === "danda_sir"
+          ? "danda_welcome_1"
+          : charId === "aryabhata"
+            ? "intro_aryabhata"
+            : "intro";
     const introEntry = audioEngine.getEntry(introId);
     const dandaWelcome = dandaSirData.states.welcome[0];
+    const meethiWelcome = meethiMadamData.states.welcome[0];
     set({
-      clip: charId === "danda_sir" ? (dandaWelcome.animation as ScientistClip) : "talking",
-      faceMood: charId === "danda_sir" ? (dandaWelcome.expression as FaceMood) : "happy",
-      subtitle:
+      clip:
         charId === "danda_sir"
-          ? dandaWelcome.text
-          : introEntry?.text ??
-            (charId === "aryabhata"
-              ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
-              : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
+          ? (dandaWelcome.animation as ScientistClip)
+          : charId === "meethi_madam"
+            ? (meethiWelcome.animation as ScientistClip)
+            : "talking",
+      faceMood:
+        charId === "danda_sir"
+          ? (dandaWelcome.expression as FaceMood)
+          : "happy",
+      subtitle:
+        get().lang === "en"
+          ? EN_WELCOME[charId]
+          : charId === "meethi_madam"
+            ? meethiWelcome.text
+            : charId === "danda_sir"
+              ? dandaWelcome.text
+              : introEntry?.text ??
+                (charId === "aryabhata"
+                  ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
+                  : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
     });
     await audioEngine.playClip(introId);
     if (timelineToken !== myToken) return;
@@ -826,7 +904,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       isBusy: true,
       clip: "talking",
       faceMood: "thinking",
-      subtitle: nextQText,
+      subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
     });
     saveProgressToStorage(get());
     const upcoming = state.roundQuestions[nextIdx + 1];
@@ -896,12 +974,19 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       const isDanda = state.characterId === "danda_sir";
       const isArya = state.characterId === "aryabhata";
+      const isMeethi = state.characterId === "meethi_madam";
       const [happyId, nextIdx] = pickRandomDistinct(
-        isDanda ? DANDA_HAPPY_IDS : isArya ? ARYA_HAPPY_IDS : HAPPY_IDS,
+        isMeethi ? MEETHI_HAPPY_IDS : isDanda ? DANDA_HAPPY_IDS : isArya ? ARYA_HAPPY_IDS : HAPPY_IDS,
         lastHappyIdx
       );
       lastHappyIdx = nextIdx;
-      const clipId = isSuperStreak && !isDanda && !isArya ? "streak_3" : happyId;
+      const clipId = isSuperStreak
+        ? isMeethi
+          ? "meethi_streak_1"
+          : !isDanda && !isArya
+            ? "streak_3"
+            : happyId
+        : happyId;
       const entry = audioEngine.getEntry(clipId);
 
       const dandaRight = dandaSirData.states.correct[0];
@@ -917,7 +1002,12 @@ export const useGameStore = create<GameState>((set, get) => ({
         faceMood: "happy",
         tally: EMPTY_TALLY,
         topicProp: isDanda ? { emoji: "😏", label: dandaRight.gesture } : state.topicProp,
-        subtitle: entry?.text ?? (isDanda ? dandaRight.text : "शाबाश बेटा! बिल्कुल सही जवाब!"),
+        subtitle:
+          state.lang === "en"
+            ? isSuperStreak
+              ? "WOW! 3 in a row! You're an unstoppable Superstar!"
+              : EN_CORRECT[state.characterId][nextIdx % EN_CORRECT[state.characterId].length]
+            : entry?.text ?? (isDanda ? dandaRight.text : "शाबाश बेटा! बिल्कुल सही जवाब!"),
       });
 
       confetti({
@@ -975,7 +1065,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         topicProp: nextFx.topicProp,
         clip: "talking",
         faceMood: "thinking",
-        subtitle: nextQText,
+        subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
       });
       saveProgressToStorage(get());
       const afterNext = state.roundQuestions[nextQuestionIdx + 1];
@@ -1006,11 +1096,14 @@ export const useGameStore = create<GameState>((set, get) => ({
     const nextConsecutiveWrongs = state.consecutiveWrongs + 1;
     const isDandaWrong = state.characterId === "danda_sir";
     const isAryaWrong = state.characterId === "aryabhata";
-    const angryId = isDandaWrong
-      ? DANDA_ANGRY_IDS[nextConsecutiveWrongs % DANDA_ANGRY_IDS.length]
-      : isAryaWrong
-        ? ARYA_ANGRY_IDS[nextConsecutiveWrongs % ARYA_ANGRY_IDS.length]
-        : nextUniqueAngryId();
+    const isMeethiWrong = state.characterId === "meethi_madam";
+    const angryId = isMeethiWrong
+      ? MEETHI_ANGRY_IDS[nextConsecutiveWrongs % MEETHI_ANGRY_IDS.length]
+      : isDandaWrong
+        ? DANDA_ANGRY_IDS[nextConsecutiveWrongs % DANDA_ANGRY_IDS.length]
+        : isAryaWrong
+          ? ARYA_ANGRY_IDS[nextConsecutiveWrongs % ARYA_ANGRY_IDS.length]
+          : nextUniqueAngryId();
     let rareEvent: RareEvent = "none";
     let reactionClip: ScientistClip = "angry";
     let reactionMood: FaceMood = "angry";
@@ -1052,7 +1145,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       sceneEnvFx: angryFx.envFx !== "default" ? angryFx.envFx : s.sceneEnvFx,
       sceneProp3D: angryFx.prop3D ?? s.sceneProp3D,
       topicProp: isDandaWrong ? { emoji: "😮", label: dandaWrongState.gesture } : s.topicProp,
-      subtitle: angryText,
+      subtitle:
+        state.lang === "en"
+          ? EN_WRONG_SATIRE[state.characterId][nextConsecutiveWrongs % EN_WRONG_SATIRE[state.characterId].length]
+          : angryText,
     }));
 
     scheduleManagedTimeout(() => {

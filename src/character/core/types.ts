@@ -1,4 +1,4 @@
-export type CharacterId = "scientist" | "aryabhata" | "danda_sir";
+export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam";
 
 export type BaseClipName =
   | "idle"

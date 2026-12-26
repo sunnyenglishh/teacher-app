@@ -11,7 +11,14 @@
       "5",
       "6"
     ],
-    "answer": "4"
+    "answer": "4",
+    "promptEn": "2 + 2 = ?",
+    "optionsEn": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
   },
   {
     "id": 2,
@@ -25,7 +32,14 @@
       "5",
       "3"
     ],
-    "answer": "4"
+    "answer": "4",
+    "promptEn": "3 + 1 = ?",
+    "optionsEn": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ]
   },
   {
     "id": 3,
@@ -39,7 +53,14 @@
       "7",
       "8"
     ],
-    "answer": "6"
+    "answer": "6",
+    "promptEn": "4 + 2 = ?",
+    "optionsEn": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
   },
   {
     "id": 4,
@@ -53,7 +74,14 @@
       "9",
       "6"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "5 + 3 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "6"
+    ]
   },
   {
     "id": 5,
@@ -67,7 +95,14 @@
       "10",
       "7"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "5 + 5 = ?",
+    "optionsEn": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ]
   },
   {
     "id": 6,
@@ -81,7 +116,14 @@
       "3",
       "4"
     ],
-    "answer": "2"
+    "answer": "2",
+    "promptEn": "1 + 1 = ?",
+    "optionsEn": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
   },
   {
     "id": 7,
@@ -95,7 +137,14 @@
       "4",
       "5"
     ],
-    "answer": "3"
+    "answer": "3",
+    "promptEn": "1 + 2 = ?",
+    "optionsEn": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
   },
   {
     "id": 8,
@@ -109,7 +158,14 @@
       "6",
       "7"
     ],
-    "answer": "5"
+    "answer": "5",
+    "promptEn": "2 + 3 = ?",
+    "optionsEn": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ]
   },
   {
     "id": 9,
@@ -123,7 +179,14 @@
       "7",
       "8"
     ],
-    "answer": "6"
+    "answer": "6",
+    "promptEn": "3 + 3 = ?",
+    "optionsEn": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
   },
   {
     "id": 10,
@@ -137,7 +200,14 @@
       "8",
       "9"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "4 + 3 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
   },
   {
     "id": 11,
@@ -151,7 +221,14 @@
       "8",
       "5"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "5 + 2 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "5"
+    ]
   },
   {
     "id": 12,
@@ -165,7 +242,14 @@
       "8",
       "9"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "4 + 4 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
   },
   {
     "id": 13,
@@ -179,7 +263,14 @@
       "9",
       "10"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "6 + 2 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 14,
@@ -193,7 +284,14 @@
       "10",
       "7"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "5 + 4 = ?",
+    "optionsEn": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ]
   },
   {
     "id": 15,
@@ -207,7 +305,14 @@
       "10",
       "7"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "6 + 4 = ?",
+    "optionsEn": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ]
   },
   {
     "id": 16,
@@ -219,7 +324,14 @@
       "Z",
       "M"
     ],
-    "answer": "D"
+    "answer": "D",
+    "promptEn": "What comes after A, B, C?",
+    "optionsEn": [
+      "D",
+      "F",
+      "Z",
+      "M"
+    ]
   },
   {
     "id": 17,
@@ -231,7 +343,14 @@
       "Cat 🐱",
       "Dog 🐶"
     ],
-    "answer": "Apple 🍎"
+    "answer": "Apple 🍎",
+    "promptEn": "A for ... ?",
+    "optionsEn": [
+      "Apple 🍎",
+      "Ball ⚽",
+      "Cat 🐱",
+      "Dog 🐶"
+    ]
   },
   {
     "id": 18,
@@ -243,7 +362,14 @@
       "Fish 🐟",
       "Sun ☀️"
     ],
-    "answer": "Ball ⚽"
+    "answer": "Ball ⚽",
+    "promptEn": "B for ... ?",
+    "optionsEn": [
+      "Cat 🐱",
+      "Ball ⚽",
+      "Fish 🐟",
+      "Sun ☀️"
+    ]
   },
   {
     "id": 19,
@@ -255,7 +381,14 @@
       "P",
       "T"
     ],
-    "answer": "H"
+    "answer": "H",
+    "promptEn": "What comes after E, F, G?",
+    "optionsEn": [
+      "K",
+      "H",
+      "P",
+      "T"
+    ]
   },
   {
     "id": 20,
@@ -267,7 +400,14 @@
       "Cat 🐱",
       "Hat 🎩"
     ],
-    "answer": "Cat 🐱"
+    "answer": "Cat 🐱",
+    "promptEn": "C for ... ?",
+    "optionsEn": [
+      "Dog 🐶",
+      "Egg 🥚",
+      "Cat 🐱",
+      "Hat 🎩"
+    ]
   },
   {
     "id": 21,
@@ -279,7 +419,14 @@
       "Car 🚗",
       "Star ⭐"
     ],
-    "answer": "Dog 🐶"
+    "answer": "Dog 🐶",
+    "promptEn": "D for ... ?",
+    "optionsEn": [
+      "Dog 🐶",
+      "Apple 🍎",
+      "Car 🚗",
+      "Star ⭐"
+    ]
   },
   {
     "id": 22,
@@ -291,7 +438,14 @@
       "Lion 🦁",
       "Duck 🦆"
     ],
-    "answer": "Elephant 🐘"
+    "answer": "Elephant 🐘",
+    "promptEn": "E for ... ?",
+    "optionsEn": [
+      "Elephant 🐘",
+      "Fish 🐟",
+      "Lion 🦁",
+      "Duck 🦆"
+    ]
   },
   {
     "id": 23,
@@ -303,7 +457,14 @@
       "Bird 🐦",
       "Cup ☕"
     ],
-    "answer": "Fish 🐟"
+    "answer": "Fish 🐟",
+    "promptEn": "F for ... ?",
+    "optionsEn": [
+      "Fish 🐟",
+      "Goat 🐐",
+      "Bird 🐦",
+      "Cup ☕"
+    ]
   },
   {
     "id": 24,
@@ -315,7 +476,14 @@
       "Mango 🥭",
       "Tree 🌳"
     ],
-    "answer": "Grapes 🍇"
+    "answer": "Grapes 🍇",
+    "promptEn": "G for ... ?",
+    "optionsEn": [
+      "Grapes 🍇",
+      "Apple 🍎",
+      "Mango 🥭",
+      "Tree 🌳"
+    ]
   },
   {
     "id": 25,
@@ -327,7 +495,14 @@
       "Book 📖",
       "Pen 🖊️"
     ],
-    "answer": "House 🏠"
+    "answer": "House 🏠",
+    "promptEn": "H for ... ?",
+    "optionsEn": [
+      "House 🏠",
+      "Ball ⚽",
+      "Book 📖",
+      "Pen 🖊️"
+    ]
   },
   {
     "id": 26,
@@ -339,7 +514,14 @@
       "Q",
       "R"
     ],
-    "answer": "L"
+    "answer": "L",
+    "promptEn": "What comes after I, J, K?",
+    "optionsEn": [
+      "L",
+      "N",
+      "Q",
+      "R"
+    ]
   },
   {
     "id": 27,
@@ -351,7 +533,14 @@
       "Bear 🐻",
       "Frog 🐸"
     ],
-    "answer": "Lion 🦁"
+    "answer": "Lion 🦁",
+    "promptEn": "L for ... ?",
+    "optionsEn": [
+      "Lion 🦁",
+      "Cat 🐱",
+      "Bear 🐻",
+      "Frog 🐸"
+    ]
   },
   {
     "id": 28,
@@ -363,7 +552,14 @@
       "Banana 🍌",
       "Apple 🍎"
     ],
-    "answer": "Mango 🥭"
+    "answer": "Mango 🥭",
+    "promptEn": "M for ... ?",
+    "optionsEn": [
+      "Mango 🥭",
+      "Orange 🍊",
+      "Banana 🍌",
+      "Apple 🍎"
+    ]
   },
   {
     "id": 29,
@@ -375,7 +571,14 @@
       "Cloud ☁️",
       "Rain 🌧️"
     ],
-    "answer": "Sun ☀️"
+    "answer": "Sun ☀️",
+    "promptEn": "S for ... ?",
+    "optionsEn": [
+      "Sun ☀️",
+      "Moon 🌙",
+      "Cloud ☁️",
+      "Rain 🌧️"
+    ]
   },
   {
     "id": 30,
@@ -387,7 +590,14 @@
       "V",
       "U"
     ],
-    "answer": "Z"
+    "answer": "Z",
+    "promptEn": "What is the last letter after X, Y?",
+    "optionsEn": [
+      "Z",
+      "W",
+      "V",
+      "U"
+    ]
   },
   {
     "id": 31,
@@ -399,7 +609,14 @@
       "क",
       "म"
     ],
-    "answer": "ई"
+    "answer": "ई",
+    "promptEn": "Which vowel comes after अ, आ, इ?",
+    "optionsEn": [
+      "ई (Ee)",
+      "उ (U)",
+      "क (Ka)",
+      "म (Ma)"
+    ]
   },
   {
     "id": 32,
@@ -411,7 +628,14 @@
       "मछली 🐟",
       "नल 🚰"
     ],
-    "answer": "कमल 🌸"
+    "answer": "कमल 🌸",
+    "promptEn": "What word starts with 'क' (Ka)?",
+    "optionsEn": [
+      "Kamal / Lotus 🌸",
+      "Aam / Mango 🥭",
+      "Machhli / Fish 🐟",
+      "Nal / Tap 🚰"
+    ]
   },
   {
     "id": 33,
@@ -423,7 +647,14 @@
       "काला 🖤",
       "सफ़ेद 🤍"
     ],
-    "answer": "पीला 💛"
+    "answer": "पीला 💛",
+    "promptEn": "What color is a ripe mango?",
+    "optionsEn": [
+      "Yellow 💛",
+      "Blue 💙",
+      "Black 🖤",
+      "White 🤍"
+    ]
   },
   {
     "id": 34,
@@ -435,7 +666,14 @@
       "प",
       "र"
     ],
-    "answer": "ग"
+    "answer": "ग",
+    "promptEn": "Which letter comes after क, ख?",
+    "optionsEn": [
+      "ग (Ga)",
+      "च (Cha)",
+      "प (Pa)",
+      "र (Ra)"
+    ]
   },
   {
     "id": 35,
@@ -447,7 +685,14 @@
       "घर 🏠",
       "फल 🍎"
     ],
-    "answer": "मछली 🐟"
+    "answer": "मछली 🐟",
+    "promptEn": "What word starts with 'म' (Ma)?",
+    "optionsEn": [
+      "Machhli / Fish 🐟",
+      "Kamal / Lotus 🌸",
+      "Ghar / House 🏠",
+      "Phal / Fruit 🍎"
+    ]
   },
   {
     "id": 36,
@@ -459,7 +704,14 @@
       "इमली 🌿",
       "ऊँट 🐪"
     ],
-    "answer": "अनार 🍎"
+    "answer": "अनार 🍎",
+    "promptEn": "What word starts with 'अ' (A)?",
+    "optionsEn": [
+      "Anaar / Pomegranate 🍎",
+      "Aam / Mango 🥭",
+      "Imli / Tamarind 🌿",
+      "Oont / Camel 🐪"
+    ]
   },
   {
     "id": 37,
@@ -471,7 +723,14 @@
       "चम्मच 🥄",
       "घर 🏠"
     ],
-    "answer": "आम 🥭"
+    "answer": "आम 🥭",
+    "promptEn": "What word starts with 'आ' (Aa)?",
+    "optionsEn": [
+      "Aam / Mango 🥭",
+      "Kamal / Lotus 🌸",
+      "Chammach / Spoon 🥄",
+      "Ghar / House 🏠"
+    ]
   },
   {
     "id": 38,
@@ -483,7 +742,14 @@
       "चश्मा 👓",
       "छाता ☂️"
     ],
-    "answer": "गमला 🪴"
+    "answer": "गमला 🪴",
+    "promptEn": "What word starts with 'ग' (Ga)?",
+    "optionsEn": [
+      "Gamla / Pot 🌿",
+      "Ghadi / Clock ⏰",
+      "Chashma / Glasses 👓",
+      "Chhata / Umbrella ☂️"
+    ]
   },
   {
     "id": 39,
@@ -495,7 +761,14 @@
       "बकरी 🐐",
       "रथ 🛞"
     ],
-    "answer": "घर 🏠"
+    "answer": "घर 🏠",
+    "promptEn": "What word starts with 'घ' (Gha)?",
+    "optionsEn": [
+      "Ghar / House 🏠",
+      "Phal / Fruit 🍎",
+      "Bakri / Goat 🐐",
+      "Rath / Chariot 🛞"
+    ]
   },
   {
     "id": 40,
@@ -507,7 +780,14 @@
       "टमाटर 🍅",
       "तितली 🦋"
     ],
-    "answer": "चम्मच 🥄"
+    "answer": "चम्मच 🥄",
+    "promptEn": "What word starts with 'च' (Cha)?",
+    "optionsEn": [
+      "Chammach / Spoon 🥄",
+      "Jahaaz / Ship 🚢",
+      "Tamatar / Tomato 🍅",
+      "Titli / Butterfly 🦋"
+    ]
   },
   {
     "id": 41,
@@ -519,7 +799,14 @@
       "डमरू 🥁",
       "पतंग 🪁"
     ],
-    "answer": "छाता ☂️"
+    "answer": "छाता ☂️",
+    "promptEn": "What word starts with 'छ' (Chha)?",
+    "optionsEn": [
+      "Chhata / Umbrella ☂️",
+      "Jhanda / Flag 🚩",
+      "Damru / Drum 🥁",
+      "Patang / Kite 🪁"
+    ]
   },
   {
     "id": 42,
@@ -531,7 +818,14 @@
       "हाथी 🐘",
       "शेर 🦁"
     ],
-    "answer": "जहाज़ 🚢"
+    "answer": "जहाज़ 🚢",
+    "promptEn": "What word starts with 'ज' (Ja)?",
+    "optionsEn": [
+      "Jahaaz / Ship 🚢",
+      "Laddu 🟡",
+      "Haathi / Elephant 🐘",
+      "Sher / Lion 🦁"
+    ]
   },
   {
     "id": 43,
@@ -543,7 +837,14 @@
       "संतरा 🍊",
       "अंगूर 🍇"
     ],
-    "answer": "टमाटर 🍅"
+    "answer": "टमाटर 🍅",
+    "promptEn": "What word starts with 'ट' (Ta)?",
+    "optionsEn": [
+      "Tamatar / Tomato 🍅",
+      "Kela / Banana 🍌",
+      "Santra / Orange 🍊",
+      "Angoor / Grapes 🍇"
+    ]
   },
   {
     "id": 44,
@@ -555,7 +856,14 @@
       "गुलाब 🌹",
       "ताला 🔒"
     ],
-    "answer": "पतंग 🪁"
+    "answer": "पतंग 🪁",
+    "promptEn": "What word starts with 'प' (Pa)?",
+    "optionsEn": [
+      "Patang / Kite 🪁",
+      "Naav / Boat ⛵",
+      "Gulaab / Rose 🌹",
+      "Taala / Lock 🔒"
+    ]
   },
   {
     "id": 45,
@@ -567,7 +875,14 @@
       "चंदा 🌙",
       "सूरज ☀️"
     ],
-    "answer": "फल 🍎"
+    "answer": "फल 🍎",
+    "promptEn": "What word starts with 'फ' (Pha)?",
+    "optionsEn": [
+      "Phal / Fruit 🍎",
+      "Jungle / Forest 🌳",
+      "Chanda / Moon 🌙",
+      "Sooraj / Sun ☀️"
+    ]
   },
   {
     "id": 46,
@@ -579,7 +894,14 @@
       "हरा 🌿",
       "लाल ❤️"
     ],
-    "answer": "नीला ☁️"
+    "answer": "नीला ☁️",
+    "promptEn": "What color is the sky during the day?",
+    "optionsEn": [
+      "Blue ☁️",
+      "Black 🌑",
+      "Green 🌿",
+      "Red ❤️"
+    ]
   },
   {
     "id": 47,
@@ -591,7 +913,14 @@
       "5",
       "6"
     ],
-    "answer": "5"
+    "answer": "5",
+    "promptEn": "How many fingers are on one hand?",
+    "optionsEn": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
   },
   {
     "id": 48,
@@ -603,7 +932,14 @@
       "बादल ☁️",
       "पेड़ 🌳"
     ],
-    "answer": "सूर्य ☀️"
+    "answer": "सूर्य ☀️",
+    "promptEn": "Who gives us light during the day?",
+    "optionsEn": [
+      "Sun ☀️",
+      "Moon 🌙",
+      "Clouds ☁️",
+      "Trees 🌳"
+    ]
   },
   {
     "id": 49,
@@ -615,7 +951,14 @@
       "रेत 🏜️",
       "बर्फ़ ❄️"
     ],
-    "answer": "ऑक्सीजन 🌿"
+    "answer": "ऑक्सीजन 🌿",
+    "promptEn": "What do plants give us to breathe?",
+    "optionsEn": [
+      "Oxygen 🌿",
+      "Smoke 💨",
+      "Sand 🏜️",
+      "Snow ❄️"
+    ]
   },
   {
     "id": 50,
@@ -627,7 +970,14 @@
       "7",
       "9"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "How many colors are in a Rainbow?",
+    "optionsEn": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ]
   },
   {
     "id": 51,
@@ -639,7 +989,14 @@
       "इंद्रधनुष 🌈",
       "बर्फ़ ❄️"
     ],
-    "answer": "चाँद और तारे 🌙"
+    "answer": "चाँद और तारे 🌙",
+    "promptEn": "What shines in the sky at night?",
+    "optionsEn": [
+      "Moon & Stars 🌙",
+      "Sun ☀️",
+      "Rainbow 🌈",
+      "Snow ❄️"
+    ]
   },
   {
     "id": 52,
@@ -651,7 +1008,14 @@
       "आसमान में ☁️",
       "रेत में 🏜️"
     ],
-    "answer": "पानी में 🐟"
+    "answer": "पानी में 🐟",
+    "promptEn": "Where does a fish live?",
+    "optionsEn": [
+      "In water 🐟",
+      "On a tree 🌳",
+      "In the sky ☁️",
+      "In sand 🏜️"
+    ]
   },
   {
     "id": 53,
@@ -663,7 +1027,14 @@
       "गुलाबी 🩷",
       "बैंगनी 💜"
     ],
-    "answer": "हरा 🌿"
+    "answer": "हरा 🌿",
+    "promptEn": "What color are most tree leaves?",
+    "optionsEn": [
+      "Green 🌿",
+      "Blue 💙",
+      "Pink 🩷",
+      "Purple 💜"
+    ]
   },
   {
     "id": 54,
@@ -675,7 +1046,14 @@
       "कौआ 🐦",
       "मछली 🐟"
     ],
-    "answer": "गाय 🐄"
+    "answer": "गाय 🐄",
+    "promptEn": "Which animal gives us milk?",
+    "optionsEn": [
+      "Cow 🐄",
+      "Lion 🦁",
+      "Crow 🐦",
+      "Fish 🐟"
+    ]
   },
   {
     "id": 55,
@@ -687,7 +1065,14 @@
       "मीठी 🍬",
       "तीखी 🌶️"
     ],
-    "answer": "ठंडी ❄️"
+    "answer": "ठंडी ❄️",
+    "promptEn": "How does ice feel when you touch it?",
+    "optionsEn": [
+      "Cold ❄️",
+      "Hot 🔥",
+      "Sweet 🍬",
+      "Spicy 🌶️"
+    ]
   },
   {
     "id": 56,
@@ -699,7 +1084,14 @@
       "पेड़ों से 🌳",
       "सड़क से 🛣️"
     ],
-    "answer": "बादलों से 🌧️"
+    "answer": "बादलों से 🌧️",
+    "promptEn": "Where does rain come from?",
+    "optionsEn": [
+      "From clouds 🌧️",
+      "From mountains ⛰️",
+      "From trees 🌳",
+      "From roads 🛣️"
+    ]
   },
   {
     "id": 57,
@@ -711,7 +1103,14 @@
       "हाथ 🖐️",
       "पैर 🦶"
     ],
-    "answer": "आँखें 👀"
+    "answer": "आँखें 👀",
+    "promptEn": "Which body part do we use to see?",
+    "optionsEn": [
+      "Eyes 👀",
+      "Ears 👂",
+      "Hands 🖐️",
+      "Feet 🦶"
+    ]
   },
   {
     "id": 58,
@@ -723,7 +1122,14 @@
       "आँखें 👀",
       "हाथ 🖐️"
     ],
-    "answer": "कान 👂"
+    "answer": "कान 👂",
+    "promptEn": "Which body part do we use to hear?",
+    "optionsEn": [
+      "Ears 👂",
+      "Nose 👃",
+      "Eyes 👀",
+      "Hands 🖐️"
+    ]
   },
   {
     "id": 59,
@@ -735,7 +1141,14 @@
       "खरगोश 🐰",
       "बकरी 🐐"
     ],
-    "answer": "शेर 🦁"
+    "answer": "शेर 🦁",
+    "promptEn": "Which animal is called the King of the Jungle?",
+    "optionsEn": [
+      "Lion 🦁",
+      "Cat 🐱",
+      "Rabbit 🐰",
+      "Goat 🐐"
+    ]
   },
   {
     "id": 60,
@@ -747,7 +1160,14 @@
       "गीली 💧",
       "मीठी 🍯"
     ],
-    "answer": "गरम 🔥"
+    "answer": "गरम 🔥",
+    "promptEn": "How does fire feel if you touch it?",
+    "optionsEn": [
+      "Hot 🔥",
+      "Cold ❄️",
+      "Wet 💧",
+      "Sweet 🍯"
+    ]
   },
   {
     "id": 61,
@@ -761,7 +1181,14 @@
       "4",
       "5"
     ],
-    "answer": "4"
+    "answer": "4",
+    "promptEn": "1 + 3 = ?",
+    "optionsEn": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
   },
   {
     "id": 62,
@@ -775,7 +1202,14 @@
       "5",
       "6"
     ],
-    "answer": "5"
+    "answer": "5",
+    "promptEn": "1 + 4 = ?",
+    "optionsEn": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
   },
   {
     "id": 63,
@@ -789,7 +1223,14 @@
       "6",
       "7"
     ],
-    "answer": "6"
+    "answer": "6",
+    "promptEn": "1 + 5 = ?",
+    "optionsEn": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ]
   },
   {
     "id": 64,
@@ -803,7 +1244,14 @@
       "7",
       "8"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "1 + 6 = ?",
+    "optionsEn": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
   },
   {
     "id": 65,
@@ -817,7 +1265,14 @@
       "8",
       "9"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "1 + 7 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
   },
   {
     "id": 66,
@@ -831,7 +1286,14 @@
       "9",
       "10"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "1 + 8 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 67,
@@ -845,7 +1307,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "1 + 9 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 68,
@@ -859,7 +1328,14 @@
       "3",
       "4"
     ],
-    "answer": "3"
+    "answer": "3",
+    "promptEn": "2 + 1 = ?",
+    "optionsEn": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
   },
   {
     "id": 69,
@@ -873,7 +1349,14 @@
       "6",
       "7"
     ],
-    "answer": "6"
+    "answer": "6",
+    "promptEn": "2 + 4 = ?",
+    "optionsEn": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ]
   },
   {
     "id": 70,
@@ -887,7 +1370,14 @@
       "7",
       "8"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "2 + 5 = ?",
+    "optionsEn": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
   },
   {
     "id": 71,
@@ -901,7 +1391,14 @@
       "8",
       "9"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "2 + 6 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
   },
   {
     "id": 72,
@@ -915,7 +1412,14 @@
       "9",
       "10"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "2 + 7 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 73,
@@ -929,7 +1433,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "2 + 8 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 74,
@@ -943,7 +1454,14 @@
       "5",
       "6"
     ],
-    "answer": "5"
+    "answer": "5",
+    "promptEn": "3 + 2 = ?",
+    "optionsEn": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
   },
   {
     "id": 75,
@@ -957,7 +1475,14 @@
       "7",
       "8"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "3 + 4 = ?",
+    "optionsEn": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
   },
   {
     "id": 76,
@@ -971,7 +1496,14 @@
       "8",
       "9"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "3 + 5 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
   },
   {
     "id": 77,
@@ -985,7 +1517,14 @@
       "9",
       "10"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "3 + 6 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 78,
@@ -999,7 +1538,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "3 + 7 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 79,
@@ -1013,7 +1559,14 @@
       "5",
       "6"
     ],
-    "answer": "5"
+    "answer": "5",
+    "promptEn": "4 + 1 = ?",
+    "optionsEn": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
   },
   {
     "id": 80,
@@ -1027,7 +1580,14 @@
       "9",
       "10"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "4 + 5 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 81,
@@ -1041,7 +1601,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "4 + 6 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 82,
@@ -1055,7 +1622,14 @@
       "6",
       "7"
     ],
-    "answer": "6"
+    "answer": "6",
+    "promptEn": "5 + 1 = ?",
+    "optionsEn": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ]
   },
   {
     "id": 83,
@@ -1069,7 +1643,14 @@
       "7",
       "8"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "6 + 1 = ?",
+    "optionsEn": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
   },
   {
     "id": 84,
@@ -1083,7 +1664,14 @@
       "9",
       "10"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "6 + 3 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 85,
@@ -1097,7 +1685,14 @@
       "8",
       "9"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "7 + 1 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
   },
   {
     "id": 86,
@@ -1111,7 +1706,14 @@
       "9",
       "10"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "7 + 2 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 87,
@@ -1125,7 +1727,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "7 + 3 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 88,
@@ -1139,7 +1748,14 @@
       "9",
       "10"
     ],
-    "answer": "9"
+    "answer": "9",
+    "promptEn": "8 + 1 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 89,
@@ -1153,7 +1769,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "8 + 2 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 90,
@@ -1167,7 +1790,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "9 + 1 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 91,
@@ -1181,7 +1811,14 @@
       "4",
       "5"
     ],
-    "answer": "4"
+    "answer": "4",
+    "promptEn": "2 + 2 = ?",
+    "optionsEn": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
   },
   {
     "id": 92,
@@ -1195,7 +1832,14 @@
       "6",
       "7"
     ],
-    "answer": "6"
+    "answer": "6",
+    "promptEn": "3 + 3 = ?",
+    "optionsEn": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ]
   },
   {
     "id": 93,
@@ -1209,7 +1853,14 @@
       "8",
       "9"
     ],
-    "answer": "8"
+    "answer": "8",
+    "promptEn": "4 + 4 = ?",
+    "optionsEn": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
   },
   {
     "id": 94,
@@ -1223,7 +1874,14 @@
       "9",
       "10"
     ],
-    "answer": "10"
+    "answer": "10",
+    "promptEn": "5 + 5 = ?",
+    "optionsEn": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
   },
   {
     "id": 95,
@@ -1237,7 +1895,14 @@
       "7",
       "8"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "4 + 3 = ?",
+    "optionsEn": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
   },
   {
     "id": 96,
@@ -1249,7 +1914,14 @@
       "Car",
       "Dog"
     ],
-    "answer": "Ice Cream"
+    "answer": "Ice Cream",
+    "promptEn": "I for ... ?",
+    "optionsEn": [
+      "Ice Cream",
+      "Apple",
+      "Car",
+      "Dog"
+    ]
   },
   {
     "id": 97,
@@ -1261,7 +1933,14 @@
       "Cat",
       "Sun"
     ],
-    "answer": "Jug"
+    "answer": "Jug",
+    "promptEn": "J for ... ?",
+    "optionsEn": [
+      "Jug",
+      "Ball",
+      "Cat",
+      "Sun"
+    ]
   },
   {
     "id": 98,
@@ -1273,7 +1952,14 @@
       "Mango",
       "Cup"
     ],
-    "answer": "Kite"
+    "answer": "Kite",
+    "promptEn": "K for ... ?",
+    "optionsEn": [
+      "Kite",
+      "Fish",
+      "Mango",
+      "Cup"
+    ]
   },
   {
     "id": 99,
@@ -1285,7 +1971,14 @@
       "Bus",
       "Pen"
     ],
-    "answer": "Nest"
+    "answer": "Nest",
+    "promptEn": "N for ... ?",
+    "optionsEn": [
+      "Nest",
+      "Lion",
+      "Bus",
+      "Pen"
+    ]
   },
   {
     "id": 100,
@@ -1297,7 +1990,14 @@
       "Hat",
       "Book"
     ],
-    "answer": "Orange"
+    "answer": "Orange",
+    "promptEn": "O for ... ?",
+    "optionsEn": [
+      "Orange",
+      "Dog",
+      "Hat",
+      "Book"
+    ]
   },
   {
     "id": 101,
@@ -1309,7 +2009,14 @@
       "Car",
       "Star"
     ],
-    "answer": "Parrot"
+    "answer": "Parrot",
+    "promptEn": "P for ... ?",
+    "optionsEn": [
+      "Parrot",
+      "Cow",
+      "Car",
+      "Star"
+    ]
   },
   {
     "id": 102,
@@ -1321,7 +2028,14 @@
       "Boy",
       "Cat"
     ],
-    "answer": "Queen"
+    "answer": "Queen",
+    "promptEn": "Q for ... ?",
+    "optionsEn": [
+      "Queen",
+      "King",
+      "Boy",
+      "Cat"
+    ]
   },
   {
     "id": 103,
@@ -1333,7 +2047,14 @@
       "Fish",
       "Moon"
     ],
-    "answer": "Rabbit"
+    "answer": "Rabbit",
+    "promptEn": "R for ... ?",
+    "optionsEn": [
+      "Rabbit",
+      "Tiger",
+      "Fish",
+      "Moon"
+    ]
   },
   {
     "id": 104,
@@ -1345,7 +2066,14 @@
       "Duck",
       "Tree"
     ],
-    "answer": "Tiger"
+    "answer": "Tiger",
+    "promptEn": "T for ... ?",
+    "optionsEn": [
+      "Tiger",
+      "Ant",
+      "Duck",
+      "Tree"
+    ]
   },
   {
     "id": 105,
@@ -1357,7 +2085,14 @@
       "Shoe",
       "Cup"
     ],
-    "answer": "Umbrella"
+    "answer": "Umbrella",
+    "promptEn": "U for ... ?",
+    "optionsEn": [
+      "Umbrella",
+      "Sun",
+      "Shoe",
+      "Cup"
+    ]
   },
   {
     "id": 106,
@@ -1369,7 +2104,14 @@
       "Bird",
       "Ball"
     ],
-    "answer": "Van"
+    "answer": "Van",
+    "promptEn": "V for ... ?",
+    "optionsEn": [
+      "Van",
+      "Boat",
+      "Bird",
+      "Ball"
+    ]
   },
   {
     "id": 107,
@@ -1381,7 +2123,14 @@
       "Bag",
       "Pen"
     ],
-    "answer": "Watch"
+    "answer": "Watch",
+    "promptEn": "W for ... ?",
+    "optionsEn": [
+      "Watch",
+      "Book",
+      "Bag",
+      "Pen"
+    ]
   },
   {
     "id": 108,
@@ -1393,7 +2142,14 @@
       "Dog",
       "Cat"
     ],
-    "answer": "Zebra"
+    "answer": "Zebra",
+    "promptEn": "Z for ... ?",
+    "optionsEn": [
+      "Zebra",
+      "Cow",
+      "Dog",
+      "Cat"
+    ]
   },
   {
     "id": 109,
@@ -1405,7 +2161,14 @@
       "K",
       "M"
     ],
-    "answer": "E"
+    "answer": "E",
+    "promptEn": "A, B, C, D, ... ?",
+    "optionsEn": [
+      "E",
+      "G",
+      "K",
+      "M"
+    ]
   },
   {
     "id": 110,
@@ -1417,7 +2180,14 @@
       "S",
       "T"
     ],
-    "answer": "P"
+    "answer": "P",
+    "promptEn": "M, N, O, ... ?",
+    "optionsEn": [
+      "P",
+      "R",
+      "S",
+      "T"
+    ]
   },
   {
     "id": 111,
@@ -1429,7 +2199,14 @@
       "V",
       "W"
     ],
-    "answer": "S"
+    "answer": "S",
+    "promptEn": "P, Q, R, ... ?",
+    "optionsEn": [
+      "S",
+      "U",
+      "V",
+      "W"
+    ]
   },
   {
     "id": 112,
@@ -1441,7 +2218,14 @@
       "Y",
       "Z"
     ],
-    "answer": "W"
+    "answer": "W",
+    "promptEn": "T, U, V, ... ?",
+    "optionsEn": [
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ]
   },
   {
     "id": 113,
@@ -1453,7 +2237,14 @@
       "Fast",
       "Hot"
     ],
-    "answer": "Small"
+    "answer": "Small",
+    "promptEn": "Opposite of Big?",
+    "optionsEn": [
+      "Small",
+      "Tall",
+      "Fast",
+      "Hot"
+    ]
   },
   {
     "id": 114,
@@ -1465,7 +2256,14 @@
       "Red",
       "Dry"
     ],
-    "answer": "Cold"
+    "answer": "Cold",
+    "promptEn": "Opposite of Hot?",
+    "optionsEn": [
+      "Cold",
+      "Warm",
+      "Red",
+      "Dry"
+    ]
   },
   {
     "id": 115,
@@ -1477,7 +2275,14 @@
       "Morning",
       "Noon"
     ],
-    "answer": "Night"
+    "answer": "Night",
+    "promptEn": "Opposite of Day?",
+    "optionsEn": [
+      "Night",
+      "Sun",
+      "Morning",
+      "Noon"
+    ]
   },
   {
     "id": 116,
@@ -1489,7 +2294,14 @@
       "Big",
       "Fast"
     ],
-    "answer": "Sad"
+    "answer": "Sad",
+    "promptEn": "Opposite of Happy?",
+    "optionsEn": [
+      "Sad",
+      "Good",
+      "Big",
+      "Fast"
+    ]
   },
   {
     "id": 117,
@@ -1501,7 +2313,14 @@
       "Out",
       "Left"
     ],
-    "answer": "Down"
+    "answer": "Down",
+    "promptEn": "Opposite of Up?",
+    "optionsEn": [
+      "Down",
+      "In",
+      "Out",
+      "Left"
+    ]
   },
   {
     "id": 118,
@@ -1513,7 +2332,14 @@
       "Black",
       "Pink"
     ],
-    "answer": "Yellow"
+    "answer": "Yellow",
+    "promptEn": "Color of Banana?",
+    "optionsEn": [
+      "Yellow",
+      "Blue",
+      "Black",
+      "Pink"
+    ]
   },
   {
     "id": 119,
@@ -1525,7 +2351,14 @@
       "Red",
       "Purple"
     ],
-    "answer": "White"
+    "answer": "White",
+    "promptEn": "Color of Milk?",
+    "optionsEn": [
+      "White",
+      "Green",
+      "Red",
+      "Purple"
+    ]
   },
   {
     "id": 120,
@@ -1537,7 +2370,14 @@
       "Black",
       "Orange"
     ],
-    "answer": "Green"
+    "answer": "Green",
+    "promptEn": "Color of Grass?",
+    "optionsEn": [
+      "Green",
+      "Yellow",
+      "Black",
+      "Orange"
+    ]
   },
   {
     "id": 121,
@@ -1549,7 +2389,14 @@
       "Calf",
       "Cub"
     ],
-    "answer": "Kitten"
+    "answer": "Kitten",
+    "promptEn": "Baby of Cat?",
+    "optionsEn": [
+      "Kitten",
+      "Puppy",
+      "Calf",
+      "Cub"
+    ]
   },
   {
     "id": 122,
@@ -1561,7 +2408,14 @@
       "Cub",
       "Duckling"
     ],
-    "answer": "Puppy"
+    "answer": "Puppy",
+    "promptEn": "Baby of Dog?",
+    "optionsEn": [
+      "Puppy",
+      "Kitten",
+      "Cub",
+      "Duckling"
+    ]
   },
   {
     "id": 123,
@@ -1573,7 +2427,14 @@
       "Kitten",
       "Puppy"
     ],
-    "answer": "Calf"
+    "answer": "Calf",
+    "promptEn": "Baby of Cow?",
+    "optionsEn": [
+      "Calf",
+      "Cub",
+      "Kitten",
+      "Puppy"
+    ]
   },
   {
     "id": 124,
@@ -1585,7 +2446,14 @@
       "Dog",
       "Cow"
     ],
-    "answer": "Bird"
+    "answer": "Bird",
+    "promptEn": "Which bird flies?",
+    "optionsEn": [
+      "Bird",
+      "Fish",
+      "Dog",
+      "Cow"
+    ]
   },
   {
     "id": 125,
@@ -1597,7 +2465,14 @@
       "Cup",
       "Shoe"
     ],
-    "answer": "Book"
+    "answer": "Book",
+    "promptEn": "What do we read?",
+    "optionsEn": [
+      "Book",
+      "Ball",
+      "Cup",
+      "Shoe"
+    ]
   },
   {
     "id": 126,
@@ -1609,7 +2484,14 @@
       "Paper",
       "Chair"
     ],
-    "answer": "Water"
+    "answer": "Water",
+    "promptEn": "What do we drink?",
+    "optionsEn": [
+      "Water",
+      "Stone",
+      "Paper",
+      "Chair"
+    ]
   },
   {
     "id": 127,
@@ -1621,7 +2503,14 @@
       "4",
       "9"
     ],
-    "answer": "7"
+    "answer": "7",
+    "promptEn": "Days in a week?",
+    "optionsEn": [
+      "7",
+      "5",
+      "4",
+      "9"
+    ]
   },
   {
     "id": 128,
@@ -1633,7 +2522,14 @@
       "8",
       "10"
     ],
-    "answer": "12"
+    "answer": "12",
+    "promptEn": "Months in a year?",
+    "optionsEn": [
+      "12",
+      "6",
+      "8",
+      "10"
+    ]
   },
   {
     "id": 129,
@@ -1645,7 +2541,14 @@
       "1",
       "3"
     ],
-    "answer": "2"
+    "answer": "2",
+    "promptEn": "How many eyes?",
+    "optionsEn": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ]
   },
   {
     "id": 130,
@@ -1657,7 +2560,14 @@
       "6",
       "8"
     ],
-    "answer": "4"
+    "answer": "4",
+    "promptEn": "How many legs on a cow?",
+    "optionsEn": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ]
   },
   {
     "id": 131,
@@ -1669,7 +2579,14 @@
       "कमल",
       "पतंग"
     ],
-    "answer": "उल्लू"
+    "answer": "उल्लू",
+    "promptEn": "What word starts with 'उ' (U)?",
+    "optionsEn": [
+      "Ullu / Owl",
+      "Aam / Mango",
+      "Kamal / Lotus",
+      "Patang / Kite"
+    ]
   },
   {
     "id": 132,
@@ -1681,7 +2598,14 @@
       "घर",
       "बस"
     ],
-    "answer": "ऊन"
+    "answer": "ऊन",
+    "promptEn": "What word starts with 'ऊ' (Oo)?",
+    "optionsEn": [
+      "Oon / Wool",
+      "Anaar / Pomegranate",
+      "Ghar / House",
+      "Bus"
+    ]
   },
   {
     "id": 133,
@@ -1693,7 +2617,14 @@
       "नल",
       "फल"
     ],
-    "answer": "एड़ी"
+    "answer": "एड़ी",
+    "promptEn": "What word starts with 'ए' (E)?",
+    "optionsEn": [
+      "Edi / Heel",
+      "Aag / Fire",
+      "Nal / Tap",
+      "Phal / Fruit"
+    ]
   },
   {
     "id": 134,
@@ -1705,7 +2636,14 @@
       "जहाज़",
       "आम"
     ],
-    "answer": "ऐनक"
+    "answer": "ऐनक",
+    "promptEn": "What word starts with 'ऐ' (Ai)?",
+    "optionsEn": [
+      "Ainak / Glasses",
+      "Kamal / Lotus",
+      "Jahaaz / Ship",
+      "Aam / Mango"
+    ]
   },
   {
     "id": 135,
@@ -1717,7 +2655,14 @@
       "सेब",
       "गाय"
     ],
-    "answer": "ओखली"
+    "answer": "ओखली",
+    "promptEn": "What word starts with 'ओ' (O)?",
+    "optionsEn": [
+      "Okhli / Mortar",
+      "Patang / Kite",
+      "Seb / Apple",
+      "Gaay / Cow"
+    ]
   },
   {
     "id": 136,
@@ -1729,7 +2674,14 @@
       "केला",
       "सेब"
     ],
-    "answer": "अंगूर"
+    "answer": "अंगूर",
+    "promptEn": "What word starts with 'अं' (An)?",
+    "optionsEn": [
+      "Angoor / Grapes",
+      "Aam / Mango",
+      "Kela / Banana",
+      "Seb / Apple"
+    ]
   },
   {
     "id": 137,
@@ -1741,7 +2693,14 @@
       "हाथी",
       "गाय"
     ],
-    "answer": "खरगोश"
+    "answer": "खरगोश",
+    "promptEn": "What word starts with 'ख' (Kha)?",
+    "optionsEn": [
+      "Khargosh / Rabbit",
+      "Sher / Lion",
+      "Haathi / Elephant",
+      "Gaay / Cow"
+    ]
   },
   {
     "id": 138,
@@ -1753,7 +2712,14 @@
       "प",
       "म"
     ],
-    "answer": "ज"
+    "answer": "ज",
+    "promptEn": "Which letter comes after च, छ?",
+    "optionsEn": [
+      "ज (Ja)",
+      "क (Ka)",
+      "प (Pa)",
+      "म (Ma)"
+    ]
   },
   {
     "id": 139,
@@ -1765,7 +2731,14 @@
       "आम",
       "केला"
     ],
-    "answer": "तरबूज़"
+    "answer": "तरबूज़",
+    "promptEn": "What word starts with 'त' (Ta)?",
+    "optionsEn": [
+      "Tarbooz / Watermelon",
+      "Tamatar / Tomato",
+      "Aam / Mango",
+      "Kela / Banana"
+    ]
   },
   {
     "id": 140,
@@ -1777,7 +2750,14 @@
       "गमला",
       "छाता"
     ],
-    "answer": "थर्मस"
+    "answer": "थर्मस",
+    "promptEn": "What word starts with 'थ' (Tha)?",
+    "optionsEn": [
+      "Thermos",
+      "Chammach / Spoon",
+      "Gamla / Pot",
+      "Chhata / Umbrella"
+    ]
   },
   {
     "id": 141,
@@ -1789,7 +2769,14 @@
       "पेन",
       "बॉल"
     ],
-    "answer": "दवात"
+    "answer": "दवात",
+    "promptEn": "What word starts with 'द' (Da)?",
+    "optionsEn": [
+      "Dawaat / Inkpot",
+      "Kitaab / Book",
+      "Pen",
+      "Ball"
+    ]
   },
   {
     "id": 142,
@@ -1801,7 +2788,14 @@
       "गेंद",
       "पतंग"
     ],
-    "answer": "धनुष"
+    "answer": "धनुष",
+    "promptEn": "What word starts with 'ध' (Dha)?",
+    "optionsEn": [
+      "Dhanush / Bow",
+      "Talwaar / Sword",
+      "Gend / Ball",
+      "Patang / Kite"
+    ]
   },
   {
     "id": 143,
@@ -1813,7 +2807,14 @@
       "पेड़",
       "चाँद"
     ],
-    "answer": "नल"
+    "answer": "नल",
+    "promptEn": "What word starts with 'न' (Na)?",
+    "optionsEn": [
+      "Nal / Tap",
+      "Ghar / House",
+      "Ped / Tree",
+      "Chaand / Moon"
+    ]
   },
   {
     "id": 144,
@@ -1825,7 +2826,14 @@
       "गाय",
       "हाथी"
     ],
-    "answer": "बतख"
+    "answer": "बतख",
+    "promptEn": "What word starts with 'ब' (Ba)?",
+    "optionsEn": [
+      "Batakh / Duck",
+      "Sher / Lion",
+      "Gaay / Cow",
+      "Haathi / Elephant"
+    ]
   },
   {
     "id": 145,
@@ -1837,7 +2845,14 @@
       "चूहा",
       "मछली"
     ],
-    "answer": "भालू"
+    "answer": "भालू",
+    "promptEn": "What word starts with 'भ' (Bha)?",
+    "optionsEn": [
+      "Bhaalu / Bear",
+      "Billi / Cat",
+      "Chooha / Mouse",
+      "Machhli / Fish"
+    ]
   },
   {
     "id": 146,
@@ -1849,7 +2864,14 @@
       "नाव",
       "बस"
     ],
-    "answer": "रथ"
+    "answer": "रथ",
+    "promptEn": "What word starts with 'र' (Ra)?",
+    "optionsEn": [
+      "Rath / Chariot",
+      "Jahaaz / Ship",
+      "Naav / Boat",
+      "Bus"
+    ]
   },
   {
     "id": 147,
@@ -1861,7 +2883,14 @@
       "पतंग",
       "कार"
     ],
-    "answer": "लट्टू"
+    "answer": "लट्टू",
+    "promptEn": "What word starts with 'ल' (La)?",
+    "optionsEn": [
+      "Lattu / Spinning Top",
+      "Gend / Ball",
+      "Patang / Kite",
+      "Car"
+    ]
   },
   {
     "id": 148,
@@ -1873,7 +2902,14 @@
       "कमरा",
       "सड़क"
     ],
-    "answer": "वन"
+    "answer": "वन",
+    "promptEn": "What word starts with 'व' (Va)?",
+    "optionsEn": [
+      "Van / Forest",
+      "Ghar / House",
+      "Kamra / Room",
+      "Sadak / Road"
+    ]
   },
   {
     "id": 149,
@@ -1885,7 +2921,14 @@
       "किसान",
       "टीचर"
     ],
-    "answer": "सपेरा"
+    "answer": "सपेरा",
+    "promptEn": "What word starts with 'स' (Sa)?",
+    "optionsEn": [
+      "Sapera / Snake Charmer",
+      "Doctor",
+      "Kisaan / Farmer",
+      "Teacher"
+    ]
   },
   {
     "id": 150,
@@ -1897,7 +2940,14 @@
       "हिरण",
       "शेर"
     ],
-    "answer": "हाथी"
+    "answer": "हाथी",
+    "promptEn": "What word starts with 'ह' (Ha)?",
+    "optionsEn": [
+      "Haathi / Elephant",
+      "Bandar / Monkey",
+      "Hiran / Deer",
+      "Sher / Lion"
+    ]
   },
   {
     "id": 151,
@@ -1909,7 +2959,14 @@
       "शाम",
       "धूप"
     ],
-    "answer": "रात"
+    "answer": "रात",
+    "promptEn": "What is the opposite of Day (दिन)?",
+    "optionsEn": [
+      "Night (रात)",
+      "Morning (सुबह)",
+      "Evening (शाम)",
+      "Sunlight (धूप)"
+    ]
   },
   {
     "id": 152,
@@ -1921,7 +2978,14 @@
       "मोटा",
       "तेज़"
     ],
-    "answer": "छोटा"
+    "answer": "छोटा",
+    "promptEn": "What is the opposite of Big (बड़ा)?",
+    "optionsEn": [
+      "Small (छोटा)",
+      "Tall (लंबा)",
+      "Fat (मोटा)",
+      "Fast (तेज़)"
+    ]
   },
   {
     "id": 153,
@@ -1933,7 +2997,14 @@
       "बाहर",
       "पास"
     ],
-    "answer": "नीचे"
+    "answer": "नीचे",
+    "promptEn": "What is the opposite of Up (ऊपर)?",
+    "optionsEn": [
+      "Down (नीचे)",
+      "Inside (अंदर)",
+      "Outside (बाहर)",
+      "Near (पास)"
+    ]
   },
   {
     "id": 154,
@@ -1945,7 +3016,14 @@
       "आगे",
       "पीछे"
     ],
-    "answer": "बाहर"
+    "answer": "बाहर",
+    "promptEn": "What is the opposite of Inside (अंदर)?",
+    "optionsEn": [
+      "Outside (बाहर)",
+      "Down (नीचे)",
+      "Front (आगे)",
+      "Back (पीछे)"
+    ]
   },
   {
     "id": 155,
@@ -1957,7 +3035,14 @@
       "खट्टा",
       "कड़वा"
     ],
-    "answer": "ठंडा"
+    "answer": "ठंडा",
+    "promptEn": "What is the opposite of Hot (गर्म)?",
+    "optionsEn": [
+      "Cold (ठंडा)",
+      "Sweet (मीठा)",
+      "Sour (खट्टा)",
+      "Bitter (कड़वा)"
+    ]
   },
   {
     "id": 156,
@@ -1969,7 +3054,14 @@
       "ठंडा",
       "हरा"
     ],
-    "answer": "कड़वा"
+    "answer": "कड़वा",
+    "promptEn": "What is the opposite of Sweet (मीठा)?",
+    "optionsEn": [
+      "Bitter (कड़वा)",
+      "Salty (नमकीन)",
+      "Cold (ठंडा)",
+      "Green (हरा)"
+    ]
   },
   {
     "id": 157,
@@ -1981,7 +3073,14 @@
       "नीला",
       "पीला"
     ],
-    "answer": "सफ़ेद"
+    "answer": "सफ़ेद",
+    "promptEn": "What is the opposite of Black (काला)?",
+    "optionsEn": [
+      "White (सफ़ेद)",
+      "Red (लाल)",
+      "Blue (नीला)",
+      "Yellow (पीला)"
+    ]
   },
   {
     "id": 158,
@@ -1993,7 +3092,14 @@
       "खाना",
       "खेलना"
     ],
-    "answer": "रोना"
+    "answer": "रोना",
+    "promptEn": "What is the opposite of Laugh (हँसना)?",
+    "optionsEn": [
+      "Cry (रोना)",
+      "Sleep (सोना)",
+      "Eat (खाना)",
+      "Play (खेलना)"
+    ]
   },
   {
     "id": 159,
@@ -2005,7 +3111,14 @@
       "सूरज",
       "हिमालय"
     ],
-    "answer": "भारत"
+    "answer": "भारत",
+    "promptEn": "What is the name of our country?",
+    "optionsEn": [
+      "India (भारत)",
+      "Moon",
+      "Sun",
+      "Himalayas"
+    ]
   },
   {
     "id": 160,
@@ -2017,7 +3130,14 @@
       "तोता",
       "कबूतर"
     ],
-    "answer": "मोर"
+    "answer": "मोर",
+    "promptEn": "Which is our National Bird?",
+    "optionsEn": [
+      "Peacock (मोर)",
+      "Crow",
+      "Parrot",
+      "Pigeon"
+    ]
   },
   {
     "id": 161,
@@ -2029,7 +3149,14 @@
       "गेंदा",
       "चमेली"
     ],
-    "answer": "कमल"
+    "answer": "कमल",
+    "promptEn": "Which is our National Flower?",
+    "optionsEn": [
+      "Lotus (कमल)",
+      "Rose",
+      "Marigold",
+      "Jasmine"
+    ]
   },
   {
     "id": 162,
@@ -2041,7 +3168,14 @@
       "हाथी",
       "घोड़ा"
     ],
-    "answer": "बाघ"
+    "answer": "बाघ",
+    "promptEn": "Which is our National Animal?",
+    "optionsEn": [
+      "Tiger (बाघ)",
+      "Cow",
+      "Elephant",
+      "Horse"
+    ]
   },
   {
     "id": 163,
@@ -2053,7 +3187,14 @@
       "शुक्रवार",
       "शनिवार"
     ],
-    "answer": "सोमवार"
+    "answer": "सोमवार",
+    "promptEn": "What is the first day of the week?",
+    "optionsEn": [
+      "Monday (सोमवार)",
+      "Sunday (रविवार)",
+      "Friday (शुक्रवार)",
+      "Saturday (शनिवार)"
+    ]
   },
   {
     "id": 164,
@@ -2065,7 +3206,14 @@
       "4",
       "5"
     ],
-    "answer": "3"
+    "answer": "3",
+    "promptEn": "How many colors are in the Indian Tricolor?",
+    "optionsEn": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ]
   },
   {
     "id": 165,
@@ -2077,7 +3225,14 @@
       "च",
       "ट"
     ],
-    "answer": "भ"
+    "answer": "भ",
+    "promptEn": "Which letter comes after प, फ, ब?",
+    "optionsEn": [
+      "भ (Bha)",
+      "क (Ka)",
+      "च (Cha)",
+      "ट (Ta)"
+    ]
   },
   {
     "id": 166,
@@ -2089,7 +3244,14 @@
       "आँख",
       "हाथ"
     ],
-    "answer": "नाक"
+    "answer": "नाक",
+    "promptEn": "Which body part do we use to smell?",
+    "optionsEn": [
+      "Nose",
+      "Ears",
+      "Eyes",
+      "Hands"
+    ]
   },
   {
     "id": 167,
@@ -2101,7 +3263,14 @@
       "कान",
       "पैर"
     ],
-    "answer": "जीभ"
+    "answer": "जीभ",
+    "promptEn": "Which body part helps us taste food?",
+    "optionsEn": [
+      "Tongue",
+      "Nose",
+      "Ears",
+      "Feet"
+    ]
   },
   {
     "id": 168,
@@ -2113,7 +3282,14 @@
       "नाक",
       "आँख"
     ],
-    "answer": "पैर"
+    "answer": "पैर",
+    "promptEn": "What do we use to walk?",
+    "optionsEn": [
+      "Legs / Feet",
+      "Ears",
+      "Nose",
+      "Eyes"
+    ]
   },
   {
     "id": 169,
@@ -2125,7 +3301,14 @@
       "नीला",
       "हरा"
     ],
-    "answer": "सफ़ेद"
+    "answer": "सफ़ेद",
+    "promptEn": "What color are healthy teeth?",
+    "optionsEn": [
+      "White",
+      "Black",
+      "Blue",
+      "Green"
+    ]
   },
   {
     "id": 170,
@@ -2137,7 +3320,14 @@
       "3",
       "6"
     ],
-    "answer": "4"
+    "answer": "4",
+    "promptEn": "How many wheels does a car have?",
+    "optionsEn": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ]
   },
   {
     "id": 171,
@@ -2149,7 +3339,14 @@
       "3",
       "1"
     ],
-    "answer": "2"
+    "answer": "2",
+    "promptEn": "How many wheels does a bicycle have?",
+    "optionsEn": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ]
   },
   {
     "id": 172,
@@ -2161,7 +3358,14 @@
       "टीवी",
       "बर्फ़"
     ],
-    "answer": "पानी और धूप"
+    "answer": "पानी और धूप",
+    "promptEn": "What does a plant need to grow?",
+    "optionsEn": [
+      "Water & Sunlight",
+      "Toys",
+      "TV",
+      "Ice"
+    ]
   },
   {
     "id": 173,
@@ -2173,7 +3377,14 @@
       "मछली",
       "गाय"
     ],
-    "answer": "मधुमक्खी"
+    "answer": "मधुमक्खी",
+    "promptEn": "Who makes honey?",
+    "optionsEn": [
+      "Honeybee",
+      "Cat",
+      "Fish",
+      "Cow"
+    ]
   },
   {
     "id": 174,
@@ -2185,7 +3396,14 @@
       "कुत्ता",
       "बकरी"
     ],
-    "answer": "मुर्गी"
+    "answer": "मुर्गी",
+    "promptEn": "Who lays eggs?",
+    "optionsEn": [
+      "Hen",
+      "Cow",
+      "Dog",
+      "Goat"
+    ]
   },
   {
     "id": 175,
@@ -2197,7 +3415,14 @@
       "मछली",
       "कौआ"
     ],
-    "answer": "भेड़"
+    "answer": "भेड़",
+    "promptEn": "Which animal gives us wool?",
+    "optionsEn": [
+      "Sheep",
+      "Lion",
+      "Fish",
+      "Crow"
+    ]
   },
   {
     "id": 176,
@@ -2209,7 +3434,14 @@
       "हाथी",
       "गाय"
     ],
-    "answer": "चीता"
+    "answer": "चीता",
+    "promptEn": "Which is the fastest running land animal?",
+    "optionsEn": [
+      "Cheetah",
+      "Turtle",
+      "Elephant",
+      "Cow"
+    ]
   },
   {
     "id": 177,
@@ -2221,7 +3453,14 @@
       "बिल्ली",
       "मेंढक"
     ],
-    "answer": "जिराफ़"
+    "answer": "जिराफ़",
+    "promptEn": "Which is the tallest animal?",
+    "optionsEn": [
+      "Giraffe",
+      "Mouse",
+      "Cat",
+      "Frog"
+    ]
   },
   {
     "id": 178,
@@ -2233,7 +3472,14 @@
       "घोड़ा",
       "शेर"
     ],
-    "answer": "ऊँट"
+    "answer": "ऊँट",
+    "promptEn": "Which animal is called the Ship of the Desert?",
+    "optionsEn": [
+      "Camel",
+      "Elephant",
+      "Horse",
+      "Lion"
+    ]
   },
   {
     "id": 179,
@@ -2245,7 +3491,14 @@
       "मोबाइल",
       "लोहा"
     ],
-    "answer": "फल और छाया"
+    "answer": "फल और छाया",
+    "promptEn": "What do trees give us?",
+    "optionsEn": [
+      "Fruits & Shade",
+      "Plastic",
+      "Mobile Phones",
+      "Iron"
+    ]
   },
   {
     "id": 180,
@@ -2257,7 +3510,14 @@
       "काला",
       "पीला"
     ],
-    "answer": "रंगहीन"
+    "answer": "रंगहीन",
+    "promptEn": "What color is pure water?",
+    "optionsEn": [
+      "Colorless",
+      "Red",
+      "Black",
+      "Yellow"
+    ]
   },
   {
     "id": 181,
@@ -2269,7 +3529,14 @@
       "उत्तर",
       "दक्षिण"
     ],
-    "answer": "पूर्व"
+    "answer": "पूर्व",
+    "promptEn": "In which direction does the Sun rise?",
+    "optionsEn": [
+      "East",
+      "West",
+      "North",
+      "South"
+    ]
   },
   {
     "id": 182,
@@ -2281,7 +3548,14 @@
       "उत्तर",
       "दक्षिण"
     ],
-    "answer": "पश्चिम"
+    "answer": "पश्चिम",
+    "promptEn": "In which direction does the Sun set?",
+    "optionsEn": [
+      "West",
+      "East",
+      "North",
+      "South"
+    ]
   },
   {
     "id": 183,
@@ -2293,7 +3567,14 @@
       "सूरज",
       "तारे"
     ],
-    "answer": "पृथ्वी"
+    "answer": "पृथ्वी",
+    "promptEn": "Which planet do we live on?",
+    "optionsEn": [
+      "Earth",
+      "Moon",
+      "Sun",
+      "Stars"
+    ]
   },
   {
     "id": 184,
@@ -2305,7 +3586,14 @@
       "ज़मीन के अंदर",
       "सड़क पर"
     ],
-    "answer": "आसमान में"
+    "answer": "आसमान में",
+    "promptEn": "Where does an airplane fly?",
+    "optionsEn": [
+      "In the sky",
+      "In water",
+      "Underground",
+      "On the road"
+    ]
   },
   {
     "id": 185,
@@ -2317,7 +3605,14 @@
       "आसमान में",
       "पेड़ पर"
     ],
-    "answer": "पानी में"
+    "answer": "पानी में",
+    "promptEn": "Where does a boat sail?",
+    "optionsEn": [
+      "In water",
+      "On the road",
+      "In the sky",
+      "On a tree"
+    ]
   },
   {
     "id": 186,
@@ -2329,7 +3624,14 @@
       "पीला",
       "नीला"
     ],
-    "answer": "लाल"
+    "answer": "लाल",
+    "promptEn": "Which traffic light color means STOP?",
+    "optionsEn": [
+      "Red",
+      "Green",
+      "Yellow",
+      "Blue"
+    ]
   },
   {
     "id": 187,
@@ -2341,7 +3643,14 @@
       "काला",
       "सफ़ेद"
     ],
-    "answer": "हरा"
+    "answer": "हरा",
+    "promptEn": "Which traffic light color means GO?",
+    "optionsEn": [
+      "Green",
+      "Red",
+      "Black",
+      "White"
+    ]
   },
   {
     "id": 188,
@@ -2353,7 +3662,14 @@
       "रेनकोट",
       "कंबल"
     ],
-    "answer": "सूती हल्के"
+    "answer": "सूती हल्के",
+    "promptEn": "What kind of clothes do we wear in summer?",
+    "optionsEn": [
+      "Light cotton clothes",
+      "Woolen sweaters",
+      "Raincoats",
+      "Blankets"
+    ]
   },
   {
     "id": 189,
@@ -2365,7 +3681,14 @@
       "छतरी",
       "धूप का चश्मा"
     ],
-    "answer": "स्वेटर"
+    "answer": "स्वेटर",
+    "promptEn": "What do we wear in winter to stay warm?",
+    "optionsEn": [
+      "Sweater",
+      "Raincoat",
+      "Umbrella",
+      "Sunglasses"
+    ]
   },
   {
     "id": 190,
@@ -2377,7 +3700,14 @@
       "पंखा",
       "गेंद"
     ],
-    "answer": "छाता"
+    "answer": "छाता",
+    "promptEn": "What protects us from getting wet in the rain?",
+    "optionsEn": [
+      "Umbrella",
+      "Sweater",
+      "Fan",
+      "Ball"
+    ]
   },
   {
     "id": 191,
@@ -2389,7 +3719,14 @@
       "काली",
       "सफ़ेद"
     ],
-    "answer": "लाल-नारंगी"
+    "answer": "लाल-नारंगी",
+    "promptEn": "What color is a carrot?",
+    "optionsEn": [
+      "Red-Orange",
+      "Blue",
+      "Black",
+      "White"
+    ]
   },
   {
     "id": 192,
@@ -2401,7 +3738,14 @@
       "आसमान में",
       "पानी में"
     ],
-    "answer": "नीचे"
+    "answer": "नीचे",
+    "promptEn": "Where do potatoes grow?",
+    "optionsEn": [
+      "Underground",
+      "On top of trees",
+      "In the sky",
+      "In water"
+    ]
   },
   {
     "id": 193,
@@ -2413,7 +3757,14 @@
       "दाँतों से",
       "पूंछ से"
     ],
-    "answer": "पंखों से"
+    "answer": "पंखों से",
+    "promptEn": "What do birds use to fly?",
+    "optionsEn": [
+      "Wings",
+      "Feet",
+      "Teeth",
+      "Tail"
+    ]
   },
   {
     "id": 194,
@@ -2425,7 +3776,14 @@
       "नींबू",
       "प्याज़"
     ],
-    "answer": "केला"
+    "answer": "केला",
+    "promptEn": "Which fruit does a monkey love the most?",
+    "optionsEn": [
+      "Banana",
+      "Chili",
+      "Lemon",
+      "Onion"
+    ]
   },
   {
     "id": 195,
@@ -2437,7 +3795,14 @@
       "सिर्फ़ आसमान में",
       "सिर्फ़ पेड़ में"
     ],
-    "answer": "पानी और ज़मीन दोनों"
+    "answer": "पानी और ज़मीन दोनों",
+    "promptEn": "Where does a frog live?",
+    "optionsEn": [
+      "Both water & land",
+      "Only in fire",
+      "Only in the sky",
+      "Only in trees"
+    ]
   },
   {
     "id": 196,
@@ -2449,7 +3814,14 @@
       "कूदें",
       "सो जाएँ"
     ],
-    "answer": "हाथ धोएँ"
+    "answer": "हाथ धोएँ",
+    "promptEn": "What should we do before eating food?",
+    "optionsEn": [
+      "Wash our hands",
+      "Watch TV",
+      "Jump",
+      "Go to sleep"
+    ]
   },
   {
     "id": 197,
@@ -2461,7 +3833,14 @@
       "10 बार",
       "5 बार"
     ],
-    "answer": "2 बार"
+    "answer": "2 बार",
+    "promptEn": "How many times a day should we brush our teeth?",
+    "optionsEn": [
+      "2 times",
+      "0 times",
+      "10 times",
+      "5 times"
+    ]
   },
   {
     "id": 198,
@@ -2473,7 +3852,14 @@
       "बिस्तर पर",
       "नदी में"
     ],
-    "answer": "कूड़ेदान में"
+    "answer": "कूड़ेदान में",
+    "promptEn": "Where should we throw trash?",
+    "optionsEn": [
+      "In a dustbin",
+      "On the road",
+      "On the bed",
+      "In a river"
+    ]
   },
   {
     "id": 199,
@@ -2485,7 +3871,14 @@
       "मिट्टी",
       "कैंडी"
     ],
-    "answer": "हरी सब्ज़ियाँ"
+    "answer": "हरी सब्ज़ियाँ",
+    "promptEn": "What is good for healthy eyesight?",
+    "optionsEn": [
+      "Green vegetables",
+      "Too much mobile",
+      "Dirt",
+      "Candy"
+    ]
   },
   {
     "id": 200,
@@ -2497,7 +3890,14 @@
       "8",
       "10"
     ],
-    "answer": "3"
+    "answer": "3",
+    "promptEn": "How many main seasons are in a year in India?",
+    "optionsEn": [
+      "3",
+      "1",
+      "8",
+      "10"
+    ]
   },
   {
     "id": 201,
@@ -2510,7 +3910,14 @@
       "हरा (Green)",
       "पीला (Yellow)"
     ],
-    "answer": "लाल (Red)"
+    "answer": "लाल (Red)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Red",
+      "Blue",
+      "Green",
+      "Yellow"
+    ]
   },
   {
     "id": 202,
@@ -2523,7 +3930,14 @@
       "पीला (Yellow)",
       "काला (Black)"
     ],
-    "answer": "नीला (Blue)"
+    "answer": "नीला (Blue)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Blue",
+      "Red",
+      "Yellow",
+      "Black"
+    ]
   },
   {
     "id": 203,
@@ -2536,7 +3950,14 @@
       "काला (Black)",
       "नारंगी (Orange)"
     ],
-    "answer": "हरा (Green)"
+    "answer": "हरा (Green)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Green",
+      "Pink",
+      "Black",
+      "Orange"
+    ]
   },
   {
     "id": 204,
@@ -2549,7 +3970,14 @@
       "भूरा (Brown)",
       "सफ़ेद (White)"
     ],
-    "answer": "पीला (Yellow)"
+    "answer": "पीला (Yellow)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Yellow",
+      "Blue",
+      "Brown",
+      "White"
+    ]
   },
   {
     "id": 205,
@@ -2562,7 +3990,14 @@
       "काला (Black)",
       "नीला (Blue)"
     ],
-    "answer": "नारंगी (Orange)"
+    "answer": "नारंगी (Orange)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Orange",
+      "Green",
+      "Black",
+      "Blue"
+    ]
   },
   {
     "id": 206,
@@ -2575,7 +4010,14 @@
       "काला (Black)",
       "भूरा (Brown)"
     ],
-    "answer": "गुलाबी (Pink)"
+    "answer": "गुलाबी (Pink)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Pink",
+      "Green",
+      "Black",
+      "Brown"
+    ]
   },
   {
     "id": 207,
@@ -2588,7 +4030,14 @@
       "सफ़ेद (White)",
       "लाल (Red)"
     ],
-    "answer": "बैंगनी (Purple)"
+    "answer": "बैंगनी (Purple)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Purple",
+      "Yellow",
+      "White",
+      "Red"
+    ]
   },
   {
     "id": 208,
@@ -2601,7 +4050,14 @@
       "लाल (Red)",
       "हरा (Green)"
     ],
-    "answer": "सफ़ेद (White)"
+    "answer": "सफ़ेद (White)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "White",
+      "Black",
+      "Red",
+      "Green"
+    ]
   },
   {
     "id": 209,
@@ -2614,7 +4070,14 @@
       "पीला (Yellow)",
       "गुलाबी (Pink)"
     ],
-    "answer": "काला (Black)"
+    "answer": "काला (Black)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Black",
+      "White",
+      "Yellow",
+      "Pink"
+    ]
   },
   {
     "id": 210,
@@ -2627,7 +4090,14 @@
       "हरा (Green)",
       "गुलाबी (Pink)"
     ],
-    "answer": "भूरा (Brown)"
+    "answer": "भूरा (Brown)",
+    "promptEn": "Which color is this?",
+    "optionsEn": [
+      "Brown",
+      "Blue",
+      "Green",
+      "Pink"
+    ]
   },
   {
     "id": 211,
@@ -2640,7 +4110,14 @@
       "नीला (Blue)",
       "बैंगनी (Purple)"
     ],
-    "answer": "लाल (Red)"
+    "answer": "लाल (Red)",
+    "promptEn": "Pick the color of a red tomato!",
+    "optionsEn": [
+      "Red",
+      "Green",
+      "Blue",
+      "Purple"
+    ]
   },
   {
     "id": 212,
@@ -2653,7 +4130,14 @@
       "नीला (Blue)",
       "लाल (Red)"
     ],
-    "answer": "पीला (Yellow)"
+    "answer": "पीला (Yellow)",
+    "promptEn": "Pick the color of a ripe banana!",
+    "optionsEn": [
+      "Yellow",
+      "Black",
+      "Blue",
+      "Red"
+    ]
   },
   {
     "id": 213,
@@ -2666,7 +4150,14 @@
       "गुलाबी (Pink)",
       "सफ़ेद (White)"
     ],
-    "answer": "हरा (Green)"
+    "answer": "हरा (Green)",
+    "promptEn": "Pick the color of green grass!",
+    "optionsEn": [
+      "Green",
+      "Red",
+      "Pink",
+      "White"
+    ]
   },
   {
     "id": 214,
@@ -2679,7 +4170,14 @@
       "भूरा (Brown)",
       "काला (Black)"
     ],
-    "answer": "नीला (Blue)"
+    "answer": "नीला (Blue)",
+    "promptEn": "Pick the color of ocean water!",
+    "optionsEn": [
+      "Blue",
+      "Orange",
+      "Brown",
+      "Black"
+    ]
   },
   {
     "id": 215,
@@ -2692,7 +4190,14 @@
       "हरा (Green)",
       "बैंगनी (Purple)"
     ],
-    "answer": "सफ़ेद (White)"
+    "answer": "सफ़ेद (White)",
+    "promptEn": "Pick the color of a white rabbit!",
+    "optionsEn": [
+      "White",
+      "Red",
+      "Green",
+      "Purple"
+    ]
   },
   {
     "id": 216,
@@ -2705,7 +4210,14 @@
       "काला (Black)",
       "गुलाबी (Pink)"
     ],
-    "answer": "नारंगी (Orange)"
+    "answer": "नारंगी (Orange)",
+    "promptEn": "Pick the color of an orange!",
+    "optionsEn": [
+      "Orange",
+      "Blue",
+      "Black",
+      "Pink"
+    ]
   },
   {
     "id": 217,
@@ -2718,7 +4230,14 @@
       "भूरा (Brown)",
       "पीला (Yellow)"
     ],
-    "answer": "गुलाबी (Pink)"
+    "answer": "गुलाबी (Pink)",
+    "promptEn": "Pick the color of a lotus flower!",
+    "optionsEn": [
+      "Pink",
+      "Black",
+      "Brown",
+      "Yellow"
+    ]
   },
   {
     "id": 218,
@@ -2731,7 +4250,14 @@
       "सफ़ेद (White)",
       "लाल (Red)"
     ],
-    "answer": "बैंगनी (Purple)"
+    "answer": "बैंगनी (Purple)",
+    "promptEn": "Pick the color of an eggplant (brinjal)!",
+    "optionsEn": [
+      "Purple",
+      "Green",
+      "White",
+      "Red"
+    ]
   },
   {
     "id": 219,
@@ -2744,7 +4270,14 @@
       "नीला (Blue)",
       "सफ़ेद (White)"
     ],
-    "answer": "भूरा (Brown)"
+    "answer": "भूरा (Brown)",
+    "promptEn": "Pick the color of chocolate!",
+    "optionsEn": [
+      "Brown",
+      "Yellow",
+      "Blue",
+      "White"
+    ]
   },
   {
     "id": 220,
@@ -2757,6 +4290,13 @@
       "हरा (Green)",
       "गुलाबी (Pink)"
     ],
-    "answer": "काला (Black)"
+    "answer": "काला (Black)",
+    "promptEn": "Pick the color of a crow!",
+    "optionsEn": [
+      "Black",
+      "White",
+      "Green",
+      "Pink"
+    ]
   }
 ]

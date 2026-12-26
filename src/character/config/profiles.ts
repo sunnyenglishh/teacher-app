@@ -123,6 +123,31 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
     cameraBaseY: 1.56,
     cameraBaseZ: 3.34,
   },
+  meethi_madam: {
+    id: "meethi_madam",
+    displayName: "मीठी मैडम",
+    originalModelUrl: "/models/meethi_madam.glb?v=2",
+    enhancedModelUrl: undefined,
+    baseSkinRgb: [0.99, 0.80, 0.67],
+    angrySkinRgb: [0.96, 0.56, 0.52],
+    boneMap: SHARED_BONE_MAP,
+    morphMap: SHARED_MORPH_MAP,
+    personality: {
+      warmth: 1.0,
+      energy: 0.84,
+      strictness: 0.08,
+      humor: 0.85,
+      breathRateHz: 0.23,
+      blinkIntervalSec: [2.2, 4.2],
+      saccadeIntervalSec: [1.5, 2.8],
+      gestureAmplitude: 0.96,
+      headNodAmplitude: 1.08,
+      idleVariationSec: [2.8, 5.2],
+    },
+    noseHitboxOffset: [0, 1.76, 0.34],
+    cameraBaseY: 1.56,
+    cameraBaseZ: 3.28,
+  },
 };
 
 export function getCharacterProfile(id: CharacterProfile["id"]): CharacterProfile {

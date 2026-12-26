@@ -1,0 +1,108 @@
+{
+  "id": "meethi_madam",
+  "name": "मीठी मैडम",
+  "subtitle": "प्यारी और धीरज वाली टीचर",
+  "modelUrl": "/models/meethi_madam.glb",
+  "voice": {
+    "engine": "maya2-native",
+    "speaker": "female_hi",
+    "style": "मीठी, धीमी, प्यार भरी"
+  },
+  "rules": {
+    "noConsecutiveRepeat": true,
+    "noInsultOrFear": true
+  },
+  "states": {
+    "welcome": [
+      {
+        "id": "meethi_welcome_1",
+        "text": "आ गए मेरे प्यारे बच्चे! मैं हूँ मीठी मैडम! चलो आज कुछ नया और मज़ेदार सीखें।",
+        "expression": "happy",
+        "animation": "talking",
+        "gesture": "प्यार से हाथ हिलाना"
+      }
+    ],
+    "question": [
+      {
+        "id": "meethi_question_1",
+        "text": "आराम से सोचो बेटा, कोई जल्दी नहीं।",
+        "expression": "happy",
+        "animation": "talking",
+        "gesture": "बोर्ड की तरफ़ इशारा"
+      }
+    ],
+    "correct": [
+      {
+        "id": "meethi_correct_1",
+        "text": "शाबाश! तुमने कर दिखाया! बहुत प्यारा जवाब!",
+        "expression": "happy",
+        "animation": "happy_jump",
+        "gesture": "ताली बजाना"
+      },
+      {
+        "id": "meethi_correct_2",
+        "text": "वाह मेरे प्यारे बच्चे! तुम तो बहुत होशियार हो! गोल्डन स्टार तुम्हारा!",
+        "expression": "happy",
+        "animation": "celebrate",
+        "gesture": "गोल्डन स्टार"
+      },
+      {
+        "id": "meethi_correct_3",
+        "text": "बिल्कुल सही! मुझे तुम पर बहुत गर्व है बेटा!",
+        "expression": "happy",
+        "animation": "happy_jump",
+        "gesture": "प्यारी मुस्कान"
+      }
+    ],
+    "wrong": [
+      {
+        "id": "meethi_wrong_1",
+        "text": "कोई बात नहीं बेटा, एक बार और आराम से सोचो।",
+        "expression": "happy",
+        "animation": "talking",
+        "gesture": "नरम मुस्कान"
+      },
+      {
+        "id": "meethi_wrong_2",
+        "text": "अरे प्यारे बच्चे, थोड़ा सा चूक गए! चलो साथ मिलकर सही जवाब ढूँढते हैं।",
+        "expression": "thinking",
+        "animation": "talking",
+        "gesture": "प्यार से समझाना"
+      },
+      {
+        "id": "meethi_wrong_3",
+        "text": "कोशिश बहुत अच्छी थी बेटा! इस बार पक्का सही होगा!",
+        "expression": "happy",
+        "animation": "talking",
+        "gesture": "हौसला बढ़ाना"
+      }
+    ],
+    "idle_late": [
+      {
+        "id": "meethi_late_1",
+        "text": "मदद चाहिए बेटा? एक छोटा सा इशारा दूँ?",
+        "expression": "thinking",
+        "animation": "idle",
+        "gesture": "प्यार से सिर झुकाना"
+      }
+    ],
+    "streak_3": [
+      {
+        "id": "meethi_streak_1",
+        "text": "वाह! आज तो तुम चमकते सितारे हो! लगातार तीन सही जवाब!",
+        "expression": "happy",
+        "animation": "celebrate",
+        "gesture": "खुशी से उछलना"
+      }
+    ],
+    "farewell": [
+      {
+        "id": "meethi_farewell_1",
+        "text": "बहुत अच्छा पढ़े आज मेरे प्यारे बच्चे। कल फिर मिलेंगे!",
+        "expression": "happy",
+        "animation": "celebrate",
+        "gesture": "हाथ हिलाना"
+      }
+    ]
+  }
+}
