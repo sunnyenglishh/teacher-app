@@ -38,7 +38,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="hi"
       className={`${plusJakarta.variable} ${notoDevanagari.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});});}",
+          }}
+        />
+      </body>
     </html>
   );
 }

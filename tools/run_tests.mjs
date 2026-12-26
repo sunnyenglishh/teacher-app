@@ -187,9 +187,71 @@ test("UI & Store Guardrails: zero speechSynthesis, zero debug labels, zero broke
     assert.ok(!content.includes("🪴"), `Found Windows-broken emoji 🪴 in ${file}`);
   }
   const pageSrc = fs.readFileSync(path.join(ROOT, "src/app/page.tsx"), "utf-8");
-  assert.ok(pageSrc.includes("डंडा सर") && pageSrc.includes("आर्यभट्ट जी") && pageSrc.includes("वैज्ञानिक अंकल"), "Missing teacher labels in page.tsx");
+  assert.ok(pageSrc.includes("डंडा सर") && pageSrc.includes("आर्यभट्ट जी") && pageSrc.includes("वैज्ञानिक अंकल") && pageSrc.includes("मीठी मैडम"), "Missing teacher labels in page.tsx");
   const storeSrc = fs.readFileSync(path.join(ROOT, "src/store/gameStore.ts"), "utf-8");
   assert.ok(storeSrc.includes("danda_welcome_1") && storeSrc.includes("clearSceneCache"), "Missing Danda Sir audio isolation or cache clearing in gameStore.ts");
+  assert.ok(storeSrc.includes("isExplaining") && storeSrc.includes("playSpamBeep"), "Missing anti-spam explanation lock in gameStore.ts");
+  assert.ok(storeSrc.includes('get().lang === "hi" ? OPT_AUDIO_MAP'), "Hindi OPT_AUDIO_MAP must be guarded in English mode!");
+  const engineSrc = fs.readFileSync(path.join(ROOT, "src/lib/audioEngine.ts"), "utf-8");
+  assert.ok(engineSrc.includes('cache: "no-cache"'), "manifest.json must not use force-cache!");
+  const swSrc = fs.readFileSync(path.join(ROOT, "public/audio-sw.js"), "utf-8");
+  assert.ok(swSrc.includes('endsWith(".json")'), "audio-sw.js must never cache-first .json files!");
+});
+
+// 5. Strict 3-Tier Difficulty Sync (Hard 8-10yr Bank + All Bilingual Voices)
+test("Strict 3-Tier Difficulty & Hard 8-10yr Bank (36 questions + 252 HI/EN voices)", () => {
+  const hardQs = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hard_questions.json"), "utf-8"));
+  assert.ok(hardQs.length >= 36, `Expected >= 36 hard questions, got ${hardQs.length}`);
+  const cats = new Set(hardQs.map((q) => q.category));
+  for (const c of ["science", "english", "hindi", "colors"]) {
+    assert.ok(cats.has(c), `hard_questions.json missing category: ${c}`);
+  }
+  for (const q of hardQs) {
+    assert.ok(q.prompt && q.promptEn, `Hard Q${q.id} missing prompt or promptEn`);
+    assert.equal(q.options.length, 4, `Hard Q${q.id} must have 4 options`);
+    assert.equal(q.optionsEn.length, 4, `Hard Q${q.id} must have 4 optionsEn`);
+    assert.ok(q.options.includes(q.answer), `Hard Q${q.id} answer not in options`);
+    for (const prefix of ["q_", "mq_", "exp_", "en_q_", "en_mq_", "en_exp_", "en_mexp_"]) {
+      const id = `${prefix}${q.id}`;
+      assert.ok(manifest[id], `Missing Hard manifest clip: ${id}`);
+      const mp3 = path.join(ROOT, "public", manifest[id].file);
+      assert.ok(fs.existsSync(mp3) && fs.statSync(mp3).size > 1000, `Missing Hard MP3: ${mp3}`);
+    }
+  }
+});
+
+// 6. Complete English + Meethi Madam Female Voiceover & 4th GLB Verification
+test("100% English Voiceover Pack (all 4 teachers + 220 Qs) & Meethi Madam GLB + 220 Female Hindi Qs", () => {
+  for (const q of questions) {
+    assert.ok(q.promptEn && Array.isArray(q.optionsEn) && q.optionsEn.length === 4, `Q${q.id} missing English translation`);
+    for (const id of [`mq_${q.id}`, `en_q_${q.id}`, `en_mq_${q.id}`, `en_exp_${q.id}`, `en_mexp_${q.id}`]) {
+      assert.ok(manifest[id], `Missing bilingual manifest entry: ${id}`);
+      const mp3 = path.join(ROOT, "public", manifest[id].file);
+      assert.ok(fs.existsSync(mp3) && fs.statSync(mp3).size > 1000, `Missing bilingual MP3: ${mp3}`);
+    }
+  }
+  for (const charId of ["scientist", "aryabhata", "danda_sir", "meethi_madam"]) {
+    for (const suffix of ["welcome", "ok_1", "ok_2", "ok_3", "no_1", "no_2", "no_3", "streak", "farewell"]) {
+      const id = `en_${charId}_${suffix}`;
+      assert.ok(manifest[id], `Missing English character clip: ${id}`);
+    }
+  }
+  const meethiGlb = parseGlbJson(path.join(ROOT, "public/models/meethi_madam.glb"));
+  const mKeys = new Set();
+  for (const m of meethiGlb.meshes || []) for (const k of m.extras?.targetNames || []) mKeys.add(k);
+  for (const k of ["A", "B", "C", "D", "E", "F", "G", "H", "X", "blink", "happy", "angry"]) {
+    assert.ok(mKeys.has(k), `meethi_madam.glb missing shape key: ${k}`);
+  }
+});
+
+// 7. PWA & Play Store Readiness
+test("PWA & Play Store Readiness (manifest.json, sw.js, 192/512 icons, /privacy)", () => {
+  const pwa = JSON.parse(fs.readFileSync(path.join(ROOT, "public/manifest.json"), "utf-8"));
+  assert.ok(pwa.id && pwa.name && pwa.start_url === "/", "Invalid public/manifest.json");
+  assert.ok(fs.existsSync(path.join(ROOT, "public/sw.js")), "Missing public/sw.js");
+  assert.ok(fs.existsSync(path.join(ROOT, "public/icons/icon-192.png")), "Missing icon-192.png");
+  assert.ok(fs.existsSync(path.join(ROOT, "public/icons/icon-512.png")), "Missing icon-512.png");
+  assert.ok(fs.existsSync(path.join(ROOT, "src/app/privacy/page.tsx")), "Missing /privacy page");
 });
 
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);
