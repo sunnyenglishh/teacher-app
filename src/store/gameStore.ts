@@ -312,6 +312,39 @@ const DANDA_ANGRY_IDS = ["danda_wrong_1", "danda_wrong_2", "danda_wrong_3"];
 const MEETHI_HAPPY_IDS = ["meethi_correct_1", "meethi_correct_2", "meethi_correct_3"];
 const MEETHI_ANGRY_IDS = ["meethi_wrong_1", "meethi_wrong_2", "meethi_wrong_3"];
 
+function resolveQuestionClip(charId: CharacterId, qId: number, lang: "hi" | "en"): string {
+  if (lang === "en") {
+    const enPreferred = charId === "meethi_madam" ? `en_mq_${qId}` : `en_q_${qId}`;
+    if (audioEngine.getEntry(enPreferred)) return enPreferred;
+    if (audioEngine.getEntry(`en_q_${qId}`)) return `en_q_${qId}`;
+  }
+  if (charId === "meethi_madam" && audioEngine.getEntry(`mq_${qId}`)) return `mq_${qId}`;
+  return `q_${qId}`;
+}
+
+function resolveExpClip(charId: CharacterId, qId: number, lang: "hi" | "en"): string {
+  if (lang === "en") {
+    const enExp = charId === "meethi_madam" ? `en_mexp_${qId}` : `en_exp_${qId}`;
+    if (audioEngine.getEntry(enExp)) return enExp;
+    if (audioEngine.getEntry(`en_exp_${qId}`)) return `en_exp_${qId}`;
+  }
+  return `exp_${qId}`;
+}
+
+function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
+  if (lang === "en") {
+    const enIntro = `en_${charId}_welcome`;
+    if (audioEngine.getEntry(enIntro)) return enIntro;
+  }
+  return charId === "meethi_madam"
+    ? "meethi_welcome_1"
+    : charId === "danda_sir"
+      ? "danda_welcome_1"
+      : charId === "aryabhata"
+        ? "intro_aryabhata"
+        : "intro";
+}
+
 const EN_WELCOME: Record<CharacterId, string> = {
   scientist: "Hello kids! I'm Scientist Uncle! Let's play a super fun quiz in my lab!",
   aryabhata: "Namaste young scholar! I am Aryabhata! Let's explore wisdom together!",
@@ -638,14 +671,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ clip: "talking" });
 
     const charId = get().characterId;
-    const introId =
-      charId === "meethi_madam"
-        ? "meethi_welcome_1"
-        : charId === "danda_sir"
-          ? "danda_welcome_1"
-          : charId === "aryabhata"
-            ? "intro_aryabhata"
-            : "intro";
+    const curLang = get().lang;
+    const introId = resolveIntroClip(charId, curLang);
     const introEntry = audioEngine.getEntry(introId);
     const dandaWelcome = dandaSirData.states.welcome[0];
     const meethiWelcome = meethiMadamData.states.welcome[0];
@@ -700,12 +727,9 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     const q = get().roundQuestions[get().currentIdx] ?? get().roundQuestions[0];
-    const qId =
-      charId === "meethi_madam" && audioEngine.getEntry(`mq_${q.id}`)
-        ? `mq_${q.id}`
-        : `q_${q.id}`;
+    const qId = resolveQuestionClip(charId, q.id, get().lang);
     const qEntry = audioEngine.getEntry(qId);
-    const qText = qEntry?.text ?? q.prompt;
+    const qText = get().lang === "en" ? (q.promptEn ?? q.prompt) : (qEntry?.text ?? q.prompt);
     const fx = detectSceneContext(`${q.prompt} ${qText}`);
     set({
       clip: "talking",
@@ -777,12 +801,9 @@ export const useGameStore = create<GameState>((set, get) => ({
     const round = pickRoundQuestions(get().category, get().difficulty);
     const first = round[0];
     if (!first) return;
-    const qId =
-      get().characterId === "meethi_madam" && audioEngine.getEntry(`mq_${first.id}`)
-        ? `mq_${first.id}`
-        : `q_${first.id}`;
+    const qId = resolveQuestionClip(get().characterId, first.id, get().lang);
     const qEntry = audioEngine.getEntry(qId);
-    const qText = qEntry?.text ?? first.prompt;
+    const qText = get().lang === "en" ? (first.promptEn ?? first.prompt) : (qEntry?.text ?? first.prompt);
     const fx = detectSceneContext(`${first.prompt} ${qText}`);
 
     set({
@@ -833,10 +854,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const q = state.roundQuestions[state.currentIdx];
     if (!q) return;
     const myToken = startNewTimeline();
-    const qId =
-      state.characterId === "meethi_madam" && audioEngine.getEntry(`mq_${q.id}`)
-        ? `mq_${q.id}`
-        : `q_${q.id}`;
+    const qId = resolveQuestionClip(state.characterId, q.id, state.lang);
     const qEntry = audioEngine.getEntry(qId);
 
     set({
@@ -897,10 +915,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const nextQ = state.roundQuestions[nextIdx];
     if (!nextQ) return;
-    const nextQId =
-      state.characterId === "meethi_madam" && audioEngine.getEntry(`mq_${nextQ.id}`)
-        ? `mq_${nextQ.id}`
-        : `q_${nextQ.id}`;
+    const nextQId = resolveQuestionClip(state.characterId, nextQ.id, state.lang);
     const nextQEntry = audioEngine.getEntry(nextQId);
     const nextQText = nextQEntry?.text ?? nextQ.prompt;
     const nextFx = detectSceneContext(`${nextQ.prompt} ${nextQText}`);
@@ -1003,13 +1018,20 @@ export const useGameStore = create<GameState>((set, get) => ({
         lastHappyIdx
       );
       lastHappyIdx = nextIdx;
-      const clipId = isSuperStreak
+      const hiClipId = isSuperStreak
         ? isMeethi
           ? "meethi_streak_1"
           : !isDanda && !isArya
             ? "streak_3"
             : happyId
         : happyId;
+      const enClipCandidate = isSuperStreak
+        ? `en_${state.characterId}_streak`
+        : `en_${state.characterId}_ok_${(nextIdx % 3) + 1}`;
+      const clipId =
+        state.lang === "en" && audioEngine.getEntry(enClipCandidate)
+          ? enClipCandidate
+          : hiClipId;
       const entry = audioEngine.getEntry(clipId);
 
       const dandaRight = dandaSirData.states.correct[0];
@@ -1070,10 +1092,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       const nextQ = state.roundQuestions[nextQuestionIdx];
       if (!nextQ) return;
-      const nextQId =
-      state.characterId === "meethi_madam" && audioEngine.getEntry(`mq_${nextQ.id}`)
-        ? `mq_${nextQ.id}`
-        : `q_${nextQ.id}`;
+      const nextQId = resolveQuestionClip(state.characterId, nextQ.id, state.lang);
       const nextQEntry = audioEngine.getEntry(nextQId);
       const nextQText = nextQEntry?.text ?? nextQ.prompt;
       const nextFx = detectSceneContext(`${nextQ.prompt} ${nextQText}`);
@@ -1182,7 +1201,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken === myToken) set({ screenShake: false });
     }, 800);
 
-    await audioEngine.playClip(angryId);
+    const enWrongCandidate = `en_${state.characterId}_no_${(nextConsecutiveWrongs % 3) + 1}`;
+    const resolvedAngryId =
+      state.lang === "en" && audioEngine.getEntry(enWrongCandidate)
+        ? enWrongCandidate
+        : angryId;
+    await audioEngine.playClip(resolvedAngryId);
     if (timelineToken !== myToken) return;
 
     // Step 2: Stand back up cleanly (reset charFx/rareEvent) before counting or explaining!
@@ -1206,7 +1230,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       }));
 
       for (let i = 1; i <= q.a; i++) {
-        const cid = `count_${i}`;
+        const cid =
+          state.lang === "en" && audioEngine.getEntry(`en_count_${i}`)
+            ? `en_count_${i}`
+            : `count_${i}`;
         const cEntry = audioEngine.getEntry(cid);
         set((s) => ({
           subtitle: cEntry?.text ?? `${i}...`,
@@ -1226,7 +1253,10 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       for (let j = 1; j <= q.b; j++) {
         const totalSoFar = q.a + j;
-        const cid = `count_${totalSoFar}`;
+        const cid =
+          state.lang === "en" && audioEngine.getEntry(`en_count_${totalSoFar}`)
+            ? `en_count_${totalSoFar}`
+            : `count_${totalSoFar}`;
         const cEntry = audioEngine.getEntry(cid);
         set((s) => ({
           subtitle: cEntry?.text ?? `${totalSoFar}...`,
@@ -1246,12 +1276,17 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     // Step 4: Explanation line + facepalm
-    const expId = `exp_${q.id}`;
+    const expId = resolveExpClip(state.characterId, q.id, state.lang);
     const expEntry = audioEngine.getEntry(expId);
+    const ansIdx = q.options.indexOf(q.answer);
+    const ansLabelEn = (q.optionsEn?.[ansIdx] ?? q.answer);
     set((s) => ({
       clip: "talking",
       faceMood: "surprised",
-      subtitle: expEntry?.text ?? `सही जवाब है: ${q.answer}!`,
+      subtitle:
+        state.lang === "en"
+          ? expEntry?.text ?? `The right answer is ${ansLabelEn}!`
+          : expEntry?.text ?? `सही जवाब है: ${q.answer}!`,
       tally:
         typeof q.a === "number" ? { ...s.tally, showResult: true } : EMPTY_TALLY,
     }));

@@ -318,8 +318,9 @@ button:focus-visible {
 
 .category-tray {
   margin-top: clamp(12px, 2.6cqi, 26px);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: clamp(4px, 0.9cqi, 8px);
   padding: clamp(4px, 0.9cqi, 7px);
   border-radius: clamp(14px, 2cqi, 20px);

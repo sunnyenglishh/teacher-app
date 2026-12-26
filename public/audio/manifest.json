@@ -7412,5 +7412,5561 @@
     "opus": "/audio/opus/mq_220.opus",
     "text": "काँव-काँव करने वाले कौए का रंग कैसा होता है?",
     "voice": "hi-IN-SwaraNeural_pitch+6Hz_rate-4pct"
+  },
+  "en_scientist_no_2": {
+    "file": "/audio/en_scientist_no_2.mp3",
+    "opus": "/audio/opus/en_scientist_no_2.opus",
+    "text": "Oh my bubbling beaker! Almost blew up the lab! Give it another smart shot!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_aryabhata_ok_3": {
+    "file": "/audio/en_aryabhata_ok_3.mp3",
+    "opus": "/audio/opus/en_aryabhata_ok_3.opus",
+    "text": "Splendid answer! You make the Gurukul very proud today!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_scientist_ok_3": {
+    "file": "/audio/en_scientist_ok_3.mp3",
+    "opus": "/audio/opus/en_scientist_ok_3.opus",
+    "text": "Awesome job, champ! My telescope cannot see anyone smarter than you!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_aryabhata_ok_1": {
+    "file": "/audio/en_aryabhata_ok_1.mp3",
+    "opus": "/audio/opus/en_aryabhata_ok_1.opus",
+    "text": "Magnificent! Your bright mind shines brighter than the stars in the sky!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_scientist_no_3": {
+    "file": "/audio/en_scientist_no_3.mp3",
+    "opus": "/audio/opus/en_scientist_no_3.opus",
+    "text": "Oopsie! My glasses nearly spun off! Do not worry, let us check together!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_scientist_welcome": {
+    "file": "/audio/en_scientist_welcome.mp3",
+    "opus": "/audio/opus/en_scientist_welcome.opus",
+    "text": "Hello kids! I am Scientist Uncle! Welcome to my 3D lab! Let us play a super fun quiz!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_aryabhata_streak": {
+    "file": "/audio/en_aryabhata_streak.mp3",
+    "opus": "/audio/opus/en_aryabhata_streak.opus",
+    "text": "Incredible! Three wise answers in a row! Truly brilliant!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_scientist_streak": {
+    "file": "/audio/en_scientist_streak.mp3",
+    "opus": "/audio/opus/en_scientist_streak.opus",
+    "text": "WOW! Three in a row! You are an unstoppable Science Superstar!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_scientist_ok_1": {
+    "file": "/audio/en_scientist_ok_1.mp3",
+    "opus": "/audio/opus/en_scientist_ok_1.opus",
+    "text": "BOOM! Genius alert! Even my lab hair is cheering for you! Fantastic!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_aryabhata_no_1": {
+    "file": "/audio/en_aryabhata_no_1.mp3",
+    "opus": "/audio/opus/en_aryabhata_no_1.opus",
+    "text": "Aha! Even the stars winked at that answer! Let us pause and think calmly!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_danda_sir_ok_3": {
+    "file": "/audio/en_danda_sir_ok_3.mp3",
+    "opus": "/audio/opus/en_danda_sir_ok_3.opus",
+    "text": "Excellent discipline! Keep answering like a true champion!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_danda_sir_ok_2": {
+    "file": "/audio/en_danda_sir_ok_2.mp3",
+    "opus": "/audio/opus/en_danda_sir_ok_2.opus",
+    "text": "Sharp mind! Even strict Danda Sir has to clap for that answer!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_scientist_ok_2": {
+    "file": "/audio/en_scientist_ok_2.mp3",
+    "opus": "/audio/opus/en_scientist_ok_2.opus",
+    "text": "Brilliant! You solved it faster than my super-computer! Golden star for you!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_aryabhata_ok_2": {
+    "file": "/audio/en_aryabhata_ok_2.mp3",
+    "opus": "/audio/opus/en_aryabhata_ok_2.opus",
+    "text": "Bravo, young scholar! Pure wisdom and pinpoint accuracy!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_aryabhata_no_3": {
+    "file": "/audio/en_aryabhata_no_3.mp3",
+    "opus": "/audio/opus/en_aryabhata_no_3.opus",
+    "text": "Not quite yet! Remember, every great thinker learns by trying again!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_danda_sir_streak": {
+    "file": "/audio/en_danda_sir_streak.mp3",
+    "opus": "/audio/opus/en_danda_sir_streak.opus",
+    "text": "Three in a row! Impossible! You actually impressed Danda Sir!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_aryabhata_welcome": {
+    "file": "/audio/en_aryabhata_welcome.mp3",
+    "opus": "/audio/opus/en_aryabhata_welcome.opus",
+    "text": "Namaste young scholar! I am Aryabhata! Let us explore wisdom and numbers together!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_scientist_farewell": {
+    "file": "/audio/en_scientist_farewell.mp3",
+    "opus": "/audio/opus/en_scientist_farewell.opus",
+    "text": "Amazing job today, little scientist! See you next time in the lab!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_danda_sir_ok_1": {
+    "file": "/audio/en_danda_sir_ok_1.mp3",
+    "opus": "/audio/opus/en_danda_sir_ok_1.opus",
+    "text": "Hmph! Not bad at all! You escaped my stick today! Bravo!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_danda_sir_no_3": {
+    "file": "/audio/en_danda_sir_no_3.mp3",
+    "opus": "/audio/opus/en_danda_sir_no_3.opus",
+    "text": "Wake up, champ! Danda Sir is watching! Listen and pick the right one!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_meethi_madam_welcome": {
+    "file": "/audio/en_meethi_madam_welcome.mp3",
+    "opus": "/audio/opus/en_meethi_madam_welcome.opus",
+    "text": "Hello sweethearts! I am your Meethi Madam! Come, let us learn and play together!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_meethi_madam_ok_3": {
+    "file": "/audio/en_meethi_madam_ok_3.mp3",
+    "opus": "/audio/opus/en_meethi_madam_ok_3.opus",
+    "text": "Amazing! Keep shining bright like a little star!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_meethi_madam_ok_2": {
+    "file": "/audio/en_meethi_madam_ok_2.mp3",
+    "opus": "/audio/opus/en_meethi_madam_ok_2.opus",
+    "text": "Wonderful job, sweetheart! Madam is so proud of how smart you are!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_meethi_madam_no_2": {
+    "file": "/audio/en_meethi_madam_no_2.mp3",
+    "opus": "/audio/opus/en_meethi_madam_no_2.opus",
+    "text": "So close, dear! Madam is right here with you, let us look again!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_aryabhata_farewell": {
+    "file": "/audio/en_aryabhata_farewell.mp3",
+    "opus": "/audio/opus/en_aryabhata_farewell.opus",
+    "text": "Well played, young scholar! May your curiosity always shine bright!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_aryabhata_no_2": {
+    "file": "/audio/en_aryabhata_no_2.mp3",
+    "opus": "/audio/opus/en_aryabhata_no_2.opus",
+    "text": "Close, young scholar! Look once more with focus and wisdom!",
+    "voice": "en-IN-PrabhatNeural_-4Hz_-6%"
+  },
+  "en_meethi_madam_no_1": {
+    "file": "/audio/en_meethi_madam_no_1.mp3",
+    "opus": "/audio/opus/en_meethi_madam_no_1.opus",
+    "text": "Aww, no worries sweetheart! Take a deep breath and try once more!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_meethi_madam_ok_1": {
+    "file": "/audio/en_meethi_madam_ok_1.mp3",
+    "opus": "/audio/opus/en_meethi_madam_ok_1.opus",
+    "text": "Yay! What a sweet, spot-on answer! A shiny Golden Star for you!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_meethi_madam_no_3": {
+    "file": "/audio/en_meethi_madam_no_3.mp3",
+    "opus": "/audio/opus/en_meethi_madam_no_3.opus",
+    "text": "It is totally okay! Even superstars learn by trying one more time!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_danda_sir_welcome": {
+    "file": "/audio/en_danda_sir_welcome.mp3",
+    "opus": "/audio/opus/en_danda_sir_welcome.opus",
+    "text": "Attention class! I am Danda Sir! Answer sharply, or my wooden stick starts tapping!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_danda_sir_farewell": {
+    "file": "/audio/en_danda_sir_farewell.mp3",
+    "opus": "/audio/opus/en_danda_sir_farewell.opus",
+    "text": "Class dismissed! You did great today, superstar! Do not forget to revise!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_meethi_madam_farewell": {
+    "file": "/audio/en_meethi_madam_farewell.mp3",
+    "opus": "/audio/opus/en_meethi_madam_farewell.opus",
+    "text": "You played so nicely, sweetheart! Rest a little, see you tomorrow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_meethi_madam_streak": {
+    "file": "/audio/en_meethi_madam_streak.mp3",
+    "opus": "/audio/opus/en_meethi_madam_streak.opus",
+    "text": "Oh wow! Three right answers in a row! You are the class superstar!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_danda_sir_no_2": {
+    "file": "/audio/en_danda_sir_no_2.mp3",
+    "opus": "/audio/opus/en_danda_sir_no_2.opus",
+    "text": "Whoa there! That wrong answer nearly bent my cane! Look carefully!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_count_5": {
+    "file": "/audio/en_count_5.mp3",
+    "opus": "/audio/opus/en_count_5.opus",
+    "text": "Five!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_count_3": {
+    "file": "/audio/en_count_3.mp3",
+    "opus": "/audio/opus/en_count_3.opus",
+    "text": "Three!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_count_10": {
+    "file": "/audio/en_count_10.mp3",
+    "opus": "/audio/opus/en_count_10.opus",
+    "text": "Ten!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_count_6": {
+    "file": "/audio/en_count_6.mp3",
+    "opus": "/audio/opus/en_count_6.opus",
+    "text": "Six!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_danda_sir_no_1": {
+    "file": "/audio/en_danda_sir_no_1.mp3",
+    "opus": "/audio/opus/en_danda_sir_no_1.opus",
+    "text": "Aha! My wooden stick is already twitching! Focus and tap the right answer!",
+    "voice": "en-IN-PrabhatNeural_-12Hz_-2%"
+  },
+  "en_mq_1": {
+    "file": "/audio/en_mq_1.mp3",
+    "opus": "/audio/opus/en_mq_1.opus",
+    "text": "Tell me, what is 2 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_count_1": {
+    "file": "/audio/en_count_1.mp3",
+    "opus": "/audio/opus/en_count_1.opus",
+    "text": "One!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_mexp_1": {
+    "file": "/audio/en_mexp_1.mp3",
+    "opus": "/audio/opus/en_mexp_1.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_2": {
+    "file": "/audio/en_mq_2.mp3",
+    "opus": "/audio/opus/en_mq_2.opus",
+    "text": "Tell me, what is 3 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_2": {
+    "file": "/audio/en_mexp_2.mp3",
+    "opus": "/audio/opus/en_mexp_2.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_2": {
+    "file": "/audio/en_exp_2.mp3",
+    "opus": "/audio/opus/en_exp_2.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_count_2": {
+    "file": "/audio/en_count_2.mp3",
+    "opus": "/audio/opus/en_count_2.opus",
+    "text": "Two!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_scientist_no_1": {
+    "file": "/audio/en_scientist_no_1.mp3",
+    "opus": "/audio/opus/en_scientist_no_1.opus",
+    "text": "Whoa! My lab hair just stood straight up! Let us look closely and try again!",
+    "voice": "en-IN-PrabhatNeural_+8Hz_+4%"
+  },
+  "en_mexp_3": {
+    "file": "/audio/en_mexp_3.mp3",
+    "opus": "/audio/opus/en_mexp_3.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_3": {
+    "file": "/audio/en_mq_3.mp3",
+    "opus": "/audio/opus/en_mq_3.opus",
+    "text": "Tell me, what is 4 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_count_8": {
+    "file": "/audio/en_count_8.mp3",
+    "opus": "/audio/opus/en_count_8.opus",
+    "text": "Eight!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_count_9": {
+    "file": "/audio/en_count_9.mp3",
+    "opus": "/audio/opus/en_count_9.opus",
+    "text": "Nine!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_mq_4": {
+    "file": "/audio/en_mq_4.mp3",
+    "opus": "/audio/opus/en_mq_4.opus",
+    "text": "Tell me, what is 5 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_1": {
+    "file": "/audio/en_q_1.mp3",
+    "opus": "/audio/opus/en_q_1.opus",
+    "text": "Tell me, what is 2 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_1": {
+    "file": "/audio/en_exp_1.mp3",
+    "opus": "/audio/opus/en_exp_1.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_4": {
+    "file": "/audio/en_mexp_4.mp3",
+    "opus": "/audio/opus/en_mexp_4.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_5": {
+    "file": "/audio/en_mq_5.mp3",
+    "opus": "/audio/opus/en_mq_5.opus",
+    "text": "Tell me, what is 5 plus 5?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_2": {
+    "file": "/audio/en_q_2.mp3",
+    "opus": "/audio/opus/en_q_2.opus",
+    "text": "Tell me, what is 3 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_5": {
+    "file": "/audio/en_mexp_5.mp3",
+    "opus": "/audio/opus/en_mexp_5.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_6": {
+    "file": "/audio/en_mq_6.mp3",
+    "opus": "/audio/opus/en_mq_6.opus",
+    "text": "Tell me, what is 1 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_6": {
+    "file": "/audio/en_mexp_6.mp3",
+    "opus": "/audio/opus/en_mexp_6.opus",
+    "text": "The right answer is 2!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_5": {
+    "file": "/audio/en_q_5.mp3",
+    "opus": "/audio/opus/en_q_5.opus",
+    "text": "Tell me, what is 5 plus 5?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_3": {
+    "file": "/audio/en_q_3.mp3",
+    "opus": "/audio/opus/en_q_3.opus",
+    "text": "Tell me, what is 4 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_7": {
+    "file": "/audio/en_mexp_7.mp3",
+    "opus": "/audio/opus/en_mexp_7.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_7": {
+    "file": "/audio/en_mq_7.mp3",
+    "opus": "/audio/opus/en_mq_7.opus",
+    "text": "Tell me, what is 1 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_8": {
+    "file": "/audio/en_mq_8.mp3",
+    "opus": "/audio/opus/en_mq_8.opus",
+    "text": "Tell me, what is 2 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_7": {
+    "file": "/audio/en_exp_7.mp3",
+    "opus": "/audio/opus/en_exp_7.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_9": {
+    "file": "/audio/en_mq_9.mp3",
+    "opus": "/audio/opus/en_mq_9.opus",
+    "text": "Tell me, what is 3 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_8": {
+    "file": "/audio/en_mexp_8.mp3",
+    "opus": "/audio/opus/en_mexp_8.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_6": {
+    "file": "/audio/en_q_6.mp3",
+    "opus": "/audio/opus/en_q_6.opus",
+    "text": "Tell me, what is 1 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_7": {
+    "file": "/audio/en_q_7.mp3",
+    "opus": "/audio/opus/en_q_7.opus",
+    "text": "Tell me, what is 1 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_6": {
+    "file": "/audio/en_exp_6.mp3",
+    "opus": "/audio/opus/en_exp_6.opus",
+    "text": "The right answer is 2!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_9": {
+    "file": "/audio/en_mexp_9.mp3",
+    "opus": "/audio/opus/en_mexp_9.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_9": {
+    "file": "/audio/en_q_9.mp3",
+    "opus": "/audio/opus/en_q_9.opus",
+    "text": "Tell me, what is 3 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_10": {
+    "file": "/audio/en_q_10.mp3",
+    "opus": "/audio/opus/en_q_10.opus",
+    "text": "Tell me, what is 4 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_count_7": {
+    "file": "/audio/en_count_7.mp3",
+    "opus": "/audio/opus/en_count_7.opus",
+    "text": "Seven!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_mq_10": {
+    "file": "/audio/en_mq_10.mp3",
+    "opus": "/audio/opus/en_mq_10.opus",
+    "text": "Tell me, what is 4 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_9": {
+    "file": "/audio/en_exp_9.mp3",
+    "opus": "/audio/opus/en_exp_9.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_8": {
+    "file": "/audio/en_q_8.mp3",
+    "opus": "/audio/opus/en_q_8.opus",
+    "text": "Tell me, what is 2 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_4": {
+    "file": "/audio/en_exp_4.mp3",
+    "opus": "/audio/opus/en_exp_4.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_10": {
+    "file": "/audio/en_exp_10.mp3",
+    "opus": "/audio/opus/en_exp_10.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_10": {
+    "file": "/audio/en_mexp_10.mp3",
+    "opus": "/audio/opus/en_mexp_10.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_11": {
+    "file": "/audio/en_exp_11.mp3",
+    "opus": "/audio/opus/en_exp_11.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_11": {
+    "file": "/audio/en_mq_11.mp3",
+    "opus": "/audio/opus/en_mq_11.opus",
+    "text": "Tell me, what is 5 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_8": {
+    "file": "/audio/en_exp_8.mp3",
+    "opus": "/audio/opus/en_exp_8.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_3": {
+    "file": "/audio/en_exp_3.mp3",
+    "opus": "/audio/opus/en_exp_3.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_12": {
+    "file": "/audio/en_mexp_12.mp3",
+    "opus": "/audio/opus/en_mexp_12.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_12": {
+    "file": "/audio/en_mq_12.mp3",
+    "opus": "/audio/opus/en_mq_12.opus",
+    "text": "Tell me, what is 4 plus 4?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_12": {
+    "file": "/audio/en_exp_12.mp3",
+    "opus": "/audio/opus/en_exp_12.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_5": {
+    "file": "/audio/en_exp_5.mp3",
+    "opus": "/audio/opus/en_exp_5.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_13": {
+    "file": "/audio/en_exp_13.mp3",
+    "opus": "/audio/opus/en_exp_13.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_13": {
+    "file": "/audio/en_mexp_13.mp3",
+    "opus": "/audio/opus/en_mexp_13.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_12": {
+    "file": "/audio/en_q_12.mp3",
+    "opus": "/audio/opus/en_q_12.opus",
+    "text": "Tell me, what is 4 plus 4?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_13": {
+    "file": "/audio/en_mq_13.mp3",
+    "opus": "/audio/opus/en_mq_13.opus",
+    "text": "Tell me, what is 6 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_14": {
+    "file": "/audio/en_mexp_14.mp3",
+    "opus": "/audio/opus/en_mexp_14.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_14": {
+    "file": "/audio/en_mq_14.mp3",
+    "opus": "/audio/opus/en_mq_14.opus",
+    "text": "Tell me, what is 5 plus 4?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_15": {
+    "file": "/audio/en_exp_15.mp3",
+    "opus": "/audio/opus/en_exp_15.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_15": {
+    "file": "/audio/en_mexp_15.mp3",
+    "opus": "/audio/opus/en_mexp_15.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_15": {
+    "file": "/audio/en_mq_15.mp3",
+    "opus": "/audio/opus/en_mq_15.opus",
+    "text": "Tell me, what is 6 plus 4?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_14": {
+    "file": "/audio/en_q_14.mp3",
+    "opus": "/audio/opus/en_q_14.opus",
+    "text": "Tell me, what is 5 plus 4?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_16": {
+    "file": "/audio/en_mq_16.mp3",
+    "opus": "/audio/opus/en_mq_16.opus",
+    "text": "What comes after A, B, C?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_16": {
+    "file": "/audio/en_mexp_16.mp3",
+    "opus": "/audio/opus/en_mexp_16.opus",
+    "text": "The right answer is D!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_4": {
+    "file": "/audio/en_q_4.mp3",
+    "opus": "/audio/opus/en_q_4.opus",
+    "text": "Tell me, what is 5 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_11": {
+    "file": "/audio/en_q_11.mp3",
+    "opus": "/audio/opus/en_q_11.opus",
+    "text": "Tell me, what is 5 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_17": {
+    "file": "/audio/en_mq_17.mp3",
+    "opus": "/audio/opus/en_mq_17.opus",
+    "text": "A for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_13": {
+    "file": "/audio/en_q_13.mp3",
+    "opus": "/audio/opus/en_q_13.opus",
+    "text": "Tell me, what is 6 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_17": {
+    "file": "/audio/en_q_17.mp3",
+    "opus": "/audio/opus/en_q_17.opus",
+    "text": "A for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_16": {
+    "file": "/audio/en_exp_16.mp3",
+    "opus": "/audio/opus/en_exp_16.opus",
+    "text": "The right answer is D!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_18": {
+    "file": "/audio/en_q_18.mp3",
+    "opus": "/audio/opus/en_q_18.opus",
+    "text": "B for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_17": {
+    "file": "/audio/en_mexp_17.mp3",
+    "opus": "/audio/opus/en_mexp_17.opus",
+    "text": "The right answer is Apple!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_18": {
+    "file": "/audio/en_mq_18.mp3",
+    "opus": "/audio/opus/en_mq_18.opus",
+    "text": "B for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_17": {
+    "file": "/audio/en_exp_17.mp3",
+    "opus": "/audio/opus/en_exp_17.opus",
+    "text": "The right answer is Apple!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_18": {
+    "file": "/audio/en_mexp_18.mp3",
+    "opus": "/audio/opus/en_mexp_18.opus",
+    "text": "The right answer is Ball!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_19": {
+    "file": "/audio/en_mq_19.mp3",
+    "opus": "/audio/opus/en_mq_19.opus",
+    "text": "What comes after E, F, G?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_19": {
+    "file": "/audio/en_mexp_19.mp3",
+    "opus": "/audio/opus/en_mexp_19.opus",
+    "text": "The right answer is H!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_20": {
+    "file": "/audio/en_mq_20.mp3",
+    "opus": "/audio/opus/en_mq_20.opus",
+    "text": "C for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_19": {
+    "file": "/audio/en_exp_19.mp3",
+    "opus": "/audio/opus/en_exp_19.opus",
+    "text": "The right answer is H!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_20": {
+    "file": "/audio/en_mexp_20.mp3",
+    "opus": "/audio/opus/en_mexp_20.opus",
+    "text": "The right answer is Cat!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_20": {
+    "file": "/audio/en_q_20.mp3",
+    "opus": "/audio/opus/en_q_20.opus",
+    "text": "C for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_19": {
+    "file": "/audio/en_q_19.mp3",
+    "opus": "/audio/opus/en_q_19.opus",
+    "text": "What comes after E, F, G?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_21": {
+    "file": "/audio/en_mq_21.mp3",
+    "opus": "/audio/opus/en_mq_21.opus",
+    "text": "D for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_11": {
+    "file": "/audio/en_mexp_11.mp3",
+    "opus": "/audio/opus/en_mexp_11.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_21": {
+    "file": "/audio/en_exp_21.mp3",
+    "opus": "/audio/opus/en_exp_21.opus",
+    "text": "The right answer is Dog!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_21": {
+    "file": "/audio/en_mexp_21.mp3",
+    "opus": "/audio/opus/en_mexp_21.opus",
+    "text": "The right answer is Dog!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_22": {
+    "file": "/audio/en_mq_22.mp3",
+    "opus": "/audio/opus/en_mq_22.opus",
+    "text": "E for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_22": {
+    "file": "/audio/en_mexp_22.mp3",
+    "opus": "/audio/opus/en_mexp_22.opus",
+    "text": "The right answer is Elephant!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_18": {
+    "file": "/audio/en_exp_18.mp3",
+    "opus": "/audio/opus/en_exp_18.opus",
+    "text": "The right answer is Ball!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_23": {
+    "file": "/audio/en_q_23.mp3",
+    "opus": "/audio/opus/en_q_23.opus",
+    "text": "F for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_23": {
+    "file": "/audio/en_mq_23.mp3",
+    "opus": "/audio/opus/en_mq_23.opus",
+    "text": "F for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_23": {
+    "file": "/audio/en_mexp_23.mp3",
+    "opus": "/audio/opus/en_mexp_23.opus",
+    "text": "The right answer is Fish!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_24": {
+    "file": "/audio/en_mq_24.mp3",
+    "opus": "/audio/opus/en_mq_24.opus",
+    "text": "G for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_25": {
+    "file": "/audio/en_q_25.mp3",
+    "opus": "/audio/opus/en_q_25.opus",
+    "text": "H for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_25": {
+    "file": "/audio/en_mq_25.mp3",
+    "opus": "/audio/opus/en_mq_25.opus",
+    "text": "H for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_24": {
+    "file": "/audio/en_mexp_24.mp3",
+    "opus": "/audio/opus/en_mexp_24.opus",
+    "text": "The right answer is Grapes!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_22": {
+    "file": "/audio/en_exp_22.mp3",
+    "opus": "/audio/opus/en_exp_22.opus",
+    "text": "The right answer is Elephant!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_25": {
+    "file": "/audio/en_mexp_25.mp3",
+    "opus": "/audio/opus/en_mexp_25.opus",
+    "text": "The right answer is House!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_24": {
+    "file": "/audio/en_exp_24.mp3",
+    "opus": "/audio/opus/en_exp_24.opus",
+    "text": "The right answer is Grapes!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_26": {
+    "file": "/audio/en_mq_26.mp3",
+    "opus": "/audio/opus/en_mq_26.opus",
+    "text": "What comes after I, J, K?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_26": {
+    "file": "/audio/en_mexp_26.mp3",
+    "opus": "/audio/opus/en_mexp_26.opus",
+    "text": "The right answer is L!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_23": {
+    "file": "/audio/en_exp_23.mp3",
+    "opus": "/audio/opus/en_exp_23.opus",
+    "text": "The right answer is Fish!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_26": {
+    "file": "/audio/en_q_26.mp3",
+    "opus": "/audio/opus/en_q_26.opus",
+    "text": "What comes after I, J, K?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_21": {
+    "file": "/audio/en_q_21.mp3",
+    "opus": "/audio/opus/en_q_21.opus",
+    "text": "D for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_count_4": {
+    "file": "/audio/en_count_4.mp3",
+    "opus": "/audio/opus/en_count_4.opus",
+    "text": "Four!",
+    "voice": "en-IN-PrabhatNeural_+6Hz_+0%"
+  },
+  "en_q_27": {
+    "file": "/audio/en_q_27.mp3",
+    "opus": "/audio/opus/en_q_27.opus",
+    "text": "L for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_27": {
+    "file": "/audio/en_mq_27.mp3",
+    "opus": "/audio/opus/en_mq_27.opus",
+    "text": "L for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_28": {
+    "file": "/audio/en_mq_28.mp3",
+    "opus": "/audio/opus/en_mq_28.opus",
+    "text": "M for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_27": {
+    "file": "/audio/en_mexp_27.mp3",
+    "opus": "/audio/opus/en_mexp_27.opus",
+    "text": "The right answer is Lion!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_27": {
+    "file": "/audio/en_exp_27.mp3",
+    "opus": "/audio/opus/en_exp_27.opus",
+    "text": "The right answer is Lion!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_16": {
+    "file": "/audio/en_q_16.mp3",
+    "opus": "/audio/opus/en_q_16.opus",
+    "text": "What comes after A, B, C?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_28": {
+    "file": "/audio/en_mexp_28.mp3",
+    "opus": "/audio/opus/en_mexp_28.opus",
+    "text": "The right answer is Mango!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_24": {
+    "file": "/audio/en_q_24.mp3",
+    "opus": "/audio/opus/en_q_24.opus",
+    "text": "G for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_29": {
+    "file": "/audio/en_mq_29.mp3",
+    "opus": "/audio/opus/en_mq_29.opus",
+    "text": "S for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_28": {
+    "file": "/audio/en_exp_28.mp3",
+    "opus": "/audio/opus/en_exp_28.opus",
+    "text": "The right answer is Mango!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_26": {
+    "file": "/audio/en_exp_26.mp3",
+    "opus": "/audio/opus/en_exp_26.opus",
+    "text": "The right answer is L!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_15": {
+    "file": "/audio/en_q_15.mp3",
+    "opus": "/audio/opus/en_q_15.opus",
+    "text": "Tell me, what is 6 plus 4?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_29": {
+    "file": "/audio/en_q_29.mp3",
+    "opus": "/audio/opus/en_q_29.opus",
+    "text": "S for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_29": {
+    "file": "/audio/en_mexp_29.mp3",
+    "opus": "/audio/opus/en_mexp_29.opus",
+    "text": "The right answer is Sun!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_14": {
+    "file": "/audio/en_exp_14.mp3",
+    "opus": "/audio/opus/en_exp_14.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_30": {
+    "file": "/audio/en_mexp_30.mp3",
+    "opus": "/audio/opus/en_mexp_30.opus",
+    "text": "The right answer is Z!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_30": {
+    "file": "/audio/en_q_30.mp3",
+    "opus": "/audio/opus/en_q_30.opus",
+    "text": "What is the last letter after X, Y?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_31": {
+    "file": "/audio/en_mq_31.mp3",
+    "opus": "/audio/opus/en_mq_31.opus",
+    "text": "Which vowel comes after , , ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_30": {
+    "file": "/audio/en_mq_30.mp3",
+    "opus": "/audio/opus/en_mq_30.opus",
+    "text": "What is the last letter after X, Y?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_31": {
+    "file": "/audio/en_q_31.mp3",
+    "opus": "/audio/opus/en_q_31.opus",
+    "text": "Which vowel comes after , , ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_31": {
+    "file": "/audio/en_mexp_31.mp3",
+    "opus": "/audio/opus/en_mexp_31.opus",
+    "text": "The right answer is (Ee)!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_28": {
+    "file": "/audio/en_q_28.mp3",
+    "opus": "/audio/opus/en_q_28.opus",
+    "text": "M for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_32": {
+    "file": "/audio/en_mq_32.mp3",
+    "opus": "/audio/opus/en_mq_32.opus",
+    "text": "What word starts with '' (Ka)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_32": {
+    "file": "/audio/en_mexp_32.mp3",
+    "opus": "/audio/opus/en_mexp_32.opus",
+    "text": "The right answer is Kamal / Lotus!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_33": {
+    "file": "/audio/en_mq_33.mp3",
+    "opus": "/audio/opus/en_mq_33.opus",
+    "text": "What color is a ripe mango?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_33": {
+    "file": "/audio/en_mexp_33.mp3",
+    "opus": "/audio/opus/en_mexp_33.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_33": {
+    "file": "/audio/en_q_33.mp3",
+    "opus": "/audio/opus/en_q_33.opus",
+    "text": "What color is a ripe mango?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_22": {
+    "file": "/audio/en_q_22.mp3",
+    "opus": "/audio/opus/en_q_22.opus",
+    "text": "E for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_29": {
+    "file": "/audio/en_exp_29.mp3",
+    "opus": "/audio/opus/en_exp_29.opus",
+    "text": "The right answer is Sun!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_34": {
+    "file": "/audio/en_mq_34.mp3",
+    "opus": "/audio/opus/en_mq_34.opus",
+    "text": "Which letter comes after , ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_34": {
+    "file": "/audio/en_mexp_34.mp3",
+    "opus": "/audio/opus/en_mexp_34.opus",
+    "text": "The right answer is (Ga)!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_35": {
+    "file": "/audio/en_mq_35.mp3",
+    "opus": "/audio/opus/en_mq_35.opus",
+    "text": "What word starts with '' (Ma)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_35": {
+    "file": "/audio/en_mexp_35.mp3",
+    "opus": "/audio/opus/en_mexp_35.opus",
+    "text": "The right answer is Machhli / Fish!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_36": {
+    "file": "/audio/en_mq_36.mp3",
+    "opus": "/audio/opus/en_mq_36.opus",
+    "text": "What word starts with '' (A)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_32": {
+    "file": "/audio/en_exp_32.mp3",
+    "opus": "/audio/opus/en_exp_32.opus",
+    "text": "The right answer is Kamal / Lotus!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_25": {
+    "file": "/audio/en_exp_25.mp3",
+    "opus": "/audio/opus/en_exp_25.opus",
+    "text": "The right answer is House!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_33": {
+    "file": "/audio/en_exp_33.mp3",
+    "opus": "/audio/opus/en_exp_33.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_34": {
+    "file": "/audio/en_q_34.mp3",
+    "opus": "/audio/opus/en_q_34.opus",
+    "text": "Which letter comes after , ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_36": {
+    "file": "/audio/en_exp_36.mp3",
+    "opus": "/audio/opus/en_exp_36.opus",
+    "text": "The right answer is Anaar / Pomegranate!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_36": {
+    "file": "/audio/en_mexp_36.mp3",
+    "opus": "/audio/opus/en_mexp_36.opus",
+    "text": "The right answer is Anaar / Pomegranate!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_37": {
+    "file": "/audio/en_mq_37.mp3",
+    "opus": "/audio/opus/en_mq_37.opus",
+    "text": "What word starts with '' (Aa)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_37": {
+    "file": "/audio/en_q_37.mp3",
+    "opus": "/audio/opus/en_q_37.opus",
+    "text": "What word starts with '' (Aa)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_35": {
+    "file": "/audio/en_q_35.mp3",
+    "opus": "/audio/opus/en_q_35.opus",
+    "text": "What word starts with '' (Ma)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_37": {
+    "file": "/audio/en_mexp_37.mp3",
+    "opus": "/audio/opus/en_mexp_37.opus",
+    "text": "The right answer is Aam / Mango!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_38": {
+    "file": "/audio/en_mq_38.mp3",
+    "opus": "/audio/opus/en_mq_38.opus",
+    "text": "What word starts with '' (Ga)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_38": {
+    "file": "/audio/en_mexp_38.mp3",
+    "opus": "/audio/opus/en_mexp_38.opus",
+    "text": "The right answer is Gamla / Pot!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_35": {
+    "file": "/audio/en_exp_35.mp3",
+    "opus": "/audio/opus/en_exp_35.opus",
+    "text": "The right answer is Machhli / Fish!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_39": {
+    "file": "/audio/en_mq_39.mp3",
+    "opus": "/audio/opus/en_mq_39.opus",
+    "text": "What word starts with '' (Gha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_36": {
+    "file": "/audio/en_q_36.mp3",
+    "opus": "/audio/opus/en_q_36.opus",
+    "text": "What word starts with '' (A)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_39": {
+    "file": "/audio/en_mexp_39.mp3",
+    "opus": "/audio/opus/en_mexp_39.opus",
+    "text": "The right answer is Ghar / House!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_31": {
+    "file": "/audio/en_exp_31.mp3",
+    "opus": "/audio/opus/en_exp_31.opus",
+    "text": "The right answer is (Ee)!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_40": {
+    "file": "/audio/en_mq_40.mp3",
+    "opus": "/audio/opus/en_mq_40.opus",
+    "text": "What word starts with '' (Cha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_32": {
+    "file": "/audio/en_q_32.mp3",
+    "opus": "/audio/opus/en_q_32.opus",
+    "text": "What word starts with '' (Ka)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_40": {
+    "file": "/audio/en_mexp_40.mp3",
+    "opus": "/audio/opus/en_mexp_40.opus",
+    "text": "The right answer is Chammach / Spoon!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_39": {
+    "file": "/audio/en_exp_39.mp3",
+    "opus": "/audio/opus/en_exp_39.opus",
+    "text": "The right answer is Ghar / House!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_39": {
+    "file": "/audio/en_q_39.mp3",
+    "opus": "/audio/opus/en_q_39.opus",
+    "text": "What word starts with '' (Gha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_30": {
+    "file": "/audio/en_exp_30.mp3",
+    "opus": "/audio/opus/en_exp_30.opus",
+    "text": "The right answer is Z!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_41": {
+    "file": "/audio/en_mq_41.mp3",
+    "opus": "/audio/opus/en_mq_41.opus",
+    "text": "What word starts with '' (Chha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_41": {
+    "file": "/audio/en_mexp_41.mp3",
+    "opus": "/audio/opus/en_mexp_41.opus",
+    "text": "The right answer is Chhata / Umbrella!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_41": {
+    "file": "/audio/en_exp_41.mp3",
+    "opus": "/audio/opus/en_exp_41.opus",
+    "text": "The right answer is Chhata / Umbrella!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_40": {
+    "file": "/audio/en_q_40.mp3",
+    "opus": "/audio/opus/en_q_40.opus",
+    "text": "What word starts with '' (Cha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_41": {
+    "file": "/audio/en_q_41.mp3",
+    "opus": "/audio/opus/en_q_41.opus",
+    "text": "What word starts with '' (Chha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_42": {
+    "file": "/audio/en_mq_42.mp3",
+    "opus": "/audio/opus/en_mq_42.opus",
+    "text": "What word starts with '' (Ja)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_37": {
+    "file": "/audio/en_exp_37.mp3",
+    "opus": "/audio/opus/en_exp_37.opus",
+    "text": "The right answer is Aam / Mango!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_42": {
+    "file": "/audio/en_mexp_42.mp3",
+    "opus": "/audio/opus/en_mexp_42.opus",
+    "text": "The right answer is Jahaaz / Ship!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_42": {
+    "file": "/audio/en_exp_42.mp3",
+    "opus": "/audio/opus/en_exp_42.opus",
+    "text": "The right answer is Jahaaz / Ship!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_43": {
+    "file": "/audio/en_mq_43.mp3",
+    "opus": "/audio/opus/en_mq_43.opus",
+    "text": "What word starts with '' (Ta)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_20": {
+    "file": "/audio/en_exp_20.mp3",
+    "opus": "/audio/opus/en_exp_20.opus",
+    "text": "The right answer is Cat!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_44": {
+    "file": "/audio/en_mq_44.mp3",
+    "opus": "/audio/opus/en_mq_44.opus",
+    "text": "What word starts with '' (Pa)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_43": {
+    "file": "/audio/en_mexp_43.mp3",
+    "opus": "/audio/opus/en_mexp_43.opus",
+    "text": "The right answer is Tamatar / Tomato!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_44": {
+    "file": "/audio/en_mexp_44.mp3",
+    "opus": "/audio/opus/en_mexp_44.opus",
+    "text": "The right answer is Patang / Kite!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_43": {
+    "file": "/audio/en_exp_43.mp3",
+    "opus": "/audio/opus/en_exp_43.opus",
+    "text": "The right answer is Tamatar / Tomato!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_38": {
+    "file": "/audio/en_q_38.mp3",
+    "opus": "/audio/opus/en_q_38.opus",
+    "text": "What word starts with '' (Ga)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_34": {
+    "file": "/audio/en_exp_34.mp3",
+    "opus": "/audio/opus/en_exp_34.opus",
+    "text": "The right answer is (Ga)!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_45": {
+    "file": "/audio/en_mq_45.mp3",
+    "opus": "/audio/opus/en_mq_45.opus",
+    "text": "What word starts with '' (Pha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_45": {
+    "file": "/audio/en_mexp_45.mp3",
+    "opus": "/audio/opus/en_mexp_45.opus",
+    "text": "The right answer is Phal / Fruit!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_46": {
+    "file": "/audio/en_mexp_46.mp3",
+    "opus": "/audio/opus/en_mexp_46.opus",
+    "text": "The right answer is Blue!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_46": {
+    "file": "/audio/en_mq_46.mp3",
+    "opus": "/audio/opus/en_mq_46.opus",
+    "text": "What color is the sky during the day?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_40": {
+    "file": "/audio/en_exp_40.mp3",
+    "opus": "/audio/opus/en_exp_40.opus",
+    "text": "The right answer is Chammach / Spoon!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_45": {
+    "file": "/audio/en_exp_45.mp3",
+    "opus": "/audio/opus/en_exp_45.opus",
+    "text": "The right answer is Phal / Fruit!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_47": {
+    "file": "/audio/en_mq_47.mp3",
+    "opus": "/audio/opus/en_mq_47.opus",
+    "text": "How many fingers are on one hand?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_47": {
+    "file": "/audio/en_mexp_47.mp3",
+    "opus": "/audio/opus/en_mexp_47.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_47": {
+    "file": "/audio/en_exp_47.mp3",
+    "opus": "/audio/opus/en_exp_47.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_47": {
+    "file": "/audio/en_q_47.mp3",
+    "opus": "/audio/opus/en_q_47.opus",
+    "text": "How many fingers are on one hand?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_48": {
+    "file": "/audio/en_exp_48.mp3",
+    "opus": "/audio/opus/en_exp_48.opus",
+    "text": "The right answer is Sun!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_46": {
+    "file": "/audio/en_exp_46.mp3",
+    "opus": "/audio/opus/en_exp_46.opus",
+    "text": "The right answer is Blue!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_48": {
+    "file": "/audio/en_mq_48.mp3",
+    "opus": "/audio/opus/en_mq_48.opus",
+    "text": "Who gives us light during the day?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_48": {
+    "file": "/audio/en_mexp_48.mp3",
+    "opus": "/audio/opus/en_mexp_48.opus",
+    "text": "The right answer is Sun!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_48": {
+    "file": "/audio/en_q_48.mp3",
+    "opus": "/audio/opus/en_q_48.opus",
+    "text": "Who gives us light during the day?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_49": {
+    "file": "/audio/en_mq_49.mp3",
+    "opus": "/audio/opus/en_mq_49.opus",
+    "text": "What do plants give us to breathe?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_50": {
+    "file": "/audio/en_exp_50.mp3",
+    "opus": "/audio/opus/en_exp_50.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_50": {
+    "file": "/audio/en_mq_50.mp3",
+    "opus": "/audio/opus/en_mq_50.opus",
+    "text": "How many colors are in a Rainbow?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_49": {
+    "file": "/audio/en_mexp_49.mp3",
+    "opus": "/audio/opus/en_mexp_49.opus",
+    "text": "The right answer is Oxygen!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_50": {
+    "file": "/audio/en_mexp_50.mp3",
+    "opus": "/audio/opus/en_mexp_50.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_50": {
+    "file": "/audio/en_q_50.mp3",
+    "opus": "/audio/opus/en_q_50.opus",
+    "text": "How many colors are in a Rainbow?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_49": {
+    "file": "/audio/en_exp_49.mp3",
+    "opus": "/audio/opus/en_exp_49.opus",
+    "text": "The right answer is Oxygen!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_51": {
+    "file": "/audio/en_mq_51.mp3",
+    "opus": "/audio/opus/en_mq_51.opus",
+    "text": "What shines in the sky at night?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_51": {
+    "file": "/audio/en_mexp_51.mp3",
+    "opus": "/audio/opus/en_mexp_51.opus",
+    "text": "The right answer is Moon & Stars!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_52": {
+    "file": "/audio/en_mq_52.mp3",
+    "opus": "/audio/opus/en_mq_52.opus",
+    "text": "Where does a fish live?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_52": {
+    "file": "/audio/en_mexp_52.mp3",
+    "opus": "/audio/opus/en_mexp_52.opus",
+    "text": "The right answer is In water!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_38": {
+    "file": "/audio/en_exp_38.mp3",
+    "opus": "/audio/opus/en_exp_38.opus",
+    "text": "The right answer is Gamla / Pot!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_46": {
+    "file": "/audio/en_q_46.mp3",
+    "opus": "/audio/opus/en_q_46.opus",
+    "text": "What color is the sky during the day?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_53": {
+    "file": "/audio/en_mq_53.mp3",
+    "opus": "/audio/opus/en_mq_53.opus",
+    "text": "What color are most tree leaves?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_53": {
+    "file": "/audio/en_mexp_53.mp3",
+    "opus": "/audio/opus/en_mexp_53.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_45": {
+    "file": "/audio/en_q_45.mp3",
+    "opus": "/audio/opus/en_q_45.opus",
+    "text": "What word starts with '' (Pha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_54": {
+    "file": "/audio/en_mq_54.mp3",
+    "opus": "/audio/opus/en_mq_54.opus",
+    "text": "Which animal gives us milk?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_54": {
+    "file": "/audio/en_q_54.mp3",
+    "opus": "/audio/opus/en_q_54.opus",
+    "text": "Which animal gives us milk?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_54": {
+    "file": "/audio/en_mexp_54.mp3",
+    "opus": "/audio/opus/en_mexp_54.opus",
+    "text": "The right answer is Cow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_53": {
+    "file": "/audio/en_q_53.mp3",
+    "opus": "/audio/opus/en_q_53.opus",
+    "text": "What color are most tree leaves?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_55": {
+    "file": "/audio/en_mq_55.mp3",
+    "opus": "/audio/opus/en_mq_55.opus",
+    "text": "How does ice feel when you touch it?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_44": {
+    "file": "/audio/en_q_44.mp3",
+    "opus": "/audio/opus/en_q_44.opus",
+    "text": "What word starts with '' (Pa)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_55": {
+    "file": "/audio/en_q_55.mp3",
+    "opus": "/audio/opus/en_q_55.opus",
+    "text": "How does ice feel when you touch it?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_55": {
+    "file": "/audio/en_mexp_55.mp3",
+    "opus": "/audio/opus/en_mexp_55.opus",
+    "text": "The right answer is Cold!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_44": {
+    "file": "/audio/en_exp_44.mp3",
+    "opus": "/audio/opus/en_exp_44.opus",
+    "text": "The right answer is Patang / Kite!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_54": {
+    "file": "/audio/en_exp_54.mp3",
+    "opus": "/audio/opus/en_exp_54.opus",
+    "text": "The right answer is Cow!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_56": {
+    "file": "/audio/en_mq_56.mp3",
+    "opus": "/audio/opus/en_mq_56.opus",
+    "text": "Where does rain come from?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_56": {
+    "file": "/audio/en_mexp_56.mp3",
+    "opus": "/audio/opus/en_mexp_56.opus",
+    "text": "The right answer is From clouds!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_49": {
+    "file": "/audio/en_q_49.mp3",
+    "opus": "/audio/opus/en_q_49.opus",
+    "text": "What do plants give us to breathe?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_52": {
+    "file": "/audio/en_q_52.mp3",
+    "opus": "/audio/opus/en_q_52.opus",
+    "text": "Where does a fish live?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_57": {
+    "file": "/audio/en_mq_57.mp3",
+    "opus": "/audio/opus/en_mq_57.opus",
+    "text": "Which body part do we use to see?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_57": {
+    "file": "/audio/en_mexp_57.mp3",
+    "opus": "/audio/opus/en_mexp_57.opus",
+    "text": "The right answer is Eyes!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_52": {
+    "file": "/audio/en_exp_52.mp3",
+    "opus": "/audio/opus/en_exp_52.opus",
+    "text": "The right answer is In water!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_58": {
+    "file": "/audio/en_mq_58.mp3",
+    "opus": "/audio/opus/en_mq_58.opus",
+    "text": "Which body part do we use to hear?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_56": {
+    "file": "/audio/en_q_56.mp3",
+    "opus": "/audio/opus/en_q_56.opus",
+    "text": "Where does rain come from?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_58": {
+    "file": "/audio/en_mexp_58.mp3",
+    "opus": "/audio/opus/en_mexp_58.opus",
+    "text": "The right answer is Ears!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_51": {
+    "file": "/audio/en_exp_51.mp3",
+    "opus": "/audio/opus/en_exp_51.opus",
+    "text": "The right answer is Moon & Stars!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_59": {
+    "file": "/audio/en_mq_59.mp3",
+    "opus": "/audio/opus/en_mq_59.opus",
+    "text": "Which animal is called the King of the Jungle?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_58": {
+    "file": "/audio/en_exp_58.mp3",
+    "opus": "/audio/opus/en_exp_58.opus",
+    "text": "The right answer is Ears!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_56": {
+    "file": "/audio/en_exp_56.mp3",
+    "opus": "/audio/opus/en_exp_56.opus",
+    "text": "The right answer is From clouds!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_59": {
+    "file": "/audio/en_exp_59.mp3",
+    "opus": "/audio/opus/en_exp_59.opus",
+    "text": "The right answer is Lion!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_55": {
+    "file": "/audio/en_exp_55.mp3",
+    "opus": "/audio/opus/en_exp_55.opus",
+    "text": "The right answer is Cold!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_59": {
+    "file": "/audio/en_mexp_59.mp3",
+    "opus": "/audio/opus/en_mexp_59.opus",
+    "text": "The right answer is Lion!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_58": {
+    "file": "/audio/en_q_58.mp3",
+    "opus": "/audio/opus/en_q_58.opus",
+    "text": "Which body part do we use to hear?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_60": {
+    "file": "/audio/en_mq_60.mp3",
+    "opus": "/audio/opus/en_mq_60.opus",
+    "text": "How does fire feel if you touch it?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_60": {
+    "file": "/audio/en_mexp_60.mp3",
+    "opus": "/audio/opus/en_mexp_60.opus",
+    "text": "The right answer is Hot!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_51": {
+    "file": "/audio/en_q_51.mp3",
+    "opus": "/audio/opus/en_q_51.opus",
+    "text": "What shines in the sky at night?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_61": {
+    "file": "/audio/en_mq_61.mp3",
+    "opus": "/audio/opus/en_mq_61.opus",
+    "text": "Tell me, what is 1 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_61": {
+    "file": "/audio/en_exp_61.mp3",
+    "opus": "/audio/opus/en_exp_61.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_61": {
+    "file": "/audio/en_mexp_61.mp3",
+    "opus": "/audio/opus/en_mexp_61.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_53": {
+    "file": "/audio/en_exp_53.mp3",
+    "opus": "/audio/opus/en_exp_53.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_62": {
+    "file": "/audio/en_exp_62.mp3",
+    "opus": "/audio/opus/en_exp_62.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_62": {
+    "file": "/audio/en_mexp_62.mp3",
+    "opus": "/audio/opus/en_mexp_62.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_57": {
+    "file": "/audio/en_q_57.mp3",
+    "opus": "/audio/opus/en_q_57.opus",
+    "text": "Which body part do we use to see?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_61": {
+    "file": "/audio/en_q_61.mp3",
+    "opus": "/audio/opus/en_q_61.opus",
+    "text": "Tell me, what is 1 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_62": {
+    "file": "/audio/en_mq_62.mp3",
+    "opus": "/audio/opus/en_mq_62.opus",
+    "text": "Tell me, what is 1 plus 4?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_63": {
+    "file": "/audio/en_exp_63.mp3",
+    "opus": "/audio/opus/en_exp_63.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_63": {
+    "file": "/audio/en_mexp_63.mp3",
+    "opus": "/audio/opus/en_mexp_63.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_64": {
+    "file": "/audio/en_exp_64.mp3",
+    "opus": "/audio/opus/en_exp_64.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_63": {
+    "file": "/audio/en_mq_63.mp3",
+    "opus": "/audio/opus/en_mq_63.opus",
+    "text": "Tell me, what is 1 plus 5?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_64": {
+    "file": "/audio/en_mq_64.mp3",
+    "opus": "/audio/opus/en_mq_64.opus",
+    "text": "Tell me, what is 1 plus 6?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_64": {
+    "file": "/audio/en_mexp_64.mp3",
+    "opus": "/audio/opus/en_mexp_64.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_63": {
+    "file": "/audio/en_q_63.mp3",
+    "opus": "/audio/opus/en_q_63.opus",
+    "text": "Tell me, what is 1 plus 5?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_65": {
+    "file": "/audio/en_mq_65.mp3",
+    "opus": "/audio/opus/en_mq_65.opus",
+    "text": "Tell me, what is 1 plus 7?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_65": {
+    "file": "/audio/en_mexp_65.mp3",
+    "opus": "/audio/opus/en_mexp_65.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_65": {
+    "file": "/audio/en_exp_65.mp3",
+    "opus": "/audio/opus/en_exp_65.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_60": {
+    "file": "/audio/en_exp_60.mp3",
+    "opus": "/audio/opus/en_exp_60.opus",
+    "text": "The right answer is Hot!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_66": {
+    "file": "/audio/en_mq_66.mp3",
+    "opus": "/audio/opus/en_mq_66.opus",
+    "text": "Tell me, what is 1 plus 8?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_66": {
+    "file": "/audio/en_exp_66.mp3",
+    "opus": "/audio/opus/en_exp_66.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_66": {
+    "file": "/audio/en_mexp_66.mp3",
+    "opus": "/audio/opus/en_mexp_66.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_67": {
+    "file": "/audio/en_exp_67.mp3",
+    "opus": "/audio/opus/en_exp_67.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_67": {
+    "file": "/audio/en_mq_67.mp3",
+    "opus": "/audio/opus/en_mq_67.opus",
+    "text": "Tell me, what is 1 plus 9?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_66": {
+    "file": "/audio/en_q_66.mp3",
+    "opus": "/audio/opus/en_q_66.opus",
+    "text": "Tell me, what is 1 plus 8?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_67": {
+    "file": "/audio/en_mexp_67.mp3",
+    "opus": "/audio/opus/en_mexp_67.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_57": {
+    "file": "/audio/en_exp_57.mp3",
+    "opus": "/audio/opus/en_exp_57.opus",
+    "text": "The right answer is Eyes!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_68": {
+    "file": "/audio/en_exp_68.mp3",
+    "opus": "/audio/opus/en_exp_68.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_68": {
+    "file": "/audio/en_mexp_68.mp3",
+    "opus": "/audio/opus/en_mexp_68.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_68": {
+    "file": "/audio/en_q_68.mp3",
+    "opus": "/audio/opus/en_q_68.opus",
+    "text": "Tell me, what is 2 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_68": {
+    "file": "/audio/en_mq_68.mp3",
+    "opus": "/audio/opus/en_mq_68.opus",
+    "text": "Tell me, what is 2 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_69": {
+    "file": "/audio/en_exp_69.mp3",
+    "opus": "/audio/opus/en_exp_69.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_69": {
+    "file": "/audio/en_mq_69.mp3",
+    "opus": "/audio/opus/en_mq_69.opus",
+    "text": "Tell me, what is 2 plus 4?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_69": {
+    "file": "/audio/en_mexp_69.mp3",
+    "opus": "/audio/opus/en_mexp_69.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_70": {
+    "file": "/audio/en_exp_70.mp3",
+    "opus": "/audio/opus/en_exp_70.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_70": {
+    "file": "/audio/en_mexp_70.mp3",
+    "opus": "/audio/opus/en_mexp_70.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_70": {
+    "file": "/audio/en_mq_70.mp3",
+    "opus": "/audio/opus/en_mq_70.opus",
+    "text": "Tell me, what is 2 plus 5?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_59": {
+    "file": "/audio/en_q_59.mp3",
+    "opus": "/audio/opus/en_q_59.opus",
+    "text": "Which animal is called the King of the Jungle?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_71": {
+    "file": "/audio/en_exp_71.mp3",
+    "opus": "/audio/opus/en_exp_71.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_71": {
+    "file": "/audio/en_mq_71.mp3",
+    "opus": "/audio/opus/en_mq_71.opus",
+    "text": "Tell me, what is 2 plus 6?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_71": {
+    "file": "/audio/en_mexp_71.mp3",
+    "opus": "/audio/opus/en_mexp_71.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_71": {
+    "file": "/audio/en_q_71.mp3",
+    "opus": "/audio/opus/en_q_71.opus",
+    "text": "Tell me, what is 2 plus 6?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_72": {
+    "file": "/audio/en_exp_72.mp3",
+    "opus": "/audio/opus/en_exp_72.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_72": {
+    "file": "/audio/en_mq_72.mp3",
+    "opus": "/audio/opus/en_mq_72.opus",
+    "text": "Tell me, what is 2 plus 7?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_72": {
+    "file": "/audio/en_mexp_72.mp3",
+    "opus": "/audio/opus/en_mexp_72.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_73": {
+    "file": "/audio/en_exp_73.mp3",
+    "opus": "/audio/opus/en_exp_73.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_73": {
+    "file": "/audio/en_mexp_73.mp3",
+    "opus": "/audio/opus/en_mexp_73.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_73": {
+    "file": "/audio/en_mq_73.mp3",
+    "opus": "/audio/opus/en_mq_73.opus",
+    "text": "Tell me, what is 2 plus 8?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_73": {
+    "file": "/audio/en_q_73.mp3",
+    "opus": "/audio/opus/en_q_73.opus",
+    "text": "Tell me, what is 2 plus 8?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_74": {
+    "file": "/audio/en_mq_74.mp3",
+    "opus": "/audio/opus/en_mq_74.opus",
+    "text": "Tell me, what is 3 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_74": {
+    "file": "/audio/en_exp_74.mp3",
+    "opus": "/audio/opus/en_exp_74.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_60": {
+    "file": "/audio/en_q_60.mp3",
+    "opus": "/audio/opus/en_q_60.opus",
+    "text": "How does fire feel if you touch it?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_74": {
+    "file": "/audio/en_mexp_74.mp3",
+    "opus": "/audio/opus/en_mexp_74.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_70": {
+    "file": "/audio/en_q_70.mp3",
+    "opus": "/audio/opus/en_q_70.opus",
+    "text": "Tell me, what is 2 plus 5?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_75": {
+    "file": "/audio/en_mq_75.mp3",
+    "opus": "/audio/opus/en_mq_75.opus",
+    "text": "Tell me, what is 3 plus 4?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_75": {
+    "file": "/audio/en_exp_75.mp3",
+    "opus": "/audio/opus/en_exp_75.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_75": {
+    "file": "/audio/en_mexp_75.mp3",
+    "opus": "/audio/opus/en_mexp_75.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_76": {
+    "file": "/audio/en_mq_76.mp3",
+    "opus": "/audio/opus/en_mq_76.opus",
+    "text": "Tell me, what is 3 plus 5?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_67": {
+    "file": "/audio/en_q_67.mp3",
+    "opus": "/audio/opus/en_q_67.opus",
+    "text": "Tell me, what is 1 plus 9?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_76": {
+    "file": "/audio/en_exp_76.mp3",
+    "opus": "/audio/opus/en_exp_76.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_76": {
+    "file": "/audio/en_q_76.mp3",
+    "opus": "/audio/opus/en_q_76.opus",
+    "text": "Tell me, what is 3 plus 5?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_76": {
+    "file": "/audio/en_mexp_76.mp3",
+    "opus": "/audio/opus/en_mexp_76.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_72": {
+    "file": "/audio/en_q_72.mp3",
+    "opus": "/audio/opus/en_q_72.opus",
+    "text": "Tell me, what is 2 plus 7?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_77": {
+    "file": "/audio/en_mq_77.mp3",
+    "opus": "/audio/opus/en_mq_77.opus",
+    "text": "Tell me, what is 3 plus 6?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_78": {
+    "file": "/audio/en_exp_78.mp3",
+    "opus": "/audio/opus/en_exp_78.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_77": {
+    "file": "/audio/en_mexp_77.mp3",
+    "opus": "/audio/opus/en_mexp_77.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_69": {
+    "file": "/audio/en_q_69.mp3",
+    "opus": "/audio/opus/en_q_69.opus",
+    "text": "Tell me, what is 2 plus 4?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_64": {
+    "file": "/audio/en_q_64.mp3",
+    "opus": "/audio/opus/en_q_64.opus",
+    "text": "Tell me, what is 1 plus 6?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_77": {
+    "file": "/audio/en_q_77.mp3",
+    "opus": "/audio/opus/en_q_77.opus",
+    "text": "Tell me, what is 3 plus 6?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_77": {
+    "file": "/audio/en_exp_77.mp3",
+    "opus": "/audio/opus/en_exp_77.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_62": {
+    "file": "/audio/en_q_62.mp3",
+    "opus": "/audio/opus/en_q_62.opus",
+    "text": "Tell me, what is 1 plus 4?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_78": {
+    "file": "/audio/en_mq_78.mp3",
+    "opus": "/audio/opus/en_mq_78.opus",
+    "text": "Tell me, what is 3 plus 7?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_78": {
+    "file": "/audio/en_q_78.mp3",
+    "opus": "/audio/opus/en_q_78.opus",
+    "text": "Tell me, what is 3 plus 7?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_78": {
+    "file": "/audio/en_mexp_78.mp3",
+    "opus": "/audio/opus/en_mexp_78.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_79": {
+    "file": "/audio/en_exp_79.mp3",
+    "opus": "/audio/opus/en_exp_79.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_79": {
+    "file": "/audio/en_mexp_79.mp3",
+    "opus": "/audio/opus/en_mexp_79.opus",
+    "text": "The right answer is 5!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_80": {
+    "file": "/audio/en_mexp_80.mp3",
+    "opus": "/audio/opus/en_mexp_80.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_80": {
+    "file": "/audio/en_exp_80.mp3",
+    "opus": "/audio/opus/en_exp_80.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_79": {
+    "file": "/audio/en_mq_79.mp3",
+    "opus": "/audio/opus/en_mq_79.opus",
+    "text": "Tell me, what is 4 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_80": {
+    "file": "/audio/en_mq_80.mp3",
+    "opus": "/audio/opus/en_mq_80.opus",
+    "text": "Tell me, what is 4 plus 5?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_81": {
+    "file": "/audio/en_exp_81.mp3",
+    "opus": "/audio/opus/en_exp_81.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_65": {
+    "file": "/audio/en_q_65.mp3",
+    "opus": "/audio/opus/en_q_65.opus",
+    "text": "Tell me, what is 1 plus 7?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_74": {
+    "file": "/audio/en_q_74.mp3",
+    "opus": "/audio/opus/en_q_74.opus",
+    "text": "Tell me, what is 3 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_80": {
+    "file": "/audio/en_q_80.mp3",
+    "opus": "/audio/opus/en_q_80.opus",
+    "text": "Tell me, what is 4 plus 5?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_81": {
+    "file": "/audio/en_mq_81.mp3",
+    "opus": "/audio/opus/en_mq_81.opus",
+    "text": "Tell me, what is 4 plus 6?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_79": {
+    "file": "/audio/en_q_79.mp3",
+    "opus": "/audio/opus/en_q_79.opus",
+    "text": "Tell me, what is 4 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_81": {
+    "file": "/audio/en_mexp_81.mp3",
+    "opus": "/audio/opus/en_mexp_81.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_82": {
+    "file": "/audio/en_exp_82.mp3",
+    "opus": "/audio/opus/en_exp_82.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_82": {
+    "file": "/audio/en_mexp_82.mp3",
+    "opus": "/audio/opus/en_mexp_82.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_81": {
+    "file": "/audio/en_q_81.mp3",
+    "opus": "/audio/opus/en_q_81.opus",
+    "text": "Tell me, what is 4 plus 6?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_82": {
+    "file": "/audio/en_mq_82.mp3",
+    "opus": "/audio/opus/en_mq_82.opus",
+    "text": "Tell me, what is 5 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_83": {
+    "file": "/audio/en_mexp_83.mp3",
+    "opus": "/audio/opus/en_mexp_83.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_83": {
+    "file": "/audio/en_exp_83.mp3",
+    "opus": "/audio/opus/en_exp_83.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_83": {
+    "file": "/audio/en_mq_83.mp3",
+    "opus": "/audio/opus/en_mq_83.opus",
+    "text": "Tell me, what is 6 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_83": {
+    "file": "/audio/en_q_83.mp3",
+    "opus": "/audio/opus/en_q_83.opus",
+    "text": "Tell me, what is 6 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_82": {
+    "file": "/audio/en_q_82.mp3",
+    "opus": "/audio/opus/en_q_82.opus",
+    "text": "Tell me, what is 5 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_84": {
+    "file": "/audio/en_mexp_84.mp3",
+    "opus": "/audio/opus/en_mexp_84.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_84": {
+    "file": "/audio/en_exp_84.mp3",
+    "opus": "/audio/opus/en_exp_84.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_84": {
+    "file": "/audio/en_mq_84.mp3",
+    "opus": "/audio/opus/en_mq_84.opus",
+    "text": "Tell me, what is 6 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_85": {
+    "file": "/audio/en_exp_85.mp3",
+    "opus": "/audio/opus/en_exp_85.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_85": {
+    "file": "/audio/en_mexp_85.mp3",
+    "opus": "/audio/opus/en_mexp_85.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_85": {
+    "file": "/audio/en_mq_85.mp3",
+    "opus": "/audio/opus/en_mq_85.opus",
+    "text": "Tell me, what is 7 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_86": {
+    "file": "/audio/en_mexp_86.mp3",
+    "opus": "/audio/opus/en_mexp_86.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_84": {
+    "file": "/audio/en_q_84.mp3",
+    "opus": "/audio/opus/en_q_84.opus",
+    "text": "Tell me, what is 6 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_86": {
+    "file": "/audio/en_exp_86.mp3",
+    "opus": "/audio/opus/en_exp_86.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_86": {
+    "file": "/audio/en_mq_86.mp3",
+    "opus": "/audio/opus/en_mq_86.opus",
+    "text": "Tell me, what is 7 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_87": {
+    "file": "/audio/en_exp_87.mp3",
+    "opus": "/audio/opus/en_exp_87.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_87": {
+    "file": "/audio/en_mexp_87.mp3",
+    "opus": "/audio/opus/en_mexp_87.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_87": {
+    "file": "/audio/en_mq_87.mp3",
+    "opus": "/audio/opus/en_mq_87.opus",
+    "text": "Tell me, what is 7 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_85": {
+    "file": "/audio/en_q_85.mp3",
+    "opus": "/audio/opus/en_q_85.opus",
+    "text": "Tell me, what is 7 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_88": {
+    "file": "/audio/en_exp_88.mp3",
+    "opus": "/audio/opus/en_exp_88.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_88": {
+    "file": "/audio/en_mq_88.mp3",
+    "opus": "/audio/opus/en_mq_88.opus",
+    "text": "Tell me, what is 8 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_88": {
+    "file": "/audio/en_q_88.mp3",
+    "opus": "/audio/opus/en_q_88.opus",
+    "text": "Tell me, what is 8 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_87": {
+    "file": "/audio/en_q_87.mp3",
+    "opus": "/audio/opus/en_q_87.opus",
+    "text": "Tell me, what is 7 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_88": {
+    "file": "/audio/en_mexp_88.mp3",
+    "opus": "/audio/opus/en_mexp_88.opus",
+    "text": "The right answer is 9!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_86": {
+    "file": "/audio/en_q_86.mp3",
+    "opus": "/audio/opus/en_q_86.opus",
+    "text": "Tell me, what is 7 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_89": {
+    "file": "/audio/en_mexp_89.mp3",
+    "opus": "/audio/opus/en_mexp_89.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_75": {
+    "file": "/audio/en_q_75.mp3",
+    "opus": "/audio/opus/en_q_75.opus",
+    "text": "Tell me, what is 3 plus 4?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_89": {
+    "file": "/audio/en_mq_89.mp3",
+    "opus": "/audio/opus/en_mq_89.opus",
+    "text": "Tell me, what is 8 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_90": {
+    "file": "/audio/en_mexp_90.mp3",
+    "opus": "/audio/opus/en_mexp_90.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_90": {
+    "file": "/audio/en_exp_90.mp3",
+    "opus": "/audio/opus/en_exp_90.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_91": {
+    "file": "/audio/en_q_91.mp3",
+    "opus": "/audio/opus/en_q_91.opus",
+    "text": "Tell me, what is 2 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_90": {
+    "file": "/audio/en_mq_90.mp3",
+    "opus": "/audio/opus/en_mq_90.opus",
+    "text": "Tell me, what is 9 plus 1?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_91": {
+    "file": "/audio/en_exp_91.mp3",
+    "opus": "/audio/opus/en_exp_91.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_91": {
+    "file": "/audio/en_mq_91.mp3",
+    "opus": "/audio/opus/en_mq_91.opus",
+    "text": "Tell me, what is 2 plus 2?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_91": {
+    "file": "/audio/en_mexp_91.mp3",
+    "opus": "/audio/opus/en_mexp_91.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_89": {
+    "file": "/audio/en_exp_89.mp3",
+    "opus": "/audio/opus/en_exp_89.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_92": {
+    "file": "/audio/en_exp_92.mp3",
+    "opus": "/audio/opus/en_exp_92.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_92": {
+    "file": "/audio/en_q_92.mp3",
+    "opus": "/audio/opus/en_q_92.opus",
+    "text": "Tell me, what is 3 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_92": {
+    "file": "/audio/en_mexp_92.mp3",
+    "opus": "/audio/opus/en_mexp_92.opus",
+    "text": "The right answer is 6!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_92": {
+    "file": "/audio/en_mq_92.mp3",
+    "opus": "/audio/opus/en_mq_92.opus",
+    "text": "Tell me, what is 3 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_93": {
+    "file": "/audio/en_q_93.mp3",
+    "opus": "/audio/opus/en_q_93.opus",
+    "text": "Tell me, what is 4 plus 4?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_93": {
+    "file": "/audio/en_exp_93.mp3",
+    "opus": "/audio/opus/en_exp_93.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_93": {
+    "file": "/audio/en_mexp_93.mp3",
+    "opus": "/audio/opus/en_mexp_93.opus",
+    "text": "The right answer is 8!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_93": {
+    "file": "/audio/en_mq_93.mp3",
+    "opus": "/audio/opus/en_mq_93.opus",
+    "text": "Tell me, what is 4 plus 4?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_94": {
+    "file": "/audio/en_q_94.mp3",
+    "opus": "/audio/opus/en_q_94.opus",
+    "text": "Tell me, what is 5 plus 5?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_94": {
+    "file": "/audio/en_exp_94.mp3",
+    "opus": "/audio/opus/en_exp_94.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_94": {
+    "file": "/audio/en_mexp_94.mp3",
+    "opus": "/audio/opus/en_mexp_94.opus",
+    "text": "The right answer is 10!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_94": {
+    "file": "/audio/en_mq_94.mp3",
+    "opus": "/audio/opus/en_mq_94.opus",
+    "text": "Tell me, what is 5 plus 5?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_95": {
+    "file": "/audio/en_exp_95.mp3",
+    "opus": "/audio/opus/en_exp_95.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_95": {
+    "file": "/audio/en_q_95.mp3",
+    "opus": "/audio/opus/en_q_95.opus",
+    "text": "Tell me, what is 4 plus 3?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_95": {
+    "file": "/audio/en_mq_95.mp3",
+    "opus": "/audio/opus/en_mq_95.opus",
+    "text": "Tell me, what is 4 plus 3?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_95": {
+    "file": "/audio/en_mexp_95.mp3",
+    "opus": "/audio/opus/en_mexp_95.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_96": {
+    "file": "/audio/en_mq_96.mp3",
+    "opus": "/audio/opus/en_mq_96.opus",
+    "text": "I for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_89": {
+    "file": "/audio/en_q_89.mp3",
+    "opus": "/audio/opus/en_q_89.opus",
+    "text": "Tell me, what is 8 plus 2?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_97": {
+    "file": "/audio/en_mq_97.mp3",
+    "opus": "/audio/opus/en_mq_97.opus",
+    "text": "J for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_97": {
+    "file": "/audio/en_mexp_97.mp3",
+    "opus": "/audio/opus/en_mexp_97.opus",
+    "text": "The right answer is Jug!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_96": {
+    "file": "/audio/en_mexp_96.mp3",
+    "opus": "/audio/opus/en_mexp_96.opus",
+    "text": "The right answer is Ice Cream!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_97": {
+    "file": "/audio/en_q_97.mp3",
+    "opus": "/audio/opus/en_q_97.opus",
+    "text": "J for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_98": {
+    "file": "/audio/en_mq_98.mp3",
+    "opus": "/audio/opus/en_mq_98.opus",
+    "text": "K for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_98": {
+    "file": "/audio/en_mexp_98.mp3",
+    "opus": "/audio/opus/en_mexp_98.opus",
+    "text": "The right answer is Kite!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_99": {
+    "file": "/audio/en_mq_99.mp3",
+    "opus": "/audio/opus/en_mq_99.opus",
+    "text": "N for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_98": {
+    "file": "/audio/en_exp_98.mp3",
+    "opus": "/audio/opus/en_exp_98.opus",
+    "text": "The right answer is Kite!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_100": {
+    "file": "/audio/en_q_100.mp3",
+    "opus": "/audio/opus/en_q_100.opus",
+    "text": "O for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_99": {
+    "file": "/audio/en_mexp_99.mp3",
+    "opus": "/audio/opus/en_mexp_99.opus",
+    "text": "The right answer is Nest!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_100": {
+    "file": "/audio/en_mq_100.mp3",
+    "opus": "/audio/opus/en_mq_100.opus",
+    "text": "O for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_100": {
+    "file": "/audio/en_mexp_100.mp3",
+    "opus": "/audio/opus/en_mexp_100.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_96": {
+    "file": "/audio/en_q_96.mp3",
+    "opus": "/audio/opus/en_q_96.opus",
+    "text": "I for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_101": {
+    "file": "/audio/en_mq_101.mp3",
+    "opus": "/audio/opus/en_mq_101.opus",
+    "text": "P for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_90": {
+    "file": "/audio/en_q_90.mp3",
+    "opus": "/audio/opus/en_q_90.opus",
+    "text": "Tell me, what is 9 plus 1?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_101": {
+    "file": "/audio/en_mexp_101.mp3",
+    "opus": "/audio/opus/en_mexp_101.opus",
+    "text": "The right answer is Parrot!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_96": {
+    "file": "/audio/en_exp_96.mp3",
+    "opus": "/audio/opus/en_exp_96.opus",
+    "text": "The right answer is Ice Cream!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_102": {
+    "file": "/audio/en_mq_102.mp3",
+    "opus": "/audio/opus/en_mq_102.opus",
+    "text": "Q for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_102": {
+    "file": "/audio/en_q_102.mp3",
+    "opus": "/audio/opus/en_q_102.opus",
+    "text": "Q for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_102": {
+    "file": "/audio/en_mexp_102.mp3",
+    "opus": "/audio/opus/en_mexp_102.opus",
+    "text": "The right answer is Queen!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_102": {
+    "file": "/audio/en_exp_102.mp3",
+    "opus": "/audio/opus/en_exp_102.opus",
+    "text": "The right answer is Queen!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_103": {
+    "file": "/audio/en_mq_103.mp3",
+    "opus": "/audio/opus/en_mq_103.opus",
+    "text": "R for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_103": {
+    "file": "/audio/en_mexp_103.mp3",
+    "opus": "/audio/opus/en_mexp_103.opus",
+    "text": "The right answer is Rabbit!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_104": {
+    "file": "/audio/en_mq_104.mp3",
+    "opus": "/audio/opus/en_mq_104.opus",
+    "text": "T for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_99": {
+    "file": "/audio/en_q_99.mp3",
+    "opus": "/audio/opus/en_q_99.opus",
+    "text": "N for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_98": {
+    "file": "/audio/en_q_98.mp3",
+    "opus": "/audio/opus/en_q_98.opus",
+    "text": "K for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_99": {
+    "file": "/audio/en_exp_99.mp3",
+    "opus": "/audio/opus/en_exp_99.opus",
+    "text": "The right answer is Nest!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_104": {
+    "file": "/audio/en_mexp_104.mp3",
+    "opus": "/audio/opus/en_mexp_104.opus",
+    "text": "The right answer is Tiger!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_104": {
+    "file": "/audio/en_exp_104.mp3",
+    "opus": "/audio/opus/en_exp_104.opus",
+    "text": "The right answer is Tiger!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_105": {
+    "file": "/audio/en_q_105.mp3",
+    "opus": "/audio/opus/en_q_105.opus",
+    "text": "U for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_105": {
+    "file": "/audio/en_mq_105.mp3",
+    "opus": "/audio/opus/en_mq_105.opus",
+    "text": "U for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_101": {
+    "file": "/audio/en_exp_101.mp3",
+    "opus": "/audio/opus/en_exp_101.opus",
+    "text": "The right answer is Parrot!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_106": {
+    "file": "/audio/en_mq_106.mp3",
+    "opus": "/audio/opus/en_mq_106.opus",
+    "text": "V for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_105": {
+    "file": "/audio/en_mexp_105.mp3",
+    "opus": "/audio/opus/en_mexp_105.opus",
+    "text": "The right answer is Umbrella!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_106": {
+    "file": "/audio/en_mexp_106.mp3",
+    "opus": "/audio/opus/en_mexp_106.opus",
+    "text": "The right answer is Van!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_107": {
+    "file": "/audio/en_mq_107.mp3",
+    "opus": "/audio/opus/en_mq_107.opus",
+    "text": "W for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_101": {
+    "file": "/audio/en_q_101.mp3",
+    "opus": "/audio/opus/en_q_101.opus",
+    "text": "P for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_104": {
+    "file": "/audio/en_q_104.mp3",
+    "opus": "/audio/opus/en_q_104.opus",
+    "text": "T for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_108": {
+    "file": "/audio/en_mq_108.mp3",
+    "opus": "/audio/opus/en_mq_108.opus",
+    "text": "Z for ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_97": {
+    "file": "/audio/en_exp_97.mp3",
+    "opus": "/audio/opus/en_exp_97.opus",
+    "text": "The right answer is Jug!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_107": {
+    "file": "/audio/en_q_107.mp3",
+    "opus": "/audio/opus/en_q_107.opus",
+    "text": "W for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_107": {
+    "file": "/audio/en_mexp_107.mp3",
+    "opus": "/audio/opus/en_mexp_107.opus",
+    "text": "The right answer is Watch!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_107": {
+    "file": "/audio/en_exp_107.mp3",
+    "opus": "/audio/opus/en_exp_107.opus",
+    "text": "The right answer is Watch!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_108": {
+    "file": "/audio/en_exp_108.mp3",
+    "opus": "/audio/opus/en_exp_108.opus",
+    "text": "The right answer is Zebra!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_108": {
+    "file": "/audio/en_mexp_108.mp3",
+    "opus": "/audio/opus/en_mexp_108.opus",
+    "text": "The right answer is Zebra!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_106": {
+    "file": "/audio/en_exp_106.mp3",
+    "opus": "/audio/opus/en_exp_106.opus",
+    "text": "The right answer is Van!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_109": {
+    "file": "/audio/en_mq_109.mp3",
+    "opus": "/audio/opus/en_mq_109.opus",
+    "text": "A, B, C, D, ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_106": {
+    "file": "/audio/en_q_106.mp3",
+    "opus": "/audio/opus/en_q_106.opus",
+    "text": "V for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_105": {
+    "file": "/audio/en_exp_105.mp3",
+    "opus": "/audio/opus/en_exp_105.opus",
+    "text": "The right answer is Umbrella!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_109": {
+    "file": "/audio/en_mexp_109.mp3",
+    "opus": "/audio/opus/en_mexp_109.opus",
+    "text": "The right answer is E!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_103": {
+    "file": "/audio/en_q_103.mp3",
+    "opus": "/audio/opus/en_q_103.opus",
+    "text": "R for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_109": {
+    "file": "/audio/en_exp_109.mp3",
+    "opus": "/audio/opus/en_exp_109.opus",
+    "text": "The right answer is E!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_110": {
+    "file": "/audio/en_mq_110.mp3",
+    "opus": "/audio/opus/en_mq_110.opus",
+    "text": "M, N, O, ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_110": {
+    "file": "/audio/en_q_110.mp3",
+    "opus": "/audio/opus/en_q_110.opus",
+    "text": "M, N, O, ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_110": {
+    "file": "/audio/en_mexp_110.mp3",
+    "opus": "/audio/opus/en_mexp_110.opus",
+    "text": "The right answer is P!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_111": {
+    "file": "/audio/en_mexp_111.mp3",
+    "opus": "/audio/opus/en_mexp_111.opus",
+    "text": "The right answer is S!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_111": {
+    "file": "/audio/en_mq_111.mp3",
+    "opus": "/audio/opus/en_mq_111.opus",
+    "text": "P, Q, R, ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_112": {
+    "file": "/audio/en_mq_112.mp3",
+    "opus": "/audio/opus/en_mq_112.opus",
+    "text": "T, U, V, ... ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_103": {
+    "file": "/audio/en_exp_103.mp3",
+    "opus": "/audio/opus/en_exp_103.opus",
+    "text": "The right answer is Rabbit!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_112": {
+    "file": "/audio/en_mexp_112.mp3",
+    "opus": "/audio/opus/en_mexp_112.opus",
+    "text": "The right answer is W!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_112": {
+    "file": "/audio/en_q_112.mp3",
+    "opus": "/audio/opus/en_q_112.opus",
+    "text": "T, U, V, ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_113": {
+    "file": "/audio/en_mq_113.mp3",
+    "opus": "/audio/opus/en_mq_113.opus",
+    "text": "Opposite of Big?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_114": {
+    "file": "/audio/en_mq_114.mp3",
+    "opus": "/audio/opus/en_mq_114.opus",
+    "text": "Opposite of Hot?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_113": {
+    "file": "/audio/en_mexp_113.mp3",
+    "opus": "/audio/opus/en_mexp_113.opus",
+    "text": "The right answer is Small!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_113": {
+    "file": "/audio/en_exp_113.mp3",
+    "opus": "/audio/opus/en_exp_113.opus",
+    "text": "The right answer is Small!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_114": {
+    "file": "/audio/en_exp_114.mp3",
+    "opus": "/audio/opus/en_exp_114.opus",
+    "text": "The right answer is Cold!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_114": {
+    "file": "/audio/en_mexp_114.mp3",
+    "opus": "/audio/opus/en_mexp_114.opus",
+    "text": "The right answer is Cold!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_111": {
+    "file": "/audio/en_q_111.mp3",
+    "opus": "/audio/opus/en_q_111.opus",
+    "text": "P, Q, R, ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_115": {
+    "file": "/audio/en_mexp_115.mp3",
+    "opus": "/audio/opus/en_mexp_115.opus",
+    "text": "The right answer is Night!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_115": {
+    "file": "/audio/en_mq_115.mp3",
+    "opus": "/audio/opus/en_mq_115.opus",
+    "text": "Opposite of Day?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_111": {
+    "file": "/audio/en_exp_111.mp3",
+    "opus": "/audio/opus/en_exp_111.opus",
+    "text": "The right answer is S!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_100": {
+    "file": "/audio/en_exp_100.mp3",
+    "opus": "/audio/opus/en_exp_100.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_108": {
+    "file": "/audio/en_q_108.mp3",
+    "opus": "/audio/opus/en_q_108.opus",
+    "text": "Z for ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_116": {
+    "file": "/audio/en_mq_116.mp3",
+    "opus": "/audio/opus/en_mq_116.opus",
+    "text": "Opposite of Happy?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_116": {
+    "file": "/audio/en_mexp_116.mp3",
+    "opus": "/audio/opus/en_mexp_116.opus",
+    "text": "The right answer is Sad!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_112": {
+    "file": "/audio/en_exp_112.mp3",
+    "opus": "/audio/opus/en_exp_112.opus",
+    "text": "The right answer is W!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_117": {
+    "file": "/audio/en_mq_117.mp3",
+    "opus": "/audio/opus/en_mq_117.opus",
+    "text": "Opposite of Up?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_109": {
+    "file": "/audio/en_q_109.mp3",
+    "opus": "/audio/opus/en_q_109.opus",
+    "text": "A, B, C, D, ... ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_116": {
+    "file": "/audio/en_exp_116.mp3",
+    "opus": "/audio/opus/en_exp_116.opus",
+    "text": "The right answer is Sad!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_117": {
+    "file": "/audio/en_mexp_117.mp3",
+    "opus": "/audio/opus/en_mexp_117.opus",
+    "text": "The right answer is Down!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_117": {
+    "file": "/audio/en_exp_117.mp3",
+    "opus": "/audio/opus/en_exp_117.opus",
+    "text": "The right answer is Down!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_118": {
+    "file": "/audio/en_mq_118.mp3",
+    "opus": "/audio/opus/en_mq_118.opus",
+    "text": "Color of Banana?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_117": {
+    "file": "/audio/en_q_117.mp3",
+    "opus": "/audio/opus/en_q_117.opus",
+    "text": "Opposite of Up?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_118": {
+    "file": "/audio/en_mexp_118.mp3",
+    "opus": "/audio/opus/en_mexp_118.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_118": {
+    "file": "/audio/en_exp_118.mp3",
+    "opus": "/audio/opus/en_exp_118.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_119": {
+    "file": "/audio/en_q_119.mp3",
+    "opus": "/audio/opus/en_q_119.opus",
+    "text": "Color of Milk?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_116": {
+    "file": "/audio/en_q_116.mp3",
+    "opus": "/audio/opus/en_q_116.opus",
+    "text": "Opposite of Happy?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_119": {
+    "file": "/audio/en_mq_119.mp3",
+    "opus": "/audio/opus/en_mq_119.opus",
+    "text": "Color of Milk?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_113": {
+    "file": "/audio/en_q_113.mp3",
+    "opus": "/audio/opus/en_q_113.opus",
+    "text": "Opposite of Big?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_119": {
+    "file": "/audio/en_mexp_119.mp3",
+    "opus": "/audio/opus/en_mexp_119.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_120": {
+    "file": "/audio/en_mq_120.mp3",
+    "opus": "/audio/opus/en_mq_120.opus",
+    "text": "Color of Grass?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_120": {
+    "file": "/audio/en_mexp_120.mp3",
+    "opus": "/audio/opus/en_mexp_120.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_114": {
+    "file": "/audio/en_q_114.mp3",
+    "opus": "/audio/opus/en_q_114.opus",
+    "text": "Opposite of Hot?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_121": {
+    "file": "/audio/en_mq_121.mp3",
+    "opus": "/audio/opus/en_mq_121.opus",
+    "text": "Baby of Cat?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_121": {
+    "file": "/audio/en_mexp_121.mp3",
+    "opus": "/audio/opus/en_mexp_121.opus",
+    "text": "The right answer is Kitten!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_122": {
+    "file": "/audio/en_mq_122.mp3",
+    "opus": "/audio/opus/en_mq_122.opus",
+    "text": "Baby of Dog?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_118": {
+    "file": "/audio/en_q_118.mp3",
+    "opus": "/audio/opus/en_q_118.opus",
+    "text": "Color of Banana?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_115": {
+    "file": "/audio/en_q_115.mp3",
+    "opus": "/audio/opus/en_q_115.opus",
+    "text": "Opposite of Day?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_122": {
+    "file": "/audio/en_mexp_122.mp3",
+    "opus": "/audio/opus/en_mexp_122.opus",
+    "text": "The right answer is Puppy!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_123": {
+    "file": "/audio/en_mq_123.mp3",
+    "opus": "/audio/opus/en_mq_123.opus",
+    "text": "Baby of Cow?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_122": {
+    "file": "/audio/en_exp_122.mp3",
+    "opus": "/audio/opus/en_exp_122.opus",
+    "text": "The right answer is Puppy!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_123": {
+    "file": "/audio/en_mexp_123.mp3",
+    "opus": "/audio/opus/en_mexp_123.opus",
+    "text": "The right answer is Calf!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_124": {
+    "file": "/audio/en_mq_124.mp3",
+    "opus": "/audio/opus/en_mq_124.opus",
+    "text": "Which bird flies?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_115": {
+    "file": "/audio/en_exp_115.mp3",
+    "opus": "/audio/opus/en_exp_115.opus",
+    "text": "The right answer is Night!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_120": {
+    "file": "/audio/en_q_120.mp3",
+    "opus": "/audio/opus/en_q_120.opus",
+    "text": "Color of Grass?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_124": {
+    "file": "/audio/en_mexp_124.mp3",
+    "opus": "/audio/opus/en_mexp_124.opus",
+    "text": "The right answer is Bird!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_121": {
+    "file": "/audio/en_exp_121.mp3",
+    "opus": "/audio/opus/en_exp_121.opus",
+    "text": "The right answer is Kitten!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_125": {
+    "file": "/audio/en_mq_125.mp3",
+    "opus": "/audio/opus/en_mq_125.opus",
+    "text": "What do we read?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_124": {
+    "file": "/audio/en_exp_124.mp3",
+    "opus": "/audio/opus/en_exp_124.opus",
+    "text": "The right answer is Bird!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_125": {
+    "file": "/audio/en_mexp_125.mp3",
+    "opus": "/audio/opus/en_mexp_125.opus",
+    "text": "The right answer is Book!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_126": {
+    "file": "/audio/en_q_126.mp3",
+    "opus": "/audio/opus/en_q_126.opus",
+    "text": "What do we drink?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_126": {
+    "file": "/audio/en_mq_126.mp3",
+    "opus": "/audio/opus/en_mq_126.opus",
+    "text": "What do we drink?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_122": {
+    "file": "/audio/en_q_122.mp3",
+    "opus": "/audio/opus/en_q_122.opus",
+    "text": "Baby of Dog?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_110": {
+    "file": "/audio/en_exp_110.mp3",
+    "opus": "/audio/opus/en_exp_110.opus",
+    "text": "The right answer is P!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_126": {
+    "file": "/audio/en_mexp_126.mp3",
+    "opus": "/audio/opus/en_mexp_126.opus",
+    "text": "The right answer is Water!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_123": {
+    "file": "/audio/en_exp_123.mp3",
+    "opus": "/audio/opus/en_exp_123.opus",
+    "text": "The right answer is Calf!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_124": {
+    "file": "/audio/en_q_124.mp3",
+    "opus": "/audio/opus/en_q_124.opus",
+    "text": "Which bird flies?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_120": {
+    "file": "/audio/en_exp_120.mp3",
+    "opus": "/audio/opus/en_exp_120.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_127": {
+    "file": "/audio/en_mq_127.mp3",
+    "opus": "/audio/opus/en_mq_127.opus",
+    "text": "Days in a week?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_127": {
+    "file": "/audio/en_mexp_127.mp3",
+    "opus": "/audio/opus/en_mexp_127.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_127": {
+    "file": "/audio/en_exp_127.mp3",
+    "opus": "/audio/opus/en_exp_127.opus",
+    "text": "The right answer is 7!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_125": {
+    "file": "/audio/en_q_125.mp3",
+    "opus": "/audio/opus/en_q_125.opus",
+    "text": "What do we read?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_128": {
+    "file": "/audio/en_mq_128.mp3",
+    "opus": "/audio/opus/en_mq_128.opus",
+    "text": "Months in a year?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_128": {
+    "file": "/audio/en_mexp_128.mp3",
+    "opus": "/audio/opus/en_mexp_128.opus",
+    "text": "The right answer is 12!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_123": {
+    "file": "/audio/en_q_123.mp3",
+    "opus": "/audio/opus/en_q_123.opus",
+    "text": "Baby of Cow?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_129": {
+    "file": "/audio/en_mq_129.mp3",
+    "opus": "/audio/opus/en_mq_129.opus",
+    "text": "How many eyes?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_129": {
+    "file": "/audio/en_exp_129.mp3",
+    "opus": "/audio/opus/en_exp_129.opus",
+    "text": "The right answer is 2!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_119": {
+    "file": "/audio/en_exp_119.mp3",
+    "opus": "/audio/opus/en_exp_119.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_129": {
+    "file": "/audio/en_mexp_129.mp3",
+    "opus": "/audio/opus/en_mexp_129.opus",
+    "text": "The right answer is 2!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_128": {
+    "file": "/audio/en_exp_128.mp3",
+    "opus": "/audio/opus/en_exp_128.opus",
+    "text": "The right answer is 12!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_130": {
+    "file": "/audio/en_mexp_130.mp3",
+    "opus": "/audio/opus/en_mexp_130.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_130": {
+    "file": "/audio/en_mq_130.mp3",
+    "opus": "/audio/opus/en_mq_130.opus",
+    "text": "How many legs on a cow?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_130": {
+    "file": "/audio/en_exp_130.mp3",
+    "opus": "/audio/opus/en_exp_130.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_130": {
+    "file": "/audio/en_q_130.mp3",
+    "opus": "/audio/opus/en_q_130.opus",
+    "text": "How many legs on a cow?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_126": {
+    "file": "/audio/en_exp_126.mp3",
+    "opus": "/audio/opus/en_exp_126.opus",
+    "text": "The right answer is Water!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_129": {
+    "file": "/audio/en_q_129.mp3",
+    "opus": "/audio/opus/en_q_129.opus",
+    "text": "How many eyes?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_131": {
+    "file": "/audio/en_mq_131.mp3",
+    "opus": "/audio/opus/en_mq_131.opus",
+    "text": "What word starts with '' (U)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_131": {
+    "file": "/audio/en_mexp_131.mp3",
+    "opus": "/audio/opus/en_mexp_131.opus",
+    "text": "The right answer is Ullu / Owl!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_132": {
+    "file": "/audio/en_mexp_132.mp3",
+    "opus": "/audio/opus/en_mexp_132.opus",
+    "text": "The right answer is Oon / Wool!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_132": {
+    "file": "/audio/en_mq_132.mp3",
+    "opus": "/audio/opus/en_mq_132.opus",
+    "text": "What word starts with '' (Oo)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_131": {
+    "file": "/audio/en_exp_131.mp3",
+    "opus": "/audio/opus/en_exp_131.opus",
+    "text": "The right answer is Ullu / Owl!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_133": {
+    "file": "/audio/en_mq_133.mp3",
+    "opus": "/audio/opus/en_mq_133.opus",
+    "text": "What word starts with '' (E)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_128": {
+    "file": "/audio/en_q_128.mp3",
+    "opus": "/audio/opus/en_q_128.opus",
+    "text": "Months in a year?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_133": {
+    "file": "/audio/en_mexp_133.mp3",
+    "opus": "/audio/opus/en_mexp_133.opus",
+    "text": "The right answer is Edi / Heel!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_134": {
+    "file": "/audio/en_mq_134.mp3",
+    "opus": "/audio/opus/en_mq_134.opus",
+    "text": "What word starts with '' (Ai)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_134": {
+    "file": "/audio/en_mexp_134.mp3",
+    "opus": "/audio/opus/en_mexp_134.opus",
+    "text": "The right answer is Ainak / Glasses!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_134": {
+    "file": "/audio/en_q_134.mp3",
+    "opus": "/audio/opus/en_q_134.opus",
+    "text": "What word starts with '' (Ai)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_133": {
+    "file": "/audio/en_exp_133.mp3",
+    "opus": "/audio/opus/en_exp_133.opus",
+    "text": "The right answer is Edi / Heel!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_121": {
+    "file": "/audio/en_q_121.mp3",
+    "opus": "/audio/opus/en_q_121.opus",
+    "text": "Baby of Cat?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_135": {
+    "file": "/audio/en_mq_135.mp3",
+    "opus": "/audio/opus/en_mq_135.opus",
+    "text": "What word starts with '' (O)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_125": {
+    "file": "/audio/en_exp_125.mp3",
+    "opus": "/audio/opus/en_exp_125.opus",
+    "text": "The right answer is Book!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_135": {
+    "file": "/audio/en_mexp_135.mp3",
+    "opus": "/audio/opus/en_mexp_135.opus",
+    "text": "The right answer is Okhli / Mortar!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_132": {
+    "file": "/audio/en_exp_132.mp3",
+    "opus": "/audio/opus/en_exp_132.opus",
+    "text": "The right answer is Oon / Wool!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_136": {
+    "file": "/audio/en_mq_136.mp3",
+    "opus": "/audio/opus/en_mq_136.opus",
+    "text": "What word starts with '' (An)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_135": {
+    "file": "/audio/en_exp_135.mp3",
+    "opus": "/audio/opus/en_exp_135.opus",
+    "text": "The right answer is Okhli / Mortar!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_136": {
+    "file": "/audio/en_mexp_136.mp3",
+    "opus": "/audio/opus/en_mexp_136.opus",
+    "text": "The right answer is Angoor / Grapes!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_136": {
+    "file": "/audio/en_exp_136.mp3",
+    "opus": "/audio/opus/en_exp_136.opus",
+    "text": "The right answer is Angoor / Grapes!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_137": {
+    "file": "/audio/en_mq_137.mp3",
+    "opus": "/audio/opus/en_mq_137.opus",
+    "text": "What word starts with '' (Kha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_138": {
+    "file": "/audio/en_q_138.mp3",
+    "opus": "/audio/opus/en_q_138.opus",
+    "text": "Which letter comes after , ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_137": {
+    "file": "/audio/en_mexp_137.mp3",
+    "opus": "/audio/opus/en_mexp_137.opus",
+    "text": "The right answer is Khargosh / Rabbit!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_133": {
+    "file": "/audio/en_q_133.mp3",
+    "opus": "/audio/opus/en_q_133.opus",
+    "text": "What word starts with '' (E)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_138": {
+    "file": "/audio/en_mq_138.mp3",
+    "opus": "/audio/opus/en_mq_138.opus",
+    "text": "Which letter comes after , ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_134": {
+    "file": "/audio/en_exp_134.mp3",
+    "opus": "/audio/opus/en_exp_134.opus",
+    "text": "The right answer is Ainak / Glasses!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_138": {
+    "file": "/audio/en_mexp_138.mp3",
+    "opus": "/audio/opus/en_mexp_138.opus",
+    "text": "The right answer is (Ja)!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_139": {
+    "file": "/audio/en_mq_139.mp3",
+    "opus": "/audio/opus/en_mq_139.opus",
+    "text": "What word starts with '' (Ta)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_139": {
+    "file": "/audio/en_mexp_139.mp3",
+    "opus": "/audio/opus/en_mexp_139.opus",
+    "text": "The right answer is Tarbooz / Watermelon!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_140": {
+    "file": "/audio/en_mq_140.mp3",
+    "opus": "/audio/opus/en_mq_140.opus",
+    "text": "What word starts with '' (Tha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_137": {
+    "file": "/audio/en_exp_137.mp3",
+    "opus": "/audio/opus/en_exp_137.opus",
+    "text": "The right answer is Khargosh / Rabbit!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_140": {
+    "file": "/audio/en_mexp_140.mp3",
+    "opus": "/audio/opus/en_mexp_140.opus",
+    "text": "The right answer is Thermos!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_139": {
+    "file": "/audio/en_q_139.mp3",
+    "opus": "/audio/opus/en_q_139.opus",
+    "text": "What word starts with '' (Ta)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_138": {
+    "file": "/audio/en_exp_138.mp3",
+    "opus": "/audio/opus/en_exp_138.opus",
+    "text": "The right answer is (Ja)!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_137": {
+    "file": "/audio/en_q_137.mp3",
+    "opus": "/audio/opus/en_q_137.opus",
+    "text": "What word starts with '' (Kha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_141": {
+    "file": "/audio/en_mq_141.mp3",
+    "opus": "/audio/opus/en_mq_141.opus",
+    "text": "What word starts with '' (Da)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_141": {
+    "file": "/audio/en_mexp_141.mp3",
+    "opus": "/audio/opus/en_mexp_141.opus",
+    "text": "The right answer is Dawaat / Inkpot!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_132": {
+    "file": "/audio/en_q_132.mp3",
+    "opus": "/audio/opus/en_q_132.opus",
+    "text": "What word starts with '' (Oo)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_135": {
+    "file": "/audio/en_q_135.mp3",
+    "opus": "/audio/opus/en_q_135.opus",
+    "text": "What word starts with '' (O)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_131": {
+    "file": "/audio/en_q_131.mp3",
+    "opus": "/audio/opus/en_q_131.opus",
+    "text": "What word starts with '' (U)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_141": {
+    "file": "/audio/en_q_141.mp3",
+    "opus": "/audio/opus/en_q_141.opus",
+    "text": "What word starts with '' (Da)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_142": {
+    "file": "/audio/en_q_142.mp3",
+    "opus": "/audio/opus/en_q_142.opus",
+    "text": "What word starts with '' (Dha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_142": {
+    "file": "/audio/en_mq_142.mp3",
+    "opus": "/audio/opus/en_mq_142.opus",
+    "text": "What word starts with '' (Dha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_141": {
+    "file": "/audio/en_exp_141.mp3",
+    "opus": "/audio/opus/en_exp_141.opus",
+    "text": "The right answer is Dawaat / Inkpot!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_140": {
+    "file": "/audio/en_q_140.mp3",
+    "opus": "/audio/opus/en_q_140.opus",
+    "text": "What word starts with '' (Tha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_143": {
+    "file": "/audio/en_mq_143.mp3",
+    "opus": "/audio/opus/en_mq_143.opus",
+    "text": "What word starts with '' (Na)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_142": {
+    "file": "/audio/en_mexp_142.mp3",
+    "opus": "/audio/opus/en_mexp_142.opus",
+    "text": "The right answer is Dhanush / Bow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_143": {
+    "file": "/audio/en_mexp_143.mp3",
+    "opus": "/audio/opus/en_mexp_143.opus",
+    "text": "The right answer is Nal / Tap!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_143": {
+    "file": "/audio/en_exp_143.mp3",
+    "opus": "/audio/opus/en_exp_143.opus",
+    "text": "The right answer is Nal / Tap!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_140": {
+    "file": "/audio/en_exp_140.mp3",
+    "opus": "/audio/opus/en_exp_140.opus",
+    "text": "The right answer is Thermos!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_144": {
+    "file": "/audio/en_mq_144.mp3",
+    "opus": "/audio/opus/en_mq_144.opus",
+    "text": "What word starts with '' (Ba)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_145": {
+    "file": "/audio/en_mexp_145.mp3",
+    "opus": "/audio/opus/en_mexp_145.opus",
+    "text": "The right answer is Bhaalu / Bear!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_144": {
+    "file": "/audio/en_mexp_144.mp3",
+    "opus": "/audio/opus/en_mexp_144.opus",
+    "text": "The right answer is Batakh / Duck!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_145": {
+    "file": "/audio/en_mq_145.mp3",
+    "opus": "/audio/opus/en_mq_145.opus",
+    "text": "What word starts with '' (Bha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_146": {
+    "file": "/audio/en_q_146.mp3",
+    "opus": "/audio/opus/en_q_146.opus",
+    "text": "What word starts with '' (Ra)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_146": {
+    "file": "/audio/en_mq_146.mp3",
+    "opus": "/audio/opus/en_mq_146.opus",
+    "text": "What word starts with '' (Ra)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_146": {
+    "file": "/audio/en_mexp_146.mp3",
+    "opus": "/audio/opus/en_mexp_146.opus",
+    "text": "The right answer is Rath / Chariot!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_127": {
+    "file": "/audio/en_q_127.mp3",
+    "opus": "/audio/opus/en_q_127.opus",
+    "text": "Days in a week?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_142": {
+    "file": "/audio/en_exp_142.mp3",
+    "opus": "/audio/opus/en_exp_142.opus",
+    "text": "The right answer is Dhanush / Bow!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_147": {
+    "file": "/audio/en_mq_147.mp3",
+    "opus": "/audio/opus/en_mq_147.opus",
+    "text": "What word starts with '' (La)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_147": {
+    "file": "/audio/en_mexp_147.mp3",
+    "opus": "/audio/opus/en_mexp_147.opus",
+    "text": "The right answer is Lattu / Spinning Top!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_147": {
+    "file": "/audio/en_exp_147.mp3",
+    "opus": "/audio/opus/en_exp_147.opus",
+    "text": "The right answer is Lattu / Spinning Top!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_148": {
+    "file": "/audio/en_mq_148.mp3",
+    "opus": "/audio/opus/en_mq_148.opus",
+    "text": "What word starts with '' (Va)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_145": {
+    "file": "/audio/en_q_145.mp3",
+    "opus": "/audio/opus/en_q_145.opus",
+    "text": "What word starts with '' (Bha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_144": {
+    "file": "/audio/en_exp_144.mp3",
+    "opus": "/audio/opus/en_exp_144.opus",
+    "text": "The right answer is Batakh / Duck!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_148": {
+    "file": "/audio/en_mexp_148.mp3",
+    "opus": "/audio/opus/en_mexp_148.opus",
+    "text": "The right answer is Van / Forest!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_147": {
+    "file": "/audio/en_q_147.mp3",
+    "opus": "/audio/opus/en_q_147.opus",
+    "text": "What word starts with '' (La)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_149": {
+    "file": "/audio/en_mq_149.mp3",
+    "opus": "/audio/opus/en_mq_149.opus",
+    "text": "What word starts with '' (Sa)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_149": {
+    "file": "/audio/en_mexp_149.mp3",
+    "opus": "/audio/opus/en_mexp_149.opus",
+    "text": "The right answer is Sapera / Snake Charmer!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_146": {
+    "file": "/audio/en_exp_146.mp3",
+    "opus": "/audio/opus/en_exp_146.opus",
+    "text": "The right answer is Rath / Chariot!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_143": {
+    "file": "/audio/en_q_143.mp3",
+    "opus": "/audio/opus/en_q_143.opus",
+    "text": "What word starts with '' (Na)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_150": {
+    "file": "/audio/en_mq_150.mp3",
+    "opus": "/audio/opus/en_mq_150.opus",
+    "text": "What word starts with '' (Ha)?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_144": {
+    "file": "/audio/en_q_144.mp3",
+    "opus": "/audio/opus/en_q_144.opus",
+    "text": "What word starts with '' (Ba)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_150": {
+    "file": "/audio/en_mexp_150.mp3",
+    "opus": "/audio/opus/en_mexp_150.opus",
+    "text": "The right answer is Haathi / Elephant!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_151": {
+    "file": "/audio/en_mq_151.mp3",
+    "opus": "/audio/opus/en_mq_151.opus",
+    "text": "What is the opposite of Day ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_151": {
+    "file": "/audio/en_mexp_151.mp3",
+    "opus": "/audio/opus/en_mexp_151.opus",
+    "text": "The right answer is Night!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_152": {
+    "file": "/audio/en_exp_152.mp3",
+    "opus": "/audio/opus/en_exp_152.opus",
+    "text": "The right answer is Small!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_151": {
+    "file": "/audio/en_q_151.mp3",
+    "opus": "/audio/opus/en_q_151.opus",
+    "text": "What is the opposite of Day ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_152": {
+    "file": "/audio/en_mq_152.mp3",
+    "opus": "/audio/opus/en_mq_152.opus",
+    "text": "What is the opposite of Big ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_152": {
+    "file": "/audio/en_mexp_152.mp3",
+    "opus": "/audio/opus/en_mexp_152.opus",
+    "text": "The right answer is Small!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_150": {
+    "file": "/audio/en_q_150.mp3",
+    "opus": "/audio/opus/en_q_150.opus",
+    "text": "What word starts with '' (Ha)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_151": {
+    "file": "/audio/en_exp_151.mp3",
+    "opus": "/audio/opus/en_exp_151.opus",
+    "text": "The right answer is Night!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_149": {
+    "file": "/audio/en_exp_149.mp3",
+    "opus": "/audio/opus/en_exp_149.opus",
+    "text": "The right answer is Sapera / Snake Charmer!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_153": {
+    "file": "/audio/en_exp_153.mp3",
+    "opus": "/audio/opus/en_exp_153.opus",
+    "text": "The right answer is Down!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_153": {
+    "file": "/audio/en_mexp_153.mp3",
+    "opus": "/audio/opus/en_mexp_153.opus",
+    "text": "The right answer is Down!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_153": {
+    "file": "/audio/en_mq_153.mp3",
+    "opus": "/audio/opus/en_mq_153.opus",
+    "text": "What is the opposite of Up ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_154": {
+    "file": "/audio/en_mq_154.mp3",
+    "opus": "/audio/opus/en_mq_154.opus",
+    "text": "What is the opposite of Inside ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_148": {
+    "file": "/audio/en_q_148.mp3",
+    "opus": "/audio/opus/en_q_148.opus",
+    "text": "What word starts with '' (Va)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_154": {
+    "file": "/audio/en_mexp_154.mp3",
+    "opus": "/audio/opus/en_mexp_154.opus",
+    "text": "The right answer is Outside!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_152": {
+    "file": "/audio/en_q_152.mp3",
+    "opus": "/audio/opus/en_q_152.opus",
+    "text": "What is the opposite of Big ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_149": {
+    "file": "/audio/en_q_149.mp3",
+    "opus": "/audio/opus/en_q_149.opus",
+    "text": "What word starts with '' (Sa)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_139": {
+    "file": "/audio/en_exp_139.mp3",
+    "opus": "/audio/opus/en_exp_139.opus",
+    "text": "The right answer is Tarbooz / Watermelon!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_155": {
+    "file": "/audio/en_exp_155.mp3",
+    "opus": "/audio/opus/en_exp_155.opus",
+    "text": "The right answer is Cold!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_155": {
+    "file": "/audio/en_mexp_155.mp3",
+    "opus": "/audio/opus/en_mexp_155.opus",
+    "text": "The right answer is Cold!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_155": {
+    "file": "/audio/en_mq_155.mp3",
+    "opus": "/audio/opus/en_mq_155.opus",
+    "text": "What is the opposite of Hot ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_156": {
+    "file": "/audio/en_mq_156.mp3",
+    "opus": "/audio/opus/en_mq_156.opus",
+    "text": "What is the opposite of Sweet ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_148": {
+    "file": "/audio/en_exp_148.mp3",
+    "opus": "/audio/opus/en_exp_148.opus",
+    "text": "The right answer is Van / Forest!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_156": {
+    "file": "/audio/en_mexp_156.mp3",
+    "opus": "/audio/opus/en_mexp_156.opus",
+    "text": "The right answer is Bitter!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_157": {
+    "file": "/audio/en_q_157.mp3",
+    "opus": "/audio/opus/en_q_157.opus",
+    "text": "What is the opposite of Black ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_157": {
+    "file": "/audio/en_mq_157.mp3",
+    "opus": "/audio/opus/en_mq_157.opus",
+    "text": "What is the opposite of Black ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_157": {
+    "file": "/audio/en_mexp_157.mp3",
+    "opus": "/audio/opus/en_mexp_157.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_156": {
+    "file": "/audio/en_exp_156.mp3",
+    "opus": "/audio/opus/en_exp_156.opus",
+    "text": "The right answer is Bitter!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_158": {
+    "file": "/audio/en_mq_158.mp3",
+    "opus": "/audio/opus/en_mq_158.opus",
+    "text": "What is the opposite of Laugh ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_154": {
+    "file": "/audio/en_q_154.mp3",
+    "opus": "/audio/opus/en_q_154.opus",
+    "text": "What is the opposite of Inside ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_158": {
+    "file": "/audio/en_mexp_158.mp3",
+    "opus": "/audio/opus/en_mexp_158.opus",
+    "text": "The right answer is Cry!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_136": {
+    "file": "/audio/en_q_136.mp3",
+    "opus": "/audio/opus/en_q_136.opus",
+    "text": "What word starts with '' (An)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_158": {
+    "file": "/audio/en_exp_158.mp3",
+    "opus": "/audio/opus/en_exp_158.opus",
+    "text": "The right answer is Cry!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_159": {
+    "file": "/audio/en_mq_159.mp3",
+    "opus": "/audio/opus/en_mq_159.opus",
+    "text": "What is the name of our country?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_156": {
+    "file": "/audio/en_q_156.mp3",
+    "opus": "/audio/opus/en_q_156.opus",
+    "text": "What is the opposite of Sweet ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_159": {
+    "file": "/audio/en_mexp_159.mp3",
+    "opus": "/audio/opus/en_mexp_159.opus",
+    "text": "The right answer is India!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_160": {
+    "file": "/audio/en_mq_160.mp3",
+    "opus": "/audio/opus/en_mq_160.opus",
+    "text": "Which is our National Bird?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_159": {
+    "file": "/audio/en_q_159.mp3",
+    "opus": "/audio/opus/en_q_159.opus",
+    "text": "What is the name of our country?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_160": {
+    "file": "/audio/en_mexp_160.mp3",
+    "opus": "/audio/opus/en_mexp_160.opus",
+    "text": "The right answer is Peacock!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_161": {
+    "file": "/audio/en_mq_161.mp3",
+    "opus": "/audio/opus/en_mq_161.opus",
+    "text": "Which is our National Flower?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_161": {
+    "file": "/audio/en_mexp_161.mp3",
+    "opus": "/audio/opus/en_mexp_161.opus",
+    "text": "The right answer is Lotus!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_162": {
+    "file": "/audio/en_mq_162.mp3",
+    "opus": "/audio/opus/en_mq_162.opus",
+    "text": "Which is our National Animal?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_161": {
+    "file": "/audio/en_exp_161.mp3",
+    "opus": "/audio/opus/en_exp_161.opus",
+    "text": "The right answer is Lotus!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_153": {
+    "file": "/audio/en_q_153.mp3",
+    "opus": "/audio/opus/en_q_153.opus",
+    "text": "What is the opposite of Up ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_162": {
+    "file": "/audio/en_exp_162.mp3",
+    "opus": "/audio/opus/en_exp_162.opus",
+    "text": "The right answer is Tiger!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_162": {
+    "file": "/audio/en_mexp_162.mp3",
+    "opus": "/audio/opus/en_mexp_162.opus",
+    "text": "The right answer is Tiger!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_163": {
+    "file": "/audio/en_mq_163.mp3",
+    "opus": "/audio/opus/en_mq_163.opus",
+    "text": "What is the first day of the week?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_163": {
+    "file": "/audio/en_q_163.mp3",
+    "opus": "/audio/opus/en_q_163.opus",
+    "text": "What is the first day of the week?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_160": {
+    "file": "/audio/en_q_160.mp3",
+    "opus": "/audio/opus/en_q_160.opus",
+    "text": "Which is our National Bird?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_163": {
+    "file": "/audio/en_mexp_163.mp3",
+    "opus": "/audio/opus/en_mexp_163.opus",
+    "text": "The right answer is Monday!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_164": {
+    "file": "/audio/en_exp_164.mp3",
+    "opus": "/audio/opus/en_exp_164.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_164": {
+    "file": "/audio/en_mq_164.mp3",
+    "opus": "/audio/opus/en_mq_164.opus",
+    "text": "How many colors are in the Indian Tricolor?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_161": {
+    "file": "/audio/en_q_161.mp3",
+    "opus": "/audio/opus/en_q_161.opus",
+    "text": "Which is our National Flower?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_164": {
+    "file": "/audio/en_mexp_164.mp3",
+    "opus": "/audio/opus/en_mexp_164.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_163": {
+    "file": "/audio/en_exp_163.mp3",
+    "opus": "/audio/opus/en_exp_163.opus",
+    "text": "The right answer is Monday!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_165": {
+    "file": "/audio/en_mq_165.mp3",
+    "opus": "/audio/opus/en_mq_165.opus",
+    "text": "Which letter comes after , , ?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_157": {
+    "file": "/audio/en_exp_157.mp3",
+    "opus": "/audio/opus/en_exp_157.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_160": {
+    "file": "/audio/en_exp_160.mp3",
+    "opus": "/audio/opus/en_exp_160.opus",
+    "text": "The right answer is Peacock!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_162": {
+    "file": "/audio/en_q_162.mp3",
+    "opus": "/audio/opus/en_q_162.opus",
+    "text": "Which is our National Animal?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_165": {
+    "file": "/audio/en_mexp_165.mp3",
+    "opus": "/audio/opus/en_mexp_165.opus",
+    "text": "The right answer is (Bha)!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_166": {
+    "file": "/audio/en_mq_166.mp3",
+    "opus": "/audio/opus/en_mq_166.opus",
+    "text": "Which body part do we use to smell?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_166": {
+    "file": "/audio/en_mexp_166.mp3",
+    "opus": "/audio/opus/en_mexp_166.opus",
+    "text": "The right answer is Nose!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_155": {
+    "file": "/audio/en_q_155.mp3",
+    "opus": "/audio/opus/en_q_155.opus",
+    "text": "What is the opposite of Hot ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_167": {
+    "file": "/audio/en_mq_167.mp3",
+    "opus": "/audio/opus/en_mq_167.opus",
+    "text": "Which body part helps us taste food?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_164": {
+    "file": "/audio/en_q_164.mp3",
+    "opus": "/audio/opus/en_q_164.opus",
+    "text": "How many colors are in the Indian Tricolor?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_150": {
+    "file": "/audio/en_exp_150.mp3",
+    "opus": "/audio/opus/en_exp_150.opus",
+    "text": "The right answer is Haathi / Elephant!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_167": {
+    "file": "/audio/en_mexp_167.mp3",
+    "opus": "/audio/opus/en_mexp_167.opus",
+    "text": "The right answer is Tongue!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_159": {
+    "file": "/audio/en_exp_159.mp3",
+    "opus": "/audio/opus/en_exp_159.opus",
+    "text": "The right answer is India!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_168": {
+    "file": "/audio/en_q_168.mp3",
+    "opus": "/audio/opus/en_q_168.opus",
+    "text": "What do we use to walk?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_167": {
+    "file": "/audio/en_exp_167.mp3",
+    "opus": "/audio/opus/en_exp_167.opus",
+    "text": "The right answer is Tongue!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_154": {
+    "file": "/audio/en_exp_154.mp3",
+    "opus": "/audio/opus/en_exp_154.opus",
+    "text": "The right answer is Outside!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_168": {
+    "file": "/audio/en_mq_168.mp3",
+    "opus": "/audio/opus/en_mq_168.opus",
+    "text": "What do we use to walk?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_168": {
+    "file": "/audio/en_mexp_168.mp3",
+    "opus": "/audio/opus/en_mexp_168.opus",
+    "text": "The right answer is Legs / Feet!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_169": {
+    "file": "/audio/en_mexp_169.mp3",
+    "opus": "/audio/opus/en_mexp_169.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_169": {
+    "file": "/audio/en_mq_169.mp3",
+    "opus": "/audio/opus/en_mq_169.opus",
+    "text": "What color are healthy teeth?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_170": {
+    "file": "/audio/en_mq_170.mp3",
+    "opus": "/audio/opus/en_mq_170.opus",
+    "text": "How many wheels does a car have?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_170": {
+    "file": "/audio/en_exp_170.mp3",
+    "opus": "/audio/opus/en_exp_170.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_170": {
+    "file": "/audio/en_mexp_170.mp3",
+    "opus": "/audio/opus/en_mexp_170.opus",
+    "text": "The right answer is 4!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_169": {
+    "file": "/audio/en_exp_169.mp3",
+    "opus": "/audio/opus/en_exp_169.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_170": {
+    "file": "/audio/en_q_170.mp3",
+    "opus": "/audio/opus/en_q_170.opus",
+    "text": "How many wheels does a car have?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_171": {
+    "file": "/audio/en_exp_171.mp3",
+    "opus": "/audio/opus/en_exp_171.opus",
+    "text": "The right answer is 2!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_171": {
+    "file": "/audio/en_mexp_171.mp3",
+    "opus": "/audio/opus/en_mexp_171.opus",
+    "text": "The right answer is 2!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_171": {
+    "file": "/audio/en_mq_171.mp3",
+    "opus": "/audio/opus/en_mq_171.opus",
+    "text": "How many wheels does a bicycle have?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_165": {
+    "file": "/audio/en_q_165.mp3",
+    "opus": "/audio/opus/en_q_165.opus",
+    "text": "Which letter comes after , , ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_172": {
+    "file": "/audio/en_mq_172.mp3",
+    "opus": "/audio/opus/en_mq_172.opus",
+    "text": "What does a plant need to grow?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_172": {
+    "file": "/audio/en_mexp_172.mp3",
+    "opus": "/audio/opus/en_mexp_172.opus",
+    "text": "The right answer is Water & Sunlight!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_158": {
+    "file": "/audio/en_q_158.mp3",
+    "opus": "/audio/opus/en_q_158.opus",
+    "text": "What is the opposite of Laugh ?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_173": {
+    "file": "/audio/en_mq_173.mp3",
+    "opus": "/audio/opus/en_mq_173.opus",
+    "text": "Who makes honey?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_173": {
+    "file": "/audio/en_mexp_173.mp3",
+    "opus": "/audio/opus/en_mexp_173.opus",
+    "text": "The right answer is Honeybee!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_167": {
+    "file": "/audio/en_q_167.mp3",
+    "opus": "/audio/opus/en_q_167.opus",
+    "text": "Which body part helps us taste food?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_174": {
+    "file": "/audio/en_mq_174.mp3",
+    "opus": "/audio/opus/en_mq_174.opus",
+    "text": "Who lays eggs?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_166": {
+    "file": "/audio/en_q_166.mp3",
+    "opus": "/audio/opus/en_q_166.opus",
+    "text": "Which body part do we use to smell?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_166": {
+    "file": "/audio/en_exp_166.mp3",
+    "opus": "/audio/opus/en_exp_166.opus",
+    "text": "The right answer is Nose!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_174": {
+    "file": "/audio/en_mexp_174.mp3",
+    "opus": "/audio/opus/en_mexp_174.opus",
+    "text": "The right answer is Hen!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_172": {
+    "file": "/audio/en_q_172.mp3",
+    "opus": "/audio/opus/en_q_172.opus",
+    "text": "What does a plant need to grow?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_175": {
+    "file": "/audio/en_mq_175.mp3",
+    "opus": "/audio/opus/en_mq_175.opus",
+    "text": "Which animal gives us wool?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_172": {
+    "file": "/audio/en_exp_172.mp3",
+    "opus": "/audio/opus/en_exp_172.opus",
+    "text": "The right answer is Water & Sunlight!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_169": {
+    "file": "/audio/en_q_169.mp3",
+    "opus": "/audio/opus/en_q_169.opus",
+    "text": "What color are healthy teeth?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_175": {
+    "file": "/audio/en_mexp_175.mp3",
+    "opus": "/audio/opus/en_mexp_175.opus",
+    "text": "The right answer is Sheep!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_171": {
+    "file": "/audio/en_q_171.mp3",
+    "opus": "/audio/opus/en_q_171.opus",
+    "text": "How many wheels does a bicycle have?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_173": {
+    "file": "/audio/en_q_173.mp3",
+    "opus": "/audio/opus/en_q_173.opus",
+    "text": "Who makes honey?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_176": {
+    "file": "/audio/en_mq_176.mp3",
+    "opus": "/audio/opus/en_mq_176.opus",
+    "text": "Which is the fastest running land animal?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_168": {
+    "file": "/audio/en_exp_168.mp3",
+    "opus": "/audio/opus/en_exp_168.opus",
+    "text": "The right answer is Legs / Feet!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_173": {
+    "file": "/audio/en_exp_173.mp3",
+    "opus": "/audio/opus/en_exp_173.opus",
+    "text": "The right answer is Honeybee!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_176": {
+    "file": "/audio/en_mexp_176.mp3",
+    "opus": "/audio/opus/en_mexp_176.opus",
+    "text": "The right answer is Cheetah!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_177": {
+    "file": "/audio/en_mq_177.mp3",
+    "opus": "/audio/opus/en_mq_177.opus",
+    "text": "Which is the tallest animal?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_175": {
+    "file": "/audio/en_exp_175.mp3",
+    "opus": "/audio/opus/en_exp_175.opus",
+    "text": "The right answer is Sheep!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_177": {
+    "file": "/audio/en_mexp_177.mp3",
+    "opus": "/audio/opus/en_mexp_177.opus",
+    "text": "The right answer is Giraffe!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_178": {
+    "file": "/audio/en_mq_178.mp3",
+    "opus": "/audio/opus/en_mq_178.opus",
+    "text": "Which animal is called the Ship of the Desert?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_175": {
+    "file": "/audio/en_q_175.mp3",
+    "opus": "/audio/opus/en_q_175.opus",
+    "text": "Which animal gives us wool?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_177": {
+    "file": "/audio/en_exp_177.mp3",
+    "opus": "/audio/opus/en_exp_177.opus",
+    "text": "The right answer is Giraffe!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_174": {
+    "file": "/audio/en_exp_174.mp3",
+    "opus": "/audio/opus/en_exp_174.opus",
+    "text": "The right answer is Hen!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_178": {
+    "file": "/audio/en_mexp_178.mp3",
+    "opus": "/audio/opus/en_mexp_178.opus",
+    "text": "The right answer is Camel!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_178": {
+    "file": "/audio/en_q_178.mp3",
+    "opus": "/audio/opus/en_q_178.opus",
+    "text": "Which animal is called the Ship of the Desert?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_179": {
+    "file": "/audio/en_mq_179.mp3",
+    "opus": "/audio/opus/en_mq_179.opus",
+    "text": "What do trees give us?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_165": {
+    "file": "/audio/en_exp_165.mp3",
+    "opus": "/audio/opus/en_exp_165.opus",
+    "text": "The right answer is (Bha)!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_179": {
+    "file": "/audio/en_mexp_179.mp3",
+    "opus": "/audio/opus/en_mexp_179.opus",
+    "text": "The right answer is Fruits & Shade!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_180": {
+    "file": "/audio/en_mq_180.mp3",
+    "opus": "/audio/opus/en_mq_180.opus",
+    "text": "What color is pure water?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_179": {
+    "file": "/audio/en_q_179.mp3",
+    "opus": "/audio/opus/en_q_179.opus",
+    "text": "What do trees give us?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_180": {
+    "file": "/audio/en_mexp_180.mp3",
+    "opus": "/audio/opus/en_mexp_180.opus",
+    "text": "The right answer is Colorless!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_180": {
+    "file": "/audio/en_q_180.mp3",
+    "opus": "/audio/opus/en_q_180.opus",
+    "text": "What color is pure water?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_181": {
+    "file": "/audio/en_exp_181.mp3",
+    "opus": "/audio/opus/en_exp_181.opus",
+    "text": "The right answer is East!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_181": {
+    "file": "/audio/en_mexp_181.mp3",
+    "opus": "/audio/opus/en_mexp_181.opus",
+    "text": "The right answer is East!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_181": {
+    "file": "/audio/en_mq_181.mp3",
+    "opus": "/audio/opus/en_mq_181.opus",
+    "text": "In which direction does the Sun rise?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_182": {
+    "file": "/audio/en_mq_182.mp3",
+    "opus": "/audio/opus/en_mq_182.opus",
+    "text": "In which direction does the Sun set?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_178": {
+    "file": "/audio/en_exp_178.mp3",
+    "opus": "/audio/opus/en_exp_178.opus",
+    "text": "The right answer is Camel!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_182": {
+    "file": "/audio/en_mexp_182.mp3",
+    "opus": "/audio/opus/en_mexp_182.opus",
+    "text": "The right answer is West!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_183": {
+    "file": "/audio/en_mq_183.mp3",
+    "opus": "/audio/opus/en_mq_183.opus",
+    "text": "Which planet do we live on?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_183": {
+    "file": "/audio/en_q_183.mp3",
+    "opus": "/audio/opus/en_q_183.opus",
+    "text": "Which planet do we live on?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_183": {
+    "file": "/audio/en_mexp_183.mp3",
+    "opus": "/audio/opus/en_mexp_183.opus",
+    "text": "The right answer is Earth!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_184": {
+    "file": "/audio/en_mq_184.mp3",
+    "opus": "/audio/opus/en_mq_184.opus",
+    "text": "Where does an airplane fly?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_182": {
+    "file": "/audio/en_q_182.mp3",
+    "opus": "/audio/opus/en_q_182.opus",
+    "text": "In which direction does the Sun set?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_184": {
+    "file": "/audio/en_mexp_184.mp3",
+    "opus": "/audio/opus/en_mexp_184.opus",
+    "text": "The right answer is In the sky!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_179": {
+    "file": "/audio/en_exp_179.mp3",
+    "opus": "/audio/opus/en_exp_179.opus",
+    "text": "The right answer is Fruits & Shade!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_185": {
+    "file": "/audio/en_q_185.mp3",
+    "opus": "/audio/opus/en_q_185.opus",
+    "text": "Where does a boat sail?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_185": {
+    "file": "/audio/en_exp_185.mp3",
+    "opus": "/audio/opus/en_exp_185.opus",
+    "text": "The right answer is In water!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_185": {
+    "file": "/audio/en_mq_185.mp3",
+    "opus": "/audio/opus/en_mq_185.opus",
+    "text": "Where does a boat sail?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_180": {
+    "file": "/audio/en_exp_180.mp3",
+    "opus": "/audio/opus/en_exp_180.opus",
+    "text": "The right answer is Colorless!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_176": {
+    "file": "/audio/en_q_176.mp3",
+    "opus": "/audio/opus/en_q_176.opus",
+    "text": "Which is the fastest running land animal?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_185": {
+    "file": "/audio/en_mexp_185.mp3",
+    "opus": "/audio/opus/en_mexp_185.opus",
+    "text": "The right answer is In water!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_174": {
+    "file": "/audio/en_q_174.mp3",
+    "opus": "/audio/opus/en_q_174.opus",
+    "text": "Who lays eggs?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_184": {
+    "file": "/audio/en_exp_184.mp3",
+    "opus": "/audio/opus/en_exp_184.opus",
+    "text": "The right answer is In the sky!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_186": {
+    "file": "/audio/en_mq_186.mp3",
+    "opus": "/audio/opus/en_mq_186.opus",
+    "text": "Which traffic light color means STOP?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_186": {
+    "file": "/audio/en_mexp_186.mp3",
+    "opus": "/audio/opus/en_mexp_186.opus",
+    "text": "The right answer is Red!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_177": {
+    "file": "/audio/en_q_177.mp3",
+    "opus": "/audio/opus/en_q_177.opus",
+    "text": "Which is the tallest animal?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_187": {
+    "file": "/audio/en_exp_187.mp3",
+    "opus": "/audio/opus/en_exp_187.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_187": {
+    "file": "/audio/en_mexp_187.mp3",
+    "opus": "/audio/opus/en_mexp_187.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_187": {
+    "file": "/audio/en_mq_187.mp3",
+    "opus": "/audio/opus/en_mq_187.opus",
+    "text": "Which traffic light color means GO?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_187": {
+    "file": "/audio/en_q_187.mp3",
+    "opus": "/audio/opus/en_q_187.opus",
+    "text": "Which traffic light color means GO?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_188": {
+    "file": "/audio/en_mq_188.mp3",
+    "opus": "/audio/opus/en_mq_188.opus",
+    "text": "What kind of clothes do we wear in summer?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_188": {
+    "file": "/audio/en_mexp_188.mp3",
+    "opus": "/audio/opus/en_mexp_188.opus",
+    "text": "The right answer is Light cotton clothes!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_176": {
+    "file": "/audio/en_exp_176.mp3",
+    "opus": "/audio/opus/en_exp_176.opus",
+    "text": "The right answer is Cheetah!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_182": {
+    "file": "/audio/en_exp_182.mp3",
+    "opus": "/audio/opus/en_exp_182.opus",
+    "text": "The right answer is West!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_189": {
+    "file": "/audio/en_mq_189.mp3",
+    "opus": "/audio/opus/en_mq_189.opus",
+    "text": "What do we wear in winter to stay warm?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_186": {
+    "file": "/audio/en_q_186.mp3",
+    "opus": "/audio/opus/en_q_186.opus",
+    "text": "Which traffic light color means STOP?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_189": {
+    "file": "/audio/en_mexp_189.mp3",
+    "opus": "/audio/opus/en_mexp_189.opus",
+    "text": "The right answer is Sweater!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_190": {
+    "file": "/audio/en_exp_190.mp3",
+    "opus": "/audio/opus/en_exp_190.opus",
+    "text": "The right answer is Umbrella!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_190": {
+    "file": "/audio/en_mexp_190.mp3",
+    "opus": "/audio/opus/en_mexp_190.opus",
+    "text": "The right answer is Umbrella!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_190": {
+    "file": "/audio/en_mq_190.mp3",
+    "opus": "/audio/opus/en_mq_190.opus",
+    "text": "What protects us from getting wet in the rain?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_191": {
+    "file": "/audio/en_mq_191.mp3",
+    "opus": "/audio/opus/en_mq_191.opus",
+    "text": "What color is a carrot?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_181": {
+    "file": "/audio/en_q_181.mp3",
+    "opus": "/audio/opus/en_q_181.opus",
+    "text": "In which direction does the Sun rise?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_184": {
+    "file": "/audio/en_q_184.mp3",
+    "opus": "/audio/opus/en_q_184.opus",
+    "text": "Where does an airplane fly?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_190": {
+    "file": "/audio/en_q_190.mp3",
+    "opus": "/audio/opus/en_q_190.opus",
+    "text": "What protects us from getting wet in the rain?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_191": {
+    "file": "/audio/en_mexp_191.mp3",
+    "opus": "/audio/opus/en_mexp_191.opus",
+    "text": "The right answer is Red-Orange!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_188": {
+    "file": "/audio/en_q_188.mp3",
+    "opus": "/audio/opus/en_q_188.opus",
+    "text": "What kind of clothes do we wear in summer?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_192": {
+    "file": "/audio/en_mq_192.mp3",
+    "opus": "/audio/opus/en_mq_192.opus",
+    "text": "Where do potatoes grow?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_192": {
+    "file": "/audio/en_mexp_192.mp3",
+    "opus": "/audio/opus/en_mexp_192.opus",
+    "text": "The right answer is Underground!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_186": {
+    "file": "/audio/en_exp_186.mp3",
+    "opus": "/audio/opus/en_exp_186.opus",
+    "text": "The right answer is Red!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_193": {
+    "file": "/audio/en_mq_193.mp3",
+    "opus": "/audio/opus/en_mq_193.opus",
+    "text": "What do birds use to fly?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_193": {
+    "file": "/audio/en_mexp_193.mp3",
+    "opus": "/audio/opus/en_mexp_193.opus",
+    "text": "The right answer is Wings!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_191": {
+    "file": "/audio/en_exp_191.mp3",
+    "opus": "/audio/opus/en_exp_191.opus",
+    "text": "The right answer is Red-Orange!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_193": {
+    "file": "/audio/en_q_193.mp3",
+    "opus": "/audio/opus/en_q_193.opus",
+    "text": "What do birds use to fly?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_194": {
+    "file": "/audio/en_mq_194.mp3",
+    "opus": "/audio/opus/en_mq_194.opus",
+    "text": "Which fruit does a monkey love the most?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_194": {
+    "file": "/audio/en_mexp_194.mp3",
+    "opus": "/audio/opus/en_mexp_194.opus",
+    "text": "The right answer is Banana!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_195": {
+    "file": "/audio/en_mq_195.mp3",
+    "opus": "/audio/opus/en_mq_195.opus",
+    "text": "Where does a frog live?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_195": {
+    "file": "/audio/en_mexp_195.mp3",
+    "opus": "/audio/opus/en_mexp_195.opus",
+    "text": "The right answer is Both water & land!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_195": {
+    "file": "/audio/en_exp_195.mp3",
+    "opus": "/audio/opus/en_exp_195.opus",
+    "text": "The right answer is Both water & land!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_188": {
+    "file": "/audio/en_exp_188.mp3",
+    "opus": "/audio/opus/en_exp_188.opus",
+    "text": "The right answer is Light cotton clothes!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_183": {
+    "file": "/audio/en_exp_183.mp3",
+    "opus": "/audio/opus/en_exp_183.opus",
+    "text": "The right answer is Earth!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_196": {
+    "file": "/audio/en_mq_196.mp3",
+    "opus": "/audio/opus/en_mq_196.opus",
+    "text": "What should we do before eating food?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_196": {
+    "file": "/audio/en_mexp_196.mp3",
+    "opus": "/audio/opus/en_mexp_196.opus",
+    "text": "The right answer is Wash our hands!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_197": {
+    "file": "/audio/en_mq_197.mp3",
+    "opus": "/audio/opus/en_mq_197.opus",
+    "text": "How many times a day should we brush our teeth?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_194": {
+    "file": "/audio/en_q_194.mp3",
+    "opus": "/audio/opus/en_q_194.opus",
+    "text": "Which fruit does a monkey love the most?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_197": {
+    "file": "/audio/en_exp_197.mp3",
+    "opus": "/audio/opus/en_exp_197.opus",
+    "text": "The right answer is 2 times!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_197": {
+    "file": "/audio/en_mexp_197.mp3",
+    "opus": "/audio/opus/en_mexp_197.opus",
+    "text": "The right answer is 2 times!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_189": {
+    "file": "/audio/en_exp_189.mp3",
+    "opus": "/audio/opus/en_exp_189.opus",
+    "text": "The right answer is Sweater!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_198": {
+    "file": "/audio/en_mq_198.mp3",
+    "opus": "/audio/opus/en_mq_198.opus",
+    "text": "Where should we throw trash?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_192": {
+    "file": "/audio/en_q_192.mp3",
+    "opus": "/audio/opus/en_q_192.opus",
+    "text": "Where do potatoes grow?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_198": {
+    "file": "/audio/en_mexp_198.mp3",
+    "opus": "/audio/opus/en_mexp_198.opus",
+    "text": "The right answer is In a dustbin!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_193": {
+    "file": "/audio/en_exp_193.mp3",
+    "opus": "/audio/opus/en_exp_193.opus",
+    "text": "The right answer is Wings!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_199": {
+    "file": "/audio/en_mq_199.mp3",
+    "opus": "/audio/opus/en_mq_199.opus",
+    "text": "What is good for healthy eyesight?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_199": {
+    "file": "/audio/en_q_199.mp3",
+    "opus": "/audio/opus/en_q_199.opus",
+    "text": "What is good for healthy eyesight?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_198": {
+    "file": "/audio/en_exp_198.mp3",
+    "opus": "/audio/opus/en_exp_198.opus",
+    "text": "The right answer is In a dustbin!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_199": {
+    "file": "/audio/en_mexp_199.mp3",
+    "opus": "/audio/opus/en_mexp_199.opus",
+    "text": "The right answer is Green vegetables!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_200": {
+    "file": "/audio/en_mq_200.mp3",
+    "opus": "/audio/opus/en_mq_200.opus",
+    "text": "How many main seasons are in a year in India?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_200": {
+    "file": "/audio/en_exp_200.mp3",
+    "opus": "/audio/opus/en_exp_200.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_189": {
+    "file": "/audio/en_q_189.mp3",
+    "opus": "/audio/opus/en_q_189.opus",
+    "text": "What do we wear in winter to stay warm?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_200": {
+    "file": "/audio/en_mexp_200.mp3",
+    "opus": "/audio/opus/en_mexp_200.opus",
+    "text": "The right answer is 3!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_201": {
+    "file": "/audio/en_mexp_201.mp3",
+    "opus": "/audio/opus/en_mexp_201.opus",
+    "text": "The right answer is Red!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_200": {
+    "file": "/audio/en_q_200.mp3",
+    "opus": "/audio/opus/en_q_200.opus",
+    "text": "How many main seasons are in a year in India?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_201": {
+    "file": "/audio/en_exp_201.mp3",
+    "opus": "/audio/opus/en_exp_201.opus",
+    "text": "The right answer is Red!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_201": {
+    "file": "/audio/en_mq_201.mp3",
+    "opus": "/audio/opus/en_mq_201.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_195": {
+    "file": "/audio/en_q_195.mp3",
+    "opus": "/audio/opus/en_q_195.opus",
+    "text": "Where does a frog live?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_202": {
+    "file": "/audio/en_mq_202.mp3",
+    "opus": "/audio/opus/en_mq_202.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_202": {
+    "file": "/audio/en_exp_202.mp3",
+    "opus": "/audio/opus/en_exp_202.opus",
+    "text": "The right answer is Blue!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_202": {
+    "file": "/audio/en_mexp_202.mp3",
+    "opus": "/audio/opus/en_mexp_202.opus",
+    "text": "The right answer is Blue!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_202": {
+    "file": "/audio/en_q_202.mp3",
+    "opus": "/audio/opus/en_q_202.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_203": {
+    "file": "/audio/en_q_203.mp3",
+    "opus": "/audio/opus/en_q_203.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_203": {
+    "file": "/audio/en_mq_203.mp3",
+    "opus": "/audio/opus/en_mq_203.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_196": {
+    "file": "/audio/en_q_196.mp3",
+    "opus": "/audio/opus/en_q_196.opus",
+    "text": "What should we do before eating food?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_203": {
+    "file": "/audio/en_mexp_203.mp3",
+    "opus": "/audio/opus/en_mexp_203.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_203": {
+    "file": "/audio/en_exp_203.mp3",
+    "opus": "/audio/opus/en_exp_203.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_201": {
+    "file": "/audio/en_q_201.mp3",
+    "opus": "/audio/opus/en_q_201.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_191": {
+    "file": "/audio/en_q_191.mp3",
+    "opus": "/audio/opus/en_q_191.opus",
+    "text": "What color is a carrot?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_204": {
+    "file": "/audio/en_q_204.mp3",
+    "opus": "/audio/opus/en_q_204.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_204": {
+    "file": "/audio/en_mq_204.mp3",
+    "opus": "/audio/opus/en_mq_204.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_204": {
+    "file": "/audio/en_exp_204.mp3",
+    "opus": "/audio/opus/en_exp_204.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_197": {
+    "file": "/audio/en_q_197.mp3",
+    "opus": "/audio/opus/en_q_197.opus",
+    "text": "How many times a day should we brush our teeth?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_205": {
+    "file": "/audio/en_q_205.mp3",
+    "opus": "/audio/opus/en_q_205.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_204": {
+    "file": "/audio/en_mexp_204.mp3",
+    "opus": "/audio/opus/en_mexp_204.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_205": {
+    "file": "/audio/en_mq_205.mp3",
+    "opus": "/audio/opus/en_mq_205.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_194": {
+    "file": "/audio/en_exp_194.mp3",
+    "opus": "/audio/opus/en_exp_194.opus",
+    "text": "The right answer is Banana!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_205": {
+    "file": "/audio/en_exp_205.mp3",
+    "opus": "/audio/opus/en_exp_205.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_205": {
+    "file": "/audio/en_mexp_205.mp3",
+    "opus": "/audio/opus/en_mexp_205.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_206": {
+    "file": "/audio/en_mq_206.mp3",
+    "opus": "/audio/opus/en_mq_206.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_207": {
+    "file": "/audio/en_q_207.mp3",
+    "opus": "/audio/opus/en_q_207.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_196": {
+    "file": "/audio/en_exp_196.mp3",
+    "opus": "/audio/opus/en_exp_196.opus",
+    "text": "The right answer is Wash our hands!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_206": {
+    "file": "/audio/en_mexp_206.mp3",
+    "opus": "/audio/opus/en_mexp_206.opus",
+    "text": "The right answer is Pink!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_207": {
+    "file": "/audio/en_mq_207.mp3",
+    "opus": "/audio/opus/en_mq_207.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_206": {
+    "file": "/audio/en_q_206.mp3",
+    "opus": "/audio/opus/en_q_206.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_199": {
+    "file": "/audio/en_exp_199.mp3",
+    "opus": "/audio/opus/en_exp_199.opus",
+    "text": "The right answer is Green vegetables!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_207": {
+    "file": "/audio/en_mexp_207.mp3",
+    "opus": "/audio/opus/en_mexp_207.opus",
+    "text": "The right answer is Purple!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_206": {
+    "file": "/audio/en_exp_206.mp3",
+    "opus": "/audio/opus/en_exp_206.opus",
+    "text": "The right answer is Pink!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_207": {
+    "file": "/audio/en_exp_207.mp3",
+    "opus": "/audio/opus/en_exp_207.opus",
+    "text": "The right answer is Purple!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_208": {
+    "file": "/audio/en_mq_208.mp3",
+    "opus": "/audio/opus/en_mq_208.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_208": {
+    "file": "/audio/en_q_208.mp3",
+    "opus": "/audio/opus/en_q_208.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_209": {
+    "file": "/audio/en_q_209.mp3",
+    "opus": "/audio/opus/en_q_209.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_208": {
+    "file": "/audio/en_mexp_208.mp3",
+    "opus": "/audio/opus/en_mexp_208.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_198": {
+    "file": "/audio/en_q_198.mp3",
+    "opus": "/audio/opus/en_q_198.opus",
+    "text": "Where should we throw trash?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_209": {
+    "file": "/audio/en_mq_209.mp3",
+    "opus": "/audio/opus/en_mq_209.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_210": {
+    "file": "/audio/en_q_210.mp3",
+    "opus": "/audio/opus/en_q_210.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_208": {
+    "file": "/audio/en_exp_208.mp3",
+    "opus": "/audio/opus/en_exp_208.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_209": {
+    "file": "/audio/en_mexp_209.mp3",
+    "opus": "/audio/opus/en_mexp_209.opus",
+    "text": "The right answer is Black!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_210": {
+    "file": "/audio/en_mq_210.mp3",
+    "opus": "/audio/opus/en_mq_210.opus",
+    "text": "Which color is this?",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_210": {
+    "file": "/audio/en_mexp_210.mp3",
+    "opus": "/audio/opus/en_mexp_210.opus",
+    "text": "The right answer is Brown!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_211": {
+    "file": "/audio/en_mq_211.mp3",
+    "opus": "/audio/opus/en_mq_211.opus",
+    "text": "Pick the color of a red tomato!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_211": {
+    "file": "/audio/en_exp_211.mp3",
+    "opus": "/audio/opus/en_exp_211.opus",
+    "text": "The right answer is Red!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_211": {
+    "file": "/audio/en_mexp_211.mp3",
+    "opus": "/audio/opus/en_mexp_211.opus",
+    "text": "The right answer is Red!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_212": {
+    "file": "/audio/en_exp_212.mp3",
+    "opus": "/audio/opus/en_exp_212.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_212": {
+    "file": "/audio/en_mexp_212.mp3",
+    "opus": "/audio/opus/en_mexp_212.opus",
+    "text": "The right answer is Yellow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_212": {
+    "file": "/audio/en_mq_212.mp3",
+    "opus": "/audio/opus/en_mq_212.opus",
+    "text": "Pick the color of a ripe banana!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_213": {
+    "file": "/audio/en_exp_213.mp3",
+    "opus": "/audio/opus/en_exp_213.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_213": {
+    "file": "/audio/en_mexp_213.mp3",
+    "opus": "/audio/opus/en_mexp_213.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_213": {
+    "file": "/audio/en_mq_213.mp3",
+    "opus": "/audio/opus/en_mq_213.opus",
+    "text": "Pick the color of green grass!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_214": {
+    "file": "/audio/en_exp_214.mp3",
+    "opus": "/audio/opus/en_exp_214.opus",
+    "text": "The right answer is Blue!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_214": {
+    "file": "/audio/en_mq_214.mp3",
+    "opus": "/audio/opus/en_mq_214.opus",
+    "text": "Pick the color of ocean water!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_214": {
+    "file": "/audio/en_mexp_214.mp3",
+    "opus": "/audio/opus/en_mexp_214.opus",
+    "text": "The right answer is Blue!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_215": {
+    "file": "/audio/en_exp_215.mp3",
+    "opus": "/audio/opus/en_exp_215.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_215": {
+    "file": "/audio/en_mq_215.mp3",
+    "opus": "/audio/opus/en_mq_215.opus",
+    "text": "Pick the color of a white rabbit!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_215": {
+    "file": "/audio/en_mexp_215.mp3",
+    "opus": "/audio/opus/en_mexp_215.opus",
+    "text": "The right answer is White!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_212": {
+    "file": "/audio/en_q_212.mp3",
+    "opus": "/audio/opus/en_q_212.opus",
+    "text": "Pick the color of a ripe banana!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_214": {
+    "file": "/audio/en_q_214.mp3",
+    "opus": "/audio/opus/en_q_214.opus",
+    "text": "Pick the color of ocean water!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_216": {
+    "file": "/audio/en_exp_216.mp3",
+    "opus": "/audio/opus/en_exp_216.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_216": {
+    "file": "/audio/en_mexp_216.mp3",
+    "opus": "/audio/opus/en_mexp_216.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_216": {
+    "file": "/audio/en_mq_216.mp3",
+    "opus": "/audio/opus/en_mq_216.opus",
+    "text": "Pick the color of an orange!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_217": {
+    "file": "/audio/en_mq_217.mp3",
+    "opus": "/audio/opus/en_mq_217.opus",
+    "text": "Pick the color of a lotus flower!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_217": {
+    "file": "/audio/en_mexp_217.mp3",
+    "opus": "/audio/opus/en_mexp_217.opus",
+    "text": "The right answer is Pink!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_217": {
+    "file": "/audio/en_exp_217.mp3",
+    "opus": "/audio/opus/en_exp_217.opus",
+    "text": "The right answer is Pink!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_211": {
+    "file": "/audio/en_q_211.mp3",
+    "opus": "/audio/opus/en_q_211.opus",
+    "text": "Pick the color of a red tomato!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_218": {
+    "file": "/audio/en_mexp_218.mp3",
+    "opus": "/audio/opus/en_mexp_218.opus",
+    "text": "The right answer is Purple!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_218": {
+    "file": "/audio/en_exp_218.mp3",
+    "opus": "/audio/opus/en_exp_218.opus",
+    "text": "The right answer is Purple!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_216": {
+    "file": "/audio/en_q_216.mp3",
+    "opus": "/audio/opus/en_q_216.opus",
+    "text": "Pick the color of an orange!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_213": {
+    "file": "/audio/en_q_213.mp3",
+    "opus": "/audio/opus/en_q_213.opus",
+    "text": "Pick the color of green grass!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_219": {
+    "file": "/audio/en_mexp_219.mp3",
+    "opus": "/audio/opus/en_mexp_219.opus",
+    "text": "The right answer is Brown!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_219": {
+    "file": "/audio/en_mq_219.mp3",
+    "opus": "/audio/opus/en_mq_219.opus",
+    "text": "Pick the color of chocolate!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_q_219": {
+    "file": "/audio/en_q_219.mp3",
+    "opus": "/audio/opus/en_q_219.opus",
+    "text": "Pick the color of chocolate!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mq_218": {
+    "file": "/audio/en_mq_218.mp3",
+    "opus": "/audio/opus/en_mq_218.opus",
+    "text": "Pick the color of an eggplant (brinjal)!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mq_220": {
+    "file": "/audio/en_mq_220.mp3",
+    "opus": "/audio/opus/en_mq_220.opus",
+    "text": "Pick the color of a crow!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_mexp_220": {
+    "file": "/audio/en_mexp_220.mp3",
+    "opus": "/audio/opus/en_mexp_220.opus",
+    "text": "The right answer is Black!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
+  },
+  "en_exp_209": {
+    "file": "/audio/en_exp_209.mp3",
+    "opus": "/audio/opus/en_exp_209.opus",
+    "text": "The right answer is Black!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_218": {
+    "file": "/audio/en_q_218.mp3",
+    "opus": "/audio/opus/en_q_218.opus",
+    "text": "Pick the color of an eggplant (brinjal)!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_220": {
+    "file": "/audio/en_exp_220.mp3",
+    "opus": "/audio/opus/en_exp_220.opus",
+    "text": "The right answer is Black!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_217": {
+    "file": "/audio/en_q_217.mp3",
+    "opus": "/audio/opus/en_q_217.opus",
+    "text": "Pick the color of a lotus flower!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_215": {
+    "file": "/audio/en_q_215.mp3",
+    "opus": "/audio/opus/en_q_215.opus",
+    "text": "Pick the color of a white rabbit!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_219": {
+    "file": "/audio/en_exp_219.mp3",
+    "opus": "/audio/opus/en_exp_219.opus",
+    "text": "The right answer is Brown!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_210": {
+    "file": "/audio/en_exp_210.mp3",
+    "opus": "/audio/opus/en_exp_210.opus",
+    "text": "The right answer is Brown!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_220": {
+    "file": "/audio/en_q_220.mp3",
+    "opus": "/audio/opus/en_q_220.opus",
+    "text": "Pick the color of a crow!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_43": {
+    "file": "/audio/en_q_43.mp3",
+    "opus": "/audio/opus/en_q_43.opus",
+    "text": "What word starts with '' (Ta)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_q_42": {
+    "file": "/audio/en_q_42.mp3",
+    "opus": "/audio/opus/en_q_42.opus",
+    "text": "What word starts with '' (Ja)?",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_192": {
+    "file": "/audio/en_exp_192.mp3",
+    "opus": "/audio/opus/en_exp_192.opus",
+    "text": "The right answer is Underground!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_exp_145": {
+    "file": "/audio/en_exp_145.mp3",
+    "opus": "/audio/opus/en_exp_145.opus",
+    "text": "The right answer is Bhaalu / Bear!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   }
 }
