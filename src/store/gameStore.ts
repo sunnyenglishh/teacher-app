@@ -363,7 +363,7 @@ const EN_WELCOME: Record<CharacterId, string> = {
   scientist: "Hello kids! I'm Scientist Uncle! Let's play a super fun quiz in my lab!",
   aryabhata: "Namaste young scholar! I am Aryabhata! Let's explore wisdom together!",
   danda_sir: "Attention class! I'm Danda Sir! Answer sharply or my stick starts tapping!",
-  meethi_madam: "Hello sweethearts! I'm Meethi Madam! Let's learn and play together!",
+  meethi_madam: "Hello sweethearts! I'm Sweet Madam! Let's learn and play together!",
 };
 
 const EN_CORRECT: Record<CharacterId, string[]> = {

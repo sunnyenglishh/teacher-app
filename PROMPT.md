@@ -236,7 +236,7 @@
     },
     "meethi_madam": {
       "name": "मीठी मैडम",
-      "nameEn": "Meethi Madam",
+      "nameEn": "Sweet Madam",
       "mayaVoice": "Ahana",
       "langs": [
         "hi",

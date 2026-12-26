@@ -119,7 +119,7 @@ const TEACHER_META = {
   },
   meethi_madam: {
     name: "मीठी मैडम",
-    nameEn: "Meethi Madam",
+    nameEn: "Sweet Madam",
     tagline: "प्यारी और धीरज वाली टीचर",
     taglineEn: "Sweet & Caring Teacher",
     modelUrl: "/models/meethi_madam.glb",
