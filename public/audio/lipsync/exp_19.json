@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp00kcqb27.wav",
+    "duration": 5.12
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "X" },
+    { "start": 0.03, "end": 0.43, "value": "B" },
+    { "start": 0.43, "end": 0.84, "value": "X" },
+    { "start": 0.84, "end": 0.88, "value": "B" },
+    { "start": 0.88, "end": 0.99, "value": "C" },
+    { "start": 0.99, "end": 1.13, "value": "G" },
+    { "start": 1.13, "end": 1.27, "value": "C" },
+    { "start": 1.27, "end": 1.42, "value": "X" },
+    { "start": 1.42, "end": 1.76, "value": "B" },
+    { "start": 1.76, "end": 1.84, "value": "A" },
+    { "start": 1.84, "end": 2.02, "value": "D" },
+    { "start": 2.02, "end": 2.09, "value": "B" },
+    { "start": 2.09, "end": 2.44, "value": "C" },
+    { "start": 2.44, "end": 3.00, "value": "B" },
+    { "start": 3.00, "end": 3.49, "value": "X" },
+    { "start": 3.49, "end": 3.62, "value": "C" },
+    { "start": 3.62, "end": 3.76, "value": "B" },
+    { "start": 3.76, "end": 3.83, "value": "G" },
+    { "start": 3.83, "end": 4.04, "value": "F" },
+    { "start": 4.04, "end": 4.18, "value": "D" },
+    { "start": 4.18, "end": 4.25, "value": "E" },
+    { "start": 4.25, "end": 4.67, "value": "F" },
+    { "start": 4.67, "end": 5.12, "value": "X" }
+  ]
+}

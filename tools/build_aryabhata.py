@@ -20,16 +20,9 @@ MODELS_DIR = ROOT / "public" / "models"
 ARYABHATA_GLB = MODELS_DIR / "aryabhata.glb"
 
 REQUIRED_SHAPE_KEYS = [
-    "mouth_closed",
-    "mouth_aa",
-    "mouth_ee",
-    "mouth_oo",
-    "mouth_uu",
-    "mouth_m",
-    "blink",
-    "angry",
-    "happy",
-    "surprised",
+    "A", "B", "C", "D", "E", "F", "G", "H", "X",
+    "blink", "look_left", "look_right", "look_up",
+    "angry", "happy", "surprised",
 ]
 
 REQUIRED_CLIPS = [
@@ -167,20 +160,53 @@ def build_aryabhata():
     reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "Mustache_L", loc=(-0.08, -0.275, 1.675), rot=(0, 0.2, 0.1), scale=(0.09, 0.042, 0.038), mat=m_hair, subsurf=1, segments=12, ring_count=8), "Head")
     reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "Mustache_R", loc=(0.08, -0.275, 1.675), rot=(0, -0.2, -0.1), scale=(0.09, 0.042, 0.038), mat=m_hair, subsurf=1, segments=12, ring_count=8), "Head")
 
-    # Expressive Pixar Layered Eyes + Soft Brows
+    # Expressive Pixar Layered Eyes + Real 3D Eyelids + Soft Brows
+    iris_objs = []
+    eyelid_objs = []
+    brow_objs = []
     for side, ex in [("L", -0.105), ("R", 0.105)]:
         reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Eye_{side}", loc=(ex, -0.245, 1.84), scale=(0.068, 0.044, 0.072), mat=m_eye_white, subsurf=1, segments=16, ring_count=12), "Head")
-        reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Iris_{side}", loc=(ex, -0.278, 1.84), scale=(0.042, 0.022, 0.044), mat=m_iris, subsurf=1, segments=14, ring_count=10), "Head")
-        reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Pupil_{side}", loc=(ex, -0.292, 1.84), scale=(0.024, 0.015, 0.026), mat=m_pupil, subsurf=0, segments=12, ring_count=8), "Head")
-        reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Sparkle_{side}", loc=(ex + 0.016, -0.302, 1.858), scale=(0.011, 0.008, 0.011), mat=m_catchlight, subsurf=0, segments=8, ring_count=6), "Head")
-        reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Brow_{side}", loc=(ex, -0.275, 1.945), scale=(0.08, 0.026, 0.024), mat=m_hair, subsurf=1, segments=12, ring_count=8), "Head")
+        iris_objs.append(reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Iris_{side}", loc=(ex, -0.278, 1.84), scale=(0.042, 0.022, 0.044), mat=m_iris, subsurf=1, segments=14, ring_count=10), "Head"))
+        iris_objs.append(reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Pupil_{side}", loc=(ex, -0.292, 1.84), scale=(0.024, 0.015, 0.026), mat=m_pupil, subsurf=0, segments=12, ring_count=8), "Head"))
+        iris_objs.append(reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Sparkle_{side}", loc=(ex + 0.016, -0.302, 1.858), scale=(0.011, 0.008, 0.011), mat=m_catchlight, subsurf=0, segments=8, ring_count=6), "Head"))
+        eyelid_objs.append(reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Eyelid_{side}", loc=(ex, -0.272, 1.912), scale=(0.072, 0.048, 0.014), mat=m_skin, subsurf=1, segments=14, ring_count=8), "Head"))
+        brow_objs.append(reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, f"Brow_{side}", loc=(ex, -0.275, 1.945), scale=(0.08, 0.026, 0.024), mat=m_hair, subsurf=1, segments=12, ring_count=8), "Head"))
+    for o in iris_objs:
+        vg = o.vertex_groups.new(name="_tag_Iris"); vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+    for o in eyelid_objs:
+        vg = o.vertex_groups.new(name="_tag_Eyelid"); vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+    for o in brow_objs:
+        vg = o.vertex_groups.new(name="_tag_Brow"); vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
 
-    # Real 3D Layered Cartoon Mouth: Dark Cavity + White Upper Teeth + Pink Tongue + Upper & Lower Lips!
-    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "MouthCavity", loc=(0, -0.268, 1.598), scale=(0.084, 0.04, 0.044), mat=m_mouth, subsurf=1, segments=16, ring_count=10), "Head")
-    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "UpperTeeth", loc=(0, -0.292, 1.620), scale=(0.064, 0.02, 0.016), mat=m_teeth, subsurf=1, segments=14, ring_count=8), "Head")
-    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "Tongue", loc=(0, -0.292, 1.578), scale=(0.052, 0.026, 0.016), mat=m_tongue, subsurf=1, segments=14, ring_count=8), "Head")
-    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "UpperLip", loc=(0, -0.302, 1.632), scale=(0.084, 0.02, 0.015), mat=m_lip, subsurf=1, segments=16, ring_count=8), "Head")
-    reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "LowerLip", loc=(0, -0.302, 1.564), scale=(0.08, 0.022, 0.016), mat=m_lip, subsurf=1, segments=16, ring_count=8), "Head")
+    def sculpt_realistic_lip(obj, is_upper=True):
+        for v in obj.data.vertices:
+            x = v.co.x
+            ax = abs(x)
+            v.co.y += (x * x) * 2.4
+            taper = max(0.32, 1.0 - (ax / 0.095) ** 2)
+            if is_upper:
+                bow = -0.004 * math.exp(-((x / 0.016) ** 2)) + 0.005 * math.exp(-(((ax - 0.025) / 0.018) ** 2))
+                v.co.z = v.co.z * taper + bow
+            else:
+                fullness = 0.004 * math.exp(-((x / 0.042) ** 2))
+                v.co.z = v.co.z * taper - fullness
+
+    # BASIS = COMPLETELY CLOSED MOUTH with sculpted Cupid's bow lips + Rhubarb A-H, X!
+    u_lip = reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "UpperLip", loc=(0, -0.302, 1.601), scale=(0.084, 0.018, 0.013), mat=m_lip, subsurf=1, segments=20, ring_count=10), "Head")
+    l_lip = reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "LowerLip", loc=(0, -0.302, 1.589), scale=(0.080, 0.020, 0.014), mat=m_lip, subsurf=1, segments=20, ring_count=10), "Head")
+    sculpt_realistic_lip(u_lip, True)
+    sculpt_realistic_lip(l_lip, False)
+
+    mouth_parts = [
+        ("MouthCavity", reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "MouthCavity", loc=(0, -0.245, 1.595), scale=(0.072, 0.025, 0.008), mat=m_mouth, subsurf=1, segments=16, ring_count=10), "Head")),
+        ("UpperTeeth", reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "UpperTeeth", loc=(0, -0.252, 1.600), scale=(0.062, 0.018, 0.014), mat=m_teeth, subsurf=1, segments=14, ring_count=8), "Head")),
+        ("Tongue", reg(add_smooth_mesh(bpy.ops.mesh.primitive_uv_sphere_add, "Tongue", loc=(0, -0.252, 1.588), scale=(0.052, 0.022, 0.012), mat=m_tongue, subsurf=1, segments=14, ring_count=8), "Head")),
+        ("UpperLip", u_lip),
+        ("LowerLip", l_lip),
+    ]
+    for tag, m_obj in mouth_parts:
+        tvg = m_obj.vertex_groups.new(name=f"_tag_{tag}")
+        tvg.add(list(range(len(m_obj.data.vertices))), 1.0, "REPLACE")
 
     # Exact clean bone vertex groups (zero tearing!)
     for obj, bone_name in part_bones:
@@ -196,63 +222,130 @@ def build_aryabhata():
     mesh_obj.name = "AryabhataJi"
     bpy.ops.object.shade_smooth()
 
-    # Shape Keys (identical names to scientist.glb!)
+    def get_tag_set(tag_name):
+        vg = mesh_obj.vertex_groups.get(f"_tag_{tag_name}")
+        if not vg:
+            return set()
+        idx = vg.index
+        return {v.index for v in mesh_obj.data.vertices if any(g.group == idx and g.weight > 0.5 for g in v.groups)}
+
+    v_ulip = get_tag_set("UpperLip")
+    v_llip = get_tag_set("LowerLip")
+    v_cav = get_tag_set("MouthCavity")
+    v_teeth = get_tag_set("UpperTeeth")
+    v_tongue = get_tag_set("Tongue")
+    v_iris = get_tag_set("Iris")
+    v_eyelid = get_tag_set("Eyelid")
+    v_brow = get_tag_set("Brow")
+
+    for tag in ["MouthCavity", "UpperTeeth", "Tongue", "UpperLip", "LowerLip", "Iris", "Eyelid", "Brow"]:
+        vg = mesh_obj.vertex_groups.get(f"_tag_{tag}")
+        if vg:
+            mesh_obj.vertex_groups.remove(vg)
+
+    # Rhubarb Shape Keys (A, B, C, D, E, F, G, H, X) + Moods (NO mood touches mouth!)
     mesh_obj.shape_key_add(name="Basis", from_mix=False)
     for sk_name in REQUIRED_SHAPE_KEYS:
         sk = mesh_obj.shape_key_add(name=sk_name, from_mix=False)
         for v_idx, v in enumerate(mesh_obj.data.vertices):
             co = v.co.copy()
-            in_mouth = co.y < -0.20 and 1.525 < co.z < 1.655 and abs(co.x) < 0.13
-            in_lower_mouth = in_mouth and co.z < 1.60
             in_eye = co.y < -0.20 and 1.77 < co.z < 1.91 and 0.03 < abs(co.x) < 0.18
             in_brow = co.y < -0.22 and 1.91 < co.z < 2.00 and abs(co.x) < 0.20
 
-            if sk_name == "mouth_closed" and in_mouth:
-                co.z = 1.60 + (co.z - 1.60) * 0.18
-            elif sk_name == "mouth_aa" and in_mouth:
-                if in_lower_mouth:
-                    co.z -= 0.048
-                else:
-                    co.z += 0.012
-                co.x *= 1.12
-            elif sk_name == "mouth_ee" and in_mouth:
-                co.x *= 1.38
-                if in_lower_mouth:
-                    co.z -= 0.018
-            elif sk_name == "mouth_oo" and in_mouth:
-                co.x *= 0.68
-                if in_lower_mouth:
-                    co.z -= 0.042
-                else:
-                    co.z += 0.01
-                co.y -= 0.022
-            elif sk_name == "mouth_uu" and in_mouth:
-                co.x *= 0.58
-                if in_lower_mouth:
-                    co.z -= 0.028
-                co.y -= 0.028
-            elif sk_name == "mouth_m" and in_mouth:
-                co.z = 1.602 + (co.z - 1.60) * 0.14
-                co.y += 0.012
-            elif sk_name == "blink" and in_eye:
-                co.z = 1.84 + (co.z - 1.84) * 0.12
+            if sk_name == "X":
+                pass
+            elif sk_name == "A":
+                if v_idx in v_ulip:
+                    co.z -= 0.006; co.y += 0.008
+                elif v_idx in v_llip:
+                    co.z += 0.006; co.y += 0.008
+            elif sk_name == "B":
+                if v_idx in v_ulip:
+                    co.z += 0.017; co.x *= 1.18
+                elif v_idx in v_llip:
+                    co.z -= 0.017; co.x *= 1.18
+                elif v_idx in v_teeth:
+                    co.y -= 0.044; co.z += 0.004
+                elif v_idx in v_cav:
+                    co.y -= 0.042; co.z = 1.595 + (co.z - 1.595) * 2.8
+            elif sk_name == "C":
+                if v_idx in v_ulip:
+                    co.z += 0.024; co.x *= 1.12
+                elif v_idx in v_llip:
+                    co.z -= 0.036; co.x *= 1.12
+                elif v_idx in v_teeth:
+                    co.y -= 0.044; co.z += 0.012
+                elif v_idx in v_cav:
+                    co.y -= 0.045; co.z = 1.590 + (co.z - 1.595) * 4.5
+                elif v_idx in v_tongue:
+                    co.y -= 0.040; co.z -= 0.016
+            elif sk_name == "D":
+                if v_idx in v_ulip:
+                    co.z += 0.030; co.x *= 1.14
+                elif v_idx in v_llip:
+                    co.z -= 0.062; co.x *= 1.14
+                elif v_idx in v_teeth:
+                    co.y -= 0.046; co.z += 0.018
+                elif v_idx in v_cav:
+                    co.y -= 0.048; co.z = 1.582 + (co.z - 1.595) * 6.8; co.x *= 1.12
+                elif v_idx in v_tongue:
+                    co.y -= 0.046; co.z -= 0.028
+            elif sk_name == "E":
+                if v_idx in v_ulip:
+                    co.z += 0.022; co.x *= 0.68; co.y -= 0.018
+                elif v_idx in v_llip:
+                    co.z -= 0.040; co.x *= 0.68; co.y -= 0.018
+                elif v_idx in v_cav:
+                    co.y -= 0.050; co.x *= 0.72; co.z = 1.588 + (co.z - 1.595) * 4.8
+            elif sk_name == "F":
+                if v_idx in v_ulip:
+                    co.z += 0.012; co.x *= 0.50; co.y -= 0.030
+                elif v_idx in v_llip:
+                    co.z -= 0.018; co.x *= 0.50; co.y -= 0.030
+                elif v_idx in v_cav:
+                    co.y -= 0.052; co.x *= 0.48; co.z = 1.592 + (co.z - 1.595) * 2.5
+            elif sk_name == "G":
+                if v_idx in v_ulip:
+                    co.z += 0.022
+                elif v_idx in v_teeth:
+                    co.y -= 0.052; co.z -= 0.002
+                elif v_idx in v_llip:
+                    co.y += 0.012; co.z += 0.004
+                elif v_idx in v_cav:
+                    co.y -= 0.036; co.z = 1.596 + (co.z - 1.595) * 2.2
+            elif sk_name == "H":
+                if v_idx in v_ulip:
+                    co.z += 0.022
+                elif v_idx in v_llip:
+                    co.z -= 0.032
+                elif v_idx in v_cav:
+                    co.y -= 0.044; co.z = 1.590 + (co.z - 1.595) * 4.2
+                elif v_idx in v_tongue:
+                    co.y -= 0.050; co.z += 0.012
+            elif sk_name == "blink":
+                if v_idx in v_eyelid:
+                    co.z = 1.842 + (co.z - 1.912) * 5.2
+                    co.y -= 0.018
+            elif sk_name == "look_left" and v_idx in v_iris:
+                co.x -= 0.028
+            elif sk_name == "look_right" and v_idx in v_iris:
+                co.x += 0.028
+            elif sk_name == "look_up" and v_idx in v_iris:
+                co.z += 0.024
             elif sk_name == "angry":
-                if in_brow:
-                    co.z -= 0.045 * (1.0 - abs(co.x) * 4.0)
-                if in_mouth:
-                    co.z -= 0.02
-            elif sk_name == "happy":
-                if in_brow:
-                    co.z += 0.035
-                if in_mouth:
-                    co.x *= 1.35
-                    co.z += 0.025 * abs(co.x) * 6.0
+                if v_idx in v_brow:
+                    co.z -= 0.058 * max(0.2, 1.0 - abs(co.x) * 4.5)
+                    co.y -= 0.012
+                if v_idx in v_eyelid:
+                    co.z = 1.882 + (co.z - 1.912) * 2.5
+                    co.y -= 0.012
+            elif sk_name == "happy" and v_idx in v_brow:
+                co.z += 0.042
             elif sk_name == "surprised":
-                if in_brow:
-                    co.z += 0.06
-                if in_mouth:
-                    co.z = 1.59 + (co.z - 1.60) * 2.3
-                    co.x *= 0.7
+                if v_idx in v_brow:
+                    co.z += 0.078
+                if v_idx in v_eyelid:
+                    co.z += 0.018
 
             sk.data[v_idx].co = co
 

@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpd947ybwb.wav",
+    "duration": 1.04
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.08, "value": "X" },
+    { "start": 0.08, "end": 0.53, "value": "B" },
+    { "start": 0.53, "end": 1.04, "value": "X" }
+  ]
+}

@@ -152,7 +152,7 @@
   "angry_12": {
     "file": "/audio/angry_12.mp3",
     "text": "हे प्रभु! मेरे नोट्स हवा में उड़ गए! आओ मिलकर सीखें!",
-    "duration": 6.0,
+    "duration": 6,
     "mood": "angry"
   },
   "angry_13": {
@@ -206,7 +206,7 @@
   "rare_flask": {
     "file": "/audio/rare_flask.mp3",
     "text": "बूम! अरे बाप रे! जादुई फ्लास्क में बुलबुले फूट गए! चलो सही जवाब समझते हैं!",
-    "duration": 8.0,
+    "duration": 8,
     "mood": "angry"
   },
   "rare_chair": {
@@ -572,7 +572,7 @@
   "q_53": {
     "file": "/audio/q_53.mp3",
     "text": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?",
-    "duration": 4.0,
+    "duration": 4,
     "mood": "normal"
   },
   "q_54": {
@@ -746,7 +746,7 @@
   "exp_22": {
     "file": "/audio/exp_22.mp3",
     "text": "ई फॉर एलीफ़ेंट यानी बड़ा हाथी होता है!",
-    "duration": 4.0,
+    "duration": 4,
     "mood": "normal"
   },
   "exp_23": {
@@ -830,7 +830,7 @@
   "exp_36": {
     "file": "/audio/exp_36.mp3",
     "text": "अ से अनार होता है जिसके दाने लाल और मीठे होते हैं!",
-    "duration": 6.0,
+    "duration": 6,
     "mood": "normal"
   },
   "exp_37": {
@@ -848,7 +848,7 @@
   "exp_39": {
     "file": "/audio/exp_39.mp3",
     "text": "घ से घर होता है जहाँ हम प्यार से रहते हैं!",
-    "duration": 4.0,
+    "duration": 4,
     "mood": "normal"
   },
   "exp_40": {
@@ -950,7 +950,7 @@
   "exp_56": {
     "file": "/audio/exp_56.mp3",
     "text": "बारिश आसमान के काले-घने बादलों से आती है!",
-    "duration": 4.0,
+    "duration": 4,
     "mood": "normal"
   },
   "exp_57": {
@@ -1732,5 +1732,47 @@
     "text": "गीली",
     "duration": 1.12,
     "mood": "normal"
+  },
+  "danda_welcome_1": {
+    "file": "/audio/danda_welcome_1.mp3",
+    "text": "चुप! क्लास शुरू। आज कोई बहाना नहीं।",
+    "duration": 4.413,
+    "mood": "danda"
+  },
+  "danda_question_1": {
+    "file": "/audio/danda_question_1.mp3",
+    "text": "ध्यान से सुनो, दोबारा नहीं बोलूँगा... अच्छा, बोल दूँगा। बताओ, दो और दो मिलकर कितने होते हैं?",
+    "duration": 8.417,
+    "mood": "danda"
+  },
+  "danda_correct_1": {
+    "file": "/audio/danda_correct_1.mp3",
+    "text": "हम्म... सही है। पर ज़्यादा ख़ुश मत हो।",
+    "duration": 4.086,
+    "mood": "danda"
+  },
+  "danda_wrong_1": {
+    "file": "/audio/danda_wrong_1.mp3",
+    "text": "अरे रे! मेरी मूँछ भी चौंक गई। फिर से करो।",
+    "duration": 4.494,
+    "mood": "danda"
+  },
+  "danda_late_1": {
+    "file": "/audio/danda_late_1.mp3",
+    "text": "सो गए क्या? मैं भी सो जाऊँ?",
+    "duration": 2.778,
+    "mood": "danda"
+  },
+  "danda_streak_1": {
+    "file": "/audio/danda_streak_1.mp3",
+    "text": "ये लो, मुझे हँसा ही दिया!",
+    "duration": 2.86,
+    "mood": "danda"
+  },
+  "danda_farewell_1": {
+    "file": "/audio/danda_farewell_1.mp3",
+    "text": "कल आना... मुझे अच्छा लगेगा। किसी को बताना मत।",
+    "duration": 4.004,
+    "mood": "danda"
   }
 }

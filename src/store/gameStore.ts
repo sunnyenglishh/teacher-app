@@ -2,6 +2,7 @@ import { create } from "zustand";
 import confetti from "canvas-confetti";
 import allQuestions from "../../data/questions.json";
 import optionAudioMap from "../../data/option_audio_map.json";
+import dandaSirData from "../../data/teachers/danda_sir.json";
 import { audioEngine } from "@/lib/audioEngine";
 
 const OPT_AUDIO_MAP = optionAudioMap as Record<string, string>;
@@ -18,7 +19,7 @@ export interface MathQuestion {
   answer: string;
 }
 
-export type CharacterId = "scientist" | "aryabhata";
+export type CharacterId = "scientist" | "aryabhata" | "danda_sir";
 
 export type ScientistClip =
   | "idle"
@@ -114,7 +115,7 @@ function detectSceneContext(text: string): {
     return { envFx: "rainbow", charFx: "none", prop3D: null, topicProp: { emoji: "🌈", label: "7 रंगों का इंद्रधनुष" } };
   }
   if (text.includes("पतंग")) {
-    return { envFx: "sun", charFx: "none", prop3D: "kite", topicProp: { emoji: "🪁", label: "उड़ती पतंग" } };
+    return { envFx: "sun", charFx: "none", prop3D: "kite", topicProp: { emoji: "🎈", label: "उड़ती पतंग" } };
   }
   if (text.includes("सूर्य") || text.includes("सूरज") || text.includes("रोशनी") || text.includes("आसमान") || text.includes("Sun")) {
     return { envFx: "sun", charFx: "none", prop3D: "sun", topicProp: { emoji: "☀️", label: "चमकता सूरज" } };
@@ -138,7 +139,7 @@ function detectSceneContext(text: string): {
     return { envFx: "default", charFx: "none", prop3D: "cat", topicProp: { emoji: "🐱", label: "प्यारी बिल्ली" } };
   }
   if (text.includes("आम") || text.includes("फलों का राजा") || text.includes("गर्मियों का मीठा फल") || text.includes("Mango")) {
-    return { envFx: "default", charFx: "none", prop3D: "mango", topicProp: { emoji: "🥭", label: "मीठा आम" } };
+    return { envFx: "default", charFx: "none", prop3D: "mango", topicProp: { emoji: "🍋", label: "मीठा आम" } };
   }
   if (text.includes("एप्पल") || text.includes("Apple") || text.includes("सेब") || text.includes("लाल और मीठा")) {
     return { envFx: "default", charFx: "none", prop3D: "apple", topicProp: { emoji: "🍎", label: "लाल एप्पल" } };
@@ -162,7 +163,7 @@ function detectSceneContext(text: string): {
     return { envFx: "default", charFx: "none", prop3D: "lotus", topicProp: { emoji: "🌸", label: "सुंदर कमल" } };
   }
   if (text.includes("पौधा") || text.includes("पौधे") || text.includes("पत्तों")) {
-    return { envFx: "default", charFx: "none", prop3D: "pot", topicProp: { emoji: "🪴", label: "हरा पौधा" } };
+    return { envFx: "default", charFx: "none", prop3D: "pot", topicProp: { emoji: "🌿", label: "हरा पौधा" } };
   }
   if (text.includes("जहाज़") || text.includes("समुद्र")) {
     return { envFx: "default", charFx: "none", prop3D: "ship", topicProp: { emoji: "⛵", label: "समुद्री जहाज़" } };
@@ -222,6 +223,7 @@ interface GameState {
   setCharacterId: (id: CharacterId) => void;
   setCategory: (cat: SubjectCategory) => void;
   setCharacterLoaded: (loaded: boolean) => void;
+  hydrateFromStorage: () => void;
   startGame: () => Promise<void>;
   exitToMenu: () => void;
   restartRound: () => Promise<void>;
@@ -231,6 +233,52 @@ interface GameState {
   replayQuestion: () => Promise<void>;
   toggleVoiceMute: () => void;
   toggleBgmMute: () => void;
+}
+
+const STORAGE_KEY = "teacher_app_progress_v1";
+
+interface SavedProgress {
+  characterId: CharacterId;
+  category: SubjectCategory;
+  currentIdx: number;
+  score: number;
+  streak: number;
+  questionIds: number[];
+}
+
+function saveProgressToStorage(state: {
+  characterId: CharacterId;
+  category: SubjectCategory;
+  currentIdx: number;
+  score: number;
+  streak: number;
+  roundQuestions: MathQuestion[];
+}) {
+  if (typeof window === "undefined") return;
+  try {
+    const payload: SavedProgress = {
+      characterId: state.characterId,
+      category: state.category,
+      currentIdx: state.currentIdx,
+      score: state.score,
+      streak: state.streak,
+      questionIds: state.roundQuestions.map((q) => q.id),
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function loadProgressFromStorage(): SavedProgress | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as SavedProgress;
+  } catch {
+    return null;
+  }
 }
 
 const EMPTY_TALLY: TallyState = {
@@ -313,26 +361,57 @@ export const useGameStore = create<GameState>((set, get) => ({
   bgmMuted: false,
   characterLoaded: false,
 
-  setCharacterId: (id) => set({ characterId: id }),
+  setCharacterId: (id) => {
+    set({ characterId: id });
+    saveProgressToStorage({ ...get(), characterId: id });
+  },
 
-  setCategory: (cat) =>
+  setCategory: (cat) => {
+    const round = pickRoundQuestions(cat);
     set({
       category: cat,
-      roundQuestions: pickRoundQuestions(cat),
-    }),
+      roundQuestions: round,
+    });
+    saveProgressToStorage({ ...get(), category: cat, roundQuestions: round, currentIdx: 0 });
+  },
 
   setCharacterLoaded: (loaded) => set({ characterLoaded: loaded }),
 
+  hydrateFromStorage: () => {
+    const saved = loadProgressFromStorage();
+    if (!saved) return;
+    const all = allQuestions as MathQuestion[];
+    const byId = new Map(all.map((q) => [q.id, q]));
+    const restoredRound = saved.questionIds
+      .map((id) => byId.get(id))
+      .filter((q): q is MathQuestion => Boolean(q));
+    const round = restoredRound.length > 0 ? restoredRound : pickRoundQuestions(saved.category);
+    const safeIdx = Math.min(Math.max(0, saved.currentIdx || 0), Math.max(0, round.length - 1));
+    set({
+      characterId: saved.characterId || "scientist",
+      category: saved.category || "all",
+      roundQuestions: round,
+      currentIdx: safeIdx,
+      score: saved.score || 0,
+      streak: saved.streak || 0,
+    });
+  },
+
   startGame: async () => {
     const myToken = ++timelineToken;
-    const round = pickRoundQuestions(get().category);
+    const prev = get();
+    const hasSavedRound = prev.currentIdx > 0 && prev.currentIdx < prev.roundQuestions.length;
+    const round = hasSavedRound ? prev.roundQuestions : pickRoundQuestions(prev.category);
+    const startIdx = hasSavedRound ? prev.currentIdx : 0;
+    const startScore = hasSavedRound ? prev.score : 0;
+    const startStreak = hasSavedRound ? prev.streak : 0;
     set({
       started: true,
       characterLoaded: false,
       roundQuestions: round,
-      currentIdx: 0,
-      score: 0,
-      streak: 0,
+      currentIdx: startIdx,
+      score: startScore,
+      streak: startStreak,
       consecutiveWrongs: 0,
       hadWrongOnCurrent: false,
       selectedOption: null,
@@ -366,20 +445,66 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     set({ clip: "talking" });
 
+    const charId = get().characterId;
     const introId =
-      get().characterId === "aryabhata" ? "intro_aryabhata" : "intro";
+      charId === "danda_sir"
+        ? "danda_welcome_1"
+        : charId === "aryabhata"
+          ? "intro_aryabhata"
+          : "intro";
     const introEntry = audioEngine.getEntry(introId);
+    const dandaWelcome = dandaSirData.states.welcome[0];
     set({
+      clip: charId === "danda_sir" ? (dandaWelcome.animation as ScientistClip) : "talking",
+      faceMood: charId === "danda_sir" ? (dandaWelcome.expression as FaceMood) : "happy",
       subtitle:
-        introEntry?.text ??
-        (get().characterId === "aryabhata"
-          ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
-          : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
+        charId === "danda_sir"
+          ? dandaWelcome.text
+          : introEntry?.text ??
+            (charId === "aryabhata"
+              ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
+              : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
     });
     await audioEngine.playClip(introId);
     if (timelineToken !== myToken) return;
 
-    const q = get().roundQuestions[0];
+    // For Danda Sir demo milestone: 1 dedicated question with his exact persona & states!
+    if (charId === "danda_sir") {
+      const dq = dandaSirData.demoQuestion as MathQuestion;
+      const dQState = dandaSirData.states.question[0];
+      set({
+        roundQuestions: [dq],
+        currentIdx: 0,
+        clip: dQState.animation as ScientistClip,
+        faceMood: dQState.expression as FaceMood,
+        highlightedOptionIdx: null,
+        sceneEnvFx: "default",
+        charFx: "none",
+        sceneProp3D: null,
+        topicProp: { emoji: "📏", label: dQState.gesture },
+        subtitle: `${dQState.text} ${dq.prompt}`,
+      });
+      await audioEngine.playClip("danda_question_1");
+      if (timelineToken !== myToken) return;
+      set({ isBusy: false, clip: "idle", faceMood: "neutral" });
+      // Idle-late state ("देर"): if kid doesn't tap within 9 seconds, Danda Sir yawns!
+      setTimeout(() => {
+        const cur = get();
+        if (timelineToken === myToken && cur.started && !cur.isBusy && !cur.isFinished && cur.characterId === "danda_sir") {
+          const late = dandaSirData.states.idle_late[0];
+          set({
+            clip: late.animation as ScientistClip,
+            faceMood: late.expression as FaceMood,
+            topicProp: { emoji: "🥱", label: late.gesture },
+            subtitle: late.text,
+          });
+          void audioEngine.playClip("danda_late_1");
+        }
+      }, 9000);
+      return;
+    }
+
+    const q = get().roundQuestions[get().currentIdx] ?? get().roundQuestions[0];
     const qId = `q_${q.id}`;
     const qEntry = audioEngine.getEntry(qId);
     const qText = qEntry?.text ?? q.prompt;
@@ -417,7 +542,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   exitToMenu: () => {
     ++timelineToken;
-    audioEngine.stopVoice();
+    audioEngine.clearSceneCache();
     set({
       started: false,
       isBusy: false,
@@ -441,7 +566,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   restartRound: async () => {
     const myToken = ++timelineToken;
-    audioEngine.stopVoice();
+    audioEngine.clearSceneCache();
     const round = pickRoundQuestions(get().category);
     const first = round[0];
     const qId = `q_${first.id}`;
@@ -569,6 +694,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       faceMood: "thinking",
       subtitle: nextQText,
     });
+    saveProgressToStorage(get());
     await audioEngine.playClip(nextQId);
     if (timelineToken !== myToken) return;
 
@@ -628,6 +754,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       const clipId = isSuperStreak ? "streak_3" : happyId;
       const entry = audioEngine.getEntry(clipId);
 
+      const isDanda = state.characterId === "danda_sir";
+      const dandaRight = dandaSirData.states.correct[0];
       set({
         isBusy: true,
         selectedOption: value,
@@ -636,10 +764,11 @@ export const useGameStore = create<GameState>((set, get) => ({
         streak: nextStreak,
         consecutiveWrongs: 0,
         superStreakBanner: isSuperStreak,
-        clip: "happy_jump",
+        clip: isDanda ? (dandaRight.animation as ScientistClip) : "happy_jump",
         faceMood: "happy",
         tally: EMPTY_TALLY,
-        subtitle: entry?.text ?? "शाबाश बेटा! बिल्कुल सही जवाब!",
+        topicProp: isDanda ? { emoji: "😏", label: dandaRight.gesture } : state.topicProp,
+        subtitle: isDanda ? dandaRight.text : entry?.text ?? "शाबाश बेटा! बिल्कुल सही जवाब!",
       });
 
       confetti({
@@ -648,7 +777,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         origin: { y: 0.65 },
       });
 
-      await audioEngine.playClip(clipId);
+      await audioEngine.playClip(isDanda ? "danda_correct_1" : clipId);
       if (timelineToken !== myToken) return;
 
       set({ clip: "celebrate" });
@@ -660,16 +789,19 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (nextQuestionIdx >= state.roundQuestions.length) {
         const outroId = nextScore >= 4 ? "outro_high" : "outro_mid";
         const outroEntry = audioEngine.getEntry(outroId);
+        const dandaBye = dandaSirData.states.farewell[0];
+        const isDanda = state.characterId === "danda_sir";
         set({
           isFinished: true,
           isBusy: false,
           superStreakBanner: false,
-          clip: "celebrate",
+          clip: isDanda ? (dandaBye.animation as ScientistClip) : "celebrate",
           faceMood: "happy",
-          subtitle: outroEntry?.text ?? "वाह! राउंड पूरा हुआ!",
+          topicProp: isDanda ? { emoji: "😊", label: dandaBye.gesture } : null,
+          subtitle: isDanda ? dandaBye.text : outroEntry?.text ?? "वाह! राउंड पूरा हुआ!",
         });
         confetti({ particleCount: 140, spread: 100, origin: { y: 0.55 } });
-        audioEngine.playClip(outroId);
+        audioEngine.playClip(isDanda ? "danda_farewell_1" : outroId);
         return;
       }
 
@@ -694,6 +826,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         faceMood: "thinking",
         subtitle: nextQText,
       });
+      saveProgressToStorage(get());
       await audioEngine.playClip(nextQId);
       if (timelineToken !== myToken) return;
 
@@ -732,8 +865,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     const angryEntry = audioEngine.getEntry(angryId);
-    const angryText =
-      angryEntry?.text ?? "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!";
+    const isDandaWrong = state.characterId === "danda_sir";
+    const dandaWrongState = dandaSirData.states.wrong[0];
+    const angryText = isDandaWrong
+      ? dandaWrongState.text
+      : angryEntry?.text ?? "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!";
     const angryFx = detectSceneContext(angryText);
 
     // Step 1: Escalated comedic reaction + screen-shake + dizzy/context FX!
@@ -743,13 +879,14 @@ export const useGameStore = create<GameState>((set, get) => ({
       streak: 0,
       consecutiveWrongs: nextConsecutiveWrongs,
       lastWrongOption: value,
-      clip: reactionClip,
-      faceMood: reactionMood,
+      clip: isDandaWrong ? (dandaWrongState.animation as ScientistClip) : reactionClip,
+      faceMood: isDandaWrong ? (dandaWrongState.expression as FaceMood) : reactionMood,
       screenShake: true,
       rareEvent,
       charFx: angryFx.charFx !== "none" ? angryFx.charFx : rareEvent === "chair_tip" ? "fall" : "none",
       sceneEnvFx: angryFx.envFx !== "default" ? angryFx.envFx : s.sceneEnvFx,
       sceneProp3D: angryFx.prop3D ?? s.sceneProp3D,
+      topicProp: isDandaWrong ? { emoji: "😮", label: dandaWrongState.gesture } : s.topicProp,
       subtitle: angryText,
     }));
 
@@ -757,26 +894,28 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken === myToken) set({ screenShake: false });
     }, 800);
 
-    await audioEngine.playClip(angryId);
+    await audioEngine.playClip(isDandaWrong ? "danda_wrong_1" : angryId);
     if (timelineToken !== myToken) return;
 
-    // Step 2: For Math addition questions, draw Blackboard tally lines 1-by-1 synced with counting audio!
+    // Step 2: Stand back up cleanly (reset charFx/rareEvent) before counting or explaining!
     if (typeof q.a === "number" && typeof q.b === "number") {
-      set({
+      set((s) => ({
         clip: "counting",
         faceMood: "thinking",
         rareEvent: "none",
+        charFx: "none",
+        sceneEnvFx: s.sceneEnvFx === "dizzy" ? "default" : s.sceneEnvFx,
         tally: {
           visible: true,
-          a: q.a,
-          b: q.b,
+          a: q.a!,
+          b: q.b!,
           drawnA: 0,
           showPlus: false,
           drawnB: 0,
           showResult: false,
           answer: Number(q.answer),
         },
-      });
+      }));
 
       for (let i = 1; i <= q.a; i++) {
         const cid = `count_${i}`;
@@ -809,7 +948,11 @@ export const useGameStore = create<GameState>((set, get) => ({
         await sleep(220);
       }
     } else {
-      set({ rareEvent: "none" });
+      set((s) => ({
+        rareEvent: "none",
+        charFx: "none",
+        sceneEnvFx: s.sceneEnvFx === "dizzy" ? "default" : s.sceneEnvFx,
+      }));
     }
 
     // Step 4: Explanation line + facepalm

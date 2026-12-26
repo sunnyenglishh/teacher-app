@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp15d9bfq8.wav",
+    "duration": 1.04
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.02, "value": "X" },
+    { "start": 0.02, "end": 0.14, "value": "B" },
+    { "start": 0.14, "end": 0.35, "value": "E" },
+    { "start": 0.35, "end": 0.42, "value": "F" },
+    { "start": 0.42, "end": 1.04, "value": "X" }
+  ]
+}

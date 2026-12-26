@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp41j_6dxb.wav",
+    "duration": 4.16
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.02, "value": "X" },
+    { "start": 0.02, "end": 0.37, "value": "B" },
+    { "start": 0.37, "end": 0.46, "value": "A" },
+    { "start": 0.46, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.60, "value": "X" },
+    { "start": 1.60, "end": 1.64, "value": "C" },
+    { "start": 1.64, "end": 1.72, "value": "A" },
+    { "start": 1.72, "end": 1.80, "value": "B" },
+    { "start": 1.80, "end": 1.95, "value": "A" },
+    { "start": 1.95, "end": 2.00, "value": "B" },
+    { "start": 2.00, "end": 2.04, "value": "F" },
+    { "start": 2.04, "end": 2.12, "value": "A" },
+    { "start": 2.12, "end": 2.40, "value": "C" },
+    { "start": 2.40, "end": 2.68, "value": "B" },
+    { "start": 2.68, "end": 2.76, "value": "A" },
+    { "start": 2.76, "end": 3.10, "value": "F" },
+    { "start": 3.10, "end": 3.24, "value": "B" },
+    { "start": 3.24, "end": 3.38, "value": "C" },
+    { "start": 3.38, "end": 3.45, "value": "E" },
+    { "start": 3.45, "end": 3.52, "value": "C" },
+    { "start": 3.52, "end": 3.66, "value": "B" },
+    { "start": 3.66, "end": 4.16, "value": "X" }
+  ]
+}

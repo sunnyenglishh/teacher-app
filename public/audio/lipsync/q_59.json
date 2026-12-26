@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmptpaluvz5.wav",
+    "duration": 3.84
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.01, "value": "X" },
+    { "start": 0.01, "end": 0.18, "value": "B" },
+    { "start": 0.18, "end": 0.74, "value": "C" },
+    { "start": 0.74, "end": 0.81, "value": "B" },
+    { "start": 0.81, "end": 0.88, "value": "C" },
+    { "start": 0.88, "end": 0.95, "value": "E" },
+    { "start": 0.95, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.53, "value": "X" },
+    { "start": 1.53, "end": 1.68, "value": "B" },
+    { "start": 1.68, "end": 1.76, "value": "A" },
+    { "start": 1.76, "end": 2.05, "value": "D" },
+    { "start": 2.05, "end": 2.19, "value": "F" },
+    { "start": 2.19, "end": 2.33, "value": "B" },
+    { "start": 2.33, "end": 2.40, "value": "D" },
+    { "start": 2.40, "end": 2.48, "value": "A" },
+    { "start": 2.48, "end": 2.75, "value": "F" },
+    { "start": 2.75, "end": 2.89, "value": "C" },
+    { "start": 2.89, "end": 3.10, "value": "B" },
+    { "start": 3.10, "end": 3.24, "value": "C" },
+    { "start": 3.24, "end": 3.38, "value": "B" },
+    { "start": 3.38, "end": 3.84, "value": "X" }
+  ]
+}

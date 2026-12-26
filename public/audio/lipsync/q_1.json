@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpnkxmw6c2.wav",
+    "duration": 4.72
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "A" },
+    { "start": 0.04, "end": 0.12, "value": "C" },
+    { "start": 0.12, "end": 0.19, "value": "B" },
+    { "start": 0.19, "end": 0.33, "value": "C" },
+    { "start": 0.33, "end": 0.81, "value": "B" },
+    { "start": 0.81, "end": 0.89, "value": "A" },
+    { "start": 0.89, "end": 1.17, "value": "C" },
+    { "start": 1.17, "end": 1.38, "value": "E" },
+    { "start": 1.38, "end": 1.45, "value": "F" },
+    { "start": 1.45, "end": 1.66, "value": "B" },
+    { "start": 1.66, "end": 1.74, "value": "A" },
+    { "start": 1.74, "end": 1.93, "value": "E" },
+    { "start": 1.93, "end": 2.25, "value": "F" },
+    { "start": 2.25, "end": 2.29, "value": "B" },
+    { "start": 2.29, "end": 2.33, "value": "E" },
+    { "start": 2.33, "end": 2.50, "value": "A" },
+    { "start": 2.50, "end": 2.61, "value": "B" },
+    { "start": 2.61, "end": 2.70, "value": "A" },
+    { "start": 2.70, "end": 2.77, "value": "B" },
+    { "start": 2.77, "end": 3.04, "value": "C" },
+    { "start": 3.04, "end": 3.11, "value": "E" },
+    { "start": 3.11, "end": 3.36, "value": "C" },
+    { "start": 3.36, "end": 3.44, "value": "B" },
+    { "start": 3.44, "end": 3.64, "value": "A" },
+    { "start": 3.64, "end": 3.69, "value": "C" },
+    { "start": 3.69, "end": 3.74, "value": "B" },
+    { "start": 3.74, "end": 3.81, "value": "F" },
+    { "start": 3.81, "end": 4.02, "value": "C" },
+    { "start": 4.02, "end": 4.16, "value": "B" },
+    { "start": 4.16, "end": 4.23, "value": "E" },
+    { "start": 4.23, "end": 4.72, "value": "X" }
+  ]
+}

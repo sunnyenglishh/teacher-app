@@ -1,0 +1,91 @@
+{
+  "id": "danda_sir",
+  "name": "डंडा सर",
+  "subtitle": "गुस्से वाले, दिल के नरम",
+  "modelUrl": "/models/danda_sir.glb",
+  "voice": {
+    "engine": "maya2-native",
+    "speaker": "Abhay",
+    "style": "भारी, रौबदार"
+  },
+  "rules": {
+    "noConsecutiveRepeat": true,
+    "noInsultOrFear": true,
+    "stickOnlyForBoard": true
+  },
+  "states": {
+    "welcome": [
+      {
+        "id": "danda_welcome_1",
+        "text": "चुप! क्लास शुरू। आज कोई बहाना नहीं।",
+        "expression": "angry",
+        "animation": "counting",
+        "gesture": "भौंह तनी / छड़ी बोर्ड पर"
+      }
+    ],
+    "question": [
+      {
+        "id": "danda_question_1",
+        "text": "ध्यान से सुनो, दोबारा नहीं बोलूँगा... अच्छा, बोल दूँगा।",
+        "expression": "neutral",
+        "animation": "talking",
+        "gesture": "चश्मा ठीक करना"
+      }
+    ],
+    "correct": [
+      {
+        "id": "danda_correct_1",
+        "text": "हम्म... सही है। पर ज़्यादा ख़ुश मत हो।",
+        "expression": "happy",
+        "animation": "happy_jump",
+        "gesture": "छुपी मुस्कान"
+      }
+    ],
+    "wrong": [
+      {
+        "id": "danda_wrong_1",
+        "text": "अरे रे! मेरी मूँछ भी चौंक गई। फिर से करो।",
+        "expression": "surprised",
+        "animation": "angry",
+        "gesture": "आँखें बड़ी"
+      }
+    ],
+    "idle_late": [
+      {
+        "id": "danda_late_1",
+        "text": "सो गए क्या? मैं भी सो जाऊँ?",
+        "expression": "thinking",
+        "animation": "facepalm",
+        "gesture": "जम्हाई"
+      }
+    ],
+    "streak_3": [
+      {
+        "id": "danda_streak_1",
+        "text": "ये लो, मुझे हँसा ही दिया!",
+        "expression": "happy",
+        "animation": "celebrate",
+        "gesture": "ज़ोर की हँसी"
+      }
+    ],
+    "farewell": [
+      {
+        "id": "danda_farewell_1",
+        "text": "कल आना... मुझे अच्छा लगेगा। किसी को बताना मत।",
+        "expression": "happy",
+        "animation": "idle",
+        "gesture": "शरमाना"
+      }
+    ]
+  },
+  "demoQuestion": {
+    "id": 101,
+    "category": "math",
+    "prompt": "2 + 2 = ?",
+    "spokenText": "बताओ, दो और दो मिलकर कितने होते हैं?",
+    "a": 2,
+    "b": 2,
+    "options": ["3", "4", "5", "6"],
+    "answer": "4"
+  }
+}

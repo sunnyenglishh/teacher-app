@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpd2zdp9ra.wav",
+    "duration": 3.28
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "X" },
+    { "start": 0.05, "end": 0.10, "value": "B" },
+    { "start": 0.10, "end": 0.22, "value": "C" },
+    { "start": 0.22, "end": 0.29, "value": "F" },
+    { "start": 0.29, "end": 0.43, "value": "G" },
+    { "start": 0.43, "end": 0.50, "value": "E" },
+    { "start": 0.50, "end": 0.57, "value": "F" },
+    { "start": 0.57, "end": 0.71, "value": "B" },
+    { "start": 0.71, "end": 1.17, "value": "X" },
+    { "start": 1.17, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.25, "value": "E" },
+    { "start": 1.25, "end": 1.39, "value": "D" },
+    { "start": 1.39, "end": 1.46, "value": "B" },
+    { "start": 1.46, "end": 1.53, "value": "C" },
+    { "start": 1.53, "end": 1.67, "value": "B" },
+    { "start": 1.67, "end": 1.95, "value": "C" },
+    { "start": 1.95, "end": 2.02, "value": "B" },
+    { "start": 2.02, "end": 2.16, "value": "C" },
+    { "start": 2.16, "end": 2.30, "value": "B" },
+    { "start": 2.30, "end": 2.37, "value": "E" },
+    { "start": 2.37, "end": 2.47, "value": "A" },
+    { "start": 2.47, "end": 2.57, "value": "C" },
+    { "start": 2.57, "end": 2.78, "value": "D" },
+    { "start": 2.78, "end": 2.85, "value": "B" },
+    { "start": 2.85, "end": 3.28, "value": "X" }
+  ]
+}

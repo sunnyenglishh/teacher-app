@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp8ywyjcpp.wav",
+    "duration": 1.12
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "X" },
+    { "start": 0.04, "end": 0.25, "value": "B" },
+    { "start": 0.25, "end": 0.32, "value": "D" },
+    { "start": 0.32, "end": 0.67, "value": "B" },
+    { "start": 0.67, "end": 1.12, "value": "X" }
+  ]
+}

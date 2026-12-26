@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpu26plc29.wav",
+    "duration": 4.08
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "X" },
+    { "start": 0.04, "end": 0.08, "value": "C" },
+    { "start": 0.08, "end": 0.16, "value": "A" },
+    { "start": 0.16, "end": 0.21, "value": "B" },
+    { "start": 0.21, "end": 0.46, "value": "D" },
+    { "start": 0.46, "end": 0.53, "value": "C" },
+    { "start": 0.53, "end": 0.74, "value": "B" },
+    { "start": 0.74, "end": 1.21, "value": "X" },
+    { "start": 1.21, "end": 1.26, "value": "B" },
+    { "start": 1.26, "end": 1.37, "value": "F" },
+    { "start": 1.37, "end": 1.58, "value": "C" },
+    { "start": 1.58, "end": 1.77, "value": "D" },
+    { "start": 1.77, "end": 1.82, "value": "C" },
+    { "start": 1.82, "end": 2.64, "value": "B" },
+    { "start": 2.64, "end": 2.71, "value": "D" },
+    { "start": 2.71, "end": 3.06, "value": "B" },
+    { "start": 3.06, "end": 3.20, "value": "F" },
+    { "start": 3.20, "end": 3.27, "value": "B" },
+    { "start": 3.27, "end": 3.34, "value": "C" },
+    { "start": 3.34, "end": 3.62, "value": "B" },
+    { "start": 3.62, "end": 4.08, "value": "X" }
+  ]
+}

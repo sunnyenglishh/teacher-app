@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "motion/react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
@@ -57,6 +58,7 @@ export default function VaigyanikUnclePage() {
     bgmMuted,
     setCharacterId,
     setCategory,
+    hydrateFromStorage,
     startGame,
     exitToMenu,
     restartRound,
@@ -66,6 +68,10 @@ export default function VaigyanikUnclePage() {
     toggleVoiceMute,
     toggleBgmMute,
   } = useGameStore();
+
+  useEffect(() => {
+    hydrateFromStorage();
+  }, [hydrateFromStorage]);
 
   const currentQ = roundQuestions[currentIdx];
 
@@ -83,7 +89,7 @@ export default function VaigyanikUnclePage() {
           </h1>
 
           {/* Big Visual Character Selection Cards */}
-          <div className="mt-6 grid grid-cols-2 gap-4">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <button
               type="button"
               onClick={() => setCharacterId("scientist")}
@@ -161,6 +167,49 @@ export default function VaigyanikUnclePage() {
                 गुरुकुल में मज़ेदार पढ़ाई
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setCharacterId("danda_sir")}
+              className={`flex flex-col items-center gap-2 rounded-3xl border-2 p-5 sm:p-6 transition cursor-pointer ${
+                characterId === "danda_sir"
+                  ? "bg-rose-500/20 border-rose-300 text-rose-200 shadow-xl scale-[1.02]"
+                  : "bg-white/5 border-white/15 text-slate-300 hover:bg-white/10"
+              }`}
+            >
+              <svg
+                viewBox="0 0 80 80"
+                className="h-16 w-16 sm:h-20 sm:w-20 drop-shadow-md"
+                aria-label="डंडा सर"
+              >
+                {/* Big Belly Maroon Nehru Jacket */}
+                <ellipse cx="40" cy="68" rx="25" ry="18" fill="#7c2d12" stroke="#f59e0b" strokeWidth="2" />
+                <circle cx="40" cy="62" r="2.2" fill="#facc15" />
+                <circle cx="40" cy="70" r="2.2" fill="#facc15" />
+                {/* Pointer Stick */}
+                <line x1="62" y1="68" x2="74" y2="34" stroke="#b45309" strokeWidth="3.5" strokeLinecap="round" />
+                {/* Side Hair */}
+                <circle cx="22" cy="30" r="8" fill="#1e293b" />
+                <circle cx="58" cy="30" r="8" fill="#1e293b" />
+                {/* Face */}
+                <circle cx="40" cy="36" r="18" fill="#e5a978" />
+                {/* Thick Furrowed Brows */}
+                <line x1="27" y1="27" x2="37" y2="30" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+                <line x1="53" y1="27" x2="43" y2="30" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+                {/* Gold Round Glasses */}
+                <circle cx="33" cy="36" r="6" fill="#fef9c3" fillOpacity="0.4" stroke="#eab308" strokeWidth="2.4" />
+                <circle cx="47" cy="36" r="6" fill="#fef9c3" fillOpacity="0.4" stroke="#eab308" strokeWidth="2.4" />
+                <line x1="39" y1="36" x2="41" y2="36" stroke="#eab308" strokeWidth="2.4" />
+                <circle cx="33" cy="36" r="2.2" fill="#0f172a" />
+                <circle cx="47" cy="36" r="2.2" fill="#0f172a" />
+                {/* Big Thick Dark Mustache */}
+                <path d="M27 45 Q40 39 53 45 Q40 50 27 45 Z" fill="#0f172a" />
+              </svg>
+              <span className="text-lg sm:text-xl font-black">डंडा सर</span>
+              <span className="text-xs font-semibold text-slate-300">
+                गुस्से वाले, दिल के नरम
+              </span>
+            </button>
           </div>
 
           {/* Subject Category Selection (Kids Ages 3-7) */}
@@ -188,7 +237,7 @@ export default function VaigyanikUnclePage() {
             onClick={startGame}
             className="mt-6 w-full rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 border-b-4 border-teal-700 hover:brightness-110 px-8 py-4 text-2xl font-black text-slate-950 shadow-2xl cursor-pointer"
           >
-            शुरू करो 🚀
+            {currentIdx > 0 ? `जारी रखें (सवाल ${currentIdx + 1}) 🚀` : "शुरू करो 🚀"}
           </motion.button>
         </motion.div>
       </div>
@@ -218,7 +267,11 @@ export default function VaigyanikUnclePage() {
           </button>
 
           <span className="hidden sm:inline text-sm font-black text-amber-300">
-            {characterId === "aryabhata" ? "🌳 आर्यभट्ट जी" : "🧪 वैज्ञानिक अंकल"}
+            {characterId === "danda_sir"
+              ? "📏 डंडा सर"
+              : characterId === "aryabhata"
+                ? "🌳 आर्यभट्ट जी"
+                : "🧪 वैज्ञानिक अंकल"}
           </span>
 
           <div className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs sm:text-sm font-extrabold text-amber-300">

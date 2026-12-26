@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpga2hy_u_.wav",
+    "duration": 4.24
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "X" },
+    { "start": 0.03, "end": 0.08, "value": "B" },
+    { "start": 0.08, "end": 0.13, "value": "C" },
+    { "start": 0.13, "end": 0.21, "value": "A" },
+    { "start": 0.21, "end": 0.39, "value": "D" },
+    { "start": 0.39, "end": 0.46, "value": "E" },
+    { "start": 0.46, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.72, "value": "X" },
+    { "start": 1.72, "end": 1.88, "value": "F" },
+    { "start": 1.88, "end": 2.23, "value": "B" },
+    { "start": 2.23, "end": 2.30, "value": "C" },
+    { "start": 2.30, "end": 2.37, "value": "D" },
+    { "start": 2.37, "end": 2.51, "value": "B" },
+    { "start": 2.51, "end": 2.65, "value": "C" },
+    { "start": 2.65, "end": 2.79, "value": "B" },
+    { "start": 2.79, "end": 2.90, "value": "A" },
+    { "start": 2.90, "end": 2.94, "value": "B" },
+    { "start": 2.94, "end": 3.12, "value": "C" },
+    { "start": 3.12, "end": 3.54, "value": "B" },
+    { "start": 3.54, "end": 3.68, "value": "C" },
+    { "start": 3.68, "end": 3.75, "value": "B" },
+    { "start": 3.75, "end": 4.24, "value": "X" }
+  ]
+}

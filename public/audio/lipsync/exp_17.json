@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp34azr1z9.wav",
+    "duration": 3.92
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.01, "value": "X" },
+    { "start": 0.01, "end": 0.17, "value": "B" },
+    { "start": 0.17, "end": 0.24, "value": "F" },
+    { "start": 0.24, "end": 0.38, "value": "G" },
+    { "start": 0.38, "end": 0.45, "value": "B" },
+    { "start": 0.45, "end": 0.52, "value": "C" },
+    { "start": 0.52, "end": 0.60, "value": "A" },
+    { "start": 0.60, "end": 0.97, "value": "F" },
+    { "start": 0.97, "end": 1.04, "value": "B" },
+    { "start": 1.04, "end": 1.18, "value": "C" },
+    { "start": 1.18, "end": 1.46, "value": "E" },
+    { "start": 1.46, "end": 1.85, "value": "X" },
+    { "start": 1.85, "end": 1.90, "value": "B" },
+    { "start": 1.90, "end": 2.02, "value": "F" },
+    { "start": 2.02, "end": 2.16, "value": "C" },
+    { "start": 2.16, "end": 2.30, "value": "D" },
+    { "start": 2.30, "end": 2.37, "value": "C" },
+    { "start": 2.37, "end": 2.45, "value": "A" },
+    { "start": 2.45, "end": 2.51, "value": "E" },
+    { "start": 2.51, "end": 2.57, "value": "F" },
+    { "start": 2.57, "end": 2.69, "value": "A" },
+    { "start": 2.69, "end": 2.76, "value": "B" },
+    { "start": 2.76, "end": 2.97, "value": "C" },
+    { "start": 2.97, "end": 3.04, "value": "B" },
+    { "start": 3.04, "end": 3.11, "value": "C" },
+    { "start": 3.11, "end": 3.19, "value": "A" },
+    { "start": 3.19, "end": 3.39, "value": "C" },
+    { "start": 3.39, "end": 3.46, "value": "B" },
+    { "start": 3.46, "end": 3.92, "value": "X" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpa42ihrhp.wav",
+    "duration": 6.08
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "X" },
+    { "start": 0.05, "end": 0.10, "value": "B" },
+    { "start": 0.10, "end": 0.32, "value": "F" },
+    { "start": 0.32, "end": 0.38, "value": "E" },
+    { "start": 0.38, "end": 0.63, "value": "C" },
+    { "start": 0.63, "end": 0.70, "value": "B" },
+    { "start": 0.70, "end": 0.98, "value": "C" },
+    { "start": 0.98, "end": 1.12, "value": "B" },
+    { "start": 1.12, "end": 1.75, "value": "F" },
+    { "start": 1.75, "end": 2.27, "value": "X" },
+    { "start": 2.27, "end": 2.36, "value": "D" },
+    { "start": 2.36, "end": 2.40, "value": "C" },
+    { "start": 2.40, "end": 2.49, "value": "A" },
+    { "start": 2.49, "end": 2.75, "value": "C" },
+    { "start": 2.75, "end": 3.03, "value": "B" },
+    { "start": 3.03, "end": 3.13, "value": "A" },
+    { "start": 3.13, "end": 3.38, "value": "B" },
+    { "start": 3.38, "end": 3.56, "value": "A" },
+    { "start": 3.56, "end": 3.63, "value": "C" },
+    { "start": 3.63, "end": 3.84, "value": "E" },
+    { "start": 3.84, "end": 3.91, "value": "B" },
+    { "start": 3.91, "end": 4.04, "value": "A" },
+    { "start": 4.04, "end": 4.57, "value": "B" },
+    { "start": 4.57, "end": 4.61, "value": "E" },
+    { "start": 4.61, "end": 4.89, "value": "C" },
+    { "start": 4.89, "end": 4.97, "value": "A" },
+    { "start": 4.97, "end": 5.04, "value": "B" },
+    { "start": 5.04, "end": 5.11, "value": "A" },
+    { "start": 5.11, "end": 5.18, "value": "B" },
+    { "start": 5.18, "end": 5.26, "value": "A" },
+    { "start": 5.26, "end": 5.54, "value": "C" },
+    { "start": 5.54, "end": 5.68, "value": "B" },
+    { "start": 5.68, "end": 6.08, "value": "X" }
+  ]
+}

@@ -122,11 +122,11 @@ function parseGlbJson(glbPath) {
   return JSON.parse(buf.subarray(20, 20 + chunkLen).toString("utf-8"));
 }
 
-test("scientist.glb & aryabhata.glb both contain all 8 clips and 10 shape keys (< 5MB)", () => {
+test("All 3 GLBs (scientist, aryabhata, danda_sir) pass clips, Rhubarb A-H/X keys, size (< 5MB), and bounding-box (no lip spikes!)", () => {
   const requiredClips = ["idle", "talking", "happy_jump", "angry", "counting", "facepalm", "celebrate", "sneeze"];
-  const requiredKeys = ["mouth_closed", "mouth_aa", "mouth_ee", "mouth_oo", "mouth_uu", "mouth_m", "blink", "angry", "happy", "surprised"];
+  const rhubarbKeys = ["A", "B", "C", "D", "E", "F", "G", "H", "X", "blink", "look_left", "look_right", "look_up", "angry", "happy", "surprised"];
 
-  for (const fname of ["scientist.glb", "aryabhata.glb"]) {
+  for (const fname of ["scientist.glb", "aryabhata.glb", "danda_sir.glb"]) {
     const glbPath = path.join(ROOT, "public/models", fname);
     assert.ok(fs.existsSync(glbPath), `Missing model: ${fname}`);
     const gltf = parseGlbJson(glbPath);
@@ -136,13 +136,44 @@ test("scientist.glb & aryabhata.glb both contain all 8 clips and 10 shape keys (
     for (const m of gltf.meshes || []) {
       for (const k of m.extras?.targetNames || []) keys.add(k);
     }
-    for (const k of requiredKeys) assert.ok(keys.has(k), `${fname} missing shape key: ${k}`);
+    for (const k of rhubarbKeys) assert.ok(keys.has(k), `${fname} missing Rhubarb shape key: ${k}`);
+    // Bounding-box sanity check: no rogue vertices shooting > 2.6m into the sky (catches lip spikes!)
+    for (const acc of gltf.accessors || []) {
+      if (acc.type === "VEC3" && Array.isArray(acc.max) && acc.max.length === 3) {
+        assert.ok(acc.max[1] < 2.6, `${fname} has rogue Y-spike vertex (${acc.max[1]}m)`);
+        assert.ok(acc.max[2] < 2.6, `${fname} has rogue Z-spike vertex (${acc.max[2]}m)`);
+      }
+    }
   }
   assert.ok(fs.existsSync(path.join(ROOT, "public/models/lab.glb")), "Missing lab.glb");
+
+  // Verify Rhubarb phonetic JSON cues exist for intro, counting, and all 7 Danda Sir clips
+  const dandaClips = [
+    "danda_welcome_1", "danda_question_1", "danda_correct_1",
+    "danda_wrong_1", "danda_late_1", "danda_streak_1", "danda_farewell_1",
+  ];
+  for (const id of ["intro", "count_1", "count_5", "count_10", "q_1", ...dandaClips]) {
+    const p = path.join(ROOT, "public/audio/lipsync", `${id}.json`);
+    assert.ok(fs.existsSync(p), `Missing Rhubarb JSON cue: ${p}`);
+    const parsed = JSON.parse(fs.readFileSync(p, "utf-8"));
+    assert.ok(Array.isArray(parsed.mouthCues) && parsed.mouthCues.length > 0, `Empty mouthCues in ${id}.json`);
+  }
+  for (const id of dandaClips) {
+    assert.ok(manifest[id], `Missing Danda Sir clip in manifest.json: ${id}`);
+    const mp3 = path.join(ROOT, "public", manifest[id].file);
+    assert.ok(fs.existsSync(mp3) && fs.statSync(mp3).size > 5000, `Missing/corrupt Danda Sir MP3: ${mp3}`);
+  }
+
+  // Verify Danda Sir teacher JSON has all 7 required states + demoQuestion
+  const danda = JSON.parse(fs.readFileSync(path.join(ROOT, "data/teachers/danda_sir.json"), "utf-8"));
+  for (const st of ["welcome", "question", "correct", "wrong", "idle_late", "streak_3", "farewell"]) {
+    assert.ok(Array.isArray(danda.states[st]) && danda.states[st].length >= 1, `danda_sir.json missing state: ${st}`);
+  }
+  assert.ok(danda.demoQuestion && danda.demoQuestion.answer, "danda_sir.json missing demoQuestion");
 });
 
-// 4. Zero speechSynthesis & Zero Debug Labels in src/
-test("Zero browser speechSynthesis and zero debug labels in src/", () => {
+// 4. Zero speechSynthesis, zero debug labels, zero broken emojis, and clean character isolation
+test("UI & Store Guardrails: zero speechSynthesis, zero debug labels, zero broken emojis, proper charFx reset & labels", () => {
   const walk = (dir) =>
     fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
       e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]
@@ -152,7 +183,13 @@ test("Zero browser speechSynthesis and zero debug labels in src/", () => {
     assert.ok(!content.includes("speechSynthesis"), `Found forbidden speechSynthesis in ${file}`);
     assert.ok(!content.includes("Zero-Token Mode"), `Found forbidden debug label in ${file}`);
     assert.ok(!content.includes("3D Clip:"), `Found forbidden debug label in ${file}`);
+    assert.ok(!content.includes("मुँह Key:"), `Found forbidden debug badge in ${file}`);
+    assert.ok(!content.includes("🪴"), `Found Windows-broken emoji 🪴 in ${file}`);
   }
+  const pageSrc = fs.readFileSync(path.join(ROOT, "src/app/page.tsx"), "utf-8");
+  assert.ok(pageSrc.includes("डंडा सर") && pageSrc.includes("आर्यभट्ट जी") && pageSrc.includes("वैज्ञानिक अंकल"), "Missing teacher labels in page.tsx");
+  const storeSrc = fs.readFileSync(path.join(ROOT, "src/store/gameStore.ts"), "utf-8");
+  assert.ok(storeSrc.includes("danda_welcome_1") && storeSrc.includes("clearSceneCache"), "Missing Danda Sir audio isolation or cache clearing in gameStore.ts");
 });
 
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);

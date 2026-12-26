@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmph58gipsz.wav",
+    "duration": 0.88
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "X" },
+    { "start": 0.04, "end": 0.24, "value": "F" },
+    { "start": 0.24, "end": 0.52, "value": "B" },
+    { "start": 0.52, "end": 0.88, "value": "X" }
+  ]
+}

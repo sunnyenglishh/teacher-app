@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpghfkh977.wav",
+    "duration": 5.04
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "X" },
+    { "start": 0.04, "end": 0.23, "value": "B" },
+    { "start": 0.23, "end": 0.31, "value": "A" },
+    { "start": 0.31, "end": 0.60, "value": "B" },
+    { "start": 0.60, "end": 0.67, "value": "H" },
+    { "start": 0.67, "end": 0.81, "value": "C" },
+    { "start": 0.81, "end": 0.91, "value": "A" },
+    { "start": 0.91, "end": 0.98, "value": "C" },
+    { "start": 0.98, "end": 1.19, "value": "B" },
+    { "start": 1.19, "end": 1.76, "value": "X" },
+    { "start": 1.76, "end": 2.09, "value": "B" },
+    { "start": 2.09, "end": 2.58, "value": "C" },
+    { "start": 2.58, "end": 3.14, "value": "X" },
+    { "start": 3.14, "end": 3.41, "value": "B" },
+    { "start": 3.41, "end": 3.49, "value": "A" },
+    { "start": 3.49, "end": 3.65, "value": "D" },
+    { "start": 3.65, "end": 3.79, "value": "B" },
+    { "start": 3.79, "end": 4.00, "value": "C" },
+    { "start": 4.00, "end": 4.19, "value": "A" },
+    { "start": 4.19, "end": 4.27, "value": "B" },
+    { "start": 4.27, "end": 4.48, "value": "C" },
+    { "start": 4.48, "end": 4.55, "value": "B" },
+    { "start": 4.55, "end": 5.04, "value": "X" }
+  ]
+}

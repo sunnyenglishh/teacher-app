@@ -6,10 +6,12 @@ export interface AudioManifestEntry {
   rhubarb?: string;
 }
 
+export type RhubarbCueValue = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "X";
+
 export interface RhubarbMouthCue {
   start: number;
   end: number;
-  value: "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "X";
+  value: RhubarbCueValue;
 }
 
 export type VisemeTarget =
@@ -21,10 +23,12 @@ export type VisemeTarget =
   | "m";
 
 export interface LipSyncFrame {
+  cue: RhubarbCueValue;
   viseme: VisemeTarget;
   weight: number; // 0..1 capped cleanly
   isSpeaking: boolean;
   currentTime: number;
+  source: "rhubarb" | "analyser" | "idle";
 }
 
 export type AudioManifest = Record<string, AudioManifestEntry>;
@@ -94,13 +98,13 @@ class LabAudioEngine {
       );
 
       this.voiceGain = this.ctx.createGain();
-      this.voiceGain.gain.value = this.voiceMuted ? 0 : 4.5;
+      this.voiceGain.gain.value = this.voiceMuted ? 0 : 2.6;
 
-      // Soft limiter so boosted Maya 2 Native voice is loud & punchy without ever clipping
+      // Gentle soft limiter so Maya 2 Native voice is loud & crisp with zero clipping
       const compressor = this.ctx.createDynamicsCompressor();
-      compressor.threshold.value = -8;
-      compressor.knee.value = 10;
-      compressor.ratio.value = 8;
+      compressor.threshold.value = -12;
+      compressor.knee.value = 18;
+      compressor.ratio.value = 4;
       compressor.attack.value = 0.003;
       compressor.release.value = 0.15;
 
@@ -147,6 +151,11 @@ class LabAudioEngine {
       if (!res.ok) return null;
       const arr = await res.arrayBuffer();
       const decoded = await ctx.decodeAudioData(arr);
+      // Cap decoded audio buffer cache (LRU, max 36 clips) so memory never grows or lags!
+      if (this.bufferCache.size >= 36) {
+        const oldestKey = this.bufferCache.keys().next().value;
+        if (oldestKey) this.bufferCache.delete(oldestKey);
+      }
       this.bufferCache.set(url, decoded);
       return decoded;
     } catch {
@@ -166,10 +175,27 @@ class LabAudioEngine {
       this.activeSource = null;
     }
     this.isPlayingVoice = false;
+    this.activeRhubarbCues = null;
     if (this.activeResolve) {
       const r = this.activeResolve;
       this.activeResolve = null;
       r();
+    }
+  }
+
+  /**
+   * Clear decoded audio buffers & Rhubarb JSON cache between scenes/rounds
+   * (preserves BGM & counting clips so memory never bloats or hangs the app!)
+   */
+  clearSceneCache(): void {
+    this.stopVoice();
+    for (const key of Array.from(this.bufferCache.keys())) {
+      if (!key.includes("bgm.mp3") && !key.includes("count_")) {
+        this.bufferCache.delete(key);
+      }
+    }
+    if (this.rhubarbCache.size > 20) {
+      this.rhubarbCache.clear();
     }
   }
 
@@ -201,16 +227,17 @@ class LabAudioEngine {
       return;
     }
 
-    const buf = await this.fetchBuffer(entry.file);
+    const rhubarbUrl =
+      entry.rhubarb ?? (!id.startsWith("opt_") ? `/audio/lipsync/${id}.json` : null);
+    const [buf, rhubarbCues] = await Promise.all([
+      this.fetchBuffer(entry.file),
+      rhubarbUrl ? this.fetchRhubarb(rhubarbUrl) : Promise.resolve(null),
+    ]);
     if (!buf) {
       await new Promise((r) => setTimeout(r, fallbackMs));
       return;
     }
-
-    // Optional Rhubarb Lip Sync JSON (only fetched if entry.rhubarb is specified in manifest)
-    this.activeRhubarbCues = entry.rhubarb
-      ? await this.fetchRhubarb(entry.rhubarb)
-      : null;
+    this.activeRhubarbCues = rhubarbCues;
 
     return new Promise<void>((resolve) => {
       const src = ctx.createBufferSource();
@@ -292,7 +319,7 @@ class LabAudioEngine {
     this.voiceMuted = muted;
     if (this.voiceGain && this.ctx) {
       this.voiceGain.gain.setTargetAtTime(
-        muted ? 0 : 3.2,
+        muted ? 0 : 2.6,
         this.ctx.currentTime,
         0.02
       );
@@ -329,34 +356,42 @@ class LabAudioEngine {
     const currentTime = this.getPlaybackTime();
 
     if (!this.isPlayingVoice || !this.analyser || !this.timeData || !this.freqData) {
-      this.smoothedAmp *= 0.7;
-      return { viseme: "closed", weight: 0, isSpeaking: false, currentTime: 0 };
+      this.smoothedAmp = 0;
+      return {
+        cue: "X",
+        viseme: "closed",
+        weight: 0,
+        isSpeaking: false,
+        currentTime: 0,
+        source: "idle",
+      };
     }
 
-    // 1) Rhubarb exact phoneme timestamp sync (if JSON loaded)
+    // 1) Rhubarb exact phoneme timestamp sync (audio.currentTime -> A..H, X)
     const rhubarb = this.getActiveRhubarbViseme();
     if (rhubarb) {
-      const map: Record<RhubarbMouthCue["value"], { v: VisemeTarget; w: number }> = {
-        X: { v: "closed", w: 0 },
-        A: { v: "m", w: 0.85 },
-        B: { v: "ee", w: 0.65 },
-        C: { v: "aa", w: 0.75 },
-        D: { v: "aa", w: 0.9 },
-        E: { v: "oo", w: 0.85 },
-        F: { v: "uu", w: 0.8 },
-        G: { v: "ee", w: 0.7 },
-        H: { v: "oo", w: 0.65 },
+      const legacyMap: Record<RhubarbCueValue, VisemeTarget> = {
+        X: "closed",
+        A: "m",
+        B: "ee",
+        C: "aa",
+        D: "aa",
+        E: "oo",
+        F: "uu",
+        G: "ee",
+        H: "oo",
       };
-      const picked = map[rhubarb];
       return {
-        viseme: picked.v,
-        weight: picked.w,
-        isSpeaking: picked.v !== "closed",
+        cue: rhubarb,
+        viseme: legacyMap[rhubarb],
+        weight: rhubarb === "X" ? 0 : 1.0,
+        isSpeaking: rhubarb !== "X",
         currentTime,
+        source: "rhubarb",
       };
     }
 
-    // 2) Real-time Web Audio FFT Formant Band Analysis
+    // 2) Backup: Web Audio AnalyserNode amplitude -> drive D (0..1), 0 on silence
     this.analyser.getByteTimeDomainData(this.timeData);
     let sumSq = 0;
     for (let i = 0; i < this.timeData.length; i++) {
@@ -364,43 +399,29 @@ class LabAudioEngine {
       sumSq += norm * norm;
     }
     const rms = Math.sqrt(sumSq / this.timeData.length);
-    const rawAmp = Math.min(1, Math.max(0, rms - 0.015) * 4.2);
+    const rawAmp = Math.min(1, Math.max(0, rms - 0.02) * 4.5);
 
-    // Smooth envelope attack/release to kill jitter
-    const alpha = rawAmp > this.smoothedAmp ? 0.35 : 0.2;
+    const alpha = rawAmp > this.smoothedAmp ? 0.35 : 0.25;
     this.smoothedAmp += (rawAmp - this.smoothedAmp) * alpha;
 
-    if (this.smoothedAmp < 0.07) {
-      return { viseme: "closed", weight: 0, isSpeaking: false, currentTime };
-    }
-
-    // Inspect FFT vocal formant bands (fftSize=512 -> ~86-93Hz/bin)
-    this.analyser.getByteFrequencyData(this.freqData);
-    const bandAvg = (startBin: number, endBin: number) => {
-      let sum = 0;
-      const hi = Math.min(endBin, this.freqData!.length - 1);
-      for (let i = startBin; i <= hi; i++) sum += this.freqData![i];
-      return sum / Math.max(1, hi - startBin + 1);
-    };
-
-    const lowBand = bandAvg(2, 7);    // ~180–650 Hz (oo / uu rounded vowels)
-    const midBand = bandAvg(8, 20);   // ~700–1850 Hz (aa open vowels)
-    const highBand = bandAvg(21, 46); // ~1900–4300 Hz (ee / sibilants)
-
-    let viseme: VisemeTarget = "aa";
-    if (midBand >= lowBand * 0.92 && midBand >= highBand * 1.05) {
-      viseme = "aa";
-    } else if (highBand > lowBand * 0.9) {
-      viseme = "ee";
-    } else {
-      viseme = this.smoothedAmp > 0.45 ? "oo" : "uu";
+    if (this.smoothedAmp < 0.08) {
+      return {
+        cue: "X",
+        viseme: "closed",
+        weight: 0,
+        isSpeaking: false,
+        currentTime,
+        source: "analyser",
+      };
     }
 
     return {
-      viseme,
-      weight: Math.min(0.88, this.smoothedAmp), // Cap max weight to prevent mesh distortion
+      cue: "D",
+      viseme: "aa",
+      weight: Math.min(1.0, this.smoothedAmp),
       isSpeaking: true,
       currentTime,
+      source: "analyser",
     };
   }
 }

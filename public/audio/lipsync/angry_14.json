@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpmrhjcucb.wav",
+    "duration": 4.96
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.02, "value": "X" },
+    { "start": 0.02, "end": 0.23, "value": "B" },
+    { "start": 0.23, "end": 0.44, "value": "G" },
+    { "start": 0.44, "end": 0.79, "value": "F" },
+    { "start": 0.79, "end": 0.86, "value": "B" },
+    { "start": 0.86, "end": 1.11, "value": "X" },
+    { "start": 1.11, "end": 1.19, "value": "B" },
+    { "start": 1.19, "end": 1.27, "value": "A" },
+    { "start": 1.27, "end": 1.47, "value": "C" },
+    { "start": 1.47, "end": 1.82, "value": "B" },
+    { "start": 1.82, "end": 2.03, "value": "F" },
+    { "start": 2.03, "end": 2.17, "value": "B" },
+    { "start": 2.17, "end": 2.31, "value": "C" },
+    { "start": 2.31, "end": 2.39, "value": "A" },
+    { "start": 2.39, "end": 2.49, "value": "B" },
+    { "start": 2.49, "end": 2.61, "value": "A" },
+    { "start": 2.61, "end": 2.80, "value": "B" },
+    { "start": 2.80, "end": 3.24, "value": "X" },
+    { "start": 3.24, "end": 3.37, "value": "B" },
+    { "start": 3.37, "end": 3.44, "value": "E" },
+    { "start": 3.44, "end": 3.51, "value": "F" },
+    { "start": 3.51, "end": 3.58, "value": "C" },
+    { "start": 3.58, "end": 3.65, "value": "B" },
+    { "start": 3.65, "end": 3.75, "value": "D" },
+    { "start": 3.75, "end": 3.79, "value": "C" },
+    { "start": 3.79, "end": 3.87, "value": "A" },
+    { "start": 3.87, "end": 4.14, "value": "B" },
+    { "start": 4.14, "end": 4.22, "value": "A" },
+    { "start": 4.22, "end": 4.30, "value": "B" },
+    { "start": 4.30, "end": 4.37, "value": "C" },
+    { "start": 4.37, "end": 4.51, "value": "B" },
+    { "start": 4.51, "end": 4.96, "value": "X" }
+  ]
+}
