@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpnywwxxp2.wav",
+    "duration": 2.93
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.23, "value": "B" },
+    { "start": 0.23, "end": 0.30, "value": "C" },
+    { "start": 0.30, "end": 0.51, "value": "B" },
+    { "start": 0.51, "end": 0.65, "value": "G" },
+    { "start": 0.65, "end": 0.79, "value": "E" },
+    { "start": 0.79, "end": 0.93, "value": "C" },
+    { "start": 0.93, "end": 1.00, "value": "E" },
+    { "start": 1.00, "end": 1.46, "value": "X" },
+    { "start": 1.46, "end": 1.63, "value": "B" },
+    { "start": 1.63, "end": 1.71, "value": "A" },
+    { "start": 1.71, "end": 1.96, "value": "C" },
+    { "start": 1.96, "end": 2.03, "value": "F" },
+    { "start": 2.03, "end": 2.11, "value": "A" },
+    { "start": 2.11, "end": 2.45, "value": "C" },
+    { "start": 2.45, "end": 2.52, "value": "B" },
+    { "start": 2.52, "end": 2.93, "value": "X" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmph21rjewx.wav",
+    "duration": 4.19
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.20, "value": "B" },
+    { "start": 0.20, "end": 0.31, "value": "A" },
+    { "start": 0.31, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.61, "value": "C" },
+    { "start": 0.61, "end": 0.68, "value": "G" },
+    { "start": 0.68, "end": 0.75, "value": "B" },
+    { "start": 0.75, "end": 0.82, "value": "C" },
+    { "start": 0.82, "end": 0.89, "value": "H" },
+    { "start": 0.89, "end": 1.17, "value": "C" },
+    { "start": 1.17, "end": 1.24, "value": "B" },
+    { "start": 1.24, "end": 1.67, "value": "X" },
+    { "start": 1.67, "end": 1.82, "value": "B" },
+    { "start": 1.82, "end": 1.89, "value": "E" },
+    { "start": 1.89, "end": 2.00, "value": "A" },
+    { "start": 2.00, "end": 2.35, "value": "B" },
+    { "start": 2.35, "end": 2.49, "value": "E" },
+    { "start": 2.49, "end": 2.56, "value": "F" },
+    { "start": 2.56, "end": 2.70, "value": "B" },
+    { "start": 2.70, "end": 2.77, "value": "C" },
+    { "start": 2.77, "end": 2.84, "value": "B" },
+    { "start": 2.84, "end": 2.98, "value": "D" },
+    { "start": 2.98, "end": 3.05, "value": "F" },
+    { "start": 3.05, "end": 3.12, "value": "H" },
+    { "start": 3.12, "end": 3.19, "value": "C" },
+    { "start": 3.19, "end": 3.40, "value": "E" },
+    { "start": 3.40, "end": 3.54, "value": "C" },
+    { "start": 3.54, "end": 3.75, "value": "B" },
+    { "start": 3.75, "end": 4.19, "value": "X" }
+  ]
+}

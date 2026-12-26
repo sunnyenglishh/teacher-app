@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpi2ujjqur.wav",
+    "duration": 3.96
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.17, "value": "F" },
+    { "start": 0.17, "end": 0.31, "value": "D" },
+    { "start": 0.31, "end": 0.45, "value": "B" },
+    { "start": 0.45, "end": 0.66, "value": "C" },
+    { "start": 0.66, "end": 0.80, "value": "F" },
+    { "start": 0.80, "end": 0.88, "value": "A" },
+    { "start": 0.88, "end": 1.26, "value": "C" },
+    { "start": 1.26, "end": 1.33, "value": "B" },
+    { "start": 1.33, "end": 1.68, "value": "X" },
+    { "start": 1.68, "end": 1.83, "value": "B" },
+    { "start": 1.83, "end": 1.93, "value": "D" },
+    { "start": 1.93, "end": 1.97, "value": "C" },
+    { "start": 1.97, "end": 2.11, "value": "A" },
+    { "start": 2.11, "end": 2.35, "value": "H" },
+    { "start": 2.35, "end": 2.56, "value": "B" },
+    { "start": 2.56, "end": 2.64, "value": "A" },
+    { "start": 2.64, "end": 2.86, "value": "B" },
+    { "start": 2.86, "end": 3.00, "value": "F" },
+    { "start": 3.00, "end": 3.08, "value": "A" },
+    { "start": 3.08, "end": 3.31, "value": "C" },
+    { "start": 3.31, "end": 3.52, "value": "B" },
+    { "start": 3.52, "end": 3.96, "value": "X" }
+  ]
+}

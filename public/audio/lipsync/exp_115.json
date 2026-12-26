@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpplun13nq.wav",
+    "duration": 4.20
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.17, "value": "B" },
+    { "start": 0.17, "end": 0.31, "value": "C" },
+    { "start": 0.31, "end": 0.52, "value": "E" },
+    { "start": 0.52, "end": 0.66, "value": "F" },
+    { "start": 0.66, "end": 1.08, "value": "B" },
+    { "start": 1.08, "end": 1.37, "value": "X" },
+    { "start": 1.37, "end": 1.43, "value": "B" },
+    { "start": 1.43, "end": 1.63, "value": "C" },
+    { "start": 1.63, "end": 1.91, "value": "B" },
+    { "start": 1.91, "end": 2.05, "value": "C" },
+    { "start": 2.05, "end": 2.53, "value": "B" },
+    { "start": 2.53, "end": 2.67, "value": "C" },
+    { "start": 2.67, "end": 2.81, "value": "F" },
+    { "start": 2.81, "end": 2.88, "value": "B" },
+    { "start": 2.88, "end": 2.95, "value": "D" },
+    { "start": 2.95, "end": 3.09, "value": "B" },
+    { "start": 3.09, "end": 3.23, "value": "F" },
+    { "start": 3.23, "end": 3.31, "value": "A" },
+    { "start": 3.31, "end": 3.46, "value": "D" },
+    { "start": 3.46, "end": 3.67, "value": "C" },
+    { "start": 3.67, "end": 3.74, "value": "B" },
+    { "start": 3.74, "end": 4.20, "value": "X" }
+  ]
+}

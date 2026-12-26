@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpw1hz6xr8.wav",
+    "duration": 2.77
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.28, "value": "D" },
+    { "start": 0.28, "end": 0.35, "value": "C" },
+    { "start": 0.35, "end": 0.73, "value": "B" },
+    { "start": 0.73, "end": 1.12, "value": "X" },
+    { "start": 1.12, "end": 1.22, "value": "B" },
+    { "start": 1.22, "end": 1.36, "value": "C" },
+    { "start": 1.36, "end": 1.44, "value": "A" },
+    { "start": 1.44, "end": 1.67, "value": "C" },
+    { "start": 1.67, "end": 1.81, "value": "F" },
+    { "start": 1.81, "end": 1.89, "value": "A" },
+    { "start": 1.89, "end": 2.03, "value": "B" },
+    { "start": 2.03, "end": 2.17, "value": "C" },
+    { "start": 2.17, "end": 2.31, "value": "B" },
+    { "start": 2.31, "end": 2.77, "value": "X" }
+  ]
+}

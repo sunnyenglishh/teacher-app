@@ -25,63 +25,73 @@
   },
   "count_1": {
     "file": "/audio/count_1.mp3",
-    "text": "एक",
-    "duration": 1.04,
-    "mood": "count"
+    "opus": "/audio/opus/count_1.opus",
+    "text": "एक, वन",
+    "duration": 1.84,
+    "mood": "option"
   },
   "count_2": {
     "file": "/audio/count_2.mp3",
-    "text": "दो",
-    "duration": 1.04,
-    "mood": "count"
+    "opus": "/audio/opus/count_2.opus",
+    "text": "दो, टू",
+    "duration": 1.68,
+    "mood": "option"
   },
   "count_3": {
     "file": "/audio/count_3.mp3",
-    "text": "तीन",
-    "duration": 0.88,
-    "mood": "count"
+    "opus": "/audio/opus/count_3.opus",
+    "text": "तीन, थ्री",
+    "duration": 2,
+    "mood": "option"
   },
   "count_4": {
     "file": "/audio/count_4.mp3",
-    "text": "चार",
-    "duration": 0.96,
-    "mood": "count"
+    "opus": "/audio/opus/count_4.opus",
+    "text": "चार, फोर",
+    "duration": 2.08,
+    "mood": "option"
   },
   "count_5": {
     "file": "/audio/count_5.mp3",
-    "text": "पाँच",
-    "duration": 1.2,
-    "mood": "count"
+    "opus": "/audio/opus/count_5.opus",
+    "text": "पाँच, फ़ाइव",
+    "duration": 2.24,
+    "mood": "option"
   },
   "count_6": {
     "file": "/audio/count_6.mp3",
-    "text": "छह",
-    "duration": 0.88,
-    "mood": "count"
+    "opus": "/audio/opus/count_6.opus",
+    "text": "छह, सिक्स",
+    "duration": 1.92,
+    "mood": "option"
   },
   "count_7": {
     "file": "/audio/count_7.mp3",
-    "text": "सात",
-    "duration": 1.12,
-    "mood": "count"
+    "opus": "/audio/opus/count_7.opus",
+    "text": "सात, सेवन",
+    "duration": 2.24,
+    "mood": "option"
   },
   "count_8": {
     "file": "/audio/count_8.mp3",
-    "text": "आठ",
-    "duration": 1.04,
-    "mood": "count"
+    "opus": "/audio/opus/count_8.opus",
+    "text": "आठ, एट",
+    "duration": 1.92,
+    "mood": "option"
   },
   "count_9": {
     "file": "/audio/count_9.mp3",
-    "text": "नौ",
-    "duration": 0.96,
-    "mood": "count"
+    "opus": "/audio/opus/count_9.opus",
+    "text": "नौ, नाइन",
+    "duration": 2.24,
+    "mood": "option"
   },
   "count_10": {
     "file": "/audio/count_10.mp3",
-    "text": "दस",
-    "duration": 1.04,
-    "mood": "count"
+    "opus": "/audio/opus/count_10.opus",
+    "text": "दस, टेन",
+    "duration": 2.08,
+    "mood": "option"
   },
   "angry_1": {
     "file": "/audio/angry_1.mp3",
@@ -1774,5 +1784,4247 @@
     "text": "कल आना... मुझे अच्छा लगेगा। किसी को बताना मत।",
     "duration": 4.004,
     "mood": "danda"
+  },
+  "happy_6": {
+    "file": "/audio/happy_6.mp3",
+    "opus": "/audio/opus/happy_6.opus",
+    "text": "टिंग-टोंग! गोल्डन ट्रॉफ़ी तुम्हारे नाम! तुम तो सुपरस्टार हो!",
+    "duration": 5.76,
+    "mood": "happy"
+  },
+  "happy_7": {
+    "file": "/audio/happy_7.mp3",
+    "opus": "/audio/opus/happy_7.opus",
+    "text": "वाह भाई वाह! मेरा तो नाचने का मन कर गया! गोल्डन स्टार मिला!",
+    "duration": 5.68,
+    "mood": "happy"
+  },
+  "happy_8": {
+    "file": "/audio/happy_8.mp3",
+    "opus": "/audio/opus/happy_8.opus",
+    "text": "ओए होए! इतने तेज़ दिमाग़ को तो गोल्ड मेडल मिलना चाहिए!",
+    "duration": 5.2,
+    "mood": "happy"
+  },
+  "happy_9": {
+    "file": "/audio/happy_9.mp3",
+    "opus": "/audio/opus/happy_9.opus",
+    "text": "शाबाश चैंपियन! तुमने तो मेरी लैब में जादू कर दिया!",
+    "duration": 5.2,
+    "mood": "happy"
+  },
+  "happy_10": {
+    "file": "/audio/happy_10.mp3",
+    "opus": "/audio/opus/happy_10.opus",
+    "text": "हिप हिप हुर्रे! बिल्कुल सही! एक और गोल्डन अवॉर्ड पक्का!",
+    "duration": 6,
+    "mood": "happy"
+  },
+  "angry_21": {
+    "file": "/audio/angry_21.mp3",
+    "opus": "/audio/opus/angry_21.opus",
+    "text": "अरे गुदगुदी हो गई! ये वाला बटन तो शरारती निकला! चलो फिर से देखें!",
+    "duration": 5.76,
+    "mood": "angry"
+  },
+  "angry_22": {
+    "file": "/audio/angry_22.mp3",
+    "opus": "/audio/opus/angry_22.opus",
+    "text": "ओहो! मेरी टोपी उछल गई! कोई बात नहीं, अबकी बार पक्का जीतोगे!",
+    "duration": 6.24,
+    "mood": "angry"
+  },
+  "angry_23": {
+    "file": "/audio/angry_23.mp3",
+    "opus": "/audio/opus/angry_23.opus",
+    "text": "हि-हि-हि! ये जवाब तो छिपकर भाग गया! चलो सही वाला पकड़ते हैं!",
+    "duration": 6.8,
+    "mood": "angry"
+  },
+  "angry_24": {
+    "file": "/audio/angry_24.mp3",
+    "opus": "/audio/opus/angry_24.opus",
+    "text": "अरे वाह रे छोटे जादूगर! एक बार और कोशिश करो, तुम कर सकते हो!",
+    "duration": 6,
+    "mood": "angry"
+  },
+  "angry_25": {
+    "file": "/audio/angry_25.mp3",
+    "opus": "/audio/opus/angry_25.opus",
+    "text": "अरे दादा! मेरा चश्मा गोल-गोल घूम गया! चलो मिलकर सही बटन दबाएँ!",
+    "duration": 6.16,
+    "mood": "angry"
+  },
+  "arya_happy_1": {
+    "file": "/audio/arya_happy_1.mp3",
+    "opus": "/audio/opus/arya_happy_1.opus",
+    "text": "अति उत्तम बालक! तुम्हारी बुद्धि तो सूर्य जैसी तेज है!",
+    "duration": 5.04,
+    "mood": "happy"
+  },
+  "arya_happy_2": {
+    "file": "/audio/arya_happy_2.mp3",
+    "opus": "/audio/opus/arya_happy_2.opus",
+    "text": "साधुवाद! तुमने बिल्कुल सटीक उत्तर दिया! गोल्डन स्टार तुम्हारा!",
+    "duration": 5.44,
+    "mood": "happy"
+  },
+  "arya_happy_3": {
+    "file": "/audio/arya_happy_3.mp3",
+    "opus": "/audio/opus/arya_happy_3.opus",
+    "text": "वाह मेरे प्यारे शिष्य! गुरुकुल का नाम रोशन कर दिया!",
+    "duration": 4.48,
+    "mood": "happy"
+  },
+  "arya_angry_1": {
+    "file": "/audio/arya_angry_1.mp3",
+    "opus": "/audio/opus/arya_angry_1.opus",
+    "text": "अरे नन्हे शिष्य, थोड़ा ध्यान लगाओ! चलो आराम से साथ समझते हैं।",
+    "duration": 6.8,
+    "mood": "angry"
+  },
+  "arya_angry_2": {
+    "file": "/audio/arya_angry_2.mp3",
+    "opus": "/audio/opus/arya_angry_2.opus",
+    "text": "ओहो, मेरा ताड़पत्र भी हँस पड़ा! कोई बात नहीं, फिर से प्रयास करो!",
+    "duration": 5.76,
+    "mood": "angry"
+  },
+  "arya_angry_3": {
+    "file": "/audio/arya_angry_3.mp3",
+    "opus": "/audio/opus/arya_angry_3.opus",
+    "text": "शांत मन से सोचो बेटा, सही उत्तर तुम्हारे सामने ही है!",
+    "duration": 5.44,
+    "mood": "angry"
+  },
+  "danda_happy_2": {
+    "file": "/audio/danda_happy_2.mp3",
+    "opus": "/audio/opus/danda_happy_2.opus",
+    "text": "शाबाश! मानना पड़ेगा, आज तुमने मेरी क्लास में कमाल कर दिया!",
+    "duration": 6.48,
+    "mood": "happy"
+  },
+  "danda_happy_3": {
+    "file": "/audio/danda_happy_3.mp3",
+    "opus": "/audio/opus/danda_happy_3.opus",
+    "text": "अरे वाह! गोल्डन अवॉर्ड जीत लिया! किसी को बताना मत कि मैं ख़ुश हूँ!",
+    "duration": 6,
+    "mood": "happy"
+  },
+  "danda_wrong_2": {
+    "file": "/audio/danda_wrong_2.mp3",
+    "opus": "/audio/opus/danda_wrong_2.opus",
+    "text": "अरे अरे! मेरा चश्मा हिल गया! ध्यान से देखो, फिर से सही बटन दबाओ!",
+    "duration": 5.84,
+    "mood": "angry"
+  },
+  "danda_wrong_3": {
+    "file": "/audio/danda_wrong_3.mp3",
+    "opus": "/audio/opus/danda_wrong_3.opus",
+    "text": "धड़ाम! ये क्या दबा दिया छोटे उस्ताद? चलो अबकी बार सही दिखाओ!",
+    "duration": 6.16,
+    "mood": "angry"
+  },
+  "q_61": {
+    "file": "/audio/q_61.mp3",
+    "opus": "/audio/opus/q_61.opus",
+    "text": "बेटा, बताओ एक, वन और तीन, थ्री मिलकर कितने होते हैं?",
+    "duration": 6.16,
+    "mood": "normal"
+  },
+  "exp_61": {
+    "file": "/audio/exp_61.mp3",
+    "opus": "/audio/opus/exp_61.opus",
+    "text": "देखो बेटा, एक, वन और तीन, थ्री मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!",
+    "duration": 7.52,
+    "mood": "normal"
+  },
+  "q_62": {
+    "file": "/audio/q_62.mp3",
+    "opus": "/audio/opus/q_62.opus",
+    "text": "चलो गिनो, एक, वन में चार, फोर जोड़ने पर क्या मिलेगा?",
+    "duration": 5.2,
+    "mood": "normal"
+  },
+  "exp_62": {
+    "file": "/audio/exp_62.mp3",
+    "opus": "/audio/opus/exp_62.opus",
+    "text": "देखो बेटा, एक, वन और चार, फोर मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!",
+    "duration": 8.56,
+    "mood": "normal"
+  },
+  "q_63": {
+    "file": "/audio/q_63.mp3",
+    "opus": "/audio/opus/q_63.opus",
+    "text": "उंगलियों पर गिनो, एक, वन और पाँच, फ़ाइव कितने होते हैं?",
+    "duration": 5.84,
+    "mood": "normal"
+  },
+  "exp_63": {
+    "file": "/audio/exp_63.mp3",
+    "opus": "/audio/opus/exp_63.opus",
+    "text": "देखो बेटा, एक, वन और पाँच, फ़ाइव मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 7.6,
+    "mood": "normal"
+  },
+  "q_64": {
+    "file": "/audio/q_64.mp3",
+    "opus": "/audio/opus/q_64.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, एक, वन और छह, सिक्स कितने बनते हैं?",
+    "duration": 5.6,
+    "mood": "normal"
+  },
+  "exp_64": {
+    "file": "/audio/exp_64.mp3",
+    "opus": "/audio/opus/exp_64.opus",
+    "text": "देखो बेटा, एक, वन और छह, सिक्स मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 7.84,
+    "mood": "normal"
+  },
+  "q_65": {
+    "file": "/audio/q_65.mp3",
+    "opus": "/audio/opus/q_65.opus",
+    "text": "मज़ेदार जोड़! बताओ एक, वन और सात, सेवन मिलकर कितने होंगे?",
+    "duration": 6.24,
+    "mood": "normal"
+  },
+  "exp_65": {
+    "file": "/audio/exp_65.mp3",
+    "opus": "/audio/opus/exp_65.opus",
+    "text": "देखो बेटा, एक, वन और सात, सेवन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 8.32,
+    "mood": "normal"
+  },
+  "q_66": {
+    "file": "/audio/q_66.mp3",
+    "opus": "/audio/opus/q_66.opus",
+    "text": "बेटा, बताओ एक, वन और आठ, एट मिलकर कितने होते हैं?",
+    "duration": 5.84,
+    "mood": "normal"
+  },
+  "exp_66": {
+    "file": "/audio/exp_66.mp3",
+    "opus": "/audio/opus/exp_66.opus",
+    "text": "देखो बेटा, एक, वन और आठ, एट मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 6.96,
+    "mood": "normal"
+  },
+  "q_67": {
+    "file": "/audio/q_67.mp3",
+    "opus": "/audio/opus/q_67.opus",
+    "text": "चलो गिनो, एक, वन में नौ, नाइन जोड़ने पर क्या मिलेगा?",
+    "duration": 5.28,
+    "mood": "normal"
+  },
+  "exp_67": {
+    "file": "/audio/exp_67.mp3",
+    "opus": "/audio/opus/exp_67.opus",
+    "text": "देखो बेटा, एक, वन और नौ, नाइन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.88,
+    "mood": "normal"
+  },
+  "q_68": {
+    "file": "/audio/q_68.mp3",
+    "opus": "/audio/opus/q_68.opus",
+    "text": "उंगलियों पर गिनो, दो, टू और एक, वन कितने होते हैं?",
+    "duration": 5.2,
+    "mood": "normal"
+  },
+  "exp_68": {
+    "file": "/audio/exp_68.mp3",
+    "opus": "/audio/opus/exp_68.opus",
+    "text": "देखो बेटा, दो, टू और एक, वन मिलकर तीन, थ्री होते हैं! सही जवाब तीन, थ्री है!",
+    "duration": 7.2,
+    "mood": "normal"
+  },
+  "q_69": {
+    "file": "/audio/q_69.mp3",
+    "opus": "/audio/opus/q_69.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, दो, टू और चार, फोर कितने बनते हैं?",
+    "duration": 6.48,
+    "mood": "normal"
+  },
+  "exp_69": {
+    "file": "/audio/exp_69.mp3",
+    "opus": "/audio/opus/exp_69.opus",
+    "text": "देखो बेटा, दो, टू और चार, फोर मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 8,
+    "mood": "normal"
+  },
+  "q_70": {
+    "file": "/audio/q_70.mp3",
+    "opus": "/audio/opus/q_70.opus",
+    "text": "मज़ेदार जोड़! बताओ दो, टू और पाँच, फ़ाइव मिलकर कितने होंगे?",
+    "duration": 5.76,
+    "mood": "normal"
+  },
+  "exp_70": {
+    "file": "/audio/exp_70.mp3",
+    "opus": "/audio/opus/exp_70.opus",
+    "text": "देखो बेटा, दो, टू और पाँच, फ़ाइव मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 8.24,
+    "mood": "normal"
+  },
+  "q_71": {
+    "file": "/audio/q_71.mp3",
+    "opus": "/audio/opus/q_71.opus",
+    "text": "बेटा, बताओ दो, टू और छह, सिक्स मिलकर कितने होते हैं?",
+    "duration": 6.4,
+    "mood": "normal"
+  },
+  "exp_71": {
+    "file": "/audio/exp_71.mp3",
+    "opus": "/audio/opus/exp_71.opus",
+    "text": "देखो बेटा, दो, टू और छह, सिक्स मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 8.8,
+    "mood": "normal"
+  },
+  "q_72": {
+    "file": "/audio/q_72.mp3",
+    "opus": "/audio/opus/q_72.opus",
+    "text": "चलो गिनो, दो, टू में सात, सेवन जोड़ने पर क्या मिलेगा?",
+    "duration": 5.52,
+    "mood": "normal"
+  },
+  "exp_72": {
+    "file": "/audio/exp_72.mp3",
+    "opus": "/audio/opus/exp_72.opus",
+    "text": "देखो बेटा, दो, टू और सात, सेवन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 7.76,
+    "mood": "normal"
+  },
+  "q_73": {
+    "file": "/audio/q_73.mp3",
+    "opus": "/audio/opus/q_73.opus",
+    "text": "उंगलियों पर गिनो, दो, टू और आठ, एट कितने होते हैं?",
+    "duration": 5.04,
+    "mood": "normal"
+  },
+  "exp_73": {
+    "file": "/audio/exp_73.mp3",
+    "opus": "/audio/opus/exp_73.opus",
+    "text": "देखो बेटा, दो, टू और आठ, एट मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 7.12,
+    "mood": "normal"
+  },
+  "q_74": {
+    "file": "/audio/q_74.mp3",
+    "opus": "/audio/opus/q_74.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, तीन, थ्री और दो, टू कितने बनते हैं?",
+    "duration": 6.4,
+    "mood": "normal"
+  },
+  "exp_74": {
+    "file": "/audio/exp_74.mp3",
+    "opus": "/audio/opus/exp_74.opus",
+    "text": "देखो बेटा, तीन, थ्री और दो, टू मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!",
+    "duration": 7.28,
+    "mood": "normal"
+  },
+  "q_75": {
+    "file": "/audio/q_75.mp3",
+    "opus": "/audio/opus/q_75.opus",
+    "text": "मज़ेदार जोड़! बताओ तीन, थ्री और चार, फोर मिलकर कितने होंगे?",
+    "duration": 6.72,
+    "mood": "normal"
+  },
+  "exp_75": {
+    "file": "/audio/exp_75.mp3",
+    "opus": "/audio/opus/exp_75.opus",
+    "text": "देखो बेटा, तीन, थ्री और चार, फोर मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 6.96,
+    "mood": "normal"
+  },
+  "q_76": {
+    "file": "/audio/q_76.mp3",
+    "opus": "/audio/opus/q_76.opus",
+    "text": "बेटा, बताओ तीन, थ्री और पाँच, फ़ाइव मिलकर कितने होते हैं?",
+    "duration": 5.84,
+    "mood": "normal"
+  },
+  "exp_76": {
+    "file": "/audio/exp_76.mp3",
+    "opus": "/audio/opus/exp_76.opus",
+    "text": "देखो बेटा, तीन, थ्री और पाँच, फ़ाइव मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 7.6,
+    "mood": "normal"
+  },
+  "q_77": {
+    "file": "/audio/q_77.mp3",
+    "opus": "/audio/opus/q_77.opus",
+    "text": "चलो गिनो, तीन, थ्री में छह, सिक्स जोड़ने पर क्या मिलेगा?",
+    "duration": 5.6,
+    "mood": "normal"
+  },
+  "exp_77": {
+    "file": "/audio/exp_77.mp3",
+    "opus": "/audio/opus/exp_77.opus",
+    "text": "देखो बेटा, तीन, थ्री और छह, सिक्स मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 7.68,
+    "mood": "normal"
+  },
+  "q_78": {
+    "file": "/audio/q_78.mp3",
+    "opus": "/audio/opus/q_78.opus",
+    "text": "उंगलियों पर गिनो, तीन, थ्री और सात, सेवन कितने होते हैं?",
+    "duration": 5.92,
+    "mood": "normal"
+  },
+  "exp_78": {
+    "file": "/audio/exp_78.mp3",
+    "opus": "/audio/opus/exp_78.opus",
+    "text": "देखो बेटा, तीन, थ्री और सात, सेवन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 7.12,
+    "mood": "normal"
+  },
+  "q_79": {
+    "file": "/audio/q_79.mp3",
+    "opus": "/audio/opus/q_79.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, चार, फोर और एक, वन कितने बनते हैं?",
+    "duration": 5.28,
+    "mood": "normal"
+  },
+  "exp_79": {
+    "file": "/audio/exp_79.mp3",
+    "opus": "/audio/opus/exp_79.opus",
+    "text": "देखो बेटा, चार, फोर और एक, वन मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!",
+    "duration": 8.64,
+    "mood": "normal"
+  },
+  "q_80": {
+    "file": "/audio/q_80.mp3",
+    "opus": "/audio/opus/q_80.opus",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और पाँच, फ़ाइव मिलकर कितने होंगे?",
+    "duration": 8.08,
+    "mood": "normal"
+  },
+  "exp_80": {
+    "file": "/audio/exp_80.mp3",
+    "opus": "/audio/opus/exp_80.opus",
+    "text": "देखो बेटा, चार, फोर और पाँच, फ़ाइव मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 7.68,
+    "mood": "normal"
+  },
+  "q_81": {
+    "file": "/audio/q_81.mp3",
+    "opus": "/audio/opus/q_81.opus",
+    "text": "बेटा, बताओ चार, फोर और छह, सिक्स मिलकर कितने होते हैं?",
+    "duration": 5.76,
+    "mood": "normal"
+  },
+  "exp_81": {
+    "file": "/audio/exp_81.mp3",
+    "opus": "/audio/opus/exp_81.opus",
+    "text": "देखो बेटा, चार, फोर और छह, सिक्स मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 7.68,
+    "mood": "normal"
+  },
+  "q_82": {
+    "file": "/audio/q_82.mp3",
+    "opus": "/audio/opus/q_82.opus",
+    "text": "चलो गिनो, पाँच, फ़ाइव में एक, वन जोड़ने पर क्या मिलेगा?",
+    "duration": 5.44,
+    "mood": "normal"
+  },
+  "exp_82": {
+    "file": "/audio/exp_82.mp3",
+    "opus": "/audio/opus/exp_82.opus",
+    "text": "देखो बेटा, पाँच, फ़ाइव और एक, वन मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 8.4,
+    "mood": "normal"
+  },
+  "q_83": {
+    "file": "/audio/q_83.mp3",
+    "opus": "/audio/opus/q_83.opus",
+    "text": "उंगलियों पर गिनो, छह, सिक्स और एक, वन कितने होते हैं?",
+    "duration": 5.68,
+    "mood": "normal"
+  },
+  "exp_83": {
+    "file": "/audio/exp_83.mp3",
+    "opus": "/audio/opus/exp_83.opus",
+    "text": "देखो बेटा, छह, सिक्स और एक, वन मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 7.52,
+    "mood": "normal"
+  },
+  "q_84": {
+    "file": "/audio/q_84.mp3",
+    "opus": "/audio/opus/q_84.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, छह, सिक्स और तीन, थ्री कितने बनते हैं?",
+    "duration": 7.2,
+    "mood": "normal"
+  },
+  "exp_84": {
+    "file": "/audio/exp_84.mp3",
+    "opus": "/audio/opus/exp_84.opus",
+    "text": "देखो बेटा, छह, सिक्स और तीन, थ्री मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 8.56,
+    "mood": "normal"
+  },
+  "q_85": {
+    "file": "/audio/q_85.mp3",
+    "opus": "/audio/opus/q_85.opus",
+    "text": "मज़ेदार जोड़! बताओ सात, सेवन और एक, वन मिलकर कितने होंगे?",
+    "duration": 6.32,
+    "mood": "normal"
+  },
+  "exp_85": {
+    "file": "/audio/exp_85.mp3",
+    "opus": "/audio/opus/exp_85.opus",
+    "text": "देखो बेटा, सात, सेवन और एक, वन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 9.44,
+    "mood": "normal"
+  },
+  "q_86": {
+    "file": "/audio/q_86.mp3",
+    "opus": "/audio/opus/q_86.opus",
+    "text": "बेटा, बताओ सात, सेवन और दो, टू मिलकर कितने होते हैं?",
+    "duration": 6.72,
+    "mood": "normal"
+  },
+  "exp_86": {
+    "file": "/audio/exp_86.mp3",
+    "opus": "/audio/opus/exp_86.opus",
+    "text": "देखो बेटा, सात, सेवन और दो, टू मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 6.96,
+    "mood": "normal"
+  },
+  "q_87": {
+    "file": "/audio/q_87.mp3",
+    "opus": "/audio/opus/q_87.opus",
+    "text": "चलो गिनो, सात, सेवन में तीन, थ्री जोड़ने पर क्या मिलेगा?",
+    "duration": 5.84,
+    "mood": "normal"
+  },
+  "exp_87": {
+    "file": "/audio/exp_87.mp3",
+    "opus": "/audio/opus/exp_87.opus",
+    "text": "देखो बेटा, सात, सेवन और तीन, थ्री मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 8.56,
+    "mood": "normal"
+  },
+  "q_88": {
+    "file": "/audio/q_88.mp3",
+    "opus": "/audio/opus/q_88.opus",
+    "text": "उंगलियों पर गिनो, आठ, एट और एक, वन कितने होते हैं?",
+    "duration": 5.44,
+    "mood": "normal"
+  },
+  "exp_88": {
+    "file": "/audio/exp_88.mp3",
+    "opus": "/audio/opus/exp_88.opus",
+    "text": "देखो बेटा, आठ, एट और एक, वन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 7.68,
+    "mood": "normal"
+  },
+  "q_89": {
+    "file": "/audio/q_89.mp3",
+    "opus": "/audio/opus/q_89.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, आठ, एट और दो, टू कितने बनते हैं?",
+    "duration": 5.84,
+    "mood": "normal"
+  },
+  "exp_89": {
+    "file": "/audio/exp_89.mp3",
+    "opus": "/audio/opus/exp_89.opus",
+    "text": "देखो बेटा, आठ, एट और दो, टू मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 8.16,
+    "mood": "normal"
+  },
+  "q_90": {
+    "file": "/audio/q_90.mp3",
+    "opus": "/audio/opus/q_90.opus",
+    "text": "मज़ेदार जोड़! बताओ नौ, नाइन और एक, वन मिलकर कितने होंगे?",
+    "duration": 7.6,
+    "mood": "normal"
+  },
+  "exp_90": {
+    "file": "/audio/exp_90.mp3",
+    "opus": "/audio/opus/exp_90.opus",
+    "text": "देखो बेटा, नौ, नाइन और एक, वन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 7.52,
+    "mood": "normal"
+  },
+  "q_91": {
+    "file": "/audio/q_91.mp3",
+    "opus": "/audio/opus/q_91.opus",
+    "text": "बेटा, बताओ दो, टू और दो, टू मिलकर कितने होते हैं?",
+    "duration": 5.52,
+    "mood": "normal"
+  },
+  "exp_91": {
+    "file": "/audio/exp_91.mp3",
+    "opus": "/audio/opus/exp_91.opus",
+    "text": "देखो बेटा, दो, टू और दो, टू मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!",
+    "duration": 7.36,
+    "mood": "normal"
+  },
+  "q_92": {
+    "file": "/audio/q_92.mp3",
+    "opus": "/audio/opus/q_92.opus",
+    "text": "चलो गिनो, तीन, थ्री में तीन, थ्री जोड़ने पर क्या मिलेगा?",
+    "duration": 5.6,
+    "mood": "normal"
+  },
+  "exp_92": {
+    "file": "/audio/exp_92.mp3",
+    "opus": "/audio/opus/exp_92.opus",
+    "text": "देखो बेटा, तीन, थ्री और तीन, थ्री मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 8,
+    "mood": "normal"
+  },
+  "q_93": {
+    "file": "/audio/q_93.mp3",
+    "opus": "/audio/opus/q_93.opus",
+    "text": "उंगलियों पर गिनो, चार, फोर और चार, फोर कितने होते हैं?",
+    "duration": 5.6,
+    "mood": "normal"
+  },
+  "exp_93": {
+    "file": "/audio/exp_93.mp3",
+    "opus": "/audio/opus/exp_93.opus",
+    "text": "देखो बेटा, चार, फोर और चार, फोर मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 7.36,
+    "mood": "normal"
+  },
+  "q_94": {
+    "file": "/audio/q_94.mp3",
+    "opus": "/audio/opus/q_94.opus",
+    "text": "जल्दी बताओ छोटे चैंपियन, पाँच, फ़ाइव और पाँच, फ़ाइव कितने बनते हैं?",
+    "duration": 6.96,
+    "mood": "normal"
+  },
+  "exp_94": {
+    "file": "/audio/exp_94.mp3",
+    "opus": "/audio/opus/exp_94.opus",
+    "text": "देखो बेटा, पाँच, फ़ाइव और पाँच, फ़ाइव मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 8.08,
+    "mood": "normal"
+  },
+  "q_95": {
+    "file": "/audio/q_95.mp3",
+    "opus": "/audio/opus/q_95.opus",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और तीन, थ्री मिलकर कितने होंगे?",
+    "duration": 6.08,
+    "mood": "normal"
+  },
+  "exp_95": {
+    "file": "/audio/exp_95.mp3",
+    "opus": "/audio/opus/exp_95.opus",
+    "text": "देखो बेटा, चार, फोर और तीन, थ्री मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 7.36,
+    "mood": "normal"
+  },
+  "q_96": {
+    "file": "/audio/q_96.mp3",
+    "opus": "/audio/opus/q_96.opus",
+    "text": "आई फॉर क्या होता है जो ठंडा और मीठा होता है?",
+    "duration": 4.56,
+    "mood": "normal"
+  },
+  "exp_96": {
+    "file": "/audio/exp_96.mp3",
+    "opus": "/audio/opus/exp_96.opus",
+    "text": "आई फॉर आइसक्रीम होती है!",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "q_97": {
+    "file": "/audio/q_97.mp3",
+    "opus": "/audio/opus/q_97.opus",
+    "text": "जे फॉर क्या होता है जिसमें हम पानी भरते हैं?",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "exp_97": {
+    "file": "/audio/exp_97.mp3",
+    "opus": "/audio/opus/exp_97.opus",
+    "text": "जे फॉर जग होता है!",
+    "duration": 1.92,
+    "mood": "normal"
+  },
+  "q_98": {
+    "file": "/audio/q_98.mp3",
+    "opus": "/audio/opus/q_98.opus",
+    "text": "के फॉर क्या होता है जो आसमान में उड़ती है?",
+    "duration": 4.32,
+    "mood": "normal"
+  },
+  "exp_98": {
+    "file": "/audio/exp_98.mp3",
+    "opus": "/audio/opus/exp_98.opus",
+    "text": "के फॉर काइट यानी पतंग होती है!",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "q_99": {
+    "file": "/audio/q_99.mp3",
+    "opus": "/audio/opus/q_99.opus",
+    "text": "एन फॉर क्या होता है जिसमें चिड़िया रहती है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_99": {
+    "file": "/audio/exp_99.mp3",
+    "opus": "/audio/opus/exp_99.opus",
+    "text": "एन फॉर नेस्ट यानी घोंसला होता है!",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "q_100": {
+    "file": "/audio/q_100.mp3",
+    "opus": "/audio/opus/q_100.opus",
+    "text": "ओ फॉर कौन सा खट्टा-मीठा नारंगी फल है?",
+    "duration": 4.4,
+    "mood": "normal"
+  },
+  "exp_100": {
+    "file": "/audio/exp_100.mp3",
+    "opus": "/audio/opus/exp_100.opus",
+    "text": "ओ फॉर ऑरेंज यानी संतरा होता है!",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "q_101": {
+    "file": "/audio/q_101.mp3",
+    "opus": "/audio/opus/q_101.opus",
+    "text": "पी फॉर कौन सा हरा पक्षी मिट्ठू बोलता है?",
+    "duration": 3.92,
+    "mood": "normal"
+  },
+  "exp_101": {
+    "file": "/audio/exp_101.mp3",
+    "opus": "/audio/opus/exp_101.opus",
+    "text": "पी फॉर पैरेट यानी तोता होता है!",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "q_102": {
+    "file": "/audio/q_102.mp3",
+    "opus": "/audio/opus/q_102.opus",
+    "text": "क्यू फॉर कौन होती हैं जो मुकुट पहनती हैं?",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "exp_102": {
+    "file": "/audio/exp_102.mp3",
+    "opus": "/audio/opus/exp_102.opus",
+    "text": "क्यू फॉर क्वीन यानी रानी होती हैं!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_103": {
+    "file": "/audio/q_103.mp3",
+    "opus": "/audio/opus/q_103.opus",
+    "text": "आर फॉर कौन सा प्यारा सफ़ेद जानवर गाजर खाता है?",
+    "duration": 5.92,
+    "mood": "normal"
+  },
+  "exp_103": {
+    "file": "/audio/exp_103.mp3",
+    "opus": "/audio/opus/exp_103.opus",
+    "text": "आर फॉर रैबिट यानी खरगोश होता है!",
+    "duration": 4.88,
+    "mood": "normal"
+  },
+  "q_104": {
+    "file": "/audio/q_104.mp3",
+    "opus": "/audio/opus/q_104.opus",
+    "text": "टी फॉर कौन सा धारियों वाला बहादुर जानवर है?",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "exp_104": {
+    "file": "/audio/exp_104.mp3",
+    "opus": "/audio/opus/exp_104.opus",
+    "text": "टी फॉर टाइगर यानी बाघ होता है!",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "q_105": {
+    "file": "/audio/q_105.mp3",
+    "opus": "/audio/opus/q_105.opus",
+    "text": "यू फॉर क्या होता है जो बारिश में काम आता है?",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "exp_105": {
+    "file": "/audio/exp_105.mp3",
+    "opus": "/audio/opus/exp_105.opus",
+    "text": "यू फॉर अम्ब्रेला यानी छाता होता है!",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "q_106": {
+    "file": "/audio/q_106.mp3",
+    "opus": "/audio/opus/q_106.opus",
+    "text": "वी फॉर कौन सी गाड़ी बच्चों को स्कूल ले जाती है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_106": {
+    "file": "/audio/exp_106.mp3",
+    "opus": "/audio/opus/exp_106.opus",
+    "text": "वी फॉर वैन होती है!",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "q_107": {
+    "file": "/audio/q_107.mp3",
+    "opus": "/audio/opus/q_107.opus",
+    "text": "डब्ल्यू फॉर क्या होता है जो हमें समय बताता है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_107": {
+    "file": "/audio/exp_107.mp3",
+    "opus": "/audio/opus/exp_107.opus",
+    "text": "डब्ल्यू फॉर वॉच यानी घड़ी होती है!",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "q_108": {
+    "file": "/audio/q_108.mp3",
+    "opus": "/audio/opus/q_108.opus",
+    "text": "ज़ेड फॉर कौन से जानवर पर काली-सफ़ेद धारियाँ होती हैं?",
+    "duration": 5.12,
+    "mood": "normal"
+  },
+  "exp_108": {
+    "file": "/audio/exp_108.mp3",
+    "opus": "/audio/opus/exp_108.opus",
+    "text": "ज़ेड फॉर ज़ेब्रा होता है!",
+    "duration": 2.96,
+    "mood": "normal"
+  },
+  "q_109": {
+    "file": "/audio/q_109.mp3",
+    "opus": "/audio/opus/q_109.opus",
+    "text": "ए, बी, सी, डी के बाद कौन सा अक्षर आता है?",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "exp_109": {
+    "file": "/audio/exp_109.mp3",
+    "opus": "/audio/opus/exp_109.opus",
+    "text": "डी के बाद ई आता है!",
+    "duration": 2.64,
+    "mood": "normal"
+  },
+  "q_110": {
+    "file": "/audio/q_110.mp3",
+    "opus": "/audio/opus/q_110.opus",
+    "text": "एम, एन, ओ के बाद कौन सा अक्षर आता है?",
+    "duration": 3.76,
+    "mood": "normal"
+  },
+  "exp_110": {
+    "file": "/audio/exp_110.mp3",
+    "opus": "/audio/opus/exp_110.opus",
+    "text": "ओ के बाद पी आता है!",
+    "duration": 2.4,
+    "mood": "normal"
+  },
+  "q_111": {
+    "file": "/audio/q_111.mp3",
+    "opus": "/audio/opus/q_111.opus",
+    "text": "पी, क्यू, आर के बाद कौन सा अक्षर आता है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_111": {
+    "file": "/audio/exp_111.mp3",
+    "opus": "/audio/opus/exp_111.opus",
+    "text": "आर के बाद एस आता है!",
+    "duration": 2.48,
+    "mood": "normal"
+  },
+  "q_112": {
+    "file": "/audio/q_112.mp3",
+    "opus": "/audio/opus/q_112.opus",
+    "text": "टी, यू, वी के बाद कौन सा अक्षर आता है?",
+    "duration": 3.36,
+    "mood": "normal"
+  },
+  "exp_112": {
+    "file": "/audio/exp_112.mp3",
+    "opus": "/audio/opus/exp_112.opus",
+    "text": "वी के बाद डब्ल्यू आता है!",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "q_113": {
+    "file": "/audio/q_113.mp3",
+    "opus": "/audio/opus/q_113.opus",
+    "text": "बिग यानी बड़े का उल्टा क्या होता है?",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "exp_113": {
+    "file": "/audio/exp_113.mp3",
+    "opus": "/audio/opus/exp_113.opus",
+    "text": "बिग का उल्टा स्मॉल यानी छोटा होता है!",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "q_114": {
+    "file": "/audio/q_114.mp3",
+    "opus": "/audio/opus/q_114.opus",
+    "text": "हॉट यानी गरम का उल्टा क्या होता है?",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "exp_114": {
+    "file": "/audio/exp_114.mp3",
+    "opus": "/audio/opus/exp_114.opus",
+    "text": "हॉट का उल्टा कोल्ड यानी ठंडा होता है!",
+    "duration": 4.32,
+    "mood": "normal"
+  },
+  "q_115": {
+    "file": "/audio/q_115.mp3",
+    "opus": "/audio/opus/q_115.opus",
+    "text": "डे यानी दिन का उल्टा क्या होता है?",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "exp_115": {
+    "file": "/audio/exp_115.mp3",
+    "opus": "/audio/opus/exp_115.opus",
+    "text": "डे का उल्टा नाइट यानी रात होता है!",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "q_116": {
+    "file": "/audio/q_116.mp3",
+    "opus": "/audio/opus/q_116.opus",
+    "text": "हैप्पी यानी ख़ुश का उल्टा क्या होता है?",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "exp_116": {
+    "file": "/audio/exp_116.mp3",
+    "opus": "/audio/opus/exp_116.opus",
+    "text": "हैप्पी का उल्टा सैड यानी उदास होता है!",
+    "duration": 4.72,
+    "mood": "normal"
+  },
+  "q_117": {
+    "file": "/audio/q_117.mp3",
+    "opus": "/audio/opus/q_117.opus",
+    "text": "अप यानी ऊपर का उल्टा क्या होता है?",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "exp_117": {
+    "file": "/audio/exp_117.mp3",
+    "opus": "/audio/opus/exp_117.opus",
+    "text": "अप का उल्टा डाउन यानी नीचे होता है!",
+    "duration": 4.48,
+    "mood": "normal"
+  },
+  "q_118": {
+    "file": "/audio/q_118.mp3",
+    "opus": "/audio/opus/q_118.opus",
+    "text": "पके हुए बनाना यानी केले का रंग कैसा होता है?",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "exp_118": {
+    "file": "/audio/exp_118.mp3",
+    "opus": "/audio/opus/exp_118.opus",
+    "text": "बनाना का रंग येलो यानी पीला होता है!",
+    "duration": 4.48,
+    "mood": "normal"
+  },
+  "q_119": {
+    "file": "/audio/q_119.mp3",
+    "opus": "/audio/opus/q_119.opus",
+    "text": "मिल्क यानी दूध का रंग कैसा होता है?",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "exp_119": {
+    "file": "/audio/exp_119.mp3",
+    "opus": "/audio/opus/exp_119.opus",
+    "text": "दूध का रंग व्हाइट यानी सफ़ेद होता है!",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "q_120": {
+    "file": "/audio/q_120.mp3",
+    "opus": "/audio/opus/q_120.opus",
+    "text": "ग्रास यानी घास का रंग कैसा होता है?",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "exp_120": {
+    "file": "/audio/exp_120.mp3",
+    "opus": "/audio/opus/exp_120.opus",
+    "text": "घास का रंग ग्रीन यानी हरा होता है!",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "q_121": {
+    "file": "/audio/q_121.mp3",
+    "opus": "/audio/opus/q_121.opus",
+    "text": "कैट यानी बिल्ली के छोटे बच्चे को क्या कहते हैं?",
+    "duration": 4.56,
+    "mood": "normal"
+  },
+  "exp_121": {
+    "file": "/audio/exp_121.mp3",
+    "opus": "/audio/opus/exp_121.opus",
+    "text": "बिल्ली के बच्चे को किटन कहते हैं!",
+    "duration": 3.2,
+    "mood": "normal"
+  },
+  "q_122": {
+    "file": "/audio/q_122.mp3",
+    "opus": "/audio/opus/q_122.opus",
+    "text": "डॉग के छोटे प्यारे बच्चे को क्या कहते हैं?",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "exp_122": {
+    "file": "/audio/exp_122.mp3",
+    "opus": "/audio/opus/exp_122.opus",
+    "text": "डॉग के बच्चे को पप्पी कहते हैं!",
+    "duration": 2.88,
+    "mood": "normal"
+  },
+  "q_123": {
+    "file": "/audio/q_123.mp3",
+    "opus": "/audio/opus/q_123.opus",
+    "text": "काउ यानी गाय के बछड़े को इंग्लिश में क्या कहते हैं?",
+    "duration": 5.04,
+    "mood": "normal"
+  },
+  "exp_123": {
+    "file": "/audio/exp_123.mp3",
+    "opus": "/audio/opus/exp_123.opus",
+    "text": "गाय के बच्चे को काफ़ कहते हैं!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_124": {
+    "file": "/audio/q_124.mp3",
+    "opus": "/audio/opus/q_124.opus",
+    "text": "इनमें से आसमान में कौन उड़ता है?",
+    "duration": 3.36,
+    "mood": "normal"
+  },
+  "exp_124": {
+    "file": "/audio/exp_124.mp3",
+    "opus": "/audio/opus/exp_124.opus",
+    "text": "बर्ड यानी चिड़िया आसमान में उड़ती है!",
+    "duration": 4.72,
+    "mood": "normal"
+  },
+  "q_125": {
+    "file": "/audio/q_125.mp3",
+    "opus": "/audio/opus/q_125.opus",
+    "text": "हम स्कूल में क्या पढ़ते हैं?",
+    "duration": 2.16,
+    "mood": "normal"
+  },
+  "exp_125": {
+    "file": "/audio/exp_125.mp3",
+    "opus": "/audio/opus/exp_125.opus",
+    "text": "हम बुक यानी किताब पढ़ते हैं!",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "q_126": {
+    "file": "/audio/q_126.mp3",
+    "opus": "/audio/opus/q_126.opus",
+    "text": "प्यास लगने पर हम क्या पीते हैं?",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "exp_126": {
+    "file": "/audio/exp_126.mp3",
+    "opus": "/audio/opus/exp_126.opus",
+    "text": "प्यास लगने पर हम वॉटर यानी पानी पीते हैं!",
+    "duration": 4.56,
+    "mood": "normal"
+  },
+  "q_127": {
+    "file": "/audio/q_127.mp3",
+    "opus": "/audio/opus/q_127.opus",
+    "text": "एक हफ़्ते में कितने दिन होते हैं? गिनकर बताओ!",
+    "duration": 4.32,
+    "mood": "normal"
+  },
+  "exp_127": {
+    "file": "/audio/exp_127.mp3",
+    "opus": "/audio/opus/exp_127.opus",
+    "text": "एक हफ़्ते में सात, सेवन दिन होते हैं!",
+    "duration": 3.76,
+    "mood": "normal"
+  },
+  "q_128": {
+    "file": "/audio/q_128.mp3",
+    "opus": "/audio/opus/q_128.opus",
+    "text": "एक साल में कुल कितने महीने होते हैं?",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "exp_128": {
+    "file": "/audio/exp_128.mp3",
+    "opus": "/audio/opus/exp_128.opus",
+    "text": "एक साल में बारह, ट्वेल्व महीने होते हैं!",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "q_129": {
+    "file": "/audio/q_129.mp3",
+    "opus": "/audio/opus/q_129.opus",
+    "text": "हमारे चेहरे पर कितनी आँखें होती हैं?",
+    "duration": 3.2,
+    "mood": "normal"
+  },
+  "exp_129": {
+    "file": "/audio/exp_129.mp3",
+    "opus": "/audio/opus/exp_129.opus",
+    "text": "हमारी दो, टू आँखें होती हैं!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_130": {
+    "file": "/audio/q_130.mp3",
+    "opus": "/audio/opus/q_130.opus",
+    "text": "गाय के कितने पैर होते हैं?",
+    "duration": 2.8,
+    "mood": "normal"
+  },
+  "exp_130": {
+    "file": "/audio/exp_130.mp3",
+    "opus": "/audio/opus/exp_130.opus",
+    "text": "गाय के चार, फोर पैर होते हैं!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_131": {
+    "file": "/audio/q_131.mp3",
+    "opus": "/audio/opus/q_131.opus",
+    "text": "उ से रात में जागने वाला कौन सा पक्षी होता है?",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "exp_131": {
+    "file": "/audio/exp_131.mp3",
+    "opus": "/audio/opus/exp_131.opus",
+    "text": "उ से उल्लू होता है!",
+    "duration": 2.56,
+    "mood": "normal"
+  },
+  "q_132": {
+    "file": "/audio/q_132.mp3",
+    "opus": "/audio/opus/q_132.opus",
+    "text": "ऊ से क्या होता है जिससे स्वेटर बनता है?",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "exp_132": {
+    "file": "/audio/exp_132.mp3",
+    "opus": "/audio/opus/exp_132.opus",
+    "text": "ऊ से ऊन होता है!",
+    "duration": 2.32,
+    "mood": "normal"
+  },
+  "q_133": {
+    "file": "/audio/q_133.mp3",
+    "opus": "/audio/opus/q_133.opus",
+    "text": "ए से हमारे पैर का कौन सा हिस्सा होता है?",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "exp_133": {
+    "file": "/audio/exp_133.mp3",
+    "opus": "/audio/opus/exp_133.opus",
+    "text": "ए से एड़ी होती है!",
+    "duration": 2.24,
+    "mood": "normal"
+  },
+  "q_134": {
+    "file": "/audio/q_134.mp3",
+    "opus": "/audio/opus/q_134.opus",
+    "text": "ऐ से क्या होता है जिसे हम आँखों पर पहनते हैं?",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "exp_134": {
+    "file": "/audio/exp_134.mp3",
+    "opus": "/audio/opus/exp_134.opus",
+    "text": "ऐ से ऐनक यानी चश्मा होता है!",
+    "duration": 3.2,
+    "mood": "normal"
+  },
+  "q_135": {
+    "file": "/audio/q_135.mp3",
+    "opus": "/audio/opus/q_135.opus",
+    "text": "ओ से क्या होता है जिसमें मसाला कूटते हैं?",
+    "duration": 4.72,
+    "mood": "normal"
+  },
+  "exp_135": {
+    "file": "/audio/exp_135.mp3",
+    "opus": "/audio/opus/exp_135.opus",
+    "text": "ओ से ओखली होती है!",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "q_136": {
+    "file": "/audio/q_136.mp3",
+    "opus": "/audio/opus/q_136.opus",
+    "text": "अं से कौन सा हरे दानों वाला मीठा फल है?",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "exp_136": {
+    "file": "/audio/exp_136.mp3",
+    "opus": "/audio/opus/exp_136.opus",
+    "text": "अं से अंगूर होता है!",
+    "duration": 2.16,
+    "mood": "normal"
+  },
+  "q_137": {
+    "file": "/audio/q_137.mp3",
+    "opus": "/audio/opus/q_137.opus",
+    "text": "ख से कौन सा तेज़ दौड़ने वाला प्यारा जानवर है?",
+    "duration": 4.88,
+    "mood": "normal"
+  },
+  "exp_137": {
+    "file": "/audio/exp_137.mp3",
+    "opus": "/audio/opus/exp_137.opus",
+    "text": "ख से खरगोश होता है!",
+    "duration": 2.96,
+    "mood": "normal"
+  },
+  "q_138": {
+    "file": "/audio/q_138.mp3",
+    "opus": "/audio/opus/q_138.opus",
+    "text": "हिंदी में च और छ के बाद कौन सा अक्षर आता है?",
+    "duration": 4.56,
+    "mood": "normal"
+  },
+  "exp_138": {
+    "file": "/audio/exp_138.mp3",
+    "opus": "/audio/opus/exp_138.opus",
+    "text": "च और छ के बाद ज आता है!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_139": {
+    "file": "/audio/q_139.mp3",
+    "opus": "/audio/opus/q_139.opus",
+    "text": "त से कौन सा बाहर से हरा और अंदर से लाल फल है?",
+    "duration": 5.36,
+    "mood": "normal"
+  },
+  "exp_139": {
+    "file": "/audio/exp_139.mp3",
+    "opus": "/audio/opus/exp_139.opus",
+    "text": "त से तरबूज़ होता है!",
+    "duration": 1.92,
+    "mood": "normal"
+  },
+  "q_140": {
+    "file": "/audio/q_140.mp3",
+    "opus": "/audio/opus/q_140.opus",
+    "text": "थ से क्या होता है जिसमें पानी गरम या ठंडा रहता है?",
+    "duration": 5.68,
+    "mood": "normal"
+  },
+  "exp_140": {
+    "file": "/audio/exp_140.mp3",
+    "opus": "/audio/opus/exp_140.opus",
+    "text": "थ से थर्मस होता है!",
+    "duration": 2.8,
+    "mood": "normal"
+  },
+  "q_141": {
+    "file": "/audio/q_141.mp3",
+    "opus": "/audio/opus/q_141.opus",
+    "text": "द से क्या होता है जिसमें स्याही रखी जाती है?",
+    "duration": 4.48,
+    "mood": "normal"
+  },
+  "exp_141": {
+    "file": "/audio/exp_141.mp3",
+    "opus": "/audio/opus/exp_141.opus",
+    "text": "द से दवात होती है!",
+    "duration": 2.16,
+    "mood": "normal"
+  },
+  "q_142": {
+    "file": "/audio/q_142.mp3",
+    "opus": "/audio/opus/q_142.opus",
+    "text": "ध से क्या होता है जिससे बाण चलाते हैं?",
+    "duration": 4.4,
+    "mood": "normal"
+  },
+  "exp_142": {
+    "file": "/audio/exp_142.mp3",
+    "opus": "/audio/opus/exp_142.opus",
+    "text": "ध से धनुष होता है!",
+    "duration": 2.16,
+    "mood": "normal"
+  },
+  "q_143": {
+    "file": "/audio/q_143.mp3",
+    "opus": "/audio/opus/q_143.opus",
+    "text": "न से क्या होता है जिससे साफ़ पानी आता है?",
+    "duration": 3.76,
+    "mood": "normal"
+  },
+  "exp_143": {
+    "file": "/audio/exp_143.mp3",
+    "opus": "/audio/opus/exp_143.opus",
+    "text": "न से नल होता है!",
+    "duration": 2.64,
+    "mood": "normal"
+  },
+  "q_144": {
+    "file": "/audio/q_144.mp3",
+    "opus": "/audio/opus/q_144.opus",
+    "text": "ब से कौन सा पक्षी पानी में तैरता है?",
+    "duration": 3.92,
+    "mood": "normal"
+  },
+  "exp_144": {
+    "file": "/audio/exp_144.mp3",
+    "opus": "/audio/opus/exp_144.opus",
+    "text": "ब से बतख होती है!",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "q_145": {
+    "file": "/audio/q_145.mp3",
+    "opus": "/audio/opus/q_145.opus",
+    "text": "भ से कौन सा शहद खाने वाला जानवर है?",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "exp_145": {
+    "file": "/audio/exp_145.mp3",
+    "opus": "/audio/opus/exp_145.opus",
+    "text": "भ से भालू होता है!",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "q_146": {
+    "file": "/audio/q_146.mp3",
+    "opus": "/audio/opus/q_146.opus",
+    "text": "र से कौन सी पुरानी शाही सवारी होती है?",
+    "duration": 4.32,
+    "mood": "normal"
+  },
+  "exp_146": {
+    "file": "/audio/exp_146.mp3",
+    "opus": "/audio/opus/exp_146.opus",
+    "text": "र से रथ होता है!",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "q_147": {
+    "file": "/audio/q_147.mp3",
+    "opus": "/audio/opus/q_147.opus",
+    "text": "ल से कौन सा खिलौना गोल-गोल घूमता है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_147": {
+    "file": "/audio/exp_147.mp3",
+    "opus": "/audio/opus/exp_147.opus",
+    "text": "ल से लट्टू होता है!",
+    "duration": 2.24,
+    "mood": "normal"
+  },
+  "q_148": {
+    "file": "/audio/q_148.mp3",
+    "opus": "/audio/opus/q_148.opus",
+    "text": "व से क्या होता है जहाँ बहुत सारे पेड़ होते हैं?",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "exp_148": {
+    "file": "/audio/exp_148.mp3",
+    "opus": "/audio/opus/exp_148.opus",
+    "text": "व से वन यानी जंगल होता है!",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "q_149": {
+    "file": "/audio/q_149.mp3",
+    "opus": "/audio/opus/q_149.opus",
+    "text": "स से बीन बजाने वाले को क्या कहते हैं?",
+    "duration": 3.76,
+    "mood": "normal"
+  },
+  "exp_149": {
+    "file": "/audio/exp_149.mp3",
+    "opus": "/audio/opus/exp_149.opus",
+    "text": "स से सपेरा होता है!",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "q_150": {
+    "file": "/audio/q_150.mp3",
+    "opus": "/audio/opus/q_150.opus",
+    "text": "ह से लंबी सूँड वाला बड़ा जानवर कौन है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_150": {
+    "file": "/audio/exp_150.mp3",
+    "opus": "/audio/opus/exp_150.opus",
+    "text": "ह से हाथी होता है!",
+    "duration": 2.56,
+    "mood": "normal"
+  },
+  "q_151": {
+    "file": "/audio/q_151.mp3",
+    "opus": "/audio/opus/q_151.opus",
+    "text": "दिन का उल्टा यानी विलोम शब्द क्या होता है?",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "exp_151": {
+    "file": "/audio/exp_151.mp3",
+    "opus": "/audio/opus/exp_151.opus",
+    "text": "दिन का विलोम रात होता है!",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "q_152": {
+    "file": "/audio/q_152.mp3",
+    "opus": "/audio/opus/q_152.opus",
+    "text": "बड़ा का उल्टा शब्द क्या होता है?",
+    "duration": 2.56,
+    "mood": "normal"
+  },
+  "exp_152": {
+    "file": "/audio/exp_152.mp3",
+    "opus": "/audio/opus/exp_152.opus",
+    "text": "बड़ा का उल्टा छोटा होता है!",
+    "duration": 2.8,
+    "mood": "normal"
+  },
+  "q_153": {
+    "file": "/audio/q_153.mp3",
+    "opus": "/audio/opus/q_153.opus",
+    "text": "ऊपर का उल्टा शब्द क्या होता है?",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "exp_153": {
+    "file": "/audio/exp_153.mp3",
+    "opus": "/audio/opus/exp_153.opus",
+    "text": "ऊपर का उल्टा नीचे होता है!",
+    "duration": 2.48,
+    "mood": "normal"
+  },
+  "q_154": {
+    "file": "/audio/q_154.mp3",
+    "opus": "/audio/opus/q_154.opus",
+    "text": "अंदर का उल्टा शब्द क्या होता है?",
+    "duration": 3.44,
+    "mood": "normal"
+  },
+  "exp_154": {
+    "file": "/audio/exp_154.mp3",
+    "opus": "/audio/opus/exp_154.opus",
+    "text": "अंदर का उल्टा बाहर होता है!",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "q_155": {
+    "file": "/audio/q_155.mp3",
+    "opus": "/audio/opus/q_155.opus",
+    "text": "गर्म का उल्टा शब्द क्या होता है?",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "exp_155": {
+    "file": "/audio/exp_155.mp3",
+    "opus": "/audio/opus/exp_155.opus",
+    "text": "गर्म का उल्टा ठंडा होता है!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_156": {
+    "file": "/audio/q_156.mp3",
+    "opus": "/audio/opus/q_156.opus",
+    "text": "मीठा का उल्टा शब्द क्या होता है?",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "exp_156": {
+    "file": "/audio/exp_156.mp3",
+    "opus": "/audio/opus/exp_156.opus",
+    "text": "मीठा का उल्टा कड़वा होता है!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_157": {
+    "file": "/audio/q_157.mp3",
+    "opus": "/audio/opus/q_157.opus",
+    "text": "काला का उल्टा रंग कौन सा होता है?",
+    "duration": 3.2,
+    "mood": "normal"
+  },
+  "exp_157": {
+    "file": "/audio/exp_157.mp3",
+    "opus": "/audio/opus/exp_157.opus",
+    "text": "काला का उल्टा सफ़ेद होता है!",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "q_158": {
+    "file": "/audio/q_158.mp3",
+    "opus": "/audio/opus/q_158.opus",
+    "text": "हँसना का उल्टा शब्द क्या होता है?",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "exp_158": {
+    "file": "/audio/exp_158.mp3",
+    "opus": "/audio/opus/exp_158.opus",
+    "text": "हँसना का उल्टा रोना होता है!",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "q_159": {
+    "file": "/audio/q_159.mp3",
+    "opus": "/audio/opus/q_159.opus",
+    "text": "हमारे प्यारे देश का नाम क्या है?",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "exp_159": {
+    "file": "/audio/exp_159.mp3",
+    "opus": "/audio/opus/exp_159.opus",
+    "text": "हमारे देश का नाम भारत है!",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "q_160": {
+    "file": "/audio/q_160.mp3",
+    "opus": "/audio/opus/q_160.opus",
+    "text": "बारिश में पंख फैलाकर नाचने वाला राष्ट्रीय पक्षी कौन है?",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "exp_160": {
+    "file": "/audio/exp_160.mp3",
+    "opus": "/audio/opus/exp_160.opus",
+    "text": "हमारा राष्ट्रीय पक्षी मोर है!",
+    "duration": 2.56,
+    "mood": "normal"
+  },
+  "q_161": {
+    "file": "/audio/q_161.mp3",
+    "opus": "/audio/opus/q_161.opus",
+    "text": "भारत का राष्ट्रीय फूल कौन सा है?",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "exp_161": {
+    "file": "/audio/exp_161.mp3",
+    "opus": "/audio/opus/exp_161.opus",
+    "text": "भारत का राष्ट्रीय फूल कमल है!",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "q_162": {
+    "file": "/audio/q_162.mp3",
+    "opus": "/audio/opus/q_162.opus",
+    "text": "भारत का राष्ट्रीय पशु कौन है?",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "exp_162": {
+    "file": "/audio/exp_162.mp3",
+    "opus": "/audio/opus/exp_162.opus",
+    "text": "भारत का राष्ट्रीय पशु बाघ है!",
+    "duration": 4.56,
+    "mood": "normal"
+  },
+  "q_163": {
+    "file": "/audio/q_163.mp3",
+    "opus": "/audio/opus/q_163.opus",
+    "text": "सप्ताह में स्कूल खुलने वाला पहला दिन कौन सा है?",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "exp_163": {
+    "file": "/audio/exp_163.mp3",
+    "opus": "/audio/opus/exp_163.opus",
+    "text": "पहला दिन सोमवार होता है!",
+    "duration": 2.88,
+    "mood": "normal"
+  },
+  "q_164": {
+    "file": "/audio/q_164.mp3",
+    "opus": "/audio/opus/q_164.opus",
+    "text": "हमारे राष्ट्रीय ध्वज तिरंगे में कितने रंग होते हैं?",
+    "duration": 4.32,
+    "mood": "normal"
+  },
+  "exp_164": {
+    "file": "/audio/exp_164.mp3",
+    "opus": "/audio/opus/exp_164.opus",
+    "text": "तिरंगे में तीन, थ्री मुख्य रंग होते हैं!",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "q_165": {
+    "file": "/audio/q_165.mp3",
+    "opus": "/audio/opus/q_165.opus",
+    "text": "प, फ, ब के बाद कौन सा अक्षर आता है?",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "exp_165": {
+    "file": "/audio/exp_165.mp3",
+    "opus": "/audio/opus/exp_165.opus",
+    "text": "ब के बाद भ आता है!",
+    "duration": 2.64,
+    "mood": "normal"
+  },
+  "q_166": {
+    "file": "/audio/q_166.mp3",
+    "opus": "/audio/opus/q_166.opus",
+    "text": "फूल की ख़ुशबू हम किस अंग से सूँघते हैं?",
+    "duration": 5.04,
+    "mood": "normal"
+  },
+  "exp_166": {
+    "file": "/audio/exp_166.mp3",
+    "opus": "/audio/opus/exp_166.opus",
+    "text": "हम अपनी नाक से सूँघते हैं!",
+    "duration": 2.96,
+    "mood": "normal"
+  },
+  "q_167": {
+    "file": "/audio/q_167.mp3",
+    "opus": "/audio/opus/q_167.opus",
+    "text": "मीठा या खट्टा स्वाद हमें किस अंग से पता चलता है?",
+    "duration": 5.36,
+    "mood": "normal"
+  },
+  "exp_167": {
+    "file": "/audio/exp_167.mp3",
+    "opus": "/audio/opus/exp_167.opus",
+    "text": "हमें अपनी जीभ से स्वाद पता चलता है!",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "q_168": {
+    "file": "/audio/q_168.mp3",
+    "opus": "/audio/opus/q_168.opus",
+    "text": "हम दौड़ते और चलते किस अंग की मदद से हैं?",
+    "duration": 4.48,
+    "mood": "normal"
+  },
+  "exp_168": {
+    "file": "/audio/exp_168.mp3",
+    "opus": "/audio/opus/exp_168.opus",
+    "text": "हम अपने पैरों से चलते हैं!",
+    "duration": 2.24,
+    "mood": "normal"
+  },
+  "q_169": {
+    "file": "/audio/q_169.mp3",
+    "opus": "/audio/opus/q_169.opus",
+    "text": "साफ़-सुथरे दाँतों का रंग कैसा होता है?",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "exp_169": {
+    "file": "/audio/exp_169.mp3",
+    "opus": "/audio/opus/exp_169.opus",
+    "text": "साफ़ दाँतों का रंग सफ़ेद होता है!",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "q_170": {
+    "file": "/audio/q_170.mp3",
+    "opus": "/audio/opus/q_170.opus",
+    "text": "कार के कितने पहिये होते हैं?",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "exp_170": {
+    "file": "/audio/exp_170.mp3",
+    "opus": "/audio/opus/exp_170.opus",
+    "text": "कार के चार, फोर पहिये होते हैं!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_171": {
+    "file": "/audio/q_171.mp3",
+    "opus": "/audio/opus/q_171.opus",
+    "text": "बच्चों की साइकिल में कितने पहिये होते हैं?",
+    "duration": 3.44,
+    "mood": "normal"
+  },
+  "exp_171": {
+    "file": "/audio/exp_171.mp3",
+    "opus": "/audio/opus/exp_171.opus",
+    "text": "साइकिल में दो, टू पहिये होते हैं!",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "q_172": {
+    "file": "/audio/q_172.mp3",
+    "opus": "/audio/opus/q_172.opus",
+    "text": "नन्हे पौधे को बड़ा होने के लिए क्या चाहिए?",
+    "duration": 4.4,
+    "mood": "normal"
+  },
+  "exp_172": {
+    "file": "/audio/exp_172.mp3",
+    "opus": "/audio/opus/exp_172.opus",
+    "text": "पौधे को पानी और धूप चाहिए!",
+    "duration": 3.44,
+    "mood": "normal"
+  },
+  "q_173": {
+    "file": "/audio/q_173.mp3",
+    "opus": "/audio/opus/q_173.opus",
+    "text": "मीठा-मीठा शहद कौन सा कीट बनाता है?",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "exp_173": {
+    "file": "/audio/exp_173.mp3",
+    "opus": "/audio/opus/exp_173.opus",
+    "text": "मीठा शहद मधुमक्खी बनाती है!",
+    "duration": 3.44,
+    "mood": "normal"
+  },
+  "q_174": {
+    "file": "/audio/q_174.mp3",
+    "opus": "/audio/opus/q_174.opus",
+    "text": "इनमें से अंडे कौन देती है?",
+    "duration": 2.96,
+    "mood": "normal"
+  },
+  "exp_174": {
+    "file": "/audio/exp_174.mp3",
+    "opus": "/audio/opus/exp_174.opus",
+    "text": "मुर्गी अंडे देती है!",
+    "duration": 2.64,
+    "mood": "normal"
+  },
+  "q_175": {
+    "file": "/audio/q_175.mp3",
+    "opus": "/audio/opus/q_175.opus",
+    "text": "सर्दियों के स्वेटर के लिए ऊन किस जानवर से मिलती है?",
+    "duration": 5.2,
+    "mood": "normal"
+  },
+  "exp_175": {
+    "file": "/audio/exp_175.mp3",
+    "opus": "/audio/opus/exp_175.opus",
+    "text": "ऊन हमें भेड़ से मिलती है!",
+    "duration": 2.48,
+    "mood": "normal"
+  },
+  "q_176": {
+    "file": "/audio/q_176.mp3",
+    "opus": "/audio/opus/q_176.opus",
+    "text": "जंगल में सबसे तेज़ कौन दौड़ता है?",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "exp_176": {
+    "file": "/audio/exp_176.mp3",
+    "opus": "/audio/opus/exp_176.opus",
+    "text": "चीता सबसे तेज़ दौड़ता है!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_177": {
+    "file": "/audio/q_177.mp3",
+    "opus": "/audio/opus/q_177.opus",
+    "text": "लंबी गर्दन वाला सबसे ऊँचा जानवर कौन है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_177": {
+    "file": "/audio/exp_177.mp3",
+    "opus": "/audio/opus/exp_177.opus",
+    "text": "जिराफ़ सबसे लंबा जानवर है!",
+    "duration": 2.88,
+    "mood": "normal"
+  },
+  "q_178": {
+    "file": "/audio/q_178.mp3",
+    "opus": "/audio/opus/q_178.opus",
+    "text": "रेत पर आसानी से चलने वाला रेगिस्तान का जहाज़ कौन है?",
+    "duration": 5.28,
+    "mood": "normal"
+  },
+  "exp_178": {
+    "file": "/audio/exp_178.mp3",
+    "opus": "/audio/opus/exp_178.opus",
+    "text": "ऊँट को रेगिस्तान का जहाज़ कहते हैं!",
+    "duration": 3.92,
+    "mood": "normal"
+  },
+  "q_179": {
+    "file": "/audio/q_179.mp3",
+    "opus": "/audio/opus/q_179.opus",
+    "text": "पेड़ों से हमें क्या-क्या मिलता है?",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "exp_179": {
+    "file": "/audio/exp_179.mp3",
+    "opus": "/audio/opus/exp_179.opus",
+    "text": "पेड़ों से हमें मीठे फल और ठंडी छाया मिलती है!",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "q_180": {
+    "file": "/audio/q_180.mp3",
+    "opus": "/audio/opus/q_180.opus",
+    "text": "साफ़ पीने के पानी का कोई रंग होता है क्या?",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "exp_180": {
+    "file": "/audio/exp_180.mp3",
+    "opus": "/audio/opus/exp_180.opus",
+    "text": "साफ़ पानी रंगहीन यानी बिना रंग का होता है!",
+    "duration": 4.4,
+    "mood": "normal"
+  },
+  "q_181": {
+    "file": "/audio/q_181.mp3",
+    "opus": "/audio/opus/q_181.opus",
+    "text": "सुबह-सुबह सूरज किस दिशा से उगता है?",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "exp_181": {
+    "file": "/audio/exp_181.mp3",
+    "opus": "/audio/opus/exp_181.opus",
+    "text": "सूरज हमेशा पूर्व दिशा से निकलता है!",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "q_182": {
+    "file": "/audio/q_182.mp3",
+    "opus": "/audio/opus/q_182.opus",
+    "text": "शाम को सूरज किस दिशा में डूबता है?",
+    "duration": 4.32,
+    "mood": "normal"
+  },
+  "exp_182": {
+    "file": "/audio/exp_182.mp3",
+    "opus": "/audio/opus/exp_182.opus",
+    "text": "सूरज पश्चिम दिशा में डूबता है!",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "q_183": {
+    "file": "/audio/q_183.mp3",
+    "opus": "/audio/opus/q_183.opus",
+    "text": "हम सब किस सुंदर नीले ग्रह पर रहते हैं?",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "exp_183": {
+    "file": "/audio/exp_183.mp3",
+    "opus": "/audio/opus/exp_183.opus",
+    "text": "हम पृथ्वी ग्रह पर रहते हैं!",
+    "duration": 2.16,
+    "mood": "normal"
+  },
+  "q_184": {
+    "file": "/audio/q_184.mp3",
+    "opus": "/audio/opus/q_184.opus",
+    "text": "हवाई जहाज़ कहाँ उड़ता है?",
+    "duration": 2.88,
+    "mood": "normal"
+  },
+  "exp_184": {
+    "file": "/audio/exp_184.mp3",
+    "opus": "/audio/opus/exp_184.opus",
+    "text": "हवाई जहाज़ ऊँचे आसमान में उड़ता है!",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "q_185": {
+    "file": "/audio/q_185.mp3",
+    "opus": "/audio/opus/q_185.opus",
+    "text": "नाव कहाँ चलती है?",
+    "duration": 1.84,
+    "mood": "normal"
+  },
+  "exp_185": {
+    "file": "/audio/exp_185.mp3",
+    "opus": "/audio/opus/exp_185.opus",
+    "text": "नाव पानी में चलती है!",
+    "duration": 2.64,
+    "mood": "normal"
+  },
+  "q_186": {
+    "file": "/audio/q_186.mp3",
+    "opus": "/audio/opus/q_186.opus",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर रुकते हैं?",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "exp_186": {
+    "file": "/audio/exp_186.mp3",
+    "opus": "/audio/opus/exp_186.opus",
+    "text": "लाल बत्ती देखकर रुकना चाहिए!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_187": {
+    "file": "/audio/q_187.mp3",
+    "opus": "/audio/opus/q_187.opus",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर आगे चलते हैं?",
+    "duration": 4.48,
+    "mood": "normal"
+  },
+  "exp_187": {
+    "file": "/audio/exp_187.mp3",
+    "opus": "/audio/opus/exp_187.opus",
+    "text": "हरी बत्ती होने पर आगे चलते हैं!",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "q_188": {
+    "file": "/audio/q_188.mp3",
+    "opus": "/audio/opus/q_188.opus",
+    "text": "गर्मी के मौसम में हमें कैसे कपड़े पहनने चाहिए?",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "exp_188": {
+    "file": "/audio/exp_188.mp3",
+    "opus": "/audio/opus/exp_188.opus",
+    "text": "गर्मियों में हल्के सूती कपड़े पहनते हैं!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_189": {
+    "file": "/audio/q_189.mp3",
+    "opus": "/audio/opus/q_189.opus",
+    "text": "ठंड लगने पर सर्दियों में हम क्या पहनते हैं?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_189": {
+    "file": "/audio/exp_189.mp3",
+    "opus": "/audio/opus/exp_189.opus",
+    "text": "सर्दियों में हम गरम स्वेटर पहनते हैं!",
+    "duration": 3.76,
+    "mood": "normal"
+  },
+  "q_190": {
+    "file": "/audio/q_190.mp3",
+    "opus": "/audio/opus/q_190.opus",
+    "text": "बारिश से बचने के लिए हम क्या लेकर निकलते हैं?",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "exp_190": {
+    "file": "/audio/exp_190.mp3",
+    "opus": "/audio/opus/exp_190.opus",
+    "text": "बारिश में छाता हमें भीगने से बचाता है!",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "q_191": {
+    "file": "/audio/q_191.mp3",
+    "opus": "/audio/opus/q_191.opus",
+    "text": "आँखों के लिए अच्छी गाजर किस रंग की होती है?",
+    "duration": 3.76,
+    "mood": "normal"
+  },
+  "exp_191": {
+    "file": "/audio/exp_191.mp3",
+    "opus": "/audio/opus/exp_191.opus",
+    "text": "गाजर लाल-नारंगी रंग की होती है!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "q_192": {
+    "file": "/audio/q_192.mp3",
+    "opus": "/audio/opus/q_192.opus",
+    "text": "आलू पौधे के ऊपर उगता है या मिट्टी के नीचे?",
+    "duration": 4.48,
+    "mood": "normal"
+  },
+  "exp_192": {
+    "file": "/audio/exp_192.mp3",
+    "opus": "/audio/opus/exp_192.opus",
+    "text": "आलू मिट्टी के नीचे उगता है!",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "q_193": {
+    "file": "/audio/q_193.mp3",
+    "opus": "/audio/opus/q_193.opus",
+    "text": "चिड़िया आसमान में किसकी मदद से उड़ती है?",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "exp_193": {
+    "file": "/audio/exp_193.mp3",
+    "opus": "/audio/opus/exp_193.opus",
+    "text": "चिड़िया अपने पंखों से उड़ती है!",
+    "duration": 2.72,
+    "mood": "normal"
+  },
+  "q_194": {
+    "file": "/audio/q_194.mp3",
+    "opus": "/audio/opus/q_194.opus",
+    "text": "शरारती बंदर को कौन सा पीला फल सबसे ज़्यादा पसंद है?",
+    "duration": 5.28,
+    "mood": "normal"
+  },
+  "exp_194": {
+    "file": "/audio/exp_194.mp3",
+    "opus": "/audio/opus/exp_194.opus",
+    "text": "बंदर को केला बहुत पसंद है!",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "q_195": {
+    "file": "/audio/q_195.mp3",
+    "opus": "/audio/opus/q_195.opus",
+    "text": "टर्र-टर्र बोलने वाला मेंढक कहाँ रहता है?",
+    "duration": 3.92,
+    "mood": "normal"
+  },
+  "exp_195": {
+    "file": "/audio/exp_195.mp3",
+    "opus": "/audio/opus/exp_195.opus",
+    "text": "मेंढक पानी और ज़मीन दोनों जगह रहता है!",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "q_196": {
+    "file": "/audio/q_196.mp3",
+    "opus": "/audio/opus/q_196.opus",
+    "text": "अच्छे बच्चे खाना खाने से पहले क्या करते हैं?",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "exp_196": {
+    "file": "/audio/exp_196.mp3",
+    "opus": "/audio/opus/exp_196.opus",
+    "text": "खाना खाने से पहले साबुन से हाथ धोते हैं!",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "q_197": {
+    "file": "/audio/q_197.mp3",
+    "opus": "/audio/opus/q_197.opus",
+    "text": "दाँत चमकाने के लिए दिन में कितनी बार ब्रश करना चाहिए?",
+    "duration": 4.8,
+    "mood": "normal"
+  },
+  "exp_197": {
+    "file": "/audio/exp_197.mp3",
+    "opus": "/audio/opus/exp_197.opus",
+    "text": "सुबह और रात, दो, टू बार ब्रश करना चाहिए!",
+    "duration": 4.88,
+    "mood": "normal"
+  },
+  "q_198": {
+    "file": "/audio/q_198.mp3",
+    "opus": "/audio/opus/q_198.opus",
+    "text": "हमेशा कचरा कहाँ फेंकना चाहिए?",
+    "duration": 3.12,
+    "mood": "normal"
+  },
+  "exp_198": {
+    "file": "/audio/exp_198.mp3",
+    "opus": "/audio/opus/exp_198.opus",
+    "text": "कचरा हमेशा कूड़ेदान में डालना चाहिए!",
+    "duration": 3.04,
+    "mood": "normal"
+  },
+  "q_199": {
+    "file": "/audio/q_199.mp3",
+    "opus": "/audio/opus/q_199.opus",
+    "text": "हमारी आँखों को तेज़ बनाने के लिए क्या खाना चाहिए?",
+    "duration": 4.56,
+    "mood": "normal"
+  },
+  "exp_199": {
+    "file": "/audio/exp_199.mp3",
+    "opus": "/audio/opus/exp_199.opus",
+    "text": "हरी सब्ज़ियाँ और गाजर खाने से आँखें तेज़ होती हैं!",
+    "duration": 5.04,
+    "mood": "normal"
+  },
+  "q_200": {
+    "file": "/audio/q_200.mp3",
+    "opus": "/audio/opus/q_200.opus",
+    "text": "भारत में मुख्य रूप से कितने मौसम होते हैं? गर्मी, सर्दी और बारिश!",
+    "duration": 6.56,
+    "mood": "normal"
+  },
+  "exp_200": {
+    "file": "/audio/exp_200.mp3",
+    "opus": "/audio/opus/exp_200.opus",
+    "text": "तीन, थ्री मुख्य मौसम होते हैं: गर्मी, सर्दी और बारिश!",
+    "duration": 6.32,
+    "mood": "normal"
+  },
+  "opt_4905f676": {
+    "file": "/audio/opt_4905f676.mp3",
+    "opus": "/audio/opus/opt_4905f676.opus",
+    "text": "Ice Cream",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_9f6290f4": {
+    "file": "/audio/opt_9f6290f4.mp3",
+    "opus": "/audio/opus/opt_9f6290f4.opus",
+    "text": "Apple",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_e9989db5": {
+    "file": "/audio/opt_e9989db5.mp3",
+    "opus": "/audio/opus/opt_e9989db5.opus",
+    "text": "Car",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_c935d187": {
+    "file": "/audio/opt_c935d187.mp3",
+    "opus": "/audio/opus/opt_c935d187.opus",
+    "text": "Dog",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_0918007b": {
+    "file": "/audio/opt_0918007b.mp3",
+    "opus": "/audio/opus/opt_0918007b.opus",
+    "text": "Jug",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_353df421": {
+    "file": "/audio/opt_353df421.mp3",
+    "opus": "/audio/opus/opt_353df421.opus",
+    "text": "Ball",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_fa3ebd67": {
+    "file": "/audio/opt_fa3ebd67.mp3",
+    "opus": "/audio/opus/opt_fa3ebd67.opus",
+    "text": "Cat",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_ef6572e4": {
+    "file": "/audio/opt_ef6572e4.mp3",
+    "opus": "/audio/opus/opt_ef6572e4.opus",
+    "text": "Sun",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_65c449ad": {
+    "file": "/audio/opt_65c449ad.mp3",
+    "opus": "/audio/opus/opt_65c449ad.opus",
+    "text": "Kite",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_071642fa": {
+    "file": "/audio/opt_071642fa.mp3",
+    "opus": "/audio/opus/opt_071642fa.opus",
+    "text": "Fish",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_95f8c2da": {
+    "file": "/audio/opt_95f8c2da.mp3",
+    "opus": "/audio/opus/opt_95f8c2da.opus",
+    "text": "Mango",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_234782fd": {
+    "file": "/audio/opt_234782fd.mp3",
+    "opus": "/audio/opus/opt_234782fd.opus",
+    "text": "Cup",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_fe60251d": {
+    "file": "/audio/opt_fe60251d.mp3",
+    "opus": "/audio/opus/opt_fe60251d.opus",
+    "text": "Nest",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_60d28e7d": {
+    "file": "/audio/opt_60d28e7d.mp3",
+    "opus": "/audio/opus/opt_60d28e7d.opus",
+    "text": "Lion",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_6e4b38bf": {
+    "file": "/audio/opt_6e4b38bf.mp3",
+    "opus": "/audio/opus/opt_6e4b38bf.opus",
+    "text": "Bus",
+    "duration": 0.8,
+    "mood": "option"
+  },
+  "opt_ef829858": {
+    "file": "/audio/opt_ef829858.mp3",
+    "opus": "/audio/opus/opt_ef829858.opus",
+    "text": "Pen",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_909cea0c": {
+    "file": "/audio/opt_909cea0c.mp3",
+    "opus": "/audio/opus/opt_909cea0c.opus",
+    "text": "Orange",
+    "duration": 0.8,
+    "mood": "option"
+  },
+  "opt_a10d7a62": {
+    "file": "/audio/opt_a10d7a62.mp3",
+    "opus": "/audio/opus/opt_a10d7a62.opus",
+    "text": "Hat",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_2b1f94ef": {
+    "file": "/audio/opt_2b1f94ef.mp3",
+    "opus": "/audio/opus/opt_2b1f94ef.opus",
+    "text": "Book",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_e7cb1e97": {
+    "file": "/audio/opt_e7cb1e97.mp3",
+    "opus": "/audio/opus/opt_e7cb1e97.opus",
+    "text": "Parrot",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_fe0707cc": {
+    "file": "/audio/opt_fe0707cc.mp3",
+    "opus": "/audio/opus/opt_fe0707cc.opus",
+    "text": "Cow",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_26f93e6e": {
+    "file": "/audio/opt_26f93e6e.mp3",
+    "opus": "/audio/opus/opt_26f93e6e.opus",
+    "text": "Star",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_2c2d2c02": {
+    "file": "/audio/opt_2c2d2c02.mp3",
+    "opus": "/audio/opus/opt_2c2d2c02.opus",
+    "text": "Queen",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_719ef271": {
+    "file": "/audio/opt_719ef271.mp3",
+    "opus": "/audio/opus/opt_719ef271.opus",
+    "text": "King",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_d82b0920": {
+    "file": "/audio/opt_d82b0920.mp3",
+    "opus": "/audio/opus/opt_d82b0920.opus",
+    "text": "Boy",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_34dd4150": {
+    "file": "/audio/opt_34dd4150.mp3",
+    "opus": "/audio/opus/opt_34dd4150.opus",
+    "text": "Rabbit",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_454c9843": {
+    "file": "/audio/opt_454c9843.mp3",
+    "opus": "/audio/opus/opt_454c9843.opus",
+    "text": "Tiger",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_d502a50e": {
+    "file": "/audio/opt_d502a50e.mp3",
+    "opus": "/audio/opus/opt_d502a50e.opus",
+    "text": "Moon",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_938db156": {
+    "file": "/audio/opt_938db156.mp3",
+    "opus": "/audio/opus/opt_938db156.opus",
+    "text": "Ant",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_f97ca8de": {
+    "file": "/audio/opt_f97ca8de.mp3",
+    "opus": "/audio/opus/opt_f97ca8de.opus",
+    "text": "Duck",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_3b0c1477": {
+    "file": "/audio/opt_3b0c1477.mp3",
+    "opus": "/audio/opus/opt_3b0c1477.opus",
+    "text": "Tree",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_91e0703a": {
+    "file": "/audio/opt_91e0703a.mp3",
+    "opus": "/audio/opus/opt_91e0703a.opus",
+    "text": "Umbrella",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_73f78303": {
+    "file": "/audio/opt_73f78303.mp3",
+    "opus": "/audio/opus/opt_73f78303.opus",
+    "text": "Shoe",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_585f98ed": {
+    "file": "/audio/opt_585f98ed.mp3",
+    "opus": "/audio/opus/opt_585f98ed.opus",
+    "text": "Van",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_f769aafb": {
+    "file": "/audio/opt_f769aafb.mp3",
+    "opus": "/audio/opus/opt_f769aafb.opus",
+    "text": "Boat",
+    "duration": 0.72,
+    "mood": "option"
+  },
+  "opt_ebe418ae": {
+    "file": "/audio/opt_ebe418ae.mp3",
+    "opus": "/audio/opus/opt_ebe418ae.opus",
+    "text": "Bird",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_f2065865": {
+    "file": "/audio/opt_f2065865.mp3",
+    "opus": "/audio/opus/opt_f2065865.opus",
+    "text": "Watch",
+    "duration": 1.44,
+    "mood": "option"
+  },
+  "opt_d3ab3d51": {
+    "file": "/audio/opt_d3ab3d51.mp3",
+    "opus": "/audio/opus/opt_d3ab3d51.opus",
+    "text": "Bag",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_6d122ee3": {
+    "file": "/audio/opt_6d122ee3.mp3",
+    "opus": "/audio/opus/opt_6d122ee3.opus",
+    "text": "Zebra",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_3a3ea00c": {
+    "file": "/audio/opt_3a3ea00c.mp3",
+    "opus": "/audio/opus/opt_3a3ea00c.opus",
+    "text": "E",
+    "duration": 0.56,
+    "mood": "option"
+  },
+  "opt_dfcf28d0": {
+    "file": "/audio/opt_dfcf28d0.mp3",
+    "opus": "/audio/opus/opt_dfcf28d0.opus",
+    "text": "G",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_5dbc98dc": {
+    "file": "/audio/opt_5dbc98dc.mp3",
+    "opus": "/audio/opus/opt_5dbc98dc.opus",
+    "text": "S",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_02129bb8": {
+    "file": "/audio/opt_02129bb8.mp3",
+    "opus": "/audio/opus/opt_02129bb8.opus",
+    "text": "X",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_57cec413": {
+    "file": "/audio/opt_57cec413.mp3",
+    "opus": "/audio/opus/opt_57cec413.opus",
+    "text": "Y",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_2660064e": {
+    "file": "/audio/opt_2660064e.mp3",
+    "opus": "/audio/opus/opt_2660064e.opus",
+    "text": "Small",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_31fdedff": {
+    "file": "/audio/opt_31fdedff.mp3",
+    "opus": "/audio/opus/opt_31fdedff.opus",
+    "text": "Tall",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_e16b5b7f": {
+    "file": "/audio/opt_e16b5b7f.mp3",
+    "opus": "/audio/opus/opt_e16b5b7f.opus",
+    "text": "Fast",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_4194726e": {
+    "file": "/audio/opt_4194726e.mp3",
+    "opus": "/audio/opus/opt_4194726e.opus",
+    "text": "Hot",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_1a3c2e99": {
+    "file": "/audio/opt_1a3c2e99.mp3",
+    "opus": "/audio/opus/opt_1a3c2e99.opus",
+    "text": "Cold",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_18297117": {
+    "file": "/audio/opt_18297117.mp3",
+    "opus": "/audio/opus/opt_18297117.opus",
+    "text": "Warm",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_ee38e4d5": {
+    "file": "/audio/opt_ee38e4d5.mp3",
+    "opus": "/audio/opus/opt_ee38e4d5.opus",
+    "text": "Red",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_bbdc4863": {
+    "file": "/audio/opt_bbdc4863.mp3",
+    "opus": "/audio/opus/opt_bbdc4863.opus",
+    "text": "Dry",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_0edc9b07": {
+    "file": "/audio/opt_0edc9b07.mp3",
+    "opus": "/audio/opus/opt_0edc9b07.opus",
+    "text": "Night",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_b311a3fe": {
+    "file": "/audio/opt_b311a3fe.mp3",
+    "opus": "/audio/opus/opt_b311a3fe.opus",
+    "text": "Morning",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_8f8315c0": {
+    "file": "/audio/opt_8f8315c0.mp3",
+    "opus": "/audio/opus/opt_8f8315c0.opus",
+    "text": "Noon",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_debd770b": {
+    "file": "/audio/opt_debd770b.mp3",
+    "opus": "/audio/opus/opt_debd770b.opus",
+    "text": "Sad",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_0c6ad70b": {
+    "file": "/audio/opt_0c6ad70b.mp3",
+    "opus": "/audio/opus/opt_0c6ad70b.opus",
+    "text": "Good",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_d491538d": {
+    "file": "/audio/opt_d491538d.mp3",
+    "opus": "/audio/opus/opt_d491538d.opus",
+    "text": "Big",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_08a38277": {
+    "file": "/audio/opt_08a38277.mp3",
+    "opus": "/audio/opus/opt_08a38277.opus",
+    "text": "Down",
+    "duration": 0.8,
+    "mood": "option"
+  },
+  "opt_efeb369c": {
+    "file": "/audio/opt_efeb369c.mp3",
+    "opus": "/audio/opus/opt_efeb369c.opus",
+    "text": "In",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_7c147cda": {
+    "file": "/audio/opt_7c147cda.mp3",
+    "opus": "/audio/opus/opt_7c147cda.opus",
+    "text": "Out",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_945d5e23": {
+    "file": "/audio/opt_945d5e23.mp3",
+    "opus": "/audio/opus/opt_945d5e23.opus",
+    "text": "Left",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_51e6cd92": {
+    "file": "/audio/opt_51e6cd92.mp3",
+    "opus": "/audio/opus/opt_51e6cd92.opus",
+    "text": "Yellow",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_9594eec9": {
+    "file": "/audio/opt_9594eec9.mp3",
+    "opus": "/audio/opus/opt_9594eec9.opus",
+    "text": "Blue",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_e90dfb84": {
+    "file": "/audio/opt_e90dfb84.mp3",
+    "opus": "/audio/opus/opt_e90dfb84.opus",
+    "text": "Black",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_8dc5344b": {
+    "file": "/audio/opt_8dc5344b.mp3",
+    "opus": "/audio/opus/opt_8dc5344b.opus",
+    "text": "Pink",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_25a81701": {
+    "file": "/audio/opt_25a81701.mp3",
+    "opus": "/audio/opus/opt_25a81701.opus",
+    "text": "White",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_d382816a": {
+    "file": "/audio/opt_d382816a.mp3",
+    "opus": "/audio/opus/opt_d382816a.opus",
+    "text": "Green",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_b9ba865f": {
+    "file": "/audio/opt_b9ba865f.mp3",
+    "opus": "/audio/opus/opt_b9ba865f.opus",
+    "text": "Purple",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_9b160550": {
+    "file": "/audio/opt_9b160550.mp3",
+    "opus": "/audio/opus/opt_9b160550.opus",
+    "text": "Kitten",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_936c6531": {
+    "file": "/audio/opt_936c6531.mp3",
+    "opus": "/audio/opus/opt_936c6531.opus",
+    "text": "Puppy",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_b1958c4a": {
+    "file": "/audio/opt_b1958c4a.mp3",
+    "opus": "/audio/opus/opt_b1958c4a.opus",
+    "text": "Calf",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_869f6345": {
+    "file": "/audio/opt_869f6345.mp3",
+    "opus": "/audio/opus/opt_869f6345.opus",
+    "text": "Cub",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_f6238a0a": {
+    "file": "/audio/opt_f6238a0a.mp3",
+    "opus": "/audio/opus/opt_f6238a0a.opus",
+    "text": "Duckling",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_27634ff8": {
+    "file": "/audio/opt_27634ff8.mp3",
+    "opus": "/audio/opus/opt_27634ff8.opus",
+    "text": "Water",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_2ff4ab1d": {
+    "file": "/audio/opt_2ff4ab1d.mp3",
+    "opus": "/audio/opus/opt_2ff4ab1d.opus",
+    "text": "Stone",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_d0a662a5": {
+    "file": "/audio/opt_d0a662a5.mp3",
+    "opus": "/audio/opus/opt_d0a662a5.opus",
+    "text": "Paper",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_a60db0f0": {
+    "file": "/audio/opt_a60db0f0.mp3",
+    "opus": "/audio/opus/opt_a60db0f0.opus",
+    "text": "Chair",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_c20ad4d7": {
+    "file": "/audio/opt_c20ad4d7.mp3",
+    "opus": "/audio/opus/opt_c20ad4d7.opus",
+    "text": "12",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_f4aa766d": {
+    "file": "/audio/opt_f4aa766d.mp3",
+    "opus": "/audio/opus/opt_f4aa766d.opus",
+    "text": "उल्लू",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_33c1f576": {
+    "file": "/audio/opt_33c1f576.mp3",
+    "opus": "/audio/opus/opt_33c1f576.opus",
+    "text": "आम",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_11057247": {
+    "file": "/audio/opt_11057247.mp3",
+    "opus": "/audio/opus/opt_11057247.opus",
+    "text": "कमल",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_afad092e": {
+    "file": "/audio/opt_afad092e.mp3",
+    "opus": "/audio/opus/opt_afad092e.opus",
+    "text": "पतंग",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_28f1a980": {
+    "file": "/audio/opt_28f1a980.mp3",
+    "opus": "/audio/opus/opt_28f1a980.opus",
+    "text": "ऊन",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_69889bcd": {
+    "file": "/audio/opt_69889bcd.mp3",
+    "opus": "/audio/opus/opt_69889bcd.opus",
+    "text": "अनार",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_b779c822": {
+    "file": "/audio/opt_b779c822.mp3",
+    "opus": "/audio/opus/opt_b779c822.opus",
+    "text": "घर",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_220dfad1": {
+    "file": "/audio/opt_220dfad1.mp3",
+    "opus": "/audio/opus/opt_220dfad1.opus",
+    "text": "बस",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_feb640d9": {
+    "file": "/audio/opt_feb640d9.mp3",
+    "opus": "/audio/opus/opt_feb640d9.opus",
+    "text": "एड़ी",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_7a4ff154": {
+    "file": "/audio/opt_7a4ff154.mp3",
+    "opus": "/audio/opus/opt_7a4ff154.opus",
+    "text": "आग",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_adee128c": {
+    "file": "/audio/opt_adee128c.mp3",
+    "opus": "/audio/opus/opt_adee128c.opus",
+    "text": "नल",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_7cf96a67": {
+    "file": "/audio/opt_7cf96a67.mp3",
+    "opus": "/audio/opus/opt_7cf96a67.opus",
+    "text": "फल",
+    "duration": 0.64,
+    "mood": "option"
+  },
+  "opt_28e6117e": {
+    "file": "/audio/opt_28e6117e.mp3",
+    "opus": "/audio/opus/opt_28e6117e.opus",
+    "text": "ऐनक",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_4f524072": {
+    "file": "/audio/opt_4f524072.mp3",
+    "opus": "/audio/opus/opt_4f524072.opus",
+    "text": "जहाज़",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_893e0c4b": {
+    "file": "/audio/opt_893e0c4b.mp3",
+    "opus": "/audio/opus/opt_893e0c4b.opus",
+    "text": "ओखली",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_fd24300c": {
+    "file": "/audio/opt_fd24300c.mp3",
+    "opus": "/audio/opus/opt_fd24300c.opus",
+    "text": "सेब",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_10744010": {
+    "file": "/audio/opt_10744010.mp3",
+    "opus": "/audio/opus/opt_10744010.opus",
+    "text": "गाय",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_55e17cf7": {
+    "file": "/audio/opt_55e17cf7.mp3",
+    "opus": "/audio/opus/opt_55e17cf7.opus",
+    "text": "अंगूर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_51b23d11": {
+    "file": "/audio/opt_51b23d11.mp3",
+    "opus": "/audio/opus/opt_51b23d11.opus",
+    "text": "केला",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_f021eed0": {
+    "file": "/audio/opt_f021eed0.mp3",
+    "opus": "/audio/opus/opt_f021eed0.opus",
+    "text": "खरगोश",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_26ba5015": {
+    "file": "/audio/opt_26ba5015.mp3",
+    "opus": "/audio/opus/opt_26ba5015.opus",
+    "text": "शेर",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_aeae3059": {
+    "file": "/audio/opt_aeae3059.mp3",
+    "opus": "/audio/opus/opt_aeae3059.opus",
+    "text": "हाथी",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_3fbc5adc": {
+    "file": "/audio/opt_3fbc5adc.mp3",
+    "opus": "/audio/opus/opt_3fbc5adc.opus",
+    "text": "ज",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_eef57c40": {
+    "file": "/audio/opt_eef57c40.mp3",
+    "opus": "/audio/opus/opt_eef57c40.opus",
+    "text": "तरबूज़",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_bcecdc73": {
+    "file": "/audio/opt_bcecdc73.mp3",
+    "opus": "/audio/opus/opt_bcecdc73.opus",
+    "text": "टमाटर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_2a3e23c1": {
+    "file": "/audio/opt_2a3e23c1.mp3",
+    "opus": "/audio/opus/opt_2a3e23c1.opus",
+    "text": "थर्मस",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_11cfefb3": {
+    "file": "/audio/opt_11cfefb3.mp3",
+    "opus": "/audio/opus/opt_11cfefb3.opus",
+    "text": "चम्मच",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_b484182a": {
+    "file": "/audio/opt_b484182a.mp3",
+    "opus": "/audio/opus/opt_b484182a.opus",
+    "text": "गमला",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_508eac02": {
+    "file": "/audio/opt_508eac02.mp3",
+    "opus": "/audio/opus/opt_508eac02.opus",
+    "text": "छाता",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_6cf580e2": {
+    "file": "/audio/opt_6cf580e2.mp3",
+    "opus": "/audio/opus/opt_6cf580e2.opus",
+    "text": "दवात",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_bc3f9917": {
+    "file": "/audio/opt_bc3f9917.mp3",
+    "opus": "/audio/opus/opt_bc3f9917.opus",
+    "text": "किताब",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_4740016c": {
+    "file": "/audio/opt_4740016c.mp3",
+    "opus": "/audio/opus/opt_4740016c.opus",
+    "text": "पेन",
+    "duration": 0.72,
+    "mood": "option"
+  },
+  "opt_a5d34280": {
+    "file": "/audio/opt_a5d34280.mp3",
+    "opus": "/audio/opus/opt_a5d34280.opus",
+    "text": "बॉल",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_3f5b94b1": {
+    "file": "/audio/opt_3f5b94b1.mp3",
+    "opus": "/audio/opus/opt_3f5b94b1.opus",
+    "text": "धनुष",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_012bd289": {
+    "file": "/audio/opt_012bd289.mp3",
+    "opus": "/audio/opus/opt_012bd289.opus",
+    "text": "तलवार",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_6beb1da1": {
+    "file": "/audio/opt_6beb1da1.mp3",
+    "opus": "/audio/opus/opt_6beb1da1.opus",
+    "text": "गेंद",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_903731fd": {
+    "file": "/audio/opt_903731fd.mp3",
+    "opus": "/audio/opus/opt_903731fd.opus",
+    "text": "पेड़",
+    "duration": 0.56,
+    "mood": "option"
+  },
+  "opt_2e883d4d": {
+    "file": "/audio/opt_2e883d4d.mp3",
+    "opus": "/audio/opus/opt_2e883d4d.opus",
+    "text": "चाँद",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_39449b16": {
+    "file": "/audio/opt_39449b16.mp3",
+    "opus": "/audio/opus/opt_39449b16.opus",
+    "text": "बतख",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_2c35d9a9": {
+    "file": "/audio/opt_2c35d9a9.mp3",
+    "opus": "/audio/opus/opt_2c35d9a9.opus",
+    "text": "भालू",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_5c6bc01c": {
+    "file": "/audio/opt_5c6bc01c.mp3",
+    "opus": "/audio/opus/opt_5c6bc01c.opus",
+    "text": "बिल्ली",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_2bbf2f3f": {
+    "file": "/audio/opt_2bbf2f3f.mp3",
+    "opus": "/audio/opus/opt_2bbf2f3f.opus",
+    "text": "चूहा",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_36906b4c": {
+    "file": "/audio/opt_36906b4c.mp3",
+    "opus": "/audio/opus/opt_36906b4c.opus",
+    "text": "मछली",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_bc2dbde4": {
+    "file": "/audio/opt_bc2dbde4.mp3",
+    "opus": "/audio/opus/opt_bc2dbde4.opus",
+    "text": "रथ",
+    "duration": 0.56,
+    "mood": "option"
+  },
+  "opt_566fe75f": {
+    "file": "/audio/opt_566fe75f.mp3",
+    "opus": "/audio/opus/opt_566fe75f.opus",
+    "text": "नाव",
+    "duration": 1.44,
+    "mood": "option"
+  },
+  "opt_c83adc0b": {
+    "file": "/audio/opt_c83adc0b.mp3",
+    "opus": "/audio/opus/opt_c83adc0b.opus",
+    "text": "लट्टू",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_f5a7e673": {
+    "file": "/audio/opt_f5a7e673.mp3",
+    "opus": "/audio/opus/opt_f5a7e673.opus",
+    "text": "कार",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_17caabe9": {
+    "file": "/audio/opt_17caabe9.mp3",
+    "opus": "/audio/opus/opt_17caabe9.opus",
+    "text": "वन",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_920a1df2": {
+    "file": "/audio/opt_920a1df2.mp3",
+    "opus": "/audio/opus/opt_920a1df2.opus",
+    "text": "कमरा",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_a687fd38": {
+    "file": "/audio/opt_a687fd38.mp3",
+    "opus": "/audio/opus/opt_a687fd38.opus",
+    "text": "सड़क",
+    "duration": 0.64,
+    "mood": "option"
+  },
+  "opt_2debcf61": {
+    "file": "/audio/opt_2debcf61.mp3",
+    "opus": "/audio/opus/opt_2debcf61.opus",
+    "text": "सपेरा",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_77ec194f": {
+    "file": "/audio/opt_77ec194f.mp3",
+    "opus": "/audio/opus/opt_77ec194f.opus",
+    "text": "डॉक्टर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_af930664": {
+    "file": "/audio/opt_af930664.mp3",
+    "opus": "/audio/opus/opt_af930664.opus",
+    "text": "किसान",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_57b92589": {
+    "file": "/audio/opt_57b92589.mp3",
+    "opus": "/audio/opus/opt_57b92589.opus",
+    "text": "टीचर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_8a32fee5": {
+    "file": "/audio/opt_8a32fee5.mp3",
+    "opus": "/audio/opus/opt_8a32fee5.opus",
+    "text": "बंदर",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_0b074dcf": {
+    "file": "/audio/opt_0b074dcf.mp3",
+    "opus": "/audio/opus/opt_0b074dcf.opus",
+    "text": "हिरण",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_511737ee": {
+    "file": "/audio/opt_511737ee.mp3",
+    "opus": "/audio/opus/opt_511737ee.opus",
+    "text": "रात",
+    "duration": 0.64,
+    "mood": "option"
+  },
+  "opt_8a9a4efc": {
+    "file": "/audio/opt_8a9a4efc.mp3",
+    "opus": "/audio/opus/opt_8a9a4efc.opus",
+    "text": "सुबह",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_18b2c1ae": {
+    "file": "/audio/opt_18b2c1ae.mp3",
+    "opus": "/audio/opus/opt_18b2c1ae.opus",
+    "text": "शाम",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_cc8cb900": {
+    "file": "/audio/opt_cc8cb900.mp3",
+    "opus": "/audio/opus/opt_cc8cb900.opus",
+    "text": "धूप",
+    "duration": 0.56,
+    "mood": "option"
+  },
+  "opt_1140d9ee": {
+    "file": "/audio/opt_1140d9ee.mp3",
+    "opus": "/audio/opus/opt_1140d9ee.opus",
+    "text": "छोटा",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_c523aa9c": {
+    "file": "/audio/opt_c523aa9c.mp3",
+    "opus": "/audio/opus/opt_c523aa9c.opus",
+    "text": "लंबा",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_9655e2f4": {
+    "file": "/audio/opt_9655e2f4.mp3",
+    "opus": "/audio/opus/opt_9655e2f4.opus",
+    "text": "मोटा",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_683bcdf3": {
+    "file": "/audio/opt_683bcdf3.mp3",
+    "opus": "/audio/opus/opt_683bcdf3.opus",
+    "text": "तेज़",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_12087784": {
+    "file": "/audio/opt_12087784.mp3",
+    "opus": "/audio/opus/opt_12087784.opus",
+    "text": "नीचे",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_2e4f2560": {
+    "file": "/audio/opt_2e4f2560.mp3",
+    "opus": "/audio/opus/opt_2e4f2560.opus",
+    "text": "अंदर",
+    "duration": 0.56,
+    "mood": "option"
+  },
+  "opt_9772d5a9": {
+    "file": "/audio/opt_9772d5a9.mp3",
+    "opus": "/audio/opus/opt_9772d5a9.opus",
+    "text": "बाहर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_cdbe3695": {
+    "file": "/audio/opt_cdbe3695.mp3",
+    "opus": "/audio/opus/opt_cdbe3695.opus",
+    "text": "पास",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_187f5a66": {
+    "file": "/audio/opt_187f5a66.mp3",
+    "opus": "/audio/opus/opt_187f5a66.opus",
+    "text": "आगे",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_d5843690": {
+    "file": "/audio/opt_d5843690.mp3",
+    "opus": "/audio/opus/opt_d5843690.opus",
+    "text": "पीछे",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_029ad85f": {
+    "file": "/audio/opt_029ad85f.mp3",
+    "opus": "/audio/opus/opt_029ad85f.opus",
+    "text": "ठंडा",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_c50419b9": {
+    "file": "/audio/opt_c50419b9.mp3",
+    "opus": "/audio/opus/opt_c50419b9.opus",
+    "text": "मीठा",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_82a8ff49": {
+    "file": "/audio/opt_82a8ff49.mp3",
+    "opus": "/audio/opus/opt_82a8ff49.opus",
+    "text": "खट्टा",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_e774b7df": {
+    "file": "/audio/opt_e774b7df.mp3",
+    "opus": "/audio/opus/opt_e774b7df.opus",
+    "text": "कड़वा",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_f6cf4d2f": {
+    "file": "/audio/opt_f6cf4d2f.mp3",
+    "opus": "/audio/opus/opt_f6cf4d2f.opus",
+    "text": "नमकीन",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_af70ca06": {
+    "file": "/audio/opt_af70ca06.mp3",
+    "opus": "/audio/opus/opt_af70ca06.opus",
+    "text": "हरा",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_2f7e5c10": {
+    "file": "/audio/opt_2f7e5c10.mp3",
+    "opus": "/audio/opus/opt_2f7e5c10.opus",
+    "text": "सफ़ेद",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_3edb7219": {
+    "file": "/audio/opt_3edb7219.mp3",
+    "opus": "/audio/opus/opt_3edb7219.opus",
+    "text": "लाल",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_3d411ee5": {
+    "file": "/audio/opt_3d411ee5.mp3",
+    "opus": "/audio/opus/opt_3d411ee5.opus",
+    "text": "नीला",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_b8959dae": {
+    "file": "/audio/opt_b8959dae.mp3",
+    "opus": "/audio/opus/opt_b8959dae.opus",
+    "text": "पीला",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_3a2d49fe": {
+    "file": "/audio/opt_3a2d49fe.mp3",
+    "opus": "/audio/opus/opt_3a2d49fe.opus",
+    "text": "रोना",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_ffb7198e": {
+    "file": "/audio/opt_ffb7198e.mp3",
+    "opus": "/audio/opus/opt_ffb7198e.opus",
+    "text": "सोना",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_d828ac20": {
+    "file": "/audio/opt_d828ac20.mp3",
+    "opus": "/audio/opus/opt_d828ac20.opus",
+    "text": "खाना",
+    "duration": 0.8,
+    "mood": "option"
+  },
+  "opt_1c89a8ca": {
+    "file": "/audio/opt_1c89a8ca.mp3",
+    "opus": "/audio/opus/opt_1c89a8ca.opus",
+    "text": "खेलना",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_c86a0fd0": {
+    "file": "/audio/opt_c86a0fd0.mp3",
+    "opus": "/audio/opus/opt_c86a0fd0.opus",
+    "text": "भारत",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_22e2e4b6": {
+    "file": "/audio/opt_22e2e4b6.mp3",
+    "opus": "/audio/opus/opt_22e2e4b6.opus",
+    "text": "सूरज",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_334aa49f": {
+    "file": "/audio/opt_334aa49f.mp3",
+    "opus": "/audio/opus/opt_334aa49f.opus",
+    "text": "हिमालय",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_d360b30a": {
+    "file": "/audio/opt_d360b30a.mp3",
+    "opus": "/audio/opus/opt_d360b30a.opus",
+    "text": "मोर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_498ba8f9": {
+    "file": "/audio/opt_498ba8f9.mp3",
+    "opus": "/audio/opus/opt_498ba8f9.opus",
+    "text": "कौआ",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_41539aae": {
+    "file": "/audio/opt_41539aae.mp3",
+    "opus": "/audio/opus/opt_41539aae.opus",
+    "text": "तोता",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_8b32820c": {
+    "file": "/audio/opt_8b32820c.mp3",
+    "opus": "/audio/opus/opt_8b32820c.opus",
+    "text": "कबूतर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_dbf4b996": {
+    "file": "/audio/opt_dbf4b996.mp3",
+    "opus": "/audio/opus/opt_dbf4b996.opus",
+    "text": "गुलाब",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_c0900fe5": {
+    "file": "/audio/opt_c0900fe5.mp3",
+    "opus": "/audio/opus/opt_c0900fe5.opus",
+    "text": "गेंदा",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_1237cc97": {
+    "file": "/audio/opt_1237cc97.mp3",
+    "opus": "/audio/opus/opt_1237cc97.opus",
+    "text": "चमेली",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_4f811a58": {
+    "file": "/audio/opt_4f811a58.mp3",
+    "opus": "/audio/opus/opt_4f811a58.opus",
+    "text": "बाघ",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_77601d50": {
+    "file": "/audio/opt_77601d50.mp3",
+    "opus": "/audio/opus/opt_77601d50.opus",
+    "text": "घोड़ा",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_9701a740": {
+    "file": "/audio/opt_9701a740.mp3",
+    "opus": "/audio/opus/opt_9701a740.opus",
+    "text": "सोमवार",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_cde78730": {
+    "file": "/audio/opt_cde78730.mp3",
+    "opus": "/audio/opus/opt_cde78730.opus",
+    "text": "रविवार",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_6fba8a13": {
+    "file": "/audio/opt_6fba8a13.mp3",
+    "opus": "/audio/opus/opt_6fba8a13.opus",
+    "text": "शुक्रवार",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_c40a459a": {
+    "file": "/audio/opt_c40a459a.mp3",
+    "opus": "/audio/opus/opt_c40a459a.opus",
+    "text": "शनिवार",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_98f71008": {
+    "file": "/audio/opt_98f71008.mp3",
+    "opus": "/audio/opus/opt_98f71008.opus",
+    "text": "भ",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_3d52a33e": {
+    "file": "/audio/opt_3d52a33e.mp3",
+    "opus": "/audio/opus/opt_3d52a33e.opus",
+    "text": "ट",
+    "duration": 0.4,
+    "mood": "option"
+  },
+  "opt_224509fe": {
+    "file": "/audio/opt_224509fe.mp3",
+    "opus": "/audio/opus/opt_224509fe.opus",
+    "text": "नाक",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_36baea8f": {
+    "file": "/audio/opt_36baea8f.mp3",
+    "opus": "/audio/opus/opt_36baea8f.opus",
+    "text": "कान",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_08e7ec29": {
+    "file": "/audio/opt_08e7ec29.mp3",
+    "opus": "/audio/opus/opt_08e7ec29.opus",
+    "text": "आँख",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_4aac0dab": {
+    "file": "/audio/opt_4aac0dab.mp3",
+    "opus": "/audio/opus/opt_4aac0dab.opus",
+    "text": "हाथ",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_ececacd7": {
+    "file": "/audio/opt_ececacd7.mp3",
+    "opus": "/audio/opus/opt_ececacd7.opus",
+    "text": "जीभ",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_cbb0e43b": {
+    "file": "/audio/opt_cbb0e43b.mp3",
+    "opus": "/audio/opus/opt_cbb0e43b.opus",
+    "text": "पैर",
+    "duration": 0.72,
+    "mood": "option"
+  },
+  "opt_713211c9": {
+    "file": "/audio/opt_713211c9.mp3",
+    "opus": "/audio/opus/opt_713211c9.opus",
+    "text": "काला",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_097f430f": {
+    "file": "/audio/opt_097f430f.mp3",
+    "opus": "/audio/opus/opt_097f430f.opus",
+    "text": "पानी और धूप",
+    "duration": 2.48,
+    "mood": "option"
+  },
+  "opt_a8a3e159": {
+    "file": "/audio/opt_a8a3e159.mp3",
+    "opus": "/audio/opus/opt_a8a3e159.opus",
+    "text": "खिलौने",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_06c277b2": {
+    "file": "/audio/opt_06c277b2.mp3",
+    "opus": "/audio/opus/opt_06c277b2.opus",
+    "text": "टीवी",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_4666241c": {
+    "file": "/audio/opt_4666241c.mp3",
+    "opus": "/audio/opus/opt_4666241c.opus",
+    "text": "बर्फ़",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_2b21fc7a": {
+    "file": "/audio/opt_2b21fc7a.mp3",
+    "opus": "/audio/opus/opt_2b21fc7a.opus",
+    "text": "मधुमक्खी",
+    "duration": 1.44,
+    "mood": "option"
+  },
+  "opt_30539a52": {
+    "file": "/audio/opt_30539a52.mp3",
+    "opus": "/audio/opus/opt_30539a52.opus",
+    "text": "मुर्गी",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_ad35658c": {
+    "file": "/audio/opt_ad35658c.mp3",
+    "opus": "/audio/opus/opt_ad35658c.opus",
+    "text": "कुत्ता",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_b0d4fd94": {
+    "file": "/audio/opt_b0d4fd94.mp3",
+    "opus": "/audio/opus/opt_b0d4fd94.opus",
+    "text": "बकरी",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_f13c5e93": {
+    "file": "/audio/opt_f13c5e93.mp3",
+    "opus": "/audio/opus/opt_f13c5e93.opus",
+    "text": "भेड़",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_fc323a70": {
+    "file": "/audio/opt_fc323a70.mp3",
+    "opus": "/audio/opus/opt_fc323a70.opus",
+    "text": "चीता",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_bcc46411": {
+    "file": "/audio/opt_bcc46411.mp3",
+    "opus": "/audio/opus/opt_bcc46411.opus",
+    "text": "कछुआ",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_b8fc033e": {
+    "file": "/audio/opt_b8fc033e.mp3",
+    "opus": "/audio/opus/opt_b8fc033e.opus",
+    "text": "जिराफ़",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_90dfe0c7": {
+    "file": "/audio/opt_90dfe0c7.mp3",
+    "opus": "/audio/opus/opt_90dfe0c7.opus",
+    "text": "मेंढक",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_a71c99b4": {
+    "file": "/audio/opt_a71c99b4.mp3",
+    "opus": "/audio/opus/opt_a71c99b4.opus",
+    "text": "ऊँट",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_1d9b5ef8": {
+    "file": "/audio/opt_1d9b5ef8.mp3",
+    "opus": "/audio/opus/opt_1d9b5ef8.opus",
+    "text": "फल और छाया",
+    "duration": 2.16,
+    "mood": "option"
+  },
+  "opt_a47961ab": {
+    "file": "/audio/opt_a47961ab.mp3",
+    "opus": "/audio/opus/opt_a47961ab.opus",
+    "text": "प्लास्टिक",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_2e66959c": {
+    "file": "/audio/opt_2e66959c.mp3",
+    "opus": "/audio/opus/opt_2e66959c.opus",
+    "text": "मोबाइल",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_a7f5e2c0": {
+    "file": "/audio/opt_a7f5e2c0.mp3",
+    "opus": "/audio/opus/opt_a7f5e2c0.opus",
+    "text": "लोहा",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_0a3373f3": {
+    "file": "/audio/opt_0a3373f3.mp3",
+    "opus": "/audio/opus/opt_0a3373f3.opus",
+    "text": "रंगहीन",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_d2f2723c": {
+    "file": "/audio/opt_d2f2723c.mp3",
+    "opus": "/audio/opus/opt_d2f2723c.opus",
+    "text": "पूर्व",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_e9557ef4": {
+    "file": "/audio/opt_e9557ef4.mp3",
+    "opus": "/audio/opus/opt_e9557ef4.opus",
+    "text": "पश्चिम",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_5c38f9c1": {
+    "file": "/audio/opt_5c38f9c1.mp3",
+    "opus": "/audio/opus/opt_5c38f9c1.opus",
+    "text": "उत्तर",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_15e35f12": {
+    "file": "/audio/opt_15e35f12.mp3",
+    "opus": "/audio/opus/opt_15e35f12.opus",
+    "text": "दक्षिण",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_b5aba9b5": {
+    "file": "/audio/opt_b5aba9b5.mp3",
+    "opus": "/audio/opus/opt_b5aba9b5.opus",
+    "text": "पृथ्वी",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_e83bb59f": {
+    "file": "/audio/opt_e83bb59f.mp3",
+    "opus": "/audio/opus/opt_e83bb59f.opus",
+    "text": "तारे",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_8229e517": {
+    "file": "/audio/opt_8229e517.mp3",
+    "opus": "/audio/opus/opt_8229e517.opus",
+    "text": "आसमान में",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_5ce419b1": {
+    "file": "/audio/opt_5ce419b1.mp3",
+    "opus": "/audio/opus/opt_5ce419b1.opus",
+    "text": "पानी में",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_9643a36f": {
+    "file": "/audio/opt_9643a36f.mp3",
+    "opus": "/audio/opus/opt_9643a36f.opus",
+    "text": "ज़मीन के अंदर",
+    "duration": 1.68,
+    "mood": "option"
+  },
+  "opt_c02814b3": {
+    "file": "/audio/opt_c02814b3.mp3",
+    "opus": "/audio/opus/opt_c02814b3.opus",
+    "text": "सड़क पर",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_a86d4793": {
+    "file": "/audio/opt_a86d4793.mp3",
+    "opus": "/audio/opus/opt_a86d4793.opus",
+    "text": "पेड़ पर",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_83d0b4cd": {
+    "file": "/audio/opt_83d0b4cd.mp3",
+    "opus": "/audio/opus/opt_83d0b4cd.opus",
+    "text": "सूती हल्के",
+    "duration": 2.24,
+    "mood": "option"
+  },
+  "opt_9c8a6261": {
+    "file": "/audio/opt_9c8a6261.mp3",
+    "opus": "/audio/opus/opt_9c8a6261.opus",
+    "text": "ऊनी स्वेटर",
+    "duration": 1.44,
+    "mood": "option"
+  },
+  "opt_72e218b3": {
+    "file": "/audio/opt_72e218b3.mp3",
+    "opus": "/audio/opus/opt_72e218b3.opus",
+    "text": "रेनकोट",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_5146dea4": {
+    "file": "/audio/opt_5146dea4.mp3",
+    "opus": "/audio/opus/opt_5146dea4.opus",
+    "text": "कंबल",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_b8b1bf96": {
+    "file": "/audio/opt_b8b1bf96.mp3",
+    "opus": "/audio/opus/opt_b8b1bf96.opus",
+    "text": "स्वेटर",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_eda4088a": {
+    "file": "/audio/opt_eda4088a.mp3",
+    "opus": "/audio/opus/opt_eda4088a.opus",
+    "text": "छतरी",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_795fd884": {
+    "file": "/audio/opt_795fd884.mp3",
+    "opus": "/audio/opus/opt_795fd884.opus",
+    "text": "धूप का चश्मा",
+    "duration": 1.76,
+    "mood": "option"
+  },
+  "opt_33008e1b": {
+    "file": "/audio/opt_33008e1b.mp3",
+    "opus": "/audio/opus/opt_33008e1b.opus",
+    "text": "पंखा",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_ac0042e2": {
+    "file": "/audio/opt_ac0042e2.mp3",
+    "opus": "/audio/opus/opt_ac0042e2.opus",
+    "text": "लाल-नारंगी",
+    "duration": 1.68,
+    "mood": "option"
+  },
+  "opt_3d84b408": {
+    "file": "/audio/opt_3d84b408.mp3",
+    "opus": "/audio/opus/opt_3d84b408.opus",
+    "text": "नीली",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_d9b9624b": {
+    "file": "/audio/opt_d9b9624b.mp3",
+    "opus": "/audio/opus/opt_d9b9624b.opus",
+    "text": "काली",
+    "duration": 0.88,
+    "mood": "option"
+  },
+  "opt_a9e553f2": {
+    "file": "/audio/opt_a9e553f2.mp3",
+    "opus": "/audio/opus/opt_a9e553f2.opus",
+    "text": "पेड़ के ऊपर",
+    "duration": 1.92,
+    "mood": "option"
+  },
+  "opt_297eaaf9": {
+    "file": "/audio/opt_297eaaf9.mp3",
+    "opus": "/audio/opus/opt_297eaaf9.opus",
+    "text": "पंखों से",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_23e3ad03": {
+    "file": "/audio/opt_23e3ad03.mp3",
+    "opus": "/audio/opus/opt_23e3ad03.opus",
+    "text": "पैरों से",
+    "duration": 0.72,
+    "mood": "option"
+  },
+  "opt_72b166d9": {
+    "file": "/audio/opt_72b166d9.mp3",
+    "opus": "/audio/opus/opt_72b166d9.opus",
+    "text": "दाँतों से",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_9a711f48": {
+    "file": "/audio/opt_9a711f48.mp3",
+    "opus": "/audio/opus/opt_9a711f48.opus",
+    "text": "पूंछ से",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_559a320d": {
+    "file": "/audio/opt_559a320d.mp3",
+    "opus": "/audio/opus/opt_559a320d.opus",
+    "text": "मिर्च",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_f4f81ec0": {
+    "file": "/audio/opt_f4f81ec0.mp3",
+    "opus": "/audio/opus/opt_f4f81ec0.opus",
+    "text": "नींबू",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_1a505c41": {
+    "file": "/audio/opt_1a505c41.mp3",
+    "opus": "/audio/opus/opt_1a505c41.opus",
+    "text": "प्याज़",
+    "duration": 1.28,
+    "mood": "option"
+  },
+  "opt_76ce2f4f": {
+    "file": "/audio/opt_76ce2f4f.mp3",
+    "opus": "/audio/opus/opt_76ce2f4f.opus",
+    "text": "पानी और ज़मीन दोनों",
+    "duration": 3.52,
+    "mood": "option"
+  },
+  "opt_6dc5b374": {
+    "file": "/audio/opt_6dc5b374.mp3",
+    "opus": "/audio/opus/opt_6dc5b374.opus",
+    "text": "सिर्फ़ आग में",
+    "duration": 1.92,
+    "mood": "option"
+  },
+  "opt_5e2599c1": {
+    "file": "/audio/opt_5e2599c1.mp3",
+    "opus": "/audio/opus/opt_5e2599c1.opus",
+    "text": "सिर्फ़ आसमान में",
+    "duration": 2.56,
+    "mood": "option"
+  },
+  "opt_106d24c7": {
+    "file": "/audio/opt_106d24c7.mp3",
+    "opus": "/audio/opus/opt_106d24c7.opus",
+    "text": "सिर्फ़ पेड़ में",
+    "duration": 2.16,
+    "mood": "option"
+  },
+  "opt_2e3fd876": {
+    "file": "/audio/opt_2e3fd876.mp3",
+    "opus": "/audio/opus/opt_2e3fd876.opus",
+    "text": "हाथ धोएँ",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_a5aa63bb": {
+    "file": "/audio/opt_a5aa63bb.mp3",
+    "opus": "/audio/opus/opt_a5aa63bb.opus",
+    "text": "टीवी देखें",
+    "duration": 2.08,
+    "mood": "option"
+  },
+  "opt_d2049cf8": {
+    "file": "/audio/opt_d2049cf8.mp3",
+    "opus": "/audio/opus/opt_d2049cf8.opus",
+    "text": "कूदें",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_20c65a6a": {
+    "file": "/audio/opt_20c65a6a.mp3",
+    "opus": "/audio/opus/opt_20c65a6a.opus",
+    "text": "सो जाएँ",
+    "duration": 1.44,
+    "mood": "option"
+  },
+  "opt_d270a605": {
+    "file": "/audio/opt_d270a605.mp3",
+    "opus": "/audio/opus/opt_d270a605.opus",
+    "text": "2 बार",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_9f255efd": {
+    "file": "/audio/opt_9f255efd.mp3",
+    "opus": "/audio/opus/opt_9f255efd.opus",
+    "text": "0 बार",
+    "duration": 1.2,
+    "mood": "option"
+  },
+  "opt_d52fd47a": {
+    "file": "/audio/opt_d52fd47a.mp3",
+    "opus": "/audio/opus/opt_d52fd47a.opus",
+    "text": "10 बार",
+    "duration": 0.96,
+    "mood": "option"
+  },
+  "opt_20a0eb70": {
+    "file": "/audio/opt_20a0eb70.mp3",
+    "opus": "/audio/opus/opt_20a0eb70.opus",
+    "text": "5 बार",
+    "duration": 2,
+    "mood": "option"
+  },
+  "opt_c64c729b": {
+    "file": "/audio/opt_c64c729b.mp3",
+    "opus": "/audio/opus/opt_c64c729b.opus",
+    "text": "कूड़ेदान में",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_7bfa762d": {
+    "file": "/audio/opt_7bfa762d.mp3",
+    "opus": "/audio/opus/opt_7bfa762d.opus",
+    "text": "बिस्तर पर",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_7573073c": {
+    "file": "/audio/opt_7573073c.mp3",
+    "opus": "/audio/opus/opt_7573073c.opus",
+    "text": "नदी में",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "opt_7cfc169c": {
+    "file": "/audio/opt_7cfc169c.mp3",
+    "opus": "/audio/opus/opt_7cfc169c.opus",
+    "text": "हरी सब्ज़ियाँ",
+    "duration": 1.36,
+    "mood": "option"
+  },
+  "opt_adcdd451": {
+    "file": "/audio/opt_adcdd451.mp3",
+    "opus": "/audio/opus/opt_adcdd451.opus",
+    "text": "बहुत ज़्यादा मोबाइल",
+    "duration": 2.56,
+    "mood": "option"
+  },
+  "opt_527837b7": {
+    "file": "/audio/opt_527837b7.mp3",
+    "opus": "/audio/opus/opt_527837b7.opus",
+    "text": "मिट्टी",
+    "duration": 1.12,
+    "mood": "option"
+  },
+  "opt_2271e7ac": {
+    "file": "/audio/opt_2271e7ac.mp3",
+    "opus": "/audio/opus/opt_2271e7ac.opus",
+    "text": "कैंडी",
+    "duration": 1.04,
+    "mood": "option"
+  },
+  "q_201": {
+    "file": "/audio/q_201.mp3",
+    "opus": "/audio/opus/q_201.opus",
+    "text": "बेटा, इस चमकते गोले को देखो! यह कौन सा रंग है?",
+    "duration": 4.4,
+    "mood": "normal"
+  },
+  "exp_201": {
+    "file": "/audio/exp_201.mp3",
+    "opus": "/audio/opus/exp_201.opus",
+    "text": "यह लाल यानी रेड रंग है — बिल्कुल मीठे सेब जैसा!",
+    "duration": 5.04,
+    "mood": "normal"
+  },
+  "opt_81c168af": {
+    "file": "/audio/opt_81c168af.mp3",
+    "opus": "/audio/opus/opt_81c168af.opus",
+    "text": "लाल , Red",
+    "duration": 1.68,
+    "mood": "option"
+  },
+  "opt_519fe643": {
+    "file": "/audio/opt_519fe643.mp3",
+    "opus": "/audio/opus/opt_519fe643.opus",
+    "text": "नीला , Blue",
+    "duration": 2.08,
+    "mood": "option"
+  },
+  "opt_2dad13fd": {
+    "file": "/audio/opt_2dad13fd.mp3",
+    "opus": "/audio/opus/opt_2dad13fd.opus",
+    "text": "हरा , Green",
+    "duration": 2.24,
+    "mood": "option"
+  },
+  "opt_5f716d0b": {
+    "file": "/audio/opt_5f716d0b.mp3",
+    "opus": "/audio/opus/opt_5f716d0b.opus",
+    "text": "पीला , Yellow",
+    "duration": 2,
+    "mood": "option"
+  },
+  "q_202": {
+    "file": "/audio/q_202.mp3",
+    "opus": "/audio/opus/q_202.opus",
+    "text": "ध्यान से देखो! यह साफ़ आसमान जैसा कौन सा रंग है?",
+    "duration": 5.6,
+    "mood": "normal"
+  },
+  "exp_202": {
+    "file": "/audio/exp_202.mp3",
+    "opus": "/audio/opus/exp_202.opus",
+    "text": "यह नीला यानी ब्लू रंग है!",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "opt_13f35558": {
+    "file": "/audio/opt_13f35558.mp3",
+    "opus": "/audio/opus/opt_13f35558.opus",
+    "text": "काला , Black",
+    "duration": 2.16,
+    "mood": "option"
+  },
+  "q_203": {
+    "file": "/audio/q_203.mp3",
+    "opus": "/audio/opus/q_203.opus",
+    "text": "पेड़ के पत्तों जैसा यह कौन सा रंग है?",
+    "duration": 4.32,
+    "mood": "normal"
+  },
+  "exp_203": {
+    "file": "/audio/exp_203.mp3",
+    "opus": "/audio/opus/exp_203.opus",
+    "text": "यह हरा यानी ग्रीन रंग है!",
+    "duration": 2.8,
+    "mood": "normal"
+  },
+  "opt_1e03385d": {
+    "file": "/audio/opt_1e03385d.mp3",
+    "opus": "/audio/opus/opt_1e03385d.opus",
+    "text": "गुलाबी , Pink",
+    "duration": 2.16,
+    "mood": "option"
+  },
+  "opt_441cfbed": {
+    "file": "/audio/opt_441cfbed.mp3",
+    "opus": "/audio/opus/opt_441cfbed.opus",
+    "text": "नारंगी , Orange",
+    "duration": 2.48,
+    "mood": "option"
+  },
+  "q_204": {
+    "file": "/audio/q_204.mp3",
+    "opus": "/audio/opus/q_204.opus",
+    "text": "सूरज और पके आम जैसा यह कौन सा रंग है?",
+    "duration": 4.88,
+    "mood": "normal"
+  },
+  "exp_204": {
+    "file": "/audio/exp_204.mp3",
+    "opus": "/audio/opus/exp_204.opus",
+    "text": "यह पीला यानी येलो रंग है!",
+    "duration": 3.44,
+    "mood": "normal"
+  },
+  "opt_c94af8f2": {
+    "file": "/audio/opt_c94af8f2.mp3",
+    "opus": "/audio/opus/opt_c94af8f2.opus",
+    "text": "भूरा , Brown",
+    "duration": 2.24,
+    "mood": "option"
+  },
+  "opt_d0e6f867": {
+    "file": "/audio/opt_d0e6f867.mp3",
+    "opus": "/audio/opus/opt_d0e6f867.opus",
+    "text": "सफ़ेद , White",
+    "duration": 2.32,
+    "mood": "option"
+  },
+  "q_205": {
+    "file": "/audio/q_205.mp3",
+    "opus": "/audio/opus/q_205.opus",
+    "text": "मीठे संतरे जैसा यह कौन सा रंग है?",
+    "duration": 3.92,
+    "mood": "normal"
+  },
+  "exp_205": {
+    "file": "/audio/exp_205.mp3",
+    "opus": "/audio/opus/exp_205.opus",
+    "text": "यह नारंगी यानी ऑरेंज रंग है!",
+    "duration": 4.4,
+    "mood": "normal"
+  },
+  "q_206": {
+    "file": "/audio/q_206.mp3",
+    "opus": "/audio/opus/q_206.opus",
+    "text": "कमल के फूल जैसा यह प्यारा सा कौन सा रंग है?",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "exp_206": {
+    "file": "/audio/exp_206.mp3",
+    "opus": "/audio/opus/exp_206.opus",
+    "text": "यह गुलाबी यानी पिंक रंग है!",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "q_207": {
+    "file": "/audio/q_207.mp3",
+    "opus": "/audio/opus/q_207.opus",
+    "text": "अंगूर और बैंगन जैसा यह कौन सा रंग है?",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "exp_207": {
+    "file": "/audio/exp_207.mp3",
+    "opus": "/audio/opus/exp_207.opus",
+    "text": "यह बैंगनी यानी पर्पल रंग है!",
+    "duration": 3.28,
+    "mood": "normal"
+  },
+  "opt_1a2368e6": {
+    "file": "/audio/opt_1a2368e6.mp3",
+    "opus": "/audio/opus/opt_1a2368e6.opus",
+    "text": "बैंगनी , Purple",
+    "duration": 2.4,
+    "mood": "option"
+  },
+  "q_208": {
+    "file": "/audio/q_208.mp3",
+    "opus": "/audio/opus/q_208.opus",
+    "text": "दूध और बर्फ़ जैसा यह कौन सा रंग है?",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "exp_208": {
+    "file": "/audio/exp_208.mp3",
+    "opus": "/audio/opus/exp_208.opus",
+    "text": "यह सफ़ेद यानी व्हाइट रंग है!",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "q_209": {
+    "file": "/audio/q_209.mp3",
+    "opus": "/audio/opus/q_209.opus",
+    "text": "रात और हमारे बालों जैसा यह कौन सा रंग है?",
+    "duration": 4.72,
+    "mood": "normal"
+  },
+  "exp_209": {
+    "file": "/audio/exp_209.mp3",
+    "opus": "/audio/opus/exp_209.opus",
+    "text": "यह काला यानी ब्लैक रंग है!",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "q_210": {
+    "file": "/audio/q_210.mp3",
+    "opus": "/audio/opus/q_210.opus",
+    "text": "चॉकलेट और पेड़ के तने जैसा यह कौन सा रंग है?",
+    "duration": 5.12,
+    "mood": "normal"
+  },
+  "exp_210": {
+    "file": "/audio/exp_210.mp3",
+    "opus": "/audio/opus/exp_210.opus",
+    "text": "यह भूरा यानी ब्राउन रंग है!",
+    "duration": 3.84,
+    "mood": "normal"
+  },
+  "q_211": {
+    "file": "/audio/q_211.mp3",
+    "opus": "/audio/opus/q_211.opus",
+    "text": "बताओ, पके हुए टमाटर का रंग कैसा होता है?",
+    "duration": 3.92,
+    "mood": "normal"
+  },
+  "exp_211": {
+    "file": "/audio/exp_211.mp3",
+    "opus": "/audio/opus/exp_211.opus",
+    "text": "टमाटर का रंग लाल यानी रेड होता है!",
+    "duration": 4.8,
+    "mood": "normal"
+  },
+  "q_212": {
+    "file": "/audio/q_212.mp3",
+    "opus": "/audio/opus/q_212.opus",
+    "text": "बताओ, मीठे पके केले का रंग कैसा होता है?",
+    "duration": 4.4,
+    "mood": "normal"
+  },
+  "exp_212": {
+    "file": "/audio/exp_212.mp3",
+    "opus": "/audio/opus/exp_212.opus",
+    "text": "पके केले का रंग पीला यानी येलो होता है!",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "q_213": {
+    "file": "/audio/q_213.mp3",
+    "opus": "/audio/opus/q_213.opus",
+    "text": "बगीचे की घास का रंग कैसा होता है?",
+    "duration": 3.44,
+    "mood": "normal"
+  },
+  "exp_213": {
+    "file": "/audio/exp_213.mp3",
+    "opus": "/audio/opus/exp_213.opus",
+    "text": "घास का रंग हरा यानी ग्रीन होता है!",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "q_214": {
+    "file": "/audio/q_214.mp3",
+    "opus": "/audio/opus/q_214.opus",
+    "text": "गहरे समुद्र और आसमान का रंग कैसा दिखता है?",
+    "duration": 4.64,
+    "mood": "normal"
+  },
+  "exp_214": {
+    "file": "/audio/exp_214.mp3",
+    "opus": "/audio/opus/exp_214.opus",
+    "text": "समुद्र का रंग नीला यानी ब्लू दिखता है!",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "q_215": {
+    "file": "/audio/q_215.mp3",
+    "opus": "/audio/opus/q_215.opus",
+    "text": "प्यारे सफ़ेद खरगोश का रंग कौन सा है?",
+    "duration": 3.6,
+    "mood": "normal"
+  },
+  "exp_215": {
+    "file": "/audio/exp_215.mp3",
+    "opus": "/audio/opus/exp_215.opus",
+    "text": "खरगोश का रंग सफ़ेद यानी व्हाइट होता है!",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "q_216": {
+    "file": "/audio/q_216.mp3",
+    "opus": "/audio/opus/q_216.opus",
+    "text": "बताओ, संतरे का रंग कौन सा होता है?",
+    "duration": 4.08,
+    "mood": "normal"
+  },
+  "exp_216": {
+    "file": "/audio/exp_216.mp3",
+    "opus": "/audio/opus/exp_216.opus",
+    "text": "संतरे का रंग नारंगी यानी ऑरेंज होता है!",
+    "duration": 5.04,
+    "mood": "normal"
+  },
+  "q_217": {
+    "file": "/audio/q_217.mp3",
+    "opus": "/audio/opus/q_217.opus",
+    "text": "सुंदर कमल के फूल का रंग कैसा होता है?",
+    "duration": 4,
+    "mood": "normal"
+  },
+  "exp_217": {
+    "file": "/audio/exp_217.mp3",
+    "opus": "/audio/opus/exp_217.opus",
+    "text": "कमल का रंग गुलाबी यानी पिंक होता है!",
+    "duration": 4.24,
+    "mood": "normal"
+  },
+  "q_218": {
+    "file": "/audio/q_218.mp3",
+    "opus": "/audio/opus/q_218.opus",
+    "text": "बताओ, बैंगन का रंग कौन सा होता है?",
+    "duration": 3.36,
+    "mood": "normal"
+  },
+  "exp_218": {
+    "file": "/audio/exp_218.mp3",
+    "opus": "/audio/opus/exp_218.opus",
+    "text": "बैंगन का रंग बैंगनी यानी पर्पल होता है!",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "q_219": {
+    "file": "/audio/q_219.mp3",
+    "opus": "/audio/opus/q_219.opus",
+    "text": "यम्मी चॉकलेट का रंग कैसा होता है?",
+    "duration": 3.52,
+    "mood": "normal"
+  },
+  "exp_219": {
+    "file": "/audio/exp_219.mp3",
+    "opus": "/audio/opus/exp_219.opus",
+    "text": "चॉकलेट का रंग भूरा यानी ब्राउन होता है!",
+    "duration": 4.16,
+    "mood": "normal"
+  },
+  "q_220": {
+    "file": "/audio/q_220.mp3",
+    "opus": "/audio/opus/q_220.opus",
+    "text": "काँव-काँव करने वाले कौए का रंग कैसा होता है?",
+    "duration": 3.68,
+    "mood": "normal"
+  },
+  "exp_220": {
+    "file": "/audio/exp_220.mp3",
+    "opus": "/audio/opus/exp_220.opus",
+    "text": "कौए का रंग काला यानी ब्लैक होता है!",
+    "duration": 4.24,
+    "mood": "normal"
   }
 }

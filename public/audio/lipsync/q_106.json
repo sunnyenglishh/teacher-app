@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp4qw05ljw.wav",
+    "duration": 4.20
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.20, "value": "B" },
+    { "start": 0.20, "end": 0.27, "value": "G" },
+    { "start": 0.27, "end": 0.41, "value": "E" },
+    { "start": 0.41, "end": 0.62, "value": "B" },
+    { "start": 0.62, "end": 1.09, "value": "X" },
+    { "start": 1.09, "end": 1.15, "value": "B" },
+    { "start": 1.15, "end": 1.28, "value": "E" },
+    { "start": 1.28, "end": 1.42, "value": "B" },
+    { "start": 1.42, "end": 1.63, "value": "C" },
+    { "start": 1.63, "end": 2.18, "value": "B" },
+    { "start": 2.18, "end": 2.26, "value": "A" },
+    { "start": 2.26, "end": 2.72, "value": "B" },
+    { "start": 2.72, "end": 3.07, "value": "F" },
+    { "start": 3.07, "end": 3.14, "value": "C" },
+    { "start": 3.14, "end": 3.77, "value": "B" },
+    { "start": 3.77, "end": 4.20, "value": "X" }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpu9_3sv_j.wav",
+    "duration": 5.47
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.14, "value": "C" },
+    { "start": 0.14, "end": 0.21, "value": "B" },
+    { "start": 0.21, "end": 0.42, "value": "C" },
+    { "start": 0.42, "end": 0.63, "value": "B" },
+    { "start": 0.63, "end": 1.02, "value": "X" },
+    { "start": 1.02, "end": 1.14, "value": "A" },
+    { "start": 1.14, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.34, "value": "D" },
+    { "start": 1.34, "end": 1.41, "value": "B" },
+    { "start": 1.41, "end": 1.62, "value": "E" },
+    { "start": 1.62, "end": 1.69, "value": "F" },
+    { "start": 1.69, "end": 1.76, "value": "B" },
+    { "start": 1.76, "end": 2.09, "value": "X" },
+    { "start": 2.09, "end": 2.14, "value": "B" },
+    { "start": 2.14, "end": 2.68, "value": "F" },
+    { "start": 2.68, "end": 2.75, "value": "B" },
+    { "start": 2.75, "end": 3.10, "value": "X" },
+    { "start": 3.10, "end": 3.14, "value": "B" },
+    { "start": 3.14, "end": 3.25, "value": "F" },
+    { "start": 3.25, "end": 3.34, "value": "A" },
+    { "start": 3.34, "end": 3.41, "value": "B" },
+    { "start": 3.41, "end": 3.62, "value": "C" },
+    { "start": 3.62, "end": 3.83, "value": "B" },
+    { "start": 3.83, "end": 4.16, "value": "X" },
+    { "start": 4.16, "end": 4.24, "value": "B" },
+    { "start": 4.24, "end": 4.37, "value": "A" },
+    { "start": 4.37, "end": 4.50, "value": "B" },
+    { "start": 4.50, "end": 4.64, "value": "F" },
+    { "start": 4.64, "end": 4.78, "value": "C" },
+    { "start": 4.78, "end": 5.06, "value": "B" },
+    { "start": 5.06, "end": 5.47, "value": "X" }
+  ]
+}

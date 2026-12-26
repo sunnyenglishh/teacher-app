@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpk94ei3g5.wav",
+    "duration": 3.96
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.12, "value": "B" },
+    { "start": 0.12, "end": 0.22, "value": "A" },
+    { "start": 0.22, "end": 0.29, "value": "C" },
+    { "start": 0.29, "end": 0.50, "value": "B" },
+    { "start": 0.50, "end": 0.62, "value": "A" },
+    { "start": 0.62, "end": 0.69, "value": "G" },
+    { "start": 0.69, "end": 0.75, "value": "F" },
+    { "start": 0.75, "end": 1.31, "value": "B" },
+    { "start": 1.31, "end": 1.79, "value": "X" },
+    { "start": 1.79, "end": 1.94, "value": "B" },
+    { "start": 1.94, "end": 2.02, "value": "A" },
+    { "start": 2.02, "end": 2.20, "value": "C" },
+    { "start": 2.20, "end": 2.27, "value": "B" },
+    { "start": 2.27, "end": 2.41, "value": "C" },
+    { "start": 2.41, "end": 2.48, "value": "B" },
+    { "start": 2.48, "end": 2.55, "value": "C" },
+    { "start": 2.55, "end": 2.76, "value": "E" },
+    { "start": 2.76, "end": 2.83, "value": "C" },
+    { "start": 2.83, "end": 2.97, "value": "B" },
+    { "start": 2.97, "end": 3.39, "value": "C" },
+    { "start": 3.39, "end": 3.46, "value": "B" },
+    { "start": 3.46, "end": 3.96, "value": "X" }
+  ]
+}

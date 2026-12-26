@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpkoaadope.wav",
+    "duration": 3.01
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.22, "value": "D" },
+    { "start": 0.22, "end": 0.36, "value": "F" },
+    { "start": 0.36, "end": 0.43, "value": "E" },
+    { "start": 0.43, "end": 0.51, "value": "A" },
+    { "start": 0.51, "end": 1.22, "value": "B" },
+    { "start": 1.22, "end": 1.29, "value": "C" },
+    { "start": 1.29, "end": 1.50, "value": "B" },
+    { "start": 1.50, "end": 1.88, "value": "X" },
+    { "start": 1.88, "end": 1.93, "value": "B" },
+    { "start": 1.93, "end": 1.97, "value": "E" },
+    { "start": 1.97, "end": 2.11, "value": "F" },
+    { "start": 2.11, "end": 2.18, "value": "B" },
+    { "start": 2.18, "end": 2.46, "value": "C" },
+    { "start": 2.46, "end": 2.60, "value": "B" },
+    { "start": 2.60, "end": 3.01, "value": "X" }
+  ]
+}

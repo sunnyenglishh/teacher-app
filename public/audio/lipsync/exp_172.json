@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpn2lun55j.wav",
+    "duration": 3.40
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.09, "value": "X" },
+    { "start": 0.09, "end": 0.16, "value": "B" },
+    { "start": 0.16, "end": 0.23, "value": "E" },
+    { "start": 0.23, "end": 0.30, "value": "B" },
+    { "start": 0.30, "end": 0.44, "value": "C" },
+    { "start": 0.44, "end": 0.86, "value": "E" },
+    { "start": 0.86, "end": 1.14, "value": "C" },
+    { "start": 1.14, "end": 1.33, "value": "X" },
+    { "start": 1.33, "end": 1.38, "value": "B" },
+    { "start": 1.38, "end": 1.49, "value": "D" },
+    { "start": 1.49, "end": 2.06, "value": "B" },
+    { "start": 2.06, "end": 2.33, "value": "F" },
+    { "start": 2.33, "end": 2.54, "value": "B" },
+    { "start": 2.54, "end": 2.61, "value": "C" },
+    { "start": 2.61, "end": 2.96, "value": "B" },
+    { "start": 2.96, "end": 3.40, "value": "X" }
+  ]
+}

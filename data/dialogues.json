@@ -21,53 +21,63 @@
   },
   {
     "id": "count_1",
-    "mood": "count",
-    "text": "एक"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "एक, वन"
   },
   {
     "id": "count_2",
-    "mood": "count",
-    "text": "दो"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "दो, टू"
   },
   {
     "id": "count_3",
-    "mood": "count",
-    "text": "तीन"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "तीन, थ्री"
   },
   {
     "id": "count_4",
-    "mood": "count",
-    "text": "चार"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "चार, फोर"
   },
   {
     "id": "count_5",
-    "mood": "count",
-    "text": "पाँच"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पाँच, फ़ाइव"
   },
   {
     "id": "count_6",
-    "mood": "count",
-    "text": "छह"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "छह, सिक्स"
   },
   {
     "id": "count_7",
-    "mood": "count",
-    "text": "सात"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सात, सेवन"
   },
   {
     "id": "count_8",
-    "mood": "count",
-    "text": "आठ"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "आठ, एट"
   },
   {
     "id": "count_9",
-    "mood": "count",
-    "text": "नौ"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नौ, नाइन"
   },
   {
     "id": "count_10",
-    "mood": "count",
-    "text": "दस"
+    "mood": "option",
+    "voice": "scientist",
+    "text": "दस, टेन"
   },
   {
     "id": "angry_1",
@@ -1443,5 +1453,3641 @@
     "id": "opt_e504f400",
     "mood": "normal",
     "text": "गीली"
+  },
+  {
+    "id": "happy_6",
+    "mood": "happy",
+    "voice": "scientist",
+    "text": "टिंग-टोंग! गोल्डन ट्रॉफ़ी तुम्हारे नाम! तुम तो सुपरस्टार हो!"
+  },
+  {
+    "id": "happy_7",
+    "mood": "happy",
+    "voice": "scientist",
+    "text": "वाह भाई वाह! मेरा तो नाचने का मन कर गया! गोल्डन स्टार मिला!"
+  },
+  {
+    "id": "happy_8",
+    "mood": "happy",
+    "voice": "scientist",
+    "text": "ओए होए! इतने तेज़ दिमाग़ को तो गोल्ड मेडल मिलना चाहिए!"
+  },
+  {
+    "id": "happy_9",
+    "mood": "happy",
+    "voice": "scientist",
+    "text": "शाबाश चैंपियन! तुमने तो मेरी लैब में जादू कर दिया!"
+  },
+  {
+    "id": "happy_10",
+    "mood": "happy",
+    "voice": "scientist",
+    "text": "हिप हिप हुर्रे! बिल्कुल सही! एक और गोल्डन अवॉर्ड पक्का!"
+  },
+  {
+    "id": "angry_21",
+    "mood": "angry",
+    "voice": "scientist",
+    "text": "अरे गुदगुदी हो गई! ये वाला बटन तो शरारती निकला! चलो फिर से देखें!"
+  },
+  {
+    "id": "angry_22",
+    "mood": "angry",
+    "voice": "scientist",
+    "text": "ओहो! मेरी टोपी उछल गई! कोई बात नहीं, अबकी बार पक्का जीतोगे!"
+  },
+  {
+    "id": "angry_23",
+    "mood": "angry",
+    "voice": "scientist",
+    "text": "हि-हि-हि! ये जवाब तो छिपकर भाग गया! चलो सही वाला पकड़ते हैं!"
+  },
+  {
+    "id": "angry_24",
+    "mood": "angry",
+    "voice": "scientist",
+    "text": "अरे वाह रे छोटे जादूगर! एक बार और कोशिश करो, तुम कर सकते हो!"
+  },
+  {
+    "id": "angry_25",
+    "mood": "angry",
+    "voice": "scientist",
+    "text": "अरे दादा! मेरा चश्मा गोल-गोल घूम गया! चलो मिलकर सही बटन दबाएँ!"
+  },
+  {
+    "id": "arya_happy_1",
+    "mood": "happy",
+    "voice": "aryabhata",
+    "text": "अति उत्तम बालक! तुम्हारी बुद्धि तो सूर्य जैसी तेज है!"
+  },
+  {
+    "id": "arya_happy_2",
+    "mood": "happy",
+    "voice": "aryabhata",
+    "text": "साधुवाद! तुमने बिल्कुल सटीक उत्तर दिया! गोल्डन स्टार तुम्हारा!"
+  },
+  {
+    "id": "arya_happy_3",
+    "mood": "happy",
+    "voice": "aryabhata",
+    "text": "वाह मेरे प्यारे शिष्य! गुरुकुल का नाम रोशन कर दिया!"
+  },
+  {
+    "id": "arya_angry_1",
+    "mood": "angry",
+    "voice": "aryabhata",
+    "text": "अरे नन्हे शिष्य, थोड़ा ध्यान लगाओ! चलो आराम से साथ समझते हैं।"
+  },
+  {
+    "id": "arya_angry_2",
+    "mood": "angry",
+    "voice": "aryabhata",
+    "text": "ओहो, मेरा ताड़पत्र भी हँस पड़ा! कोई बात नहीं, फिर से प्रयास करो!"
+  },
+  {
+    "id": "arya_angry_3",
+    "mood": "angry",
+    "voice": "aryabhata",
+    "text": "शांत मन से सोचो बेटा, सही उत्तर तुम्हारे सामने ही है!"
+  },
+  {
+    "id": "danda_happy_2",
+    "mood": "happy",
+    "voice": "danda_sir",
+    "text": "शाबाश! मानना पड़ेगा, आज तुमने मेरी क्लास में कमाल कर दिया!"
+  },
+  {
+    "id": "danda_happy_3",
+    "mood": "happy",
+    "voice": "danda_sir",
+    "text": "अरे वाह! गोल्डन अवॉर्ड जीत लिया! किसी को बताना मत कि मैं ख़ुश हूँ!"
+  },
+  {
+    "id": "danda_wrong_2",
+    "mood": "angry",
+    "voice": "danda_sir",
+    "text": "अरे अरे! मेरा चश्मा हिल गया! ध्यान से देखो, फिर से सही बटन दबाओ!"
+  },
+  {
+    "id": "danda_wrong_3",
+    "mood": "angry",
+    "voice": "danda_sir",
+    "text": "धड़ाम! ये क्या दबा दिया छोटे उस्ताद? चलो अबकी बार सही दिखाओ!"
+  },
+  {
+    "id": "q_61",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, बताओ एक, वन और तीन, थ्री मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "exp_61",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, एक, वन और तीन, थ्री मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!"
+  },
+  {
+    "id": "q_62",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चलो गिनो, एक, वन में चार, फोर जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "exp_62",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, एक, वन और चार, फोर मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "q_63",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उंगलियों पर गिनो, एक, वन और पाँच, फ़ाइव कितने होते हैं?"
+  },
+  {
+    "id": "exp_63",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, एक, वन और पाँच, फ़ाइव मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "q_64",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जल्दी बताओ छोटे चैंपियन, एक, वन और छह, सिक्स कितने बनते हैं?"
+  },
+  {
+    "id": "exp_64",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, एक, वन और छह, सिक्स मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "q_65",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मज़ेदार जोड़! बताओ एक, वन और सात, सेवन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "exp_65",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, एक, वन और सात, सेवन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "q_66",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, बताओ एक, वन और आठ, एट मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "exp_66",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, एक, वन और आठ, एट मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "q_67",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चलो गिनो, एक, वन में नौ, नाइन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "exp_67",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, एक, वन और नौ, नाइन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_68",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उंगलियों पर गिनो, दो, टू और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "exp_68",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, दो, टू और एक, वन मिलकर तीन, थ्री होते हैं! सही जवाब तीन, थ्री है!"
+  },
+  {
+    "id": "q_69",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जल्दी बताओ छोटे चैंपियन, दो, टू और चार, फोर कितने बनते हैं?"
+  },
+  {
+    "id": "exp_69",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, दो, टू और चार, फोर मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "q_70",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मज़ेदार जोड़! बताओ दो, टू और पाँच, फ़ाइव मिलकर कितने होंगे?"
+  },
+  {
+    "id": "exp_70",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, दो, टू और पाँच, फ़ाइव मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "q_71",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, बताओ दो, टू और छह, सिक्स मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "exp_71",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, दो, टू और छह, सिक्स मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "q_72",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चलो गिनो, दो, टू में सात, सेवन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "exp_72",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, दो, टू और सात, सेवन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "q_73",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उंगलियों पर गिनो, दो, टू और आठ, एट कितने होते हैं?"
+  },
+  {
+    "id": "exp_73",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, दो, टू और आठ, एट मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_74",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जल्दी बताओ छोटे चैंपियन, तीन, थ्री और दो, टू कितने बनते हैं?"
+  },
+  {
+    "id": "exp_74",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, तीन, थ्री और दो, टू मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "q_75",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मज़ेदार जोड़! बताओ तीन, थ्री और चार, फोर मिलकर कितने होंगे?"
+  },
+  {
+    "id": "exp_75",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, तीन, थ्री और चार, फोर मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "q_76",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, बताओ तीन, थ्री और पाँच, फ़ाइव मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "exp_76",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, तीन, थ्री और पाँच, फ़ाइव मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "q_77",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चलो गिनो, तीन, थ्री में छह, सिक्स जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "exp_77",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, तीन, थ्री और छह, सिक्स मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "q_78",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उंगलियों पर गिनो, तीन, थ्री और सात, सेवन कितने होते हैं?"
+  },
+  {
+    "id": "exp_78",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, तीन, थ्री और सात, सेवन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_79",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जल्दी बताओ छोटे चैंपियन, चार, फोर और एक, वन कितने बनते हैं?"
+  },
+  {
+    "id": "exp_79",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, चार, फोर और एक, वन मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "q_80",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और पाँच, फ़ाइव मिलकर कितने होंगे?"
+  },
+  {
+    "id": "exp_80",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, चार, फोर और पाँच, फ़ाइव मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "q_81",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, बताओ चार, फोर और छह, सिक्स मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "exp_81",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, चार, फोर और छह, सिक्स मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_82",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चलो गिनो, पाँच, फ़ाइव में एक, वन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "exp_82",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, पाँच, फ़ाइव और एक, वन मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "q_83",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उंगलियों पर गिनो, छह, सिक्स और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "exp_83",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, छह, सिक्स और एक, वन मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "q_84",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जल्दी बताओ छोटे चैंपियन, छह, सिक्स और तीन, थ्री कितने बनते हैं?"
+  },
+  {
+    "id": "exp_84",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, छह, सिक्स और तीन, थ्री मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "q_85",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मज़ेदार जोड़! बताओ सात, सेवन और एक, वन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "exp_85",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, सात, सेवन और एक, वन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "q_86",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, बताओ सात, सेवन और दो, टू मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "exp_86",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, सात, सेवन और दो, टू मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "q_87",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चलो गिनो, सात, सेवन में तीन, थ्री जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "exp_87",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, सात, सेवन और तीन, थ्री मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_88",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उंगलियों पर गिनो, आठ, एट और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "exp_88",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, आठ, एट और एक, वन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "q_89",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जल्दी बताओ छोटे चैंपियन, आठ, एट और दो, टू कितने बनते हैं?"
+  },
+  {
+    "id": "exp_89",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, आठ, एट और दो, टू मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_90",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मज़ेदार जोड़! बताओ नौ, नाइन और एक, वन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "exp_90",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, नौ, नाइन और एक, वन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_91",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, बताओ दो, टू और दो, टू मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "exp_91",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, दो, टू और दो, टू मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!"
+  },
+  {
+    "id": "q_92",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चलो गिनो, तीन, थ्री में तीन, थ्री जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "exp_92",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, तीन, थ्री और तीन, थ्री मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "q_93",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उंगलियों पर गिनो, चार, फोर और चार, फोर कितने होते हैं?"
+  },
+  {
+    "id": "exp_93",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, चार, फोर और चार, फोर मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "q_94",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जल्दी बताओ छोटे चैंपियन, पाँच, फ़ाइव और पाँच, फ़ाइव कितने बनते हैं?"
+  },
+  {
+    "id": "exp_94",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, पाँच, फ़ाइव और पाँच, फ़ाइव मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "q_95",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और तीन, थ्री मिलकर कितने होंगे?"
+  },
+  {
+    "id": "exp_95",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "देखो बेटा, चार, फोर और तीन, थ्री मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "q_96",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आई फॉर क्या होता है जो ठंडा और मीठा होता है?"
+  },
+  {
+    "id": "exp_96",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आई फॉर आइसक्रीम होती है!"
+  },
+  {
+    "id": "q_97",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जे फॉर क्या होता है जिसमें हम पानी भरते हैं?"
+  },
+  {
+    "id": "exp_97",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जे फॉर जग होता है!"
+  },
+  {
+    "id": "q_98",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "के फॉर क्या होता है जो आसमान में उड़ती है?"
+  },
+  {
+    "id": "exp_98",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "के फॉर काइट यानी पतंग होती है!"
+  },
+  {
+    "id": "q_99",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "एन फॉर क्या होता है जिसमें चिड़िया रहती है?"
+  },
+  {
+    "id": "exp_99",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "एन फॉर नेस्ट यानी घोंसला होता है!"
+  },
+  {
+    "id": "q_100",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ओ फॉर कौन सा खट्टा-मीठा नारंगी फल है?"
+  },
+  {
+    "id": "exp_100",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ओ फॉर ऑरेंज यानी संतरा होता है!"
+  },
+  {
+    "id": "q_101",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पी फॉर कौन सा हरा पक्षी मिट्ठू बोलता है?"
+  },
+  {
+    "id": "exp_101",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पी फॉर पैरेट यानी तोता होता है!"
+  },
+  {
+    "id": "q_102",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "क्यू फॉर कौन होती हैं जो मुकुट पहनती हैं?"
+  },
+  {
+    "id": "exp_102",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "क्यू फॉर क्वीन यानी रानी होती हैं!"
+  },
+  {
+    "id": "q_103",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आर फॉर कौन सा प्यारा सफ़ेद जानवर गाजर खाता है?"
+  },
+  {
+    "id": "exp_103",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आर फॉर रैबिट यानी खरगोश होता है!"
+  },
+  {
+    "id": "q_104",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "टी फॉर कौन सा धारियों वाला बहादुर जानवर है?"
+  },
+  {
+    "id": "exp_104",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "टी फॉर टाइगर यानी बाघ होता है!"
+  },
+  {
+    "id": "q_105",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यू फॉर क्या होता है जो बारिश में काम आता है?"
+  },
+  {
+    "id": "exp_105",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यू फॉर अम्ब्रेला यानी छाता होता है!"
+  },
+  {
+    "id": "q_106",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "वी फॉर कौन सी गाड़ी बच्चों को स्कूल ले जाती है?"
+  },
+  {
+    "id": "exp_106",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "वी फॉर वैन होती है!"
+  },
+  {
+    "id": "q_107",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "डब्ल्यू फॉर क्या होता है जो हमें समय बताता है?"
+  },
+  {
+    "id": "exp_107",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "डब्ल्यू फॉर वॉच यानी घड़ी होती है!"
+  },
+  {
+    "id": "q_108",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ज़ेड फॉर कौन से जानवर पर काली-सफ़ेद धारियाँ होती हैं?"
+  },
+  {
+    "id": "exp_108",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ज़ेड फॉर ज़ेब्रा होता है!"
+  },
+  {
+    "id": "q_109",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ए, बी, सी, डी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_109",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "डी के बाद ई आता है!"
+  },
+  {
+    "id": "q_110",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "एम, एन, ओ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_110",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ओ के बाद पी आता है!"
+  },
+  {
+    "id": "q_111",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पी, क्यू, आर के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_111",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आर के बाद एस आता है!"
+  },
+  {
+    "id": "q_112",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "टी, यू, वी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_112",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "वी के बाद डब्ल्यू आता है!"
+  },
+  {
+    "id": "q_113",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बिग यानी बड़े का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_113",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बिग का उल्टा स्मॉल यानी छोटा होता है!"
+  },
+  {
+    "id": "q_114",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हॉट यानी गरम का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_114",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हॉट का उल्टा कोल्ड यानी ठंडा होता है!"
+  },
+  {
+    "id": "q_115",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "डे यानी दिन का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_115",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "डे का उल्टा नाइट यानी रात होता है!"
+  },
+  {
+    "id": "q_116",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हैप्पी यानी ख़ुश का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_116",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हैप्पी का उल्टा सैड यानी उदास होता है!"
+  },
+  {
+    "id": "q_117",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अप यानी ऊपर का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_117",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अप का उल्टा डाउन यानी नीचे होता है!"
+  },
+  {
+    "id": "q_118",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पके हुए बनाना यानी केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_118",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बनाना का रंग येलो यानी पीला होता है!"
+  },
+  {
+    "id": "q_119",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मिल्क यानी दूध का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_119",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "दूध का रंग व्हाइट यानी सफ़ेद होता है!"
+  },
+  {
+    "id": "q_120",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ग्रास यानी घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_120",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "घास का रंग ग्रीन यानी हरा होता है!"
+  },
+  {
+    "id": "q_121",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "कैट यानी बिल्ली के छोटे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "exp_121",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बिल्ली के बच्चे को किटन कहते हैं!"
+  },
+  {
+    "id": "q_122",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "डॉग के छोटे प्यारे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "exp_122",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "डॉग के बच्चे को पप्पी कहते हैं!"
+  },
+  {
+    "id": "q_123",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "काउ यानी गाय के बछड़े को इंग्लिश में क्या कहते हैं?"
+  },
+  {
+    "id": "exp_123",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गाय के बच्चे को काफ़ कहते हैं!"
+  },
+  {
+    "id": "q_124",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "इनमें से आसमान में कौन उड़ता है?"
+  },
+  {
+    "id": "exp_124",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बर्ड यानी चिड़िया आसमान में उड़ती है!"
+  },
+  {
+    "id": "q_125",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हम स्कूल में क्या पढ़ते हैं?"
+  },
+  {
+    "id": "exp_125",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हम बुक यानी किताब पढ़ते हैं!"
+  },
+  {
+    "id": "q_126",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "प्यास लगने पर हम क्या पीते हैं?"
+  },
+  {
+    "id": "exp_126",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "प्यास लगने पर हम वॉटर यानी पानी पीते हैं!"
+  },
+  {
+    "id": "q_127",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "एक हफ़्ते में कितने दिन होते हैं? गिनकर बताओ!"
+  },
+  {
+    "id": "exp_127",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "एक हफ़्ते में सात, सेवन दिन होते हैं!"
+  },
+  {
+    "id": "q_128",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "एक साल में कुल कितने महीने होते हैं?"
+  },
+  {
+    "id": "exp_128",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "एक साल में बारह, ट्वेल्व महीने होते हैं!"
+  },
+  {
+    "id": "q_129",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमारे चेहरे पर कितनी आँखें होती हैं?"
+  },
+  {
+    "id": "exp_129",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमारी दो, टू आँखें होती हैं!"
+  },
+  {
+    "id": "q_130",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गाय के कितने पैर होते हैं?"
+  },
+  {
+    "id": "exp_130",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गाय के चार, फोर पैर होते हैं!"
+  },
+  {
+    "id": "q_131",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उ से रात में जागने वाला कौन सा पक्षी होता है?"
+  },
+  {
+    "id": "exp_131",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "उ से उल्लू होता है!"
+  },
+  {
+    "id": "q_132",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऊ से क्या होता है जिससे स्वेटर बनता है?"
+  },
+  {
+    "id": "exp_132",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऊ से ऊन होता है!"
+  },
+  {
+    "id": "q_133",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ए से हमारे पैर का कौन सा हिस्सा होता है?"
+  },
+  {
+    "id": "exp_133",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ए से एड़ी होती है!"
+  },
+  {
+    "id": "q_134",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऐ से क्या होता है जिसे हम आँखों पर पहनते हैं?"
+  },
+  {
+    "id": "exp_134",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऐ से ऐनक यानी चश्मा होता है!"
+  },
+  {
+    "id": "q_135",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ओ से क्या होता है जिसमें मसाला कूटते हैं?"
+  },
+  {
+    "id": "exp_135",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ओ से ओखली होती है!"
+  },
+  {
+    "id": "q_136",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अं से कौन सा हरे दानों वाला मीठा फल है?"
+  },
+  {
+    "id": "exp_136",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अं से अंगूर होता है!"
+  },
+  {
+    "id": "q_137",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ख से कौन सा तेज़ दौड़ने वाला प्यारा जानवर है?"
+  },
+  {
+    "id": "exp_137",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ख से खरगोश होता है!"
+  },
+  {
+    "id": "q_138",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हिंदी में च और छ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_138",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "च और छ के बाद ज आता है!"
+  },
+  {
+    "id": "q_139",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "त से कौन सा बाहर से हरा और अंदर से लाल फल है?"
+  },
+  {
+    "id": "exp_139",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "त से तरबूज़ होता है!"
+  },
+  {
+    "id": "q_140",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "थ से क्या होता है जिसमें पानी गरम या ठंडा रहता है?"
+  },
+  {
+    "id": "exp_140",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "थ से थर्मस होता है!"
+  },
+  {
+    "id": "q_141",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "द से क्या होता है जिसमें स्याही रखी जाती है?"
+  },
+  {
+    "id": "exp_141",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "द से दवात होती है!"
+  },
+  {
+    "id": "q_142",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ध से क्या होता है जिससे बाण चलाते हैं?"
+  },
+  {
+    "id": "exp_142",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ध से धनुष होता है!"
+  },
+  {
+    "id": "q_143",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "न से क्या होता है जिससे साफ़ पानी आता है?"
+  },
+  {
+    "id": "exp_143",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "न से नल होता है!"
+  },
+  {
+    "id": "q_144",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ब से कौन सा पक्षी पानी में तैरता है?"
+  },
+  {
+    "id": "exp_144",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ब से बतख होती है!"
+  },
+  {
+    "id": "q_145",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "भ से कौन सा शहद खाने वाला जानवर है?"
+  },
+  {
+    "id": "exp_145",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "भ से भालू होता है!"
+  },
+  {
+    "id": "q_146",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "र से कौन सी पुरानी शाही सवारी होती है?"
+  },
+  {
+    "id": "exp_146",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "र से रथ होता है!"
+  },
+  {
+    "id": "q_147",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ल से कौन सा खिलौना गोल-गोल घूमता है?"
+  },
+  {
+    "id": "exp_147",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ल से लट्टू होता है!"
+  },
+  {
+    "id": "q_148",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "व से क्या होता है जहाँ बहुत सारे पेड़ होते हैं?"
+  },
+  {
+    "id": "exp_148",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "व से वन यानी जंगल होता है!"
+  },
+  {
+    "id": "q_149",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "स से बीन बजाने वाले को क्या कहते हैं?"
+  },
+  {
+    "id": "exp_149",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "स से सपेरा होता है!"
+  },
+  {
+    "id": "q_150",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ह से लंबी सूँड वाला बड़ा जानवर कौन है?"
+  },
+  {
+    "id": "exp_150",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ह से हाथी होता है!"
+  },
+  {
+    "id": "q_151",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "दिन का उल्टा यानी विलोम शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_151",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "दिन का विलोम रात होता है!"
+  },
+  {
+    "id": "q_152",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बड़ा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_152",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बड़ा का उल्टा छोटा होता है!"
+  },
+  {
+    "id": "q_153",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऊपर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_153",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऊपर का उल्टा नीचे होता है!"
+  },
+  {
+    "id": "q_154",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अंदर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_154",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अंदर का उल्टा बाहर होता है!"
+  },
+  {
+    "id": "q_155",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गर्म का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_155",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गर्म का उल्टा ठंडा होता है!"
+  },
+  {
+    "id": "q_156",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मीठा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_156",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मीठा का उल्टा कड़वा होता है!"
+  },
+  {
+    "id": "q_157",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "काला का उल्टा रंग कौन सा होता है?"
+  },
+  {
+    "id": "exp_157",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "काला का उल्टा सफ़ेद होता है!"
+  },
+  {
+    "id": "q_158",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हँसना का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_158",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हँसना का उल्टा रोना होता है!"
+  },
+  {
+    "id": "q_159",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमारे प्यारे देश का नाम क्या है?"
+  },
+  {
+    "id": "exp_159",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमारे देश का नाम भारत है!"
+  },
+  {
+    "id": "q_160",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बारिश में पंख फैलाकर नाचने वाला राष्ट्रीय पक्षी कौन है?"
+  },
+  {
+    "id": "exp_160",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमारा राष्ट्रीय पक्षी मोर है!"
+  },
+  {
+    "id": "q_161",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "भारत का राष्ट्रीय फूल कौन सा है?"
+  },
+  {
+    "id": "exp_161",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "भारत का राष्ट्रीय फूल कमल है!"
+  },
+  {
+    "id": "q_162",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "भारत का राष्ट्रीय पशु कौन है?"
+  },
+  {
+    "id": "exp_162",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "भारत का राष्ट्रीय पशु बाघ है!"
+  },
+  {
+    "id": "q_163",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सप्ताह में स्कूल खुलने वाला पहला दिन कौन सा है?"
+  },
+  {
+    "id": "exp_163",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पहला दिन सोमवार होता है!"
+  },
+  {
+    "id": "q_164",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमारे राष्ट्रीय ध्वज तिरंगे में कितने रंग होते हैं?"
+  },
+  {
+    "id": "exp_164",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "तिरंगे में तीन, थ्री मुख्य रंग होते हैं!"
+  },
+  {
+    "id": "q_165",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "प, फ, ब के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_165",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ब के बाद भ आता है!"
+  },
+  {
+    "id": "q_166",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "फूल की ख़ुशबू हम किस अंग से सूँघते हैं?"
+  },
+  {
+    "id": "exp_166",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हम अपनी नाक से सूँघते हैं!"
+  },
+  {
+    "id": "q_167",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मीठा या खट्टा स्वाद हमें किस अंग से पता चलता है?"
+  },
+  {
+    "id": "exp_167",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमें अपनी जीभ से स्वाद पता चलता है!"
+  },
+  {
+    "id": "q_168",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हम दौड़ते और चलते किस अंग की मदद से हैं?"
+  },
+  {
+    "id": "exp_168",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हम अपने पैरों से चलते हैं!"
+  },
+  {
+    "id": "q_169",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "साफ़-सुथरे दाँतों का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_169",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "साफ़ दाँतों का रंग सफ़ेद होता है!"
+  },
+  {
+    "id": "q_170",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "कार के कितने पहिये होते हैं?"
+  },
+  {
+    "id": "exp_170",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "कार के चार, फोर पहिये होते हैं!"
+  },
+  {
+    "id": "q_171",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बच्चों की साइकिल में कितने पहिये होते हैं?"
+  },
+  {
+    "id": "exp_171",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "साइकिल में दो, टू पहिये होते हैं!"
+  },
+  {
+    "id": "q_172",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "नन्हे पौधे को बड़ा होने के लिए क्या चाहिए?"
+  },
+  {
+    "id": "exp_172",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पौधे को पानी और धूप चाहिए!"
+  },
+  {
+    "id": "q_173",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मीठा-मीठा शहद कौन सा कीट बनाता है?"
+  },
+  {
+    "id": "exp_173",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मीठा शहद मधुमक्खी बनाती है!"
+  },
+  {
+    "id": "q_174",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "इनमें से अंडे कौन देती है?"
+  },
+  {
+    "id": "exp_174",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मुर्गी अंडे देती है!"
+  },
+  {
+    "id": "q_175",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सर्दियों के स्वेटर के लिए ऊन किस जानवर से मिलती है?"
+  },
+  {
+    "id": "exp_175",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऊन हमें भेड़ से मिलती है!"
+  },
+  {
+    "id": "q_176",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जंगल में सबसे तेज़ कौन दौड़ता है?"
+  },
+  {
+    "id": "exp_176",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चीता सबसे तेज़ दौड़ता है!"
+  },
+  {
+    "id": "q_177",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "लंबी गर्दन वाला सबसे ऊँचा जानवर कौन है?"
+  },
+  {
+    "id": "exp_177",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "जिराफ़ सबसे लंबा जानवर है!"
+  },
+  {
+    "id": "q_178",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "रेत पर आसानी से चलने वाला रेगिस्तान का जहाज़ कौन है?"
+  },
+  {
+    "id": "exp_178",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ऊँट को रेगिस्तान का जहाज़ कहते हैं!"
+  },
+  {
+    "id": "q_179",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पेड़ों से हमें क्या-क्या मिलता है?"
+  },
+  {
+    "id": "exp_179",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पेड़ों से हमें मीठे फल और ठंडी छाया मिलती है!"
+  },
+  {
+    "id": "q_180",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "साफ़ पीने के पानी का कोई रंग होता है क्या?"
+  },
+  {
+    "id": "exp_180",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "साफ़ पानी रंगहीन यानी बिना रंग का होता है!"
+  },
+  {
+    "id": "q_181",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सुबह-सुबह सूरज किस दिशा से उगता है?"
+  },
+  {
+    "id": "exp_181",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सूरज हमेशा पूर्व दिशा से निकलता है!"
+  },
+  {
+    "id": "q_182",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "शाम को सूरज किस दिशा में डूबता है?"
+  },
+  {
+    "id": "exp_182",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सूरज पश्चिम दिशा में डूबता है!"
+  },
+  {
+    "id": "q_183",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हम सब किस सुंदर नीले ग्रह पर रहते हैं?"
+  },
+  {
+    "id": "exp_183",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हम पृथ्वी ग्रह पर रहते हैं!"
+  },
+  {
+    "id": "q_184",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हवाई जहाज़ कहाँ उड़ता है?"
+  },
+  {
+    "id": "exp_184",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हवाई जहाज़ ऊँचे आसमान में उड़ता है!"
+  },
+  {
+    "id": "q_185",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "नाव कहाँ चलती है?"
+  },
+  {
+    "id": "exp_185",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "नाव पानी में चलती है!"
+  },
+  {
+    "id": "q_186",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर रुकते हैं?"
+  },
+  {
+    "id": "exp_186",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "लाल बत्ती देखकर रुकना चाहिए!"
+  },
+  {
+    "id": "q_187",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर आगे चलते हैं?"
+  },
+  {
+    "id": "exp_187",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हरी बत्ती होने पर आगे चलते हैं!"
+  },
+  {
+    "id": "q_188",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गर्मी के मौसम में हमें कैसे कपड़े पहनने चाहिए?"
+  },
+  {
+    "id": "exp_188",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गर्मियों में हल्के सूती कपड़े पहनते हैं!"
+  },
+  {
+    "id": "q_189",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ठंड लगने पर सर्दियों में हम क्या पहनते हैं?"
+  },
+  {
+    "id": "exp_189",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सर्दियों में हम गरम स्वेटर पहनते हैं!"
+  },
+  {
+    "id": "q_190",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बारिश से बचने के लिए हम क्या लेकर निकलते हैं?"
+  },
+  {
+    "id": "exp_190",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बारिश में छाता हमें भीगने से बचाता है!"
+  },
+  {
+    "id": "q_191",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आँखों के लिए अच्छी गाजर किस रंग की होती है?"
+  },
+  {
+    "id": "exp_191",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गाजर लाल-नारंगी रंग की होती है!"
+  },
+  {
+    "id": "q_192",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आलू पौधे के ऊपर उगता है या मिट्टी के नीचे?"
+  },
+  {
+    "id": "exp_192",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "आलू मिट्टी के नीचे उगता है!"
+  },
+  {
+    "id": "q_193",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चिड़िया आसमान में किसकी मदद से उड़ती है?"
+  },
+  {
+    "id": "exp_193",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चिड़िया अपने पंखों से उड़ती है!"
+  },
+  {
+    "id": "q_194",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "शरारती बंदर को कौन सा पीला फल सबसे ज़्यादा पसंद है?"
+  },
+  {
+    "id": "exp_194",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बंदर को केला बहुत पसंद है!"
+  },
+  {
+    "id": "q_195",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "टर्र-टर्र बोलने वाला मेंढक कहाँ रहता है?"
+  },
+  {
+    "id": "exp_195",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मेंढक पानी और ज़मीन दोनों जगह रहता है!"
+  },
+  {
+    "id": "q_196",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अच्छे बच्चे खाना खाने से पहले क्या करते हैं?"
+  },
+  {
+    "id": "exp_196",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "खाना खाने से पहले साबुन से हाथ धोते हैं!"
+  },
+  {
+    "id": "q_197",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "दाँत चमकाने के लिए दिन में कितनी बार ब्रश करना चाहिए?"
+  },
+  {
+    "id": "exp_197",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सुबह और रात, दो, टू बार ब्रश करना चाहिए!"
+  },
+  {
+    "id": "q_198",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमेशा कचरा कहाँ फेंकना चाहिए?"
+  },
+  {
+    "id": "exp_198",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "कचरा हमेशा कूड़ेदान में डालना चाहिए!"
+  },
+  {
+    "id": "q_199",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हमारी आँखों को तेज़ बनाने के लिए क्या खाना चाहिए?"
+  },
+  {
+    "id": "exp_199",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "हरी सब्ज़ियाँ और गाजर खाने से आँखें तेज़ होती हैं!"
+  },
+  {
+    "id": "q_200",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "भारत में मुख्य रूप से कितने मौसम होते हैं? गर्मी, सर्दी और बारिश!"
+  },
+  {
+    "id": "exp_200",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "तीन, थ्री मुख्य मौसम होते हैं: गर्मी, सर्दी और बारिश!"
+  },
+  {
+    "id": "opt_4905f676",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Ice Cream"
+  },
+  {
+    "id": "opt_9f6290f4",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Apple"
+  },
+  {
+    "id": "opt_e9989db5",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Car"
+  },
+  {
+    "id": "opt_c935d187",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Dog"
+  },
+  {
+    "id": "opt_0918007b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Jug"
+  },
+  {
+    "id": "opt_353df421",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Ball"
+  },
+  {
+    "id": "opt_fa3ebd67",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Cat"
+  },
+  {
+    "id": "opt_ef6572e4",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Sun"
+  },
+  {
+    "id": "opt_65c449ad",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Kite"
+  },
+  {
+    "id": "opt_071642fa",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Fish"
+  },
+  {
+    "id": "opt_95f8c2da",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Mango"
+  },
+  {
+    "id": "opt_234782fd",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Cup"
+  },
+  {
+    "id": "opt_fe60251d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Nest"
+  },
+  {
+    "id": "opt_60d28e7d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Lion"
+  },
+  {
+    "id": "opt_6e4b38bf",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Bus"
+  },
+  {
+    "id": "opt_ef829858",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Pen"
+  },
+  {
+    "id": "opt_909cea0c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Orange"
+  },
+  {
+    "id": "opt_a10d7a62",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Hat"
+  },
+  {
+    "id": "opt_2b1f94ef",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Book"
+  },
+  {
+    "id": "opt_e7cb1e97",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Parrot"
+  },
+  {
+    "id": "opt_fe0707cc",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Cow"
+  },
+  {
+    "id": "opt_26f93e6e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Star"
+  },
+  {
+    "id": "opt_2c2d2c02",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Queen"
+  },
+  {
+    "id": "opt_719ef271",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "King"
+  },
+  {
+    "id": "opt_d82b0920",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Boy"
+  },
+  {
+    "id": "opt_34dd4150",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Rabbit"
+  },
+  {
+    "id": "opt_454c9843",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Tiger"
+  },
+  {
+    "id": "opt_d502a50e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Moon"
+  },
+  {
+    "id": "opt_938db156",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Ant"
+  },
+  {
+    "id": "opt_f97ca8de",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Duck"
+  },
+  {
+    "id": "opt_3b0c1477",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Tree"
+  },
+  {
+    "id": "opt_91e0703a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Umbrella"
+  },
+  {
+    "id": "opt_73f78303",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Shoe"
+  },
+  {
+    "id": "opt_585f98ed",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Van"
+  },
+  {
+    "id": "opt_f769aafb",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Boat"
+  },
+  {
+    "id": "opt_ebe418ae",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Bird"
+  },
+  {
+    "id": "opt_f2065865",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Watch"
+  },
+  {
+    "id": "opt_d3ab3d51",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Bag"
+  },
+  {
+    "id": "opt_6d122ee3",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Zebra"
+  },
+  {
+    "id": "opt_3a3ea00c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "E"
+  },
+  {
+    "id": "opt_dfcf28d0",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "G"
+  },
+  {
+    "id": "opt_5dbc98dc",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "S"
+  },
+  {
+    "id": "opt_02129bb8",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "X"
+  },
+  {
+    "id": "opt_57cec413",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Y"
+  },
+  {
+    "id": "opt_2660064e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Small"
+  },
+  {
+    "id": "opt_31fdedff",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Tall"
+  },
+  {
+    "id": "opt_e16b5b7f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Fast"
+  },
+  {
+    "id": "opt_4194726e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Hot"
+  },
+  {
+    "id": "opt_1a3c2e99",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Cold"
+  },
+  {
+    "id": "opt_18297117",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Warm"
+  },
+  {
+    "id": "opt_ee38e4d5",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Red"
+  },
+  {
+    "id": "opt_bbdc4863",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Dry"
+  },
+  {
+    "id": "opt_0edc9b07",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Night"
+  },
+  {
+    "id": "opt_b311a3fe",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Morning"
+  },
+  {
+    "id": "opt_8f8315c0",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Noon"
+  },
+  {
+    "id": "opt_debd770b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Sad"
+  },
+  {
+    "id": "opt_0c6ad70b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Good"
+  },
+  {
+    "id": "opt_d491538d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Big"
+  },
+  {
+    "id": "opt_08a38277",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Down"
+  },
+  {
+    "id": "opt_efeb369c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "In"
+  },
+  {
+    "id": "opt_7c147cda",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Out"
+  },
+  {
+    "id": "opt_945d5e23",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Left"
+  },
+  {
+    "id": "opt_51e6cd92",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Yellow"
+  },
+  {
+    "id": "opt_9594eec9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Blue"
+  },
+  {
+    "id": "opt_e90dfb84",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Black"
+  },
+  {
+    "id": "opt_8dc5344b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Pink"
+  },
+  {
+    "id": "opt_25a81701",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "White"
+  },
+  {
+    "id": "opt_d382816a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Green"
+  },
+  {
+    "id": "opt_b9ba865f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Purple"
+  },
+  {
+    "id": "opt_9b160550",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Kitten"
+  },
+  {
+    "id": "opt_936c6531",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Puppy"
+  },
+  {
+    "id": "opt_b1958c4a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Calf"
+  },
+  {
+    "id": "opt_869f6345",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Cub"
+  },
+  {
+    "id": "opt_f6238a0a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Duckling"
+  },
+  {
+    "id": "opt_27634ff8",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Water"
+  },
+  {
+    "id": "opt_2ff4ab1d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Stone"
+  },
+  {
+    "id": "opt_d0a662a5",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Paper"
+  },
+  {
+    "id": "opt_a60db0f0",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "Chair"
+  },
+  {
+    "id": "opt_c20ad4d7",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "12"
+  },
+  {
+    "id": "opt_f4aa766d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "उल्लू"
+  },
+  {
+    "id": "opt_33c1f576",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "आम"
+  },
+  {
+    "id": "opt_11057247",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कमल"
+  },
+  {
+    "id": "opt_afad092e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पतंग"
+  },
+  {
+    "id": "opt_28f1a980",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ऊन"
+  },
+  {
+    "id": "opt_69889bcd",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "अनार"
+  },
+  {
+    "id": "opt_b779c822",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "घर"
+  },
+  {
+    "id": "opt_220dfad1",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बस"
+  },
+  {
+    "id": "opt_feb640d9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "एड़ी"
+  },
+  {
+    "id": "opt_7a4ff154",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "आग"
+  },
+  {
+    "id": "opt_adee128c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नल"
+  },
+  {
+    "id": "opt_7cf96a67",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "फल"
+  },
+  {
+    "id": "opt_28e6117e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ऐनक"
+  },
+  {
+    "id": "opt_4f524072",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "जहाज़"
+  },
+  {
+    "id": "opt_893e0c4b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ओखली"
+  },
+  {
+    "id": "opt_fd24300c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सेब"
+  },
+  {
+    "id": "opt_10744010",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "गाय"
+  },
+  {
+    "id": "opt_55e17cf7",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "अंगूर"
+  },
+  {
+    "id": "opt_51b23d11",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "केला"
+  },
+  {
+    "id": "opt_f021eed0",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "खरगोश"
+  },
+  {
+    "id": "opt_26ba5015",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "शेर"
+  },
+  {
+    "id": "opt_aeae3059",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हाथी"
+  },
+  {
+    "id": "opt_3fbc5adc",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ज"
+  },
+  {
+    "id": "opt_eef57c40",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "तरबूज़"
+  },
+  {
+    "id": "opt_bcecdc73",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "टमाटर"
+  },
+  {
+    "id": "opt_2a3e23c1",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "थर्मस"
+  },
+  {
+    "id": "opt_11cfefb3",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "चम्मच"
+  },
+  {
+    "id": "opt_b484182a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "गमला"
+  },
+  {
+    "id": "opt_508eac02",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "छाता"
+  },
+  {
+    "id": "opt_6cf580e2",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "दवात"
+  },
+  {
+    "id": "opt_bc3f9917",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "किताब"
+  },
+  {
+    "id": "opt_4740016c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पेन"
+  },
+  {
+    "id": "opt_a5d34280",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बॉल"
+  },
+  {
+    "id": "opt_3f5b94b1",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "धनुष"
+  },
+  {
+    "id": "opt_012bd289",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "तलवार"
+  },
+  {
+    "id": "opt_6beb1da1",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "गेंद"
+  },
+  {
+    "id": "opt_903731fd",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पेड़"
+  },
+  {
+    "id": "opt_2e883d4d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "चाँद"
+  },
+  {
+    "id": "opt_39449b16",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बतख"
+  },
+  {
+    "id": "opt_2c35d9a9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "भालू"
+  },
+  {
+    "id": "opt_5c6bc01c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बिल्ली"
+  },
+  {
+    "id": "opt_2bbf2f3f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "चूहा"
+  },
+  {
+    "id": "opt_36906b4c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मछली"
+  },
+  {
+    "id": "opt_bc2dbde4",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "रथ"
+  },
+  {
+    "id": "opt_566fe75f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नाव"
+  },
+  {
+    "id": "opt_c83adc0b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "लट्टू"
+  },
+  {
+    "id": "opt_f5a7e673",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कार"
+  },
+  {
+    "id": "opt_17caabe9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "वन"
+  },
+  {
+    "id": "opt_920a1df2",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कमरा"
+  },
+  {
+    "id": "opt_a687fd38",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सड़क"
+  },
+  {
+    "id": "opt_2debcf61",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सपेरा"
+  },
+  {
+    "id": "opt_77ec194f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "डॉक्टर"
+  },
+  {
+    "id": "opt_af930664",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "किसान"
+  },
+  {
+    "id": "opt_57b92589",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "टीचर"
+  },
+  {
+    "id": "opt_8a32fee5",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बंदर"
+  },
+  {
+    "id": "opt_0b074dcf",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हिरण"
+  },
+  {
+    "id": "opt_511737ee",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "रात"
+  },
+  {
+    "id": "opt_8a9a4efc",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सुबह"
+  },
+  {
+    "id": "opt_18b2c1ae",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "शाम"
+  },
+  {
+    "id": "opt_cc8cb900",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "धूप"
+  },
+  {
+    "id": "opt_1140d9ee",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "छोटा"
+  },
+  {
+    "id": "opt_c523aa9c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "लंबा"
+  },
+  {
+    "id": "opt_9655e2f4",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मोटा"
+  },
+  {
+    "id": "opt_683bcdf3",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "तेज़"
+  },
+  {
+    "id": "opt_12087784",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नीचे"
+  },
+  {
+    "id": "opt_2e4f2560",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "अंदर"
+  },
+  {
+    "id": "opt_9772d5a9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बाहर"
+  },
+  {
+    "id": "opt_cdbe3695",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पास"
+  },
+  {
+    "id": "opt_187f5a66",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "आगे"
+  },
+  {
+    "id": "opt_d5843690",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पीछे"
+  },
+  {
+    "id": "opt_029ad85f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ठंडा"
+  },
+  {
+    "id": "opt_c50419b9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मीठा"
+  },
+  {
+    "id": "opt_82a8ff49",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "खट्टा"
+  },
+  {
+    "id": "opt_e774b7df",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कड़वा"
+  },
+  {
+    "id": "opt_f6cf4d2f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नमकीन"
+  },
+  {
+    "id": "opt_af70ca06",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हरा"
+  },
+  {
+    "id": "opt_2f7e5c10",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सफ़ेद"
+  },
+  {
+    "id": "opt_3edb7219",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "लाल"
+  },
+  {
+    "id": "opt_3d411ee5",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नीला"
+  },
+  {
+    "id": "opt_b8959dae",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पीला"
+  },
+  {
+    "id": "opt_3a2d49fe",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "रोना"
+  },
+  {
+    "id": "opt_ffb7198e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सोना"
+  },
+  {
+    "id": "opt_d828ac20",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "खाना"
+  },
+  {
+    "id": "opt_1c89a8ca",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "खेलना"
+  },
+  {
+    "id": "opt_c86a0fd0",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "भारत"
+  },
+  {
+    "id": "opt_22e2e4b6",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सूरज"
+  },
+  {
+    "id": "opt_334aa49f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हिमालय"
+  },
+  {
+    "id": "opt_d360b30a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मोर"
+  },
+  {
+    "id": "opt_498ba8f9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कौआ"
+  },
+  {
+    "id": "opt_41539aae",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "तोता"
+  },
+  {
+    "id": "opt_8b32820c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कबूतर"
+  },
+  {
+    "id": "opt_dbf4b996",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "गुलाब"
+  },
+  {
+    "id": "opt_c0900fe5",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "गेंदा"
+  },
+  {
+    "id": "opt_1237cc97",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "चमेली"
+  },
+  {
+    "id": "opt_4f811a58",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बाघ"
+  },
+  {
+    "id": "opt_77601d50",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "घोड़ा"
+  },
+  {
+    "id": "opt_9701a740",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सोमवार"
+  },
+  {
+    "id": "opt_cde78730",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "रविवार"
+  },
+  {
+    "id": "opt_6fba8a13",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "शुक्रवार"
+  },
+  {
+    "id": "opt_c40a459a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "शनिवार"
+  },
+  {
+    "id": "opt_98f71008",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "भ"
+  },
+  {
+    "id": "opt_3d52a33e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ट"
+  },
+  {
+    "id": "opt_224509fe",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नाक"
+  },
+  {
+    "id": "opt_36baea8f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कान"
+  },
+  {
+    "id": "opt_08e7ec29",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "आँख"
+  },
+  {
+    "id": "opt_4aac0dab",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हाथ"
+  },
+  {
+    "id": "opt_ececacd7",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "जीभ"
+  },
+  {
+    "id": "opt_cbb0e43b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पैर"
+  },
+  {
+    "id": "opt_713211c9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "काला"
+  },
+  {
+    "id": "opt_097f430f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पानी और धूप"
+  },
+  {
+    "id": "opt_a8a3e159",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "खिलौने"
+  },
+  {
+    "id": "opt_06c277b2",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "टीवी"
+  },
+  {
+    "id": "opt_4666241c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बर्फ़"
+  },
+  {
+    "id": "opt_2b21fc7a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मधुमक्खी"
+  },
+  {
+    "id": "opt_30539a52",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मुर्गी"
+  },
+  {
+    "id": "opt_ad35658c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कुत्ता"
+  },
+  {
+    "id": "opt_b0d4fd94",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बकरी"
+  },
+  {
+    "id": "opt_f13c5e93",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "भेड़"
+  },
+  {
+    "id": "opt_fc323a70",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "चीता"
+  },
+  {
+    "id": "opt_bcc46411",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कछुआ"
+  },
+  {
+    "id": "opt_b8fc033e",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "जिराफ़"
+  },
+  {
+    "id": "opt_90dfe0c7",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मेंढक"
+  },
+  {
+    "id": "opt_a71c99b4",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ऊँट"
+  },
+  {
+    "id": "opt_1d9b5ef8",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "फल और छाया"
+  },
+  {
+    "id": "opt_a47961ab",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "प्लास्टिक"
+  },
+  {
+    "id": "opt_2e66959c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मोबाइल"
+  },
+  {
+    "id": "opt_a7f5e2c0",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "लोहा"
+  },
+  {
+    "id": "opt_0a3373f3",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "रंगहीन"
+  },
+  {
+    "id": "opt_d2f2723c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पूर्व"
+  },
+  {
+    "id": "opt_e9557ef4",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पश्चिम"
+  },
+  {
+    "id": "opt_5c38f9c1",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "उत्तर"
+  },
+  {
+    "id": "opt_15e35f12",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "दक्षिण"
+  },
+  {
+    "id": "opt_b5aba9b5",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पृथ्वी"
+  },
+  {
+    "id": "opt_e83bb59f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "तारे"
+  },
+  {
+    "id": "opt_8229e517",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "आसमान में"
+  },
+  {
+    "id": "opt_5ce419b1",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पानी में"
+  },
+  {
+    "id": "opt_9643a36f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ज़मीन के अंदर"
+  },
+  {
+    "id": "opt_c02814b3",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सड़क पर"
+  },
+  {
+    "id": "opt_a86d4793",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पेड़ पर"
+  },
+  {
+    "id": "opt_83d0b4cd",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सूती हल्के"
+  },
+  {
+    "id": "opt_9c8a6261",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "ऊनी स्वेटर"
+  },
+  {
+    "id": "opt_72e218b3",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "रेनकोट"
+  },
+  {
+    "id": "opt_5146dea4",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कंबल"
+  },
+  {
+    "id": "opt_b8b1bf96",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "स्वेटर"
+  },
+  {
+    "id": "opt_eda4088a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "छतरी"
+  },
+  {
+    "id": "opt_795fd884",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "धूप का चश्मा"
+  },
+  {
+    "id": "opt_33008e1b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पंखा"
+  },
+  {
+    "id": "opt_ac0042e2",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "लाल-नारंगी"
+  },
+  {
+    "id": "opt_3d84b408",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नीली"
+  },
+  {
+    "id": "opt_d9b9624b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "काली"
+  },
+  {
+    "id": "opt_a9e553f2",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पेड़ के ऊपर"
+  },
+  {
+    "id": "opt_297eaaf9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पंखों से"
+  },
+  {
+    "id": "opt_23e3ad03",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पैरों से"
+  },
+  {
+    "id": "opt_72b166d9",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "दाँतों से"
+  },
+  {
+    "id": "opt_9a711f48",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पूंछ से"
+  },
+  {
+    "id": "opt_559a320d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मिर्च"
+  },
+  {
+    "id": "opt_f4f81ec0",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नींबू"
+  },
+  {
+    "id": "opt_1a505c41",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "प्याज़"
+  },
+  {
+    "id": "opt_76ce2f4f",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पानी और ज़मीन दोनों"
+  },
+  {
+    "id": "opt_6dc5b374",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सिर्फ़ आग में"
+  },
+  {
+    "id": "opt_5e2599c1",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सिर्फ़ आसमान में"
+  },
+  {
+    "id": "opt_106d24c7",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सिर्फ़ पेड़ में"
+  },
+  {
+    "id": "opt_2e3fd876",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हाथ धोएँ"
+  },
+  {
+    "id": "opt_a5aa63bb",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "टीवी देखें"
+  },
+  {
+    "id": "opt_d2049cf8",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कूदें"
+  },
+  {
+    "id": "opt_20c65a6a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सो जाएँ"
+  },
+  {
+    "id": "opt_d270a605",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "2 बार"
+  },
+  {
+    "id": "opt_9f255efd",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "0 बार"
+  },
+  {
+    "id": "opt_d52fd47a",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "10 बार"
+  },
+  {
+    "id": "opt_20a0eb70",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "5 बार"
+  },
+  {
+    "id": "opt_c64c729b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कूड़ेदान में"
+  },
+  {
+    "id": "opt_7bfa762d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बिस्तर पर"
+  },
+  {
+    "id": "opt_7573073c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नदी में"
+  },
+  {
+    "id": "opt_7cfc169c",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हरी सब्ज़ियाँ"
+  },
+  {
+    "id": "opt_adcdd451",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बहुत ज़्यादा मोबाइल"
+  },
+  {
+    "id": "opt_527837b7",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "मिट्टी"
+  },
+  {
+    "id": "opt_2271e7ac",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "कैंडी"
+  },
+  {
+    "id": "q_201",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बेटा, इस चमकते गोले को देखो! यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_201",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह लाल यानी रेड रंग है — बिल्कुल मीठे सेब जैसा!"
+  },
+  {
+    "id": "opt_81c168af",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "लाल , Red"
+  },
+  {
+    "id": "opt_519fe643",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नीला , Blue"
+  },
+  {
+    "id": "opt_2dad13fd",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "हरा , Green"
+  },
+  {
+    "id": "opt_5f716d0b",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "पीला , Yellow"
+  },
+  {
+    "id": "q_202",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "ध्यान से देखो! यह साफ़ आसमान जैसा कौन सा रंग है?"
+  },
+  {
+    "id": "exp_202",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह नीला यानी ब्लू रंग है!"
+  },
+  {
+    "id": "opt_13f35558",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "काला , Black"
+  },
+  {
+    "id": "q_203",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पेड़ के पत्तों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_203",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह हरा यानी ग्रीन रंग है!"
+  },
+  {
+    "id": "opt_1e03385d",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "गुलाबी , Pink"
+  },
+  {
+    "id": "opt_441cfbed",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "नारंगी , Orange"
+  },
+  {
+    "id": "q_204",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सूरज और पके आम जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_204",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह पीला यानी येलो रंग है!"
+  },
+  {
+    "id": "opt_c94af8f2",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "भूरा , Brown"
+  },
+  {
+    "id": "opt_d0e6f867",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "सफ़ेद , White"
+  },
+  {
+    "id": "q_205",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "मीठे संतरे जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_205",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह नारंगी यानी ऑरेंज रंग है!"
+  },
+  {
+    "id": "q_206",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "कमल के फूल जैसा यह प्यारा सा कौन सा रंग है?"
+  },
+  {
+    "id": "exp_206",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह गुलाबी यानी पिंक रंग है!"
+  },
+  {
+    "id": "q_207",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "अंगूर और बैंगन जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_207",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह बैंगनी यानी पर्पल रंग है!"
+  },
+  {
+    "id": "opt_1a2368e6",
+    "mood": "option",
+    "voice": "scientist",
+    "text": "बैंगनी , Purple"
+  },
+  {
+    "id": "q_208",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "दूध और बर्फ़ जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_208",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह सफ़ेद यानी व्हाइट रंग है!"
+  },
+  {
+    "id": "q_209",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "रात और हमारे बालों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_209",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह काला यानी ब्लैक रंग है!"
+  },
+  {
+    "id": "q_210",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चॉकलेट और पेड़ के तने जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_210",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यह भूरा यानी ब्राउन रंग है!"
+  },
+  {
+    "id": "q_211",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बताओ, पके हुए टमाटर का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_211",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "टमाटर का रंग लाल यानी रेड होता है!"
+  },
+  {
+    "id": "q_212",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बताओ, मीठे पके केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_212",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "पके केले का रंग पीला यानी येलो होता है!"
+  },
+  {
+    "id": "q_213",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बगीचे की घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_213",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "घास का रंग हरा यानी ग्रीन होता है!"
+  },
+  {
+    "id": "q_214",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "गहरे समुद्र और आसमान का रंग कैसा दिखता है?"
+  },
+  {
+    "id": "exp_214",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "समुद्र का रंग नीला यानी ब्लू दिखता है!"
+  },
+  {
+    "id": "q_215",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "प्यारे सफ़ेद खरगोश का रंग कौन सा है?"
+  },
+  {
+    "id": "exp_215",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "खरगोश का रंग सफ़ेद यानी व्हाइट होता है!"
+  },
+  {
+    "id": "q_216",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बताओ, संतरे का रंग कौन सा होता है?"
+  },
+  {
+    "id": "exp_216",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "संतरे का रंग नारंगी यानी ऑरेंज होता है!"
+  },
+  {
+    "id": "q_217",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "सुंदर कमल के फूल का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_217",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "कमल का रंग गुलाबी यानी पिंक होता है!"
+  },
+  {
+    "id": "q_218",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बताओ, बैंगन का रंग कौन सा होता है?"
+  },
+  {
+    "id": "exp_218",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "बैंगन का रंग बैंगनी यानी पर्पल होता है!"
+  },
+  {
+    "id": "q_219",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "यम्मी चॉकलेट का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_219",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "चॉकलेट का रंग भूरा यानी ब्राउन होता है!"
+  },
+  {
+    "id": "q_220",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "काँव-काँव करने वाले कौए का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_220",
+    "mood": "normal",
+    "voice": "scientist",
+    "text": "कौए का रंग काला यानी ब्लैक होता है!"
   }
 ]

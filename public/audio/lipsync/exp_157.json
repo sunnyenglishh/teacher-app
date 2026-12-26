@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp28tg820y.wav",
+    "duration": 3.09
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.19, "value": "C" },
+    { "start": 0.19, "end": 0.26, "value": "B" },
+    { "start": 0.26, "end": 0.33, "value": "C" },
+    { "start": 0.33, "end": 0.54, "value": "E" },
+    { "start": 0.54, "end": 0.68, "value": "F" },
+    { "start": 0.68, "end": 0.82, "value": "B" },
+    { "start": 0.82, "end": 1.03, "value": "C" },
+    { "start": 1.03, "end": 1.10, "value": "E" },
+    { "start": 1.10, "end": 1.17, "value": "B" },
+    { "start": 1.17, "end": 1.44, "value": "X" },
+    { "start": 1.44, "end": 1.58, "value": "B" },
+    { "start": 1.58, "end": 1.65, "value": "E" },
+    { "start": 1.65, "end": 1.72, "value": "F" },
+    { "start": 1.72, "end": 1.79, "value": "G" },
+    { "start": 1.79, "end": 1.93, "value": "B" },
+    { "start": 1.93, "end": 2.14, "value": "F" },
+    { "start": 2.14, "end": 2.26, "value": "A" },
+    { "start": 2.26, "end": 2.38, "value": "B" },
+    { "start": 2.38, "end": 2.52, "value": "C" },
+    { "start": 2.52, "end": 2.66, "value": "B" },
+    { "start": 2.66, "end": 3.09, "value": "X" }
+  ]
+}

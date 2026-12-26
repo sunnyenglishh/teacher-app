@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpr41hpqyu.wav",
+    "duration": 5.78
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.10, "value": "E" },
+    { "start": 0.10, "end": 0.24, "value": "F" },
+    { "start": 0.24, "end": 0.38, "value": "C" },
+    { "start": 0.38, "end": 0.46, "value": "A" },
+    { "start": 0.46, "end": 0.60, "value": "F" },
+    { "start": 0.60, "end": 1.02, "value": "B" },
+    { "start": 1.02, "end": 1.56, "value": "X" },
+    { "start": 1.56, "end": 2.00, "value": "B" },
+    { "start": 2.00, "end": 2.25, "value": "X" },
+    { "start": 2.25, "end": 2.29, "value": "B" },
+    { "start": 2.29, "end": 2.37, "value": "A" },
+    { "start": 2.37, "end": 2.52, "value": "D" },
+    { "start": 2.52, "end": 2.56, "value": "C" },
+    { "start": 2.56, "end": 2.82, "value": "B" },
+    { "start": 2.82, "end": 3.00, "value": "X" },
+    { "start": 3.00, "end": 3.08, "value": "B" },
+    { "start": 3.08, "end": 3.16, "value": "A" },
+    { "start": 3.16, "end": 3.42, "value": "C" },
+    { "start": 3.42, "end": 3.77, "value": "B" },
+    { "start": 3.77, "end": 4.08, "value": "X" },
+    { "start": 4.08, "end": 4.14, "value": "B" },
+    { "start": 4.14, "end": 4.27, "value": "G" },
+    { "start": 4.27, "end": 4.34, "value": "C" },
+    { "start": 4.34, "end": 4.41, "value": "B" },
+    { "start": 4.41, "end": 4.48, "value": "G" },
+    { "start": 4.48, "end": 4.55, "value": "B" },
+    { "start": 4.55, "end": 4.63, "value": "A" },
+    { "start": 4.63, "end": 4.83, "value": "C" },
+    { "start": 4.83, "end": 4.97, "value": "H" },
+    { "start": 4.97, "end": 5.18, "value": "C" },
+    { "start": 5.18, "end": 5.39, "value": "B" },
+    { "start": 5.39, "end": 5.78, "value": "X" }
+  ]
+}

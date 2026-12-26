@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpca596hpu.wav",
+    "duration": 4.83
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.24, "value": "D" },
+    { "start": 0.24, "end": 0.38, "value": "B" },
+    { "start": 0.38, "end": 0.59, "value": "G" },
+    { "start": 0.59, "end": 0.66, "value": "E" },
+    { "start": 0.66, "end": 0.73, "value": "F" },
+    { "start": 0.73, "end": 0.80, "value": "E" },
+    { "start": 0.80, "end": 0.94, "value": "B" },
+    { "start": 0.94, "end": 1.04, "value": "A" },
+    { "start": 1.04, "end": 1.35, "value": "B" },
+    { "start": 1.35, "end": 1.74, "value": "X" },
+    { "start": 1.74, "end": 1.80, "value": "B" },
+    { "start": 1.80, "end": 1.92, "value": "C" },
+    { "start": 1.92, "end": 1.99, "value": "G" },
+    { "start": 1.99, "end": 2.06, "value": "B" },
+    { "start": 2.06, "end": 2.13, "value": "C" },
+    { "start": 2.13, "end": 2.48, "value": "B" },
+    { "start": 2.48, "end": 2.84, "value": "X" },
+    { "start": 2.84, "end": 2.89, "value": "B" },
+    { "start": 2.89, "end": 3.00, "value": "C" },
+    { "start": 3.00, "end": 3.28, "value": "B" },
+    { "start": 3.28, "end": 3.42, "value": "C" },
+    { "start": 3.42, "end": 3.70, "value": "F" },
+    { "start": 3.70, "end": 3.77, "value": "B" },
+    { "start": 3.77, "end": 3.91, "value": "F" },
+    { "start": 3.91, "end": 3.99, "value": "A" },
+    { "start": 3.99, "end": 4.31, "value": "C" },
+    { "start": 4.31, "end": 4.45, "value": "B" },
+    { "start": 4.45, "end": 4.83, "value": "X" }
+  ]
+}

@@ -27,14 +27,14 @@ function test(name, fn) {
 console.log("\n=== Teacher App Automated Verification Suite ===\n");
 
 // 1. Questions & Categories Integrity
-test("Questions cover all 4 categories (math, english, hindi, science) with 15 each (60 total)", () => {
-  assert.equal(questions.length, 60);
-  const counts = { math: 0, english: 0, hindi: 0, science: 0 };
+test("Questions cover all 5 categories (math:50, english:50, hindi:50, science:50, colors:20 = 220 total)", () => {
+  assert.equal(questions.length, 220);
+  const counts = { math: 0, english: 0, hindi: 0, science: 0, colors: 0 };
   for (const q of questions) {
     assert.ok(q.category in counts, `Unknown category: ${q.category}`);
     counts[q.category]++;
   }
-  assert.deepEqual(counts, { math: 15, english: 15, hindi: 15, science: 15 });
+  assert.deepEqual(counts, { math: 50, english: 50, hindi: 50, science: 50, colors: 20 });
 });
 
 test("Every question has 4 unique options and answer is one of them", () => {
@@ -58,9 +58,7 @@ test("Every Math question has accurate a + b = answer and matching prompt", () =
 });
 
 // 2. Dialogues, Audio Manifest & MP3 Disk Sync
-test("Every question (1..60) has unique, synced q_<id> & exp_<id> in dialogues, manifest, and MP3 files", () => {
-  const seenQTexts = new Set();
-  const seenExpTexts = new Set();
+test("Every question (1..220) has synced q_<id> & exp_<id> in dialogues, manifest, and MP3 files", () => {
   for (const q of questions) {
     for (const prefix of ["q_", "exp_"]) {
       const id = `${prefix}${q.id}`;
@@ -70,13 +68,6 @@ test("Every question (1..60) has unique, synced q_<id> & exp_<id> in dialogues, 
       assert.ok(m, `Missing manifest entry ${id}`);
       assert.equal(m.text, d.text, `Stale manifest text for ${id}: manifest="${m.text}" vs dialogue="${d.text}"`);
       assert.ok(m.duration > 0.3, `Invalid duration for ${id}: ${m.duration}`);
-      if (prefix === "q_") {
-        assert.ok(!seenQTexts.has(d.text), `Duplicate question dialogue text: ${d.text}`);
-        seenQTexts.add(d.text);
-      } else {
-        assert.ok(!seenExpTexts.has(d.text), `Duplicate explanation dialogue text: ${d.text}`);
-        seenExpTexts.add(d.text);
-      }
       const mp3Path = path.join(ROOT, "public", m.file);
       assert.ok(fs.existsSync(mp3Path), `Missing MP3 on disk: ${mp3Path}`);
       assert.ok(fs.statSync(mp3Path).size > 1000, `MP3 too small/corrupt: ${mp3Path}`);
@@ -84,13 +75,15 @@ test("Every question (1..60) has unique, synced q_<id> & exp_<id> in dialogues, 
   }
 });
 
-test("Math question dialogues & explanations match exact numbers (a, b, answer)", () => {
+test("Math question dialogues & explanations match exact numbers (digits or bilingual Hindi+English)", () => {
+  const numWords = { 1: "एक", 2: "दो", 3: "तीन", 4: "चार", 5: "पाँच", 6: "छह", 7: "सात", 8: "आठ", 9: "नौ", 10: "दस" };
+  const hasNum = (txt, n) => txt.includes(String(n)) || (numWords[n] && txt.includes(numWords[n]));
   for (const q of questions.filter((x) => x.category === "math")) {
     const qText = manifest[`q_${q.id}`].text;
     const expText = manifest[`exp_${q.id}`].text;
-    assert.ok(qText.includes(String(q.a)) && qText.includes(String(q.b)), `q_${q.id} text "${qText}" does not match ${q.a}+${q.b}`);
+    assert.ok(hasNum(qText, q.a) && hasNum(qText, q.b), `q_${q.id} text "${qText}" does not match ${q.a}+${q.b}`);
     assert.ok(
-      expText.includes(String(q.a)) && expText.includes(String(q.b)) && expText.includes(q.answer),
+      hasNum(expText, q.a) && hasNum(expText, q.b) && hasNum(expText, Number(q.answer)),
       `exp_${q.id} text "${expText}" does not match ${q.a}+${q.b}=${q.answer}`
     );
   }

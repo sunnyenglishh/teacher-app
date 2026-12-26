@@ -7,12 +7,15 @@ import { audioEngine } from "@/lib/audioEngine";
 
 const OPT_AUDIO_MAP = optionAudioMap as Record<string, string>;
 
-export type SubjectCategory = "all" | "math" | "english" | "hindi" | "science";
+export type SubjectCategory = "all" | "math" | "english" | "hindi" | "science" | "colors";
+export type DifficultyLevel = "easy" | "medium" | "hard";
 
 export interface MathQuestion {
   id: number;
   category: Exclude<SubjectCategory, "all">;
+  difficulty?: DifficultyLevel;
   prompt: string;
+  colorSwatch?: string;
   a?: number;
   b?: number;
   options: string[];
@@ -192,6 +195,7 @@ interface GameState {
   started: boolean;
   characterId: CharacterId;
   category: SubjectCategory;
+  difficulty: DifficultyLevel;
   roundQuestions: MathQuestion[];
   currentIdx: number;
   score: number;
@@ -222,6 +226,7 @@ interface GameState {
 
   setCharacterId: (id: CharacterId) => void;
   setCategory: (cat: SubjectCategory) => void;
+  setDifficulty: (diff: DifficultyLevel) => void;
   setCharacterLoaded: (loaded: boolean) => void;
   hydrateFromStorage: () => void;
   startGame: () => Promise<void>;
@@ -292,8 +297,12 @@ const EMPTY_TALLY: TallyState = {
   answer: 0,
 };
 
-const ANGRY_IDS = Array.from({ length: 20 }, (_, i) => `angry_${i + 1}`);
-const HAPPY_IDS = ["happy_1", "happy_2", "happy_3", "happy_4", "happy_5"];
+const ANGRY_IDS = Array.from({ length: 25 }, (_, i) => `angry_${i + 1}`);
+const HAPPY_IDS = Array.from({ length: 10 }, (_, i) => `happy_${i + 1}`);
+const ARYA_HAPPY_IDS = ["arya_happy_1", "arya_happy_2", "arya_happy_3"];
+const ARYA_ANGRY_IDS = ["arya_angry_1", "arya_angry_2", "arya_angry_3"];
+const DANDA_HAPPY_IDS = ["danda_correct_1", "danda_happy_2", "danda_happy_3"];
+const DANDA_ANGRY_IDS = ["danda_wrong_1", "danda_wrong_2", "danda_wrong_3"];
 
 let angryDeck: string[] = [];
 let lastHappyIdx = -1;
@@ -333,10 +342,69 @@ function nextUniqueAngryId(): string {
   return angryDeck.pop()!;
 }
 
-function pickRoundQuestions(category: SubjectCategory): MathQuestion[] {
+function generateHardMathQuestions(count = 20): MathQuestion[] {
+  const out: MathQuestion[] = [];
+  for (let i = 0; i < count; i++) {
+    const mode = i % 3;
+    let prompt = "";
+    let ans = 0;
+    if (mode === 0) {
+      const a = 12 + Math.floor(Math.random() * 35);
+      const b = 8 + Math.floor(Math.random() * 29);
+      ans = a + b;
+      prompt = `${a} + ${b} = ?`;
+    } else if (mode === 1) {
+      const a = 24 + Math.floor(Math.random() * 40);
+      const b = 7 + Math.floor(Math.random() * 17);
+      ans = a - b;
+      prompt = `${a} − ${b} = ?`;
+    } else {
+      const a = 3 + Math.floor(Math.random() * 9);
+      const b = 3 + Math.floor(Math.random() * 9);
+      ans = a * b;
+      prompt = `${a} × ${b} = ?`;
+    }
+    const opts = new Set<number>([ans]);
+    for (const d of [-3, -2, -1, 1, 2, 3, 4, -4, 5, 10]) {
+      if (opts.size >= 4) break;
+      if (ans + d > 0) opts.add(ans + d);
+    }
+    out.push({
+      id: 9000 + i,
+      category: "math",
+      difficulty: "hard",
+      prompt,
+      options: Array.from(opts).sort((x, y) => x - y).map(String),
+      answer: String(ans),
+    });
+  }
+  return out;
+}
+
+function pickRoundQuestions(
+  category: SubjectCategory,
+  difficulty: DifficultyLevel = "easy"
+): MathQuestion[] {
   const all = allQuestions as MathQuestion[];
-  const pool =
+  let pool =
     category === "all" ? [...all] : all.filter((q) => q.category === category);
+
+  if (difficulty === "hard" && (category === "math" || category === "all")) {
+    const hardMath = generateHardMathQuestions(category === "math" ? 25 : 15);
+    const taggedHard = pool.filter((q) => q.difficulty === "hard");
+    pool = [...hardMath, ...taggedHard];
+    if (pool.length < 15) {
+      pool = [...hardMath, ...all.filter((q) => category === "all" || q.category === category).slice(-15)];
+    }
+  } else if (difficulty === "medium") {
+    // Medium skips trivial 1+1 and mixes mid-tier questions
+    const mid = pool.filter((q) => (q.difficulty ?? "medium") !== "easy" || (q.a !== undefined && (q.a + (q.b ?? 0)) >= 5));
+    if (mid.length >= 10) pool = mid;
+  } else if (difficulty === "easy") {
+    const ez = pool.filter((q) => (q.difficulty ?? "easy") !== "hard");
+    if (ez.length >= 10) pool = ez;
+  }
+
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -356,6 +424,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   started: false,
   characterId: "scientist",
   category: "all",
+  difficulty: "easy",
   roundQuestions: allQuestions as MathQuestion[],
   currentIdx: 0,
   score: 0,
@@ -390,7 +459,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   setCategory: (cat) => {
-    const round = pickRoundQuestions(cat);
+    const round = pickRoundQuestions(cat, get().difficulty);
     set({
       category: cat,
       roundQuestions: round,
@@ -410,6 +479,26 @@ export const useGameStore = create<GameState>((set, get) => ({
       score: 0,
       streak: 0,
     });
+  },
+
+  setDifficulty: (diff) => {
+    const round = pickRoundQuestions(get().category, diff);
+    set({
+      difficulty: diff,
+      roundQuestions: round,
+      currentIdx: 0,
+      hadWrongOnCurrent: false,
+      selectedOption: null,
+      lastWrongOption: null,
+      highlightedOptionIdx: null,
+    });
+    try {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem("teacher_app_diff_v1", diff);
+      }
+    } catch {
+      // Ignore storage errors
+    }
   },
 
   setCharacterLoaded: (loaded) => set({ characterLoaded: loaded }),
@@ -438,7 +527,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const myToken = startNewTimeline();
     const prev = get();
     const hasSavedRound = prev.currentIdx > 0 && prev.currentIdx < prev.roundQuestions.length;
-    const round = hasSavedRound ? prev.roundQuestions : pickRoundQuestions(prev.category);
+    const round = hasSavedRound ? prev.roundQuestions : pickRoundQuestions(prev.category, prev.difficulty);
     const startIdx = hasSavedRound ? prev.currentIdx : 0;
     const startScore = hasSavedRound ? prev.score : 0;
     const startStreak = hasSavedRound ? prev.streak : 0;
@@ -505,26 +594,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     await audioEngine.playClip(introId);
     if (timelineToken !== myToken) return;
 
-    // For Danda Sir demo milestone: 1 dedicated question with his exact persona & states!
+    // Idle-late state ("देर"): managed timer, auto-canceled on next/skip/exit/answer!
     if (charId === "danda_sir") {
-      const dq = dandaSirData.demoQuestion as MathQuestion;
-      const dQState = dandaSirData.states.question[0];
-      set({
-        roundQuestions: [dq],
-        currentIdx: 0,
-        clip: dQState.animation as ScientistClip,
-        faceMood: dQState.expression as FaceMood,
-        highlightedOptionIdx: null,
-        sceneEnvFx: "default",
-        charFx: "none",
-        sceneProp3D: null,
-        topicProp: { emoji: "📏", label: dQState.gesture },
-        subtitle: `${dQState.text} ${dq.prompt}`,
-      });
-      await audioEngine.playClip("danda_question_1");
-      if (timelineToken !== myToken) return;
-      set({ isBusy: false, clip: "idle", faceMood: "neutral" });
-      // Idle-late state ("देर"): managed timer, auto-canceled on next/skip/exit/answer!
       scheduleManagedTimeout(() => {
         const cur = get();
         if (
@@ -544,8 +615,7 @@ export const useGameStore = create<GameState>((set, get) => ({
           });
           void audioEngine.playClip("danda_late_1");
         }
-      }, 9000);
-      return;
+      }, 12000);
     }
 
     const q = get().roundQuestions[get().currentIdx] ?? get().roundQuestions[0];
@@ -619,7 +689,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   restartRound: async () => {
     const myToken = startNewTimeline();
     audioEngine.clearSceneCache();
-    const round = pickRoundQuestions(get().category);
+    const round = pickRoundQuestions(get().category, get().difficulty);
     const first = round[0];
     if (!first) return;
     const qId = `q_${first.id}`;
@@ -824,12 +894,16 @@ export const useGameStore = create<GameState>((set, get) => ({
       const nextStreak = firstTry ? state.streak + 1 : 0;
       const isSuperStreak = nextStreak >= 3 && nextStreak % 3 === 0;
 
-      const [happyId, nextIdx] = pickRandomDistinct(HAPPY_IDS, lastHappyIdx);
+      const isDanda = state.characterId === "danda_sir";
+      const isArya = state.characterId === "aryabhata";
+      const [happyId, nextIdx] = pickRandomDistinct(
+        isDanda ? DANDA_HAPPY_IDS : isArya ? ARYA_HAPPY_IDS : HAPPY_IDS,
+        lastHappyIdx
+      );
       lastHappyIdx = nextIdx;
-      const clipId = isSuperStreak ? "streak_3" : happyId;
+      const clipId = isSuperStreak && !isDanda && !isArya ? "streak_3" : happyId;
       const entry = audioEngine.getEntry(clipId);
 
-      const isDanda = state.characterId === "danda_sir";
       const dandaRight = dandaSirData.states.correct[0];
       set({
         isBusy: true,
@@ -843,7 +917,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         faceMood: "happy",
         tally: EMPTY_TALLY,
         topicProp: isDanda ? { emoji: "😏", label: dandaRight.gesture } : state.topicProp,
-        subtitle: isDanda ? dandaRight.text : entry?.text ?? "शाबाश बेटा! बिल्कुल सही जवाब!",
+        subtitle: entry?.text ?? (isDanda ? dandaRight.text : "शाबाश बेटा! बिल्कुल सही जवाब!"),
       });
 
       confetti({
@@ -852,7 +926,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         origin: { y: 0.65 },
       });
 
-      await audioEngine.playClip(isDanda ? "danda_correct_1" : clipId);
+      await audioEngine.playClip(clipId);
       if (timelineToken !== myToken) return;
 
       set({ clip: "celebrate" });
@@ -930,7 +1004,13 @@ export const useGameStore = create<GameState>((set, get) => ({
     // ==================== WRONG ANSWER VIRAL COMEDY LOOP ====================
     // Uses a 22-reaction shuffle-bag so the character NEVER repeats the same line back-to-back!
     const nextConsecutiveWrongs = state.consecutiveWrongs + 1;
-    const angryId = nextUniqueAngryId();
+    const isDandaWrong = state.characterId === "danda_sir";
+    const isAryaWrong = state.characterId === "aryabhata";
+    const angryId = isDandaWrong
+      ? DANDA_ANGRY_IDS[nextConsecutiveWrongs % DANDA_ANGRY_IDS.length]
+      : isAryaWrong
+        ? ARYA_ANGRY_IDS[nextConsecutiveWrongs % ARYA_ANGRY_IDS.length]
+        : nextUniqueAngryId();
     let rareEvent: RareEvent = "none";
     let reactionClip: ScientistClip = "angry";
     let reactionMood: FaceMood = "angry";
@@ -949,11 +1029,12 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
 
     const angryEntry = audioEngine.getEntry(angryId);
-    const isDandaWrong = state.characterId === "danda_sir";
     const dandaWrongState = dandaSirData.states.wrong[0];
-    const angryText = isDandaWrong
-      ? dandaWrongState.text
-      : angryEntry?.text ?? "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!";
+    const angryText =
+      angryEntry?.text ??
+      (isDandaWrong
+        ? dandaWrongState.text
+        : "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो गिनते हैं!");
     const angryFx = detectSceneContext(angryText);
 
     // Step 1: Escalated comedic reaction + screen-shake + dizzy/context FX!
@@ -978,7 +1059,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken === myToken) set({ screenShake: false });
     }, 800);
 
-    await audioEngine.playClip(isDandaWrong ? "danda_wrong_1" : angryId);
+    await audioEngine.playClip(angryId);
     if (timelineToken !== myToken) return;
 
     // Step 2: Stand back up cleanly (reset charFx/rareEvent) before counting or explaining!

@@ -1,65 +1,2762 @@
 [
-  { "id": 1, "category": "math", "prompt": "2 + 2 = ?", "a": 2, "b": 2, "options": ["3", "4", "5", "6"], "answer": "4" },
-  { "id": 2, "category": "math", "prompt": "3 + 1 = ?", "a": 3, "b": 1, "options": ["2", "4", "5", "3"], "answer": "4" },
-  { "id": 3, "category": "math", "prompt": "4 + 2 = ?", "a": 4, "b": 2, "options": ["5", "6", "7", "8"], "answer": "6" },
-  { "id": 4, "category": "math", "prompt": "5 + 3 = ?", "a": 5, "b": 3, "options": ["7", "8", "9", "6"], "answer": "8" },
-  { "id": 5, "category": "math", "prompt": "5 + 5 = ?", "a": 5, "b": 5, "options": ["8", "9", "10", "7"], "answer": "10" },
-  { "id": 6, "category": "math", "prompt": "1 + 1 = ?", "a": 1, "b": 1, "options": ["1", "2", "3", "4"], "answer": "2" },
-  { "id": 7, "category": "math", "prompt": "1 + 2 = ?", "a": 1, "b": 2, "options": ["2", "3", "4", "5"], "answer": "3" },
-  { "id": 8, "category": "math", "prompt": "2 + 3 = ?", "a": 2, "b": 3, "options": ["4", "5", "6", "7"], "answer": "5" },
-  { "id": 9, "category": "math", "prompt": "3 + 3 = ?", "a": 3, "b": 3, "options": ["5", "6", "7", "8"], "answer": "6" },
-  { "id": 10, "category": "math", "prompt": "4 + 3 = ?", "a": 4, "b": 3, "options": ["6", "7", "8", "9"], "answer": "7" },
-  { "id": 11, "category": "math", "prompt": "5 + 2 = ?", "a": 5, "b": 2, "options": ["6", "7", "8", "5"], "answer": "7" },
-  { "id": 12, "category": "math", "prompt": "4 + 4 = ?", "a": 4, "b": 4, "options": ["6", "7", "8", "9"], "answer": "8" },
-  { "id": 13, "category": "math", "prompt": "6 + 2 = ?", "a": 6, "b": 2, "options": ["7", "8", "9", "10"], "answer": "8" },
-  { "id": 14, "category": "math", "prompt": "5 + 4 = ?", "a": 5, "b": 4, "options": ["8", "9", "10", "7"], "answer": "9" },
-  { "id": 15, "category": "math", "prompt": "6 + 4 = ?", "a": 6, "b": 4, "options": ["8", "9", "10", "7"], "answer": "10" },
-
-  { "id": 16, "category": "english", "prompt": "A, B, C के बाद क्या आता है?", "options": ["D", "F", "Z", "M"], "answer": "D" },
-  { "id": 17, "category": "english", "prompt": "A for ... ?", "options": ["Apple 🍎", "Ball ⚽", "Cat 🐱", "Dog 🐶"], "answer": "Apple 🍎" },
-  { "id": 18, "category": "english", "prompt": "B for ... ?", "options": ["Cat 🐱", "Ball ⚽", "Fish 🐟", "Sun ☀️"], "answer": "Ball ⚽" },
-  { "id": 19, "category": "english", "prompt": "E, F, G के बाद क्या आता है?", "options": ["K", "H", "P", "T"], "answer": "H" },
-  { "id": 20, "category": "english", "prompt": "C for ... ?", "options": ["Dog 🐶", "Egg 🥚", "Cat 🐱", "Hat 🎩"], "answer": "Cat 🐱" },
-  { "id": 21, "category": "english", "prompt": "D for ... ?", "options": ["Dog 🐶", "Apple 🍎", "Car 🚗", "Star ⭐"], "answer": "Dog 🐶" },
-  { "id": 22, "category": "english", "prompt": "E for ... ?", "options": ["Elephant 🐘", "Fish 🐟", "Lion 🦁", "Duck 🦆"], "answer": "Elephant 🐘" },
-  { "id": 23, "category": "english", "prompt": "F for ... ?", "options": ["Fish 🐟", "Goat 🐐", "Bird 🐦", "Cup ☕"], "answer": "Fish 🐟" },
-  { "id": 24, "category": "english", "prompt": "G for ... ?", "options": ["Grapes 🍇", "Apple 🍎", "Mango 🥭", "Tree 🌳"], "answer": "Grapes 🍇" },
-  { "id": 25, "category": "english", "prompt": "H for ... ?", "options": ["House 🏠", "Ball ⚽", "Book 📖", "Pen 🖊️"], "answer": "House 🏠" },
-  { "id": 26, "category": "english", "prompt": "I, J, K के बाद क्या आता है?", "options": ["L", "N", "Q", "R"], "answer": "L" },
-  { "id": 27, "category": "english", "prompt": "L for ... ?", "options": ["Lion 🦁", "Cat 🐱", "Bear 🐻", "Frog 🐸"], "answer": "Lion 🦁" },
-  { "id": 28, "category": "english", "prompt": "M for ... ?", "options": ["Mango 🥭", "Orange 🍊", "Banana 🍌", "Apple 🍎"], "answer": "Mango 🥭" },
-  { "id": 29, "category": "english", "prompt": "S for ... ?", "options": ["Sun ☀️", "Moon 🌙", "Cloud ☁️", "Rain 🌧️"], "answer": "Sun ☀️" },
-  { "id": 30, "category": "english", "prompt": "X, Y के बाद आख़िरी अक्षर क्या है?", "options": ["Z", "W", "V", "U"], "answer": "Z" },
-
-  { "id": 31, "category": "hindi", "prompt": "अ, आ, इ के बाद क्या आता है?", "options": ["ई", "उ", "क", "म"], "answer": "ई" },
-  { "id": 32, "category": "hindi", "prompt": "क से क्या होता है?", "options": ["कमल 🌸", "आम 🥭", "मछली 🐟", "नल 🚰"], "answer": "कमल 🌸" },
-  { "id": 33, "category": "hindi", "prompt": "पके आम का रंग कैसा होता है?", "options": ["पीला 💛", "नीला 💙", "काला 🖤", "सफ़ेद 🤍"], "answer": "पीला 💛" },
-  { "id": 34, "category": "hindi", "prompt": "क, ख के बाद क्या आता है?", "options": ["ग", "च", "प", "र"], "answer": "ग" },
-  { "id": 35, "category": "hindi", "prompt": "म से क्या होता है?", "options": ["मछली 🐟", "कमल 🌸", "घर 🏠", "फल 🍎"], "answer": "मछली 🐟" },
-  { "id": 36, "category": "hindi", "prompt": "अ से क्या होता है?", "options": ["अनार 🍎", "आम 🥭", "इमली 🌿", "ऊँट 🐪"], "answer": "अनार 🍎" },
-  { "id": 37, "category": "hindi", "prompt": "आ से क्या होता है?", "options": ["आम 🥭", "कमल 🌸", "चम्मच 🥄", "घर 🏠"], "answer": "आम 🥭" },
-  { "id": 38, "category": "hindi", "prompt": "ग से क्या होता है?", "options": ["गमला 🪴", "घड़ी ⏰", "चश्मा 👓", "छाता ☂️"], "answer": "गमला 🪴" },
-  { "id": 39, "category": "hindi", "prompt": "घ से क्या होता है?", "options": ["घर 🏠", "फल 🍎", "बकरी 🐐", "रथ 🛞"], "answer": "घर 🏠" },
-  { "id": 40, "category": "hindi", "prompt": "च से क्या होता है?", "options": ["चम्मच 🥄", "जहाज़ 🚢", "टमाटर 🍅", "तितली 🦋"], "answer": "चम्मच 🥄" },
-  { "id": 41, "category": "hindi", "prompt": "छ से क्या होता है?", "options": ["छाता ☂️", "झंडा 🚩", "डमरू 🥁", "पतंग 🪁"], "answer": "छाता ☂️" },
-  { "id": 42, "category": "hindi", "prompt": "ज से क्या होता है?", "options": ["जहाज़ 🚢", "लड्डू 🟡", "हाथी 🐘", "शेर 🦁"], "answer": "जहाज़ 🚢" },
-  { "id": 43, "category": "hindi", "prompt": "ट से क्या होता है?", "options": ["टमाटर 🍅", "केला 🍌", "संतरा 🍊", "अंगूर 🍇"], "answer": "टमाटर 🍅" },
-  { "id": 44, "category": "hindi", "prompt": "प से क्या होता है?", "options": ["पतंग 🪁", "नाव ⛵", "गुलाब 🌹", "ताला 🔒"], "answer": "पतंग 🪁" },
-  { "id": 45, "category": "hindi", "prompt": "फ से क्या होता है?", "options": ["फल 🍎", "जंगल 🌳", "चंदा 🌙", "सूरज ☀️"], "answer": "फल 🍎" },
-
-  { "id": 46, "category": "science", "prompt": "दिन में आसमान का रंग कैसा होता है?", "options": ["नीला ☁️", "काला 🌑", "हरा 🌿", "लाल ❤️"], "answer": "नीला ☁️" },
-  { "id": 47, "category": "science", "prompt": "एक हाथ में कितनी उंगलियाँ होती हैं?", "options": ["3", "4", "5", "6"], "answer": "5" },
-  { "id": 48, "category": "science", "prompt": "हमें दिन में रोशनी कौन देता है?", "options": ["सूर्य ☀️", "चाँद 🌙", "बादल ☁️", "पेड़ 🌳"], "answer": "सूर्य ☀️" },
-  { "id": 49, "category": "science", "prompt": "पौधे हमें साँस लेने के लिए क्या देते हैं?", "options": ["ऑक्सीजन 🌿", "धुआँ 💨", "रेत 🏜️", "बर्फ़ ❄️"], "answer": "ऑक्सीजन 🌿" },
-  { "id": 50, "category": "science", "prompt": "इंद्रधनुष (Rainbow) में कितने रंग होते हैं?", "options": ["3", "5", "7", "9"], "answer": "7" },
-  { "id": 51, "category": "science", "prompt": "रात में आसमान में क्या चमकता है?", "options": ["चाँद और तारे 🌙", "सूरज ☀️", "इंद्रधनुष 🌈", "बर्फ़ ❄️"], "answer": "चाँद और तारे 🌙" },
-  { "id": 52, "category": "science", "prompt": "मछली कहाँ रहती है?", "options": ["पानी में 🐟", "पेड़ पर 🌳", "आसमान में ☁️", "रेत में 🏜️"], "answer": "पानी में 🐟" },
-  { "id": 53, "category": "science", "prompt": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?", "options": ["हरा 🌿", "नीला 💙", "गुलाबी 🩷", "बैंगनी 💜"], "answer": "हरा 🌿" },
-  { "id": 54, "category": "science", "prompt": "हमें दूध कौन देता है?", "options": ["गाय 🐄", "शेर 🦁", "कौआ 🐦", "मछली 🐟"], "answer": "गाय 🐄" },
-  { "id": 55, "category": "science", "prompt": "बर्फ़ छूने में कैसी लगती है?", "options": ["ठंडी ❄️", "गरम 🔥", "मीठी 🍬", "तीखी 🌶️"], "answer": "ठंडी ❄️" },
-  { "id": 56, "category": "science", "prompt": "बारिश किससे आती है?", "options": ["बादलों से 🌧️", "पहाड़ों से ⛰️", "पेड़ों से 🌳", "सड़क से 🛣️"], "answer": "बादलों से 🌧️" },
-  { "id": 57, "category": "science", "prompt": "हम देखने के लिए किस अंग का उपयोग करते हैं?", "options": ["आँखें 👀", "कान 👂", "हाथ 🖐️", "पैर 🦶"], "answer": "आँखें 👀" },
-  { "id": 58, "category": "science", "prompt": "हम सुनने के लिए किस अंग का उपयोग करते हैं?", "options": ["कान 👂", "नाक 👃", "आँखें 👀", "हाथ 🖐️"], "answer": "कान 👂" },
-  { "id": 59, "category": "science", "prompt": "जंगल का राजा किस जानवर को कहते हैं?", "options": ["शेर 🦁", "बिल्ली 🐱", "खरगोश 🐰", "बकरी 🐐"], "answer": "शेर 🦁" },
-  { "id": 60, "category": "science", "prompt": "आग छूने में कैसी होती है?", "options": ["गरम 🔥", "ठंडी ❄️", "गीली 💧", "मीठी 🍯"], "answer": "गरम 🔥" }
+  {
+    "id": 1,
+    "category": "math",
+    "prompt": "2 + 2 = ?",
+    "a": 2,
+    "b": 2,
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "4"
+  },
+  {
+    "id": 2,
+    "category": "math",
+    "prompt": "3 + 1 = ?",
+    "a": 3,
+    "b": 1,
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": "4"
+  },
+  {
+    "id": 3,
+    "category": "math",
+    "prompt": "4 + 2 = ?",
+    "a": 4,
+    "b": 2,
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "6"
+  },
+  {
+    "id": 4,
+    "category": "math",
+    "prompt": "5 + 3 = ?",
+    "a": 5,
+    "b": 3,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "6"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 5,
+    "category": "math",
+    "prompt": "5 + 5 = ?",
+    "a": 5,
+    "b": 5,
+    "options": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 6,
+    "category": "math",
+    "prompt": "1 + 1 = ?",
+    "a": 1,
+    "b": 1,
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "2"
+  },
+  {
+    "id": 7,
+    "category": "math",
+    "prompt": "1 + 2 = ?",
+    "a": 1,
+    "b": 2,
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "3"
+  },
+  {
+    "id": 8,
+    "category": "math",
+    "prompt": "2 + 3 = ?",
+    "a": 2,
+    "b": 3,
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "5"
+  },
+  {
+    "id": 9,
+    "category": "math",
+    "prompt": "3 + 3 = ?",
+    "a": 3,
+    "b": 3,
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "6"
+  },
+  {
+    "id": 10,
+    "category": "math",
+    "prompt": "4 + 3 = ?",
+    "a": 4,
+    "b": 3,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 11,
+    "category": "math",
+    "prompt": "5 + 2 = ?",
+    "a": 5,
+    "b": 2,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "5"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 12,
+    "category": "math",
+    "prompt": "4 + 4 = ?",
+    "a": 4,
+    "b": 4,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 13,
+    "category": "math",
+    "prompt": "6 + 2 = ?",
+    "a": 6,
+    "b": 2,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 14,
+    "category": "math",
+    "prompt": "5 + 4 = ?",
+    "a": 5,
+    "b": 4,
+    "options": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 15,
+    "category": "math",
+    "prompt": "6 + 4 = ?",
+    "a": 6,
+    "b": 4,
+    "options": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 16,
+    "category": "english",
+    "prompt": "A, B, C के बाद क्या आता है?",
+    "options": [
+      "D",
+      "F",
+      "Z",
+      "M"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": 17,
+    "category": "english",
+    "prompt": "A for ... ?",
+    "options": [
+      "Apple 🍎",
+      "Ball ⚽",
+      "Cat 🐱",
+      "Dog 🐶"
+    ],
+    "answer": "Apple 🍎"
+  },
+  {
+    "id": 18,
+    "category": "english",
+    "prompt": "B for ... ?",
+    "options": [
+      "Cat 🐱",
+      "Ball ⚽",
+      "Fish 🐟",
+      "Sun ☀️"
+    ],
+    "answer": "Ball ⚽"
+  },
+  {
+    "id": 19,
+    "category": "english",
+    "prompt": "E, F, G के बाद क्या आता है?",
+    "options": [
+      "K",
+      "H",
+      "P",
+      "T"
+    ],
+    "answer": "H"
+  },
+  {
+    "id": 20,
+    "category": "english",
+    "prompt": "C for ... ?",
+    "options": [
+      "Dog 🐶",
+      "Egg 🥚",
+      "Cat 🐱",
+      "Hat 🎩"
+    ],
+    "answer": "Cat 🐱"
+  },
+  {
+    "id": 21,
+    "category": "english",
+    "prompt": "D for ... ?",
+    "options": [
+      "Dog 🐶",
+      "Apple 🍎",
+      "Car 🚗",
+      "Star ⭐"
+    ],
+    "answer": "Dog 🐶"
+  },
+  {
+    "id": 22,
+    "category": "english",
+    "prompt": "E for ... ?",
+    "options": [
+      "Elephant 🐘",
+      "Fish 🐟",
+      "Lion 🦁",
+      "Duck 🦆"
+    ],
+    "answer": "Elephant 🐘"
+  },
+  {
+    "id": 23,
+    "category": "english",
+    "prompt": "F for ... ?",
+    "options": [
+      "Fish 🐟",
+      "Goat 🐐",
+      "Bird 🐦",
+      "Cup ☕"
+    ],
+    "answer": "Fish 🐟"
+  },
+  {
+    "id": 24,
+    "category": "english",
+    "prompt": "G for ... ?",
+    "options": [
+      "Grapes 🍇",
+      "Apple 🍎",
+      "Mango 🥭",
+      "Tree 🌳"
+    ],
+    "answer": "Grapes 🍇"
+  },
+  {
+    "id": 25,
+    "category": "english",
+    "prompt": "H for ... ?",
+    "options": [
+      "House 🏠",
+      "Ball ⚽",
+      "Book 📖",
+      "Pen 🖊️"
+    ],
+    "answer": "House 🏠"
+  },
+  {
+    "id": 26,
+    "category": "english",
+    "prompt": "I, J, K के बाद क्या आता है?",
+    "options": [
+      "L",
+      "N",
+      "Q",
+      "R"
+    ],
+    "answer": "L"
+  },
+  {
+    "id": 27,
+    "category": "english",
+    "prompt": "L for ... ?",
+    "options": [
+      "Lion 🦁",
+      "Cat 🐱",
+      "Bear 🐻",
+      "Frog 🐸"
+    ],
+    "answer": "Lion 🦁"
+  },
+  {
+    "id": 28,
+    "category": "english",
+    "prompt": "M for ... ?",
+    "options": [
+      "Mango 🥭",
+      "Orange 🍊",
+      "Banana 🍌",
+      "Apple 🍎"
+    ],
+    "answer": "Mango 🥭"
+  },
+  {
+    "id": 29,
+    "category": "english",
+    "prompt": "S for ... ?",
+    "options": [
+      "Sun ☀️",
+      "Moon 🌙",
+      "Cloud ☁️",
+      "Rain 🌧️"
+    ],
+    "answer": "Sun ☀️"
+  },
+  {
+    "id": 30,
+    "category": "english",
+    "prompt": "X, Y के बाद आख़िरी अक्षर क्या है?",
+    "options": [
+      "Z",
+      "W",
+      "V",
+      "U"
+    ],
+    "answer": "Z"
+  },
+  {
+    "id": 31,
+    "category": "hindi",
+    "prompt": "अ, आ, इ के बाद क्या आता है?",
+    "options": [
+      "ई",
+      "उ",
+      "क",
+      "म"
+    ],
+    "answer": "ई"
+  },
+  {
+    "id": 32,
+    "category": "hindi",
+    "prompt": "क से क्या होता है?",
+    "options": [
+      "कमल 🌸",
+      "आम 🥭",
+      "मछली 🐟",
+      "नल 🚰"
+    ],
+    "answer": "कमल 🌸"
+  },
+  {
+    "id": 33,
+    "category": "hindi",
+    "prompt": "पके आम का रंग कैसा होता है?",
+    "options": [
+      "पीला 💛",
+      "नीला 💙",
+      "काला 🖤",
+      "सफ़ेद 🤍"
+    ],
+    "answer": "पीला 💛"
+  },
+  {
+    "id": 34,
+    "category": "hindi",
+    "prompt": "क, ख के बाद क्या आता है?",
+    "options": [
+      "ग",
+      "च",
+      "प",
+      "र"
+    ],
+    "answer": "ग"
+  },
+  {
+    "id": 35,
+    "category": "hindi",
+    "prompt": "म से क्या होता है?",
+    "options": [
+      "मछली 🐟",
+      "कमल 🌸",
+      "घर 🏠",
+      "फल 🍎"
+    ],
+    "answer": "मछली 🐟"
+  },
+  {
+    "id": 36,
+    "category": "hindi",
+    "prompt": "अ से क्या होता है?",
+    "options": [
+      "अनार 🍎",
+      "आम 🥭",
+      "इमली 🌿",
+      "ऊँट 🐪"
+    ],
+    "answer": "अनार 🍎"
+  },
+  {
+    "id": 37,
+    "category": "hindi",
+    "prompt": "आ से क्या होता है?",
+    "options": [
+      "आम 🥭",
+      "कमल 🌸",
+      "चम्मच 🥄",
+      "घर 🏠"
+    ],
+    "answer": "आम 🥭"
+  },
+  {
+    "id": 38,
+    "category": "hindi",
+    "prompt": "ग से क्या होता है?",
+    "options": [
+      "गमला 🪴",
+      "घड़ी ⏰",
+      "चश्मा 👓",
+      "छाता ☂️"
+    ],
+    "answer": "गमला 🪴"
+  },
+  {
+    "id": 39,
+    "category": "hindi",
+    "prompt": "घ से क्या होता है?",
+    "options": [
+      "घर 🏠",
+      "फल 🍎",
+      "बकरी 🐐",
+      "रथ 🛞"
+    ],
+    "answer": "घर 🏠"
+  },
+  {
+    "id": 40,
+    "category": "hindi",
+    "prompt": "च से क्या होता है?",
+    "options": [
+      "चम्मच 🥄",
+      "जहाज़ 🚢",
+      "टमाटर 🍅",
+      "तितली 🦋"
+    ],
+    "answer": "चम्मच 🥄"
+  },
+  {
+    "id": 41,
+    "category": "hindi",
+    "prompt": "छ से क्या होता है?",
+    "options": [
+      "छाता ☂️",
+      "झंडा 🚩",
+      "डमरू 🥁",
+      "पतंग 🪁"
+    ],
+    "answer": "छाता ☂️"
+  },
+  {
+    "id": 42,
+    "category": "hindi",
+    "prompt": "ज से क्या होता है?",
+    "options": [
+      "जहाज़ 🚢",
+      "लड्डू 🟡",
+      "हाथी 🐘",
+      "शेर 🦁"
+    ],
+    "answer": "जहाज़ 🚢"
+  },
+  {
+    "id": 43,
+    "category": "hindi",
+    "prompt": "ट से क्या होता है?",
+    "options": [
+      "टमाटर 🍅",
+      "केला 🍌",
+      "संतरा 🍊",
+      "अंगूर 🍇"
+    ],
+    "answer": "टमाटर 🍅"
+  },
+  {
+    "id": 44,
+    "category": "hindi",
+    "prompt": "प से क्या होता है?",
+    "options": [
+      "पतंग 🪁",
+      "नाव ⛵",
+      "गुलाब 🌹",
+      "ताला 🔒"
+    ],
+    "answer": "पतंग 🪁"
+  },
+  {
+    "id": 45,
+    "category": "hindi",
+    "prompt": "फ से क्या होता है?",
+    "options": [
+      "फल 🍎",
+      "जंगल 🌳",
+      "चंदा 🌙",
+      "सूरज ☀️"
+    ],
+    "answer": "फल 🍎"
+  },
+  {
+    "id": 46,
+    "category": "science",
+    "prompt": "दिन में आसमान का रंग कैसा होता है?",
+    "options": [
+      "नीला ☁️",
+      "काला 🌑",
+      "हरा 🌿",
+      "लाल ❤️"
+    ],
+    "answer": "नीला ☁️"
+  },
+  {
+    "id": 47,
+    "category": "science",
+    "prompt": "एक हाथ में कितनी उंगलियाँ होती हैं?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "5"
+  },
+  {
+    "id": 48,
+    "category": "science",
+    "prompt": "हमें दिन में रोशनी कौन देता है?",
+    "options": [
+      "सूर्य ☀️",
+      "चाँद 🌙",
+      "बादल ☁️",
+      "पेड़ 🌳"
+    ],
+    "answer": "सूर्य ☀️"
+  },
+  {
+    "id": 49,
+    "category": "science",
+    "prompt": "पौधे हमें साँस लेने के लिए क्या देते हैं?",
+    "options": [
+      "ऑक्सीजन 🌿",
+      "धुआँ 💨",
+      "रेत 🏜️",
+      "बर्फ़ ❄️"
+    ],
+    "answer": "ऑक्सीजन 🌿"
+  },
+  {
+    "id": 50,
+    "category": "science",
+    "prompt": "इंद्रधनुष (Rainbow) में कितने रंग होते हैं?",
+    "options": [
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 51,
+    "category": "science",
+    "prompt": "रात में आसमान में क्या चमकता है?",
+    "options": [
+      "चाँद और तारे 🌙",
+      "सूरज ☀️",
+      "इंद्रधनुष 🌈",
+      "बर्फ़ ❄️"
+    ],
+    "answer": "चाँद और तारे 🌙"
+  },
+  {
+    "id": 52,
+    "category": "science",
+    "prompt": "मछली कहाँ रहती है?",
+    "options": [
+      "पानी में 🐟",
+      "पेड़ पर 🌳",
+      "आसमान में ☁️",
+      "रेत में 🏜️"
+    ],
+    "answer": "पानी में 🐟"
+  },
+  {
+    "id": 53,
+    "category": "science",
+    "prompt": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?",
+    "options": [
+      "हरा 🌿",
+      "नीला 💙",
+      "गुलाबी 🩷",
+      "बैंगनी 💜"
+    ],
+    "answer": "हरा 🌿"
+  },
+  {
+    "id": 54,
+    "category": "science",
+    "prompt": "हमें दूध कौन देता है?",
+    "options": [
+      "गाय 🐄",
+      "शेर 🦁",
+      "कौआ 🐦",
+      "मछली 🐟"
+    ],
+    "answer": "गाय 🐄"
+  },
+  {
+    "id": 55,
+    "category": "science",
+    "prompt": "बर्फ़ छूने में कैसी लगती है?",
+    "options": [
+      "ठंडी ❄️",
+      "गरम 🔥",
+      "मीठी 🍬",
+      "तीखी 🌶️"
+    ],
+    "answer": "ठंडी ❄️"
+  },
+  {
+    "id": 56,
+    "category": "science",
+    "prompt": "बारिश किससे आती है?",
+    "options": [
+      "बादलों से 🌧️",
+      "पहाड़ों से ⛰️",
+      "पेड़ों से 🌳",
+      "सड़क से 🛣️"
+    ],
+    "answer": "बादलों से 🌧️"
+  },
+  {
+    "id": 57,
+    "category": "science",
+    "prompt": "हम देखने के लिए किस अंग का उपयोग करते हैं?",
+    "options": [
+      "आँखें 👀",
+      "कान 👂",
+      "हाथ 🖐️",
+      "पैर 🦶"
+    ],
+    "answer": "आँखें 👀"
+  },
+  {
+    "id": 58,
+    "category": "science",
+    "prompt": "हम सुनने के लिए किस अंग का उपयोग करते हैं?",
+    "options": [
+      "कान 👂",
+      "नाक 👃",
+      "आँखें 👀",
+      "हाथ 🖐️"
+    ],
+    "answer": "कान 👂"
+  },
+  {
+    "id": 59,
+    "category": "science",
+    "prompt": "जंगल का राजा किस जानवर को कहते हैं?",
+    "options": [
+      "शेर 🦁",
+      "बिल्ली 🐱",
+      "खरगोश 🐰",
+      "बकरी 🐐"
+    ],
+    "answer": "शेर 🦁"
+  },
+  {
+    "id": 60,
+    "category": "science",
+    "prompt": "आग छूने में कैसी होती है?",
+    "options": [
+      "गरम 🔥",
+      "ठंडी ❄️",
+      "गीली 💧",
+      "मीठी 🍯"
+    ],
+    "answer": "गरम 🔥"
+  },
+  {
+    "id": 61,
+    "category": "math",
+    "prompt": "1 + 3 = ?",
+    "a": 1,
+    "b": 3,
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "4"
+  },
+  {
+    "id": 62,
+    "category": "math",
+    "prompt": "1 + 4 = ?",
+    "a": 1,
+    "b": 4,
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "5"
+  },
+  {
+    "id": 63,
+    "category": "math",
+    "prompt": "1 + 5 = ?",
+    "a": 1,
+    "b": 5,
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "6"
+  },
+  {
+    "id": 64,
+    "category": "math",
+    "prompt": "1 + 6 = ?",
+    "a": 1,
+    "b": 6,
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 65,
+    "category": "math",
+    "prompt": "1 + 7 = ?",
+    "a": 1,
+    "b": 7,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 66,
+    "category": "math",
+    "prompt": "1 + 8 = ?",
+    "a": 1,
+    "b": 8,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 67,
+    "category": "math",
+    "prompt": "1 + 9 = ?",
+    "a": 1,
+    "b": 9,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 68,
+    "category": "math",
+    "prompt": "2 + 1 = ?",
+    "a": 2,
+    "b": 1,
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3"
+  },
+  {
+    "id": 69,
+    "category": "math",
+    "prompt": "2 + 4 = ?",
+    "a": 2,
+    "b": 4,
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "6"
+  },
+  {
+    "id": 70,
+    "category": "math",
+    "prompt": "2 + 5 = ?",
+    "a": 2,
+    "b": 5,
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 71,
+    "category": "math",
+    "prompt": "2 + 6 = ?",
+    "a": 2,
+    "b": 6,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 72,
+    "category": "math",
+    "prompt": "2 + 7 = ?",
+    "a": 2,
+    "b": 7,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 73,
+    "category": "math",
+    "prompt": "2 + 8 = ?",
+    "a": 2,
+    "b": 8,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 74,
+    "category": "math",
+    "prompt": "3 + 2 = ?",
+    "a": 3,
+    "b": 2,
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "5"
+  },
+  {
+    "id": 75,
+    "category": "math",
+    "prompt": "3 + 4 = ?",
+    "a": 3,
+    "b": 4,
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 76,
+    "category": "math",
+    "prompt": "3 + 5 = ?",
+    "a": 3,
+    "b": 5,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 77,
+    "category": "math",
+    "prompt": "3 + 6 = ?",
+    "a": 3,
+    "b": 6,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 78,
+    "category": "math",
+    "prompt": "3 + 7 = ?",
+    "a": 3,
+    "b": 7,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 79,
+    "category": "math",
+    "prompt": "4 + 1 = ?",
+    "a": 4,
+    "b": 1,
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "5"
+  },
+  {
+    "id": 80,
+    "category": "math",
+    "prompt": "4 + 5 = ?",
+    "a": 4,
+    "b": 5,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 81,
+    "category": "math",
+    "prompt": "4 + 6 = ?",
+    "a": 4,
+    "b": 6,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 82,
+    "category": "math",
+    "prompt": "5 + 1 = ?",
+    "a": 5,
+    "b": 1,
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "6"
+  },
+  {
+    "id": 83,
+    "category": "math",
+    "prompt": "6 + 1 = ?",
+    "a": 6,
+    "b": 1,
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 84,
+    "category": "math",
+    "prompt": "6 + 3 = ?",
+    "a": 6,
+    "b": 3,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 85,
+    "category": "math",
+    "prompt": "7 + 1 = ?",
+    "a": 7,
+    "b": 1,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 86,
+    "category": "math",
+    "prompt": "7 + 2 = ?",
+    "a": 7,
+    "b": 2,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 87,
+    "category": "math",
+    "prompt": "7 + 3 = ?",
+    "a": 7,
+    "b": 3,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 88,
+    "category": "math",
+    "prompt": "8 + 1 = ?",
+    "a": 8,
+    "b": 1,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 89,
+    "category": "math",
+    "prompt": "8 + 2 = ?",
+    "a": 8,
+    "b": 2,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 90,
+    "category": "math",
+    "prompt": "9 + 1 = ?",
+    "a": 9,
+    "b": 1,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 91,
+    "category": "math",
+    "prompt": "2 + 2 = ?",
+    "a": 2,
+    "b": 2,
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "4"
+  },
+  {
+    "id": 92,
+    "category": "math",
+    "prompt": "3 + 3 = ?",
+    "a": 3,
+    "b": 3,
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "6"
+  },
+  {
+    "id": 93,
+    "category": "math",
+    "prompt": "4 + 4 = ?",
+    "a": 4,
+    "b": 4,
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 94,
+    "category": "math",
+    "prompt": "5 + 5 = ?",
+    "a": 5,
+    "b": 5,
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10"
+  },
+  {
+    "id": 95,
+    "category": "math",
+    "prompt": "4 + 3 = ?",
+    "a": 4,
+    "b": 3,
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 96,
+    "category": "english",
+    "prompt": "I for ... ?",
+    "options": [
+      "Ice Cream",
+      "Apple",
+      "Car",
+      "Dog"
+    ],
+    "answer": "Ice Cream"
+  },
+  {
+    "id": 97,
+    "category": "english",
+    "prompt": "J for ... ?",
+    "options": [
+      "Jug",
+      "Ball",
+      "Cat",
+      "Sun"
+    ],
+    "answer": "Jug"
+  },
+  {
+    "id": 98,
+    "category": "english",
+    "prompt": "K for ... ?",
+    "options": [
+      "Kite",
+      "Fish",
+      "Mango",
+      "Cup"
+    ],
+    "answer": "Kite"
+  },
+  {
+    "id": 99,
+    "category": "english",
+    "prompt": "N for ... ?",
+    "options": [
+      "Nest",
+      "Lion",
+      "Bus",
+      "Pen"
+    ],
+    "answer": "Nest"
+  },
+  {
+    "id": 100,
+    "category": "english",
+    "prompt": "O for ... ?",
+    "options": [
+      "Orange",
+      "Dog",
+      "Hat",
+      "Book"
+    ],
+    "answer": "Orange"
+  },
+  {
+    "id": 101,
+    "category": "english",
+    "prompt": "P for ... ?",
+    "options": [
+      "Parrot",
+      "Cow",
+      "Car",
+      "Star"
+    ],
+    "answer": "Parrot"
+  },
+  {
+    "id": 102,
+    "category": "english",
+    "prompt": "Q for ... ?",
+    "options": [
+      "Queen",
+      "King",
+      "Boy",
+      "Cat"
+    ],
+    "answer": "Queen"
+  },
+  {
+    "id": 103,
+    "category": "english",
+    "prompt": "R for ... ?",
+    "options": [
+      "Rabbit",
+      "Tiger",
+      "Fish",
+      "Moon"
+    ],
+    "answer": "Rabbit"
+  },
+  {
+    "id": 104,
+    "category": "english",
+    "prompt": "T for ... ?",
+    "options": [
+      "Tiger",
+      "Ant",
+      "Duck",
+      "Tree"
+    ],
+    "answer": "Tiger"
+  },
+  {
+    "id": 105,
+    "category": "english",
+    "prompt": "U for ... ?",
+    "options": [
+      "Umbrella",
+      "Sun",
+      "Shoe",
+      "Cup"
+    ],
+    "answer": "Umbrella"
+  },
+  {
+    "id": 106,
+    "category": "english",
+    "prompt": "V for ... ?",
+    "options": [
+      "Van",
+      "Boat",
+      "Bird",
+      "Ball"
+    ],
+    "answer": "Van"
+  },
+  {
+    "id": 107,
+    "category": "english",
+    "prompt": "W for ... ?",
+    "options": [
+      "Watch",
+      "Book",
+      "Bag",
+      "Pen"
+    ],
+    "answer": "Watch"
+  },
+  {
+    "id": 108,
+    "category": "english",
+    "prompt": "Z for ... ?",
+    "options": [
+      "Zebra",
+      "Cow",
+      "Dog",
+      "Cat"
+    ],
+    "answer": "Zebra"
+  },
+  {
+    "id": 109,
+    "category": "english",
+    "prompt": "A, B, C, D, ... ?",
+    "options": [
+      "E",
+      "G",
+      "K",
+      "M"
+    ],
+    "answer": "E"
+  },
+  {
+    "id": 110,
+    "category": "english",
+    "prompt": "M, N, O, ... ?",
+    "options": [
+      "P",
+      "R",
+      "S",
+      "T"
+    ],
+    "answer": "P"
+  },
+  {
+    "id": 111,
+    "category": "english",
+    "prompt": "P, Q, R, ... ?",
+    "options": [
+      "S",
+      "U",
+      "V",
+      "W"
+    ],
+    "answer": "S"
+  },
+  {
+    "id": 112,
+    "category": "english",
+    "prompt": "T, U, V, ... ?",
+    "options": [
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "answer": "W"
+  },
+  {
+    "id": 113,
+    "category": "english",
+    "prompt": "Opposite of Big?",
+    "options": [
+      "Small",
+      "Tall",
+      "Fast",
+      "Hot"
+    ],
+    "answer": "Small"
+  },
+  {
+    "id": 114,
+    "category": "english",
+    "prompt": "Opposite of Hot?",
+    "options": [
+      "Cold",
+      "Warm",
+      "Red",
+      "Dry"
+    ],
+    "answer": "Cold"
+  },
+  {
+    "id": 115,
+    "category": "english",
+    "prompt": "Opposite of Day?",
+    "options": [
+      "Night",
+      "Sun",
+      "Morning",
+      "Noon"
+    ],
+    "answer": "Night"
+  },
+  {
+    "id": 116,
+    "category": "english",
+    "prompt": "Opposite of Happy?",
+    "options": [
+      "Sad",
+      "Good",
+      "Big",
+      "Fast"
+    ],
+    "answer": "Sad"
+  },
+  {
+    "id": 117,
+    "category": "english",
+    "prompt": "Opposite of Up?",
+    "options": [
+      "Down",
+      "In",
+      "Out",
+      "Left"
+    ],
+    "answer": "Down"
+  },
+  {
+    "id": 118,
+    "category": "english",
+    "prompt": "Color of Banana?",
+    "options": [
+      "Yellow",
+      "Blue",
+      "Black",
+      "Pink"
+    ],
+    "answer": "Yellow"
+  },
+  {
+    "id": 119,
+    "category": "english",
+    "prompt": "Color of Milk?",
+    "options": [
+      "White",
+      "Green",
+      "Red",
+      "Purple"
+    ],
+    "answer": "White"
+  },
+  {
+    "id": 120,
+    "category": "english",
+    "prompt": "Color of Grass?",
+    "options": [
+      "Green",
+      "Yellow",
+      "Black",
+      "Orange"
+    ],
+    "answer": "Green"
+  },
+  {
+    "id": 121,
+    "category": "english",
+    "prompt": "Baby of Cat?",
+    "options": [
+      "Kitten",
+      "Puppy",
+      "Calf",
+      "Cub"
+    ],
+    "answer": "Kitten"
+  },
+  {
+    "id": 122,
+    "category": "english",
+    "prompt": "Baby of Dog?",
+    "options": [
+      "Puppy",
+      "Kitten",
+      "Cub",
+      "Duckling"
+    ],
+    "answer": "Puppy"
+  },
+  {
+    "id": 123,
+    "category": "english",
+    "prompt": "Baby of Cow?",
+    "options": [
+      "Calf",
+      "Cub",
+      "Kitten",
+      "Puppy"
+    ],
+    "answer": "Calf"
+  },
+  {
+    "id": 124,
+    "category": "english",
+    "prompt": "Which bird flies?",
+    "options": [
+      "Bird",
+      "Fish",
+      "Dog",
+      "Cow"
+    ],
+    "answer": "Bird"
+  },
+  {
+    "id": 125,
+    "category": "english",
+    "prompt": "What do we read?",
+    "options": [
+      "Book",
+      "Ball",
+      "Cup",
+      "Shoe"
+    ],
+    "answer": "Book"
+  },
+  {
+    "id": 126,
+    "category": "english",
+    "prompt": "What do we drink?",
+    "options": [
+      "Water",
+      "Stone",
+      "Paper",
+      "Chair"
+    ],
+    "answer": "Water"
+  },
+  {
+    "id": 127,
+    "category": "english",
+    "prompt": "Days in a week?",
+    "options": [
+      "7",
+      "5",
+      "4",
+      "9"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 128,
+    "category": "english",
+    "prompt": "Months in a year?",
+    "options": [
+      "12",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": "12"
+  },
+  {
+    "id": 129,
+    "category": "english",
+    "prompt": "How many eyes?",
+    "options": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    "answer": "2"
+  },
+  {
+    "id": 130,
+    "category": "english",
+    "prompt": "How many legs on a cow?",
+    "options": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "answer": "4"
+  },
+  {
+    "id": 131,
+    "category": "hindi",
+    "prompt": "उ से क्या होता है?",
+    "options": [
+      "उल्लू",
+      "आम",
+      "कमल",
+      "पतंग"
+    ],
+    "answer": "उल्लू"
+  },
+  {
+    "id": 132,
+    "category": "hindi",
+    "prompt": "ऊ से क्या होता है?",
+    "options": [
+      "ऊन",
+      "अनार",
+      "घर",
+      "बस"
+    ],
+    "answer": "ऊन"
+  },
+  {
+    "id": 133,
+    "category": "hindi",
+    "prompt": "ए से क्या होता है?",
+    "options": [
+      "एड़ी",
+      "आग",
+      "नल",
+      "फल"
+    ],
+    "answer": "एड़ी"
+  },
+  {
+    "id": 134,
+    "category": "hindi",
+    "prompt": "ऐ से क्या होता है?",
+    "options": [
+      "ऐनक",
+      "कमल",
+      "जहाज़",
+      "आम"
+    ],
+    "answer": "ऐनक"
+  },
+  {
+    "id": 135,
+    "category": "hindi",
+    "prompt": "ओ से क्या होता है?",
+    "options": [
+      "ओखली",
+      "पतंग",
+      "सेब",
+      "गाय"
+    ],
+    "answer": "ओखली"
+  },
+  {
+    "id": 136,
+    "category": "hindi",
+    "prompt": "अं से क्या होता है?",
+    "options": [
+      "अंगूर",
+      "आम",
+      "केला",
+      "सेब"
+    ],
+    "answer": "अंगूर"
+  },
+  {
+    "id": 137,
+    "category": "hindi",
+    "prompt": "ख से क्या होता है?",
+    "options": [
+      "खरगोश",
+      "शेर",
+      "हाथी",
+      "गाय"
+    ],
+    "answer": "खरगोश"
+  },
+  {
+    "id": 138,
+    "category": "hindi",
+    "prompt": "च, छ के बाद क्या आता है?",
+    "options": [
+      "ज",
+      "क",
+      "प",
+      "म"
+    ],
+    "answer": "ज"
+  },
+  {
+    "id": 139,
+    "category": "hindi",
+    "prompt": "त से क्या होता है?",
+    "options": [
+      "तरबूज़",
+      "टमाटर",
+      "आम",
+      "केला"
+    ],
+    "answer": "तरबूज़"
+  },
+  {
+    "id": 140,
+    "category": "hindi",
+    "prompt": "थ से क्या होता है?",
+    "options": [
+      "थर्मस",
+      "चम्मच",
+      "गमला",
+      "छाता"
+    ],
+    "answer": "थर्मस"
+  },
+  {
+    "id": 141,
+    "category": "hindi",
+    "prompt": "द से क्या होता है?",
+    "options": [
+      "दवात",
+      "किताब",
+      "पेन",
+      "बॉल"
+    ],
+    "answer": "दवात"
+  },
+  {
+    "id": 142,
+    "category": "hindi",
+    "prompt": "ध से क्या होता है?",
+    "options": [
+      "धनुष",
+      "तलवार",
+      "गेंद",
+      "पतंग"
+    ],
+    "answer": "धनुष"
+  },
+  {
+    "id": 143,
+    "category": "hindi",
+    "prompt": "न से क्या होता है?",
+    "options": [
+      "नल",
+      "घर",
+      "पेड़",
+      "चाँद"
+    ],
+    "answer": "नल"
+  },
+  {
+    "id": 144,
+    "category": "hindi",
+    "prompt": "ब से क्या होता है?",
+    "options": [
+      "बतख",
+      "शेर",
+      "गाय",
+      "हाथी"
+    ],
+    "answer": "बतख"
+  },
+  {
+    "id": 145,
+    "category": "hindi",
+    "prompt": "भ से क्या होता है?",
+    "options": [
+      "भालू",
+      "बिल्ली",
+      "चूहा",
+      "मछली"
+    ],
+    "answer": "भालू"
+  },
+  {
+    "id": 146,
+    "category": "hindi",
+    "prompt": "र से क्या होता है?",
+    "options": [
+      "रथ",
+      "जहाज़",
+      "नाव",
+      "बस"
+    ],
+    "answer": "रथ"
+  },
+  {
+    "id": 147,
+    "category": "hindi",
+    "prompt": "ल से क्या होता है?",
+    "options": [
+      "लट्टू",
+      "गेंद",
+      "पतंग",
+      "कार"
+    ],
+    "answer": "लट्टू"
+  },
+  {
+    "id": 148,
+    "category": "hindi",
+    "prompt": "व से क्या होता है?",
+    "options": [
+      "वन",
+      "घर",
+      "कमरा",
+      "सड़क"
+    ],
+    "answer": "वन"
+  },
+  {
+    "id": 149,
+    "category": "hindi",
+    "prompt": "स से क्या होता है?",
+    "options": [
+      "सपेरा",
+      "डॉक्टर",
+      "किसान",
+      "टीचर"
+    ],
+    "answer": "सपेरा"
+  },
+  {
+    "id": 150,
+    "category": "hindi",
+    "prompt": "ह से क्या होता है?",
+    "options": [
+      "हाथी",
+      "बंदर",
+      "हिरण",
+      "शेर"
+    ],
+    "answer": "हाथी"
+  },
+  {
+    "id": 151,
+    "category": "hindi",
+    "prompt": "दिन का विलोम शब्द?",
+    "options": [
+      "रात",
+      "सुबह",
+      "शाम",
+      "धूप"
+    ],
+    "answer": "रात"
+  },
+  {
+    "id": 152,
+    "category": "hindi",
+    "prompt": "बड़ा का विलोम शब्द?",
+    "options": [
+      "छोटा",
+      "लंबा",
+      "मोटा",
+      "तेज़"
+    ],
+    "answer": "छोटा"
+  },
+  {
+    "id": 153,
+    "category": "hindi",
+    "prompt": "ऊपर का विलोम शब्द?",
+    "options": [
+      "नीचे",
+      "अंदर",
+      "बाहर",
+      "पास"
+    ],
+    "answer": "नीचे"
+  },
+  {
+    "id": 154,
+    "category": "hindi",
+    "prompt": "अंदर का विलोम शब्द?",
+    "options": [
+      "बाहर",
+      "नीचे",
+      "आगे",
+      "पीछे"
+    ],
+    "answer": "बाहर"
+  },
+  {
+    "id": 155,
+    "category": "hindi",
+    "prompt": "गर्म का विलोम शब्द?",
+    "options": [
+      "ठंडा",
+      "मीठा",
+      "खट्टा",
+      "कड़वा"
+    ],
+    "answer": "ठंडा"
+  },
+  {
+    "id": 156,
+    "category": "hindi",
+    "prompt": "मीठा का विलोम शब्द?",
+    "options": [
+      "कड़वा",
+      "नमकीन",
+      "ठंडा",
+      "हरा"
+    ],
+    "answer": "कड़वा"
+  },
+  {
+    "id": 157,
+    "category": "hindi",
+    "prompt": "काला का विलोम शब्द?",
+    "options": [
+      "सफ़ेद",
+      "लाल",
+      "नीला",
+      "पीला"
+    ],
+    "answer": "सफ़ेद"
+  },
+  {
+    "id": 158,
+    "category": "hindi",
+    "prompt": "हँसना का विलोम शब्द?",
+    "options": [
+      "रोना",
+      "सोना",
+      "खाना",
+      "खेलना"
+    ],
+    "answer": "रोना"
+  },
+  {
+    "id": 159,
+    "category": "hindi",
+    "prompt": "हमारे देश का नाम क्या है?",
+    "options": [
+      "भारत",
+      "चाँद",
+      "सूरज",
+      "हिमालय"
+    ],
+    "answer": "भारत"
+  },
+  {
+    "id": 160,
+    "category": "hindi",
+    "prompt": "हमारा राष्ट्रीय पक्षी कौन है?",
+    "options": [
+      "मोर",
+      "कौआ",
+      "तोता",
+      "कबूतर"
+    ],
+    "answer": "मोर"
+  },
+  {
+    "id": 161,
+    "category": "hindi",
+    "prompt": "हमारा राष्ट्रीय फूल कौन सा है?",
+    "options": [
+      "कमल",
+      "गुलाब",
+      "गेंदा",
+      "चमेली"
+    ],
+    "answer": "कमल"
+  },
+  {
+    "id": 162,
+    "category": "hindi",
+    "prompt": "हमारा राष्ट्रीय पशु कौन है?",
+    "options": [
+      "बाघ",
+      "गाय",
+      "हाथी",
+      "घोड़ा"
+    ],
+    "answer": "बाघ"
+  },
+  {
+    "id": 163,
+    "category": "hindi",
+    "prompt": "सप्ताह का पहला दिन?",
+    "options": [
+      "सोमवार",
+      "रविवार",
+      "शुक्रवार",
+      "शनिवार"
+    ],
+    "answer": "सोमवार"
+  },
+  {
+    "id": 164,
+    "category": "hindi",
+    "prompt": "तिरंगे में कितने रंग हैं?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": "3"
+  },
+  {
+    "id": 165,
+    "category": "hindi",
+    "prompt": "प, फ, ब के बाद क्या आता है?",
+    "options": [
+      "भ",
+      "क",
+      "च",
+      "ट"
+    ],
+    "answer": "भ"
+  },
+  {
+    "id": 166,
+    "category": "science",
+    "prompt": "हम किस अंग से सूँघते हैं?",
+    "options": [
+      "नाक",
+      "कान",
+      "आँख",
+      "हाथ"
+    ],
+    "answer": "नाक"
+  },
+  {
+    "id": 167,
+    "category": "science",
+    "prompt": "हम खाने का स्वाद किससे लेते हैं?",
+    "options": [
+      "जीभ",
+      "नाक",
+      "कान",
+      "पैर"
+    ],
+    "answer": "जीभ"
+  },
+  {
+    "id": 168,
+    "category": "science",
+    "prompt": "हम किससे चलते हैं?",
+    "options": [
+      "पैर",
+      "कान",
+      "नाक",
+      "आँख"
+    ],
+    "answer": "पैर"
+  },
+  {
+    "id": 169,
+    "category": "science",
+    "prompt": "दाँतों का रंग कैसा होता है?",
+    "options": [
+      "सफ़ेद",
+      "काला",
+      "नीला",
+      "हरा"
+    ],
+    "answer": "सफ़ेद"
+  },
+  {
+    "id": 170,
+    "category": "science",
+    "prompt": "गाड़ी के कितने पहिये होते हैं?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": "4"
+  },
+  {
+    "id": 171,
+    "category": "science",
+    "prompt": "साइकिल के कितने पहिये होते हैं?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": "2"
+  },
+  {
+    "id": 172,
+    "category": "science",
+    "prompt": "पौधे को बढ़ने के लिए क्या चाहिए?",
+    "options": [
+      "पानी और धूप",
+      "खिलौने",
+      "टीवी",
+      "बर्फ़"
+    ],
+    "answer": "पानी और धूप"
+  },
+  {
+    "id": 173,
+    "category": "science",
+    "prompt": "शहद कौन बनाती है?",
+    "options": [
+      "मधुमक्खी",
+      "बिल्ली",
+      "मछली",
+      "गाय"
+    ],
+    "answer": "मधुमक्खी"
+  },
+  {
+    "id": 174,
+    "category": "science",
+    "prompt": "अंडे कौन देती है?",
+    "options": [
+      "मुर्गी",
+      "गाय",
+      "कुत्ता",
+      "बकरी"
+    ],
+    "answer": "मुर्गी"
+  },
+  {
+    "id": 175,
+    "category": "science",
+    "prompt": "ऊन हमें किससे मिलती है?",
+    "options": [
+      "भेड़",
+      "शेर",
+      "मछली",
+      "कौआ"
+    ],
+    "answer": "भेड़"
+  },
+  {
+    "id": 176,
+    "category": "science",
+    "prompt": "सबसे तेज़ दौड़ने वाला जानवर?",
+    "options": [
+      "चीता",
+      "कछुआ",
+      "हाथी",
+      "गाय"
+    ],
+    "answer": "चीता"
+  },
+  {
+    "id": 177,
+    "category": "science",
+    "prompt": "सबसे लंबा जानवर कौन है?",
+    "options": [
+      "जिराफ़",
+      "चूहा",
+      "बिल्ली",
+      "मेंढक"
+    ],
+    "answer": "जिराफ़"
+  },
+  {
+    "id": 178,
+    "category": "science",
+    "prompt": "रेगिस्तान का जहाज़ किसे कहते हैं?",
+    "options": [
+      "ऊँट",
+      "हाथी",
+      "घोड़ा",
+      "शेर"
+    ],
+    "answer": "ऊँट"
+  },
+  {
+    "id": 179,
+    "category": "science",
+    "prompt": "पेड़ों से हमें क्या मिलता है?",
+    "options": [
+      "फल और छाया",
+      "प्लास्टिक",
+      "मोबाइल",
+      "लोहा"
+    ],
+    "answer": "फल और छाया"
+  },
+  {
+    "id": 180,
+    "category": "science",
+    "prompt": "पानी किस रंग का होता है?",
+    "options": [
+      "रंगहीन",
+      "लाल",
+      "काला",
+      "पीला"
+    ],
+    "answer": "रंगहीन"
+  },
+  {
+    "id": 181,
+    "category": "science",
+    "prompt": "सूरज किस दिशा से निकलता है?",
+    "options": [
+      "पूर्व",
+      "पश्चिम",
+      "उत्तर",
+      "दक्षिण"
+    ],
+    "answer": "पूर्व"
+  },
+  {
+    "id": 182,
+    "category": "science",
+    "prompt": "सूरज किस दिशा में डूबता है?",
+    "options": [
+      "पश्चिम",
+      "पूर्व",
+      "उत्तर",
+      "दक्षिण"
+    ],
+    "answer": "पश्चिम"
+  },
+  {
+    "id": 183,
+    "category": "science",
+    "prompt": "हम किस ग्रह पर रहते हैं?",
+    "options": [
+      "पृथ्वी",
+      "चाँद",
+      "सूरज",
+      "तारे"
+    ],
+    "answer": "पृथ्वी"
+  },
+  {
+    "id": 184,
+    "category": "science",
+    "prompt": "हवाई जहाज़ कहाँ उड़ता है?",
+    "options": [
+      "आसमान में",
+      "पानी में",
+      "ज़मीन के अंदर",
+      "सड़क पर"
+    ],
+    "answer": "आसमान में"
+  },
+  {
+    "id": 185,
+    "category": "science",
+    "prompt": "नाव कहाँ चलती है?",
+    "options": [
+      "पानी में",
+      "सड़क पर",
+      "आसमान में",
+      "पेड़ पर"
+    ],
+    "answer": "पानी में"
+  },
+  {
+    "id": 186,
+    "category": "science",
+    "prompt": "ट्रैफ़िक लाइट में रुकने का रंग?",
+    "options": [
+      "लाल",
+      "हरा",
+      "पीला",
+      "नीला"
+    ],
+    "answer": "लाल"
+  },
+  {
+    "id": 187,
+    "category": "science",
+    "prompt": "ट्रैफ़िक लाइट में चलने का रंग?",
+    "options": [
+      "हरा",
+      "लाल",
+      "काला",
+      "सफ़ेद"
+    ],
+    "answer": "हरा"
+  },
+  {
+    "id": 188,
+    "category": "science",
+    "prompt": "गर्मियों में हम कैसे कपड़े पहनते हैं?",
+    "options": [
+      "सूती हल्के",
+      "ऊनी स्वेटर",
+      "रेनकोट",
+      "कंबल"
+    ],
+    "answer": "सूती हल्के"
+  },
+  {
+    "id": 189,
+    "category": "science",
+    "prompt": "सर्दियों में हम क्या पहनते हैं?",
+    "options": [
+      "स्वेटर",
+      "रेनकोट",
+      "छतरी",
+      "धूप का चश्मा"
+    ],
+    "answer": "स्वेटर"
+  },
+  {
+    "id": 190,
+    "category": "science",
+    "prompt": "बारिश में भीगने से क्या बचाता है?",
+    "options": [
+      "छाता",
+      "स्वेटर",
+      "पंखा",
+      "गेंद"
+    ],
+    "answer": "छाता"
+  },
+  {
+    "id": 191,
+    "category": "science",
+    "prompt": "गाजर किस रंग की होती है?",
+    "options": [
+      "लाल-नारंगी",
+      "नीली",
+      "काली",
+      "सफ़ेद"
+    ],
+    "answer": "लाल-नारंगी"
+  },
+  {
+    "id": 192,
+    "category": "science",
+    "prompt": "आलू ज़मीन के कहाँ उगता है?",
+    "options": [
+      "नीचे",
+      "पेड़ के ऊपर",
+      "आसमान में",
+      "पानी में"
+    ],
+    "answer": "नीचे"
+  },
+  {
+    "id": 193,
+    "category": "science",
+    "prompt": "पक्षी किससे उड़ते हैं?",
+    "options": [
+      "पंखों से",
+      "पैरों से",
+      "दाँतों से",
+      "पूंछ से"
+    ],
+    "answer": "पंखों से"
+  },
+  {
+    "id": 194,
+    "category": "science",
+    "prompt": "बंदर को कौन सा फल बहुत पसंद है?",
+    "options": [
+      "केला",
+      "मिर्च",
+      "नींबू",
+      "प्याज़"
+    ],
+    "answer": "केला"
+  },
+  {
+    "id": 195,
+    "category": "science",
+    "prompt": "मेंढक कहाँ रहता है?",
+    "options": [
+      "पानी और ज़मीन दोनों",
+      "सिर्फ़ आग में",
+      "सिर्फ़ आसमान में",
+      "सिर्फ़ पेड़ में"
+    ],
+    "answer": "पानी और ज़मीन दोनों"
+  },
+  {
+    "id": 196,
+    "category": "science",
+    "prompt": "खाना खाने से पहले क्या करें?",
+    "options": [
+      "हाथ धोएँ",
+      "टीवी देखें",
+      "कूदें",
+      "सो जाएँ"
+    ],
+    "answer": "हाथ धोएँ"
+  },
+  {
+    "id": 197,
+    "category": "science",
+    "prompt": "दिन में कितनी बार ब्रश करें?",
+    "options": [
+      "2 बार",
+      "0 बार",
+      "10 बार",
+      "5 बार"
+    ],
+    "answer": "2 बार"
+  },
+  {
+    "id": 198,
+    "category": "science",
+    "prompt": "कचरा कहाँ डालना चाहिए?",
+    "options": [
+      "कूड़ेदान में",
+      "सड़क पर",
+      "बिस्तर पर",
+      "नदी में"
+    ],
+    "answer": "कूड़ेदान में"
+  },
+  {
+    "id": 199,
+    "category": "science",
+    "prompt": "आँखों की रोशनी के लिए अच्छा?",
+    "options": [
+      "हरी सब्ज़ियाँ",
+      "बहुत ज़्यादा मोबाइल",
+      "मिट्टी",
+      "कैंडी"
+    ],
+    "answer": "हरी सब्ज़ियाँ"
+  },
+  {
+    "id": 200,
+    "category": "science",
+    "prompt": "साल में मुख्य मौसम कितने?",
+    "options": [
+      "3",
+      "1",
+      "8",
+      "10"
+    ],
+    "answer": "3"
+  },
+  {
+    "id": 201,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#ef4444",
+    "options": [
+      "लाल (Red)",
+      "नीला (Blue)",
+      "हरा (Green)",
+      "पीला (Yellow)"
+    ],
+    "answer": "लाल (Red)"
+  },
+  {
+    "id": 202,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#3b82f6",
+    "options": [
+      "नीला (Blue)",
+      "लाल (Red)",
+      "पीला (Yellow)",
+      "काला (Black)"
+    ],
+    "answer": "नीला (Blue)"
+  },
+  {
+    "id": 203,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#22c55e",
+    "options": [
+      "हरा (Green)",
+      "गुलाबी (Pink)",
+      "काला (Black)",
+      "नारंगी (Orange)"
+    ],
+    "answer": "हरा (Green)"
+  },
+  {
+    "id": 204,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#facc15",
+    "options": [
+      "पीला (Yellow)",
+      "नीला (Blue)",
+      "भूरा (Brown)",
+      "सफ़ेद (White)"
+    ],
+    "answer": "पीला (Yellow)"
+  },
+  {
+    "id": 205,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#f97316",
+    "options": [
+      "नारंगी (Orange)",
+      "हरा (Green)",
+      "काला (Black)",
+      "नीला (Blue)"
+    ],
+    "answer": "नारंगी (Orange)"
+  },
+  {
+    "id": 206,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#ec4899",
+    "options": [
+      "गुलाबी (Pink)",
+      "हरा (Green)",
+      "काला (Black)",
+      "भूरा (Brown)"
+    ],
+    "answer": "गुलाबी (Pink)"
+  },
+  {
+    "id": 207,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#9333ea",
+    "options": [
+      "बैंगनी (Purple)",
+      "पीला (Yellow)",
+      "सफ़ेद (White)",
+      "लाल (Red)"
+    ],
+    "answer": "बैंगनी (Purple)"
+  },
+  {
+    "id": 208,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#f8fafc",
+    "options": [
+      "सफ़ेद (White)",
+      "काला (Black)",
+      "लाल (Red)",
+      "हरा (Green)"
+    ],
+    "answer": "सफ़ेद (White)"
+  },
+  {
+    "id": 209,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#0f172a",
+    "options": [
+      "काला (Black)",
+      "सफ़ेद (White)",
+      "पीला (Yellow)",
+      "गुलाबी (Pink)"
+    ],
+    "answer": "काला (Black)"
+  },
+  {
+    "id": 210,
+    "category": "colors",
+    "prompt": "यह कौन सा रंग है?",
+    "colorSwatch": "#92400e",
+    "options": [
+      "भूरा (Brown)",
+      "नीला (Blue)",
+      "हरा (Green)",
+      "गुलाबी (Pink)"
+    ],
+    "answer": "भूरा (Brown)"
+  },
+  {
+    "id": 211,
+    "category": "colors",
+    "prompt": "लाल टमाटर का रंग चुनें!",
+    "colorSwatch": "#ef4444",
+    "options": [
+      "लाल (Red)",
+      "हरा (Green)",
+      "नीला (Blue)",
+      "बैंगनी (Purple)"
+    ],
+    "answer": "लाल (Red)"
+  },
+  {
+    "id": 212,
+    "category": "colors",
+    "prompt": "पके केले का रंग चुनें!",
+    "colorSwatch": "#facc15",
+    "options": [
+      "पीला (Yellow)",
+      "काला (Black)",
+      "नीला (Blue)",
+      "लाल (Red)"
+    ],
+    "answer": "पीला (Yellow)"
+  },
+  {
+    "id": 213,
+    "category": "colors",
+    "prompt": "हरी घास का रंग चुनें!",
+    "colorSwatch": "#22c55e",
+    "options": [
+      "हरा (Green)",
+      "लाल (Red)",
+      "गुलाबी (Pink)",
+      "सफ़ेद (White)"
+    ],
+    "answer": "हरा (Green)"
+  },
+  {
+    "id": 214,
+    "category": "colors",
+    "prompt": "समुद्र के पानी का रंग चुनें!",
+    "colorSwatch": "#3b82f6",
+    "options": [
+      "नीला (Blue)",
+      "नारंगी (Orange)",
+      "भूरा (Brown)",
+      "काला (Black)"
+    ],
+    "answer": "नीला (Blue)"
+  },
+  {
+    "id": 215,
+    "category": "colors",
+    "prompt": "सफ़ेद खरगोश का रंग चुनें!",
+    "colorSwatch": "#f8fafc",
+    "options": [
+      "सफ़ेद (White)",
+      "लाल (Red)",
+      "हरा (Green)",
+      "बैंगनी (Purple)"
+    ],
+    "answer": "सफ़ेद (White)"
+  },
+  {
+    "id": 216,
+    "category": "colors",
+    "prompt": "संतरे का रंग चुनें!",
+    "colorSwatch": "#f97316",
+    "options": [
+      "नारंगी (Orange)",
+      "नीला (Blue)",
+      "काला (Black)",
+      "गुलाबी (Pink)"
+    ],
+    "answer": "नारंगी (Orange)"
+  },
+  {
+    "id": 217,
+    "category": "colors",
+    "prompt": "कमल के फूल का रंग चुनें!",
+    "colorSwatch": "#ec4899",
+    "options": [
+      "गुलाबी (Pink)",
+      "काला (Black)",
+      "भूरा (Brown)",
+      "पीला (Yellow)"
+    ],
+    "answer": "गुलाबी (Pink)"
+  },
+  {
+    "id": 218,
+    "category": "colors",
+    "prompt": "बैंगन का रंग चुनें!",
+    "colorSwatch": "#9333ea",
+    "options": [
+      "बैंगनी (Purple)",
+      "हरा (Green)",
+      "सफ़ेद (White)",
+      "लाल (Red)"
+    ],
+    "answer": "बैंगनी (Purple)"
+  },
+  {
+    "id": 219,
+    "category": "colors",
+    "prompt": "चॉकलेट का रंग चुनें!",
+    "colorSwatch": "#92400e",
+    "options": [
+      "भूरा (Brown)",
+      "पीला (Yellow)",
+      "नीला (Blue)",
+      "सफ़ेद (White)"
+    ],
+    "answer": "भूरा (Brown)"
+  },
+  {
+    "id": 220,
+    "category": "colors",
+    "prompt": "कौए का रंग चुनें!",
+    "colorSwatch": "#0f172a",
+    "options": [
+      "काला (Black)",
+      "सफ़ेद (White)",
+      "हरा (Green)",
+      "गुलाबी (Pink)"
+    ],
+    "answer": "काला (Black)"
+  }
 ]

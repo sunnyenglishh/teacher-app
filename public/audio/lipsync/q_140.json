@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpayg4bdvf.wav",
+    "duration": 5.62
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.16, "value": "E" },
+    { "start": 0.16, "end": 0.30, "value": "B" },
+    { "start": 0.30, "end": 0.44, "value": "C" },
+    { "start": 0.44, "end": 0.58, "value": "B" },
+    { "start": 0.58, "end": 0.97, "value": "X" },
+    { "start": 0.97, "end": 1.08, "value": "B" },
+    { "start": 1.08, "end": 1.15, "value": "C" },
+    { "start": 1.15, "end": 1.36, "value": "F" },
+    { "start": 1.36, "end": 1.43, "value": "B" },
+    { "start": 1.43, "end": 1.64, "value": "C" },
+    { "start": 1.64, "end": 1.99, "value": "B" },
+    { "start": 1.99, "end": 2.13, "value": "X" },
+    { "start": 2.13, "end": 2.41, "value": "B" },
+    { "start": 2.41, "end": 2.49, "value": "A" },
+    { "start": 2.49, "end": 2.59, "value": "C" },
+    { "start": 2.59, "end": 2.80, "value": "B" },
+    { "start": 2.80, "end": 3.00, "value": "X" },
+    { "start": 3.00, "end": 3.04, "value": "B" },
+    { "start": 3.04, "end": 3.20, "value": "D" },
+    { "start": 3.20, "end": 3.24, "value": "C" },
+    { "start": 3.24, "end": 3.57, "value": "B" },
+    { "start": 3.57, "end": 3.78, "value": "C" },
+    { "start": 3.78, "end": 3.85, "value": "B" },
+    { "start": 3.85, "end": 3.92, "value": "C" },
+    { "start": 3.92, "end": 4.02, "value": "A" },
+    { "start": 4.02, "end": 4.12, "value": "B" },
+    { "start": 4.12, "end": 4.19, "value": "C" },
+    { "start": 4.19, "end": 4.34, "value": "A" },
+    { "start": 4.34, "end": 4.42, "value": "B" },
+    { "start": 4.42, "end": 4.50, "value": "A" },
+    { "start": 4.50, "end": 4.73, "value": "C" },
+    { "start": 4.73, "end": 4.80, "value": "B" },
+    { "start": 4.80, "end": 5.22, "value": "C" },
+    { "start": 5.22, "end": 5.62, "value": "X" }
+  ]
+}

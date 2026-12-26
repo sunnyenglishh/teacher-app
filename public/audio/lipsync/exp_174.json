@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp9d4b2ylu.wav",
+    "duration": 2.61
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.15, "value": "F" },
+    { "start": 0.15, "end": 0.64, "value": "B" },
+    { "start": 0.64, "end": 1.07, "value": "X" },
+    { "start": 1.07, "end": 1.14, "value": "C" },
+    { "start": 1.14, "end": 1.77, "value": "B" },
+    { "start": 1.77, "end": 1.98, "value": "C" },
+    { "start": 1.98, "end": 2.12, "value": "B" },
+    { "start": 2.12, "end": 2.61, "value": "X" }
+  ]
+}

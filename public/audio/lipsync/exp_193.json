@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp06rq97_a.wav",
+    "duration": 2.69
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.09, "value": "B" },
+    { "start": 0.09, "end": 0.44, "value": "C" },
+    { "start": 0.44, "end": 0.54, "value": "A" },
+    { "start": 0.54, "end": 0.92, "value": "B" },
+    { "start": 0.92, "end": 1.06, "value": "D" },
+    { "start": 1.06, "end": 1.27, "value": "E" },
+    { "start": 1.27, "end": 1.48, "value": "B" },
+    { "start": 1.48, "end": 1.62, "value": "E" },
+    { "start": 1.62, "end": 1.69, "value": "G" },
+    { "start": 1.69, "end": 1.97, "value": "B" },
+    { "start": 1.97, "end": 2.04, "value": "C" },
+    { "start": 2.04, "end": 2.18, "value": "B" },
+    { "start": 2.18, "end": 2.69, "value": "X" }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpgseo6tt4.wav",
+    "duration": 4.20
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.21, "value": "D" },
+    { "start": 0.21, "end": 0.35, "value": "B" },
+    { "start": 0.35, "end": 0.42, "value": "C" },
+    { "start": 0.42, "end": 0.70, "value": "B" },
+    { "start": 0.70, "end": 1.06, "value": "X" },
+    { "start": 1.06, "end": 1.11, "value": "B" },
+    { "start": 1.11, "end": 1.22, "value": "C" },
+    { "start": 1.22, "end": 1.50, "value": "B" },
+    { "start": 1.50, "end": 1.70, "value": "F" },
+    { "start": 1.70, "end": 1.78, "value": "E" },
+    { "start": 1.78, "end": 1.99, "value": "H" },
+    { "start": 1.99, "end": 2.06, "value": "B" },
+    { "start": 2.06, "end": 2.13, "value": "H" },
+    { "start": 2.13, "end": 2.27, "value": "D" },
+    { "start": 2.27, "end": 2.41, "value": "E" },
+    { "start": 2.41, "end": 2.49, "value": "A" },
+    { "start": 2.49, "end": 2.86, "value": "C" },
+    { "start": 2.86, "end": 2.93, "value": "B" },
+    { "start": 2.93, "end": 3.07, "value": "C" },
+    { "start": 3.07, "end": 3.14, "value": "F" },
+    { "start": 3.14, "end": 3.21, "value": "C" },
+    { "start": 3.21, "end": 3.42, "value": "E" },
+    { "start": 3.42, "end": 3.70, "value": "C" },
+    { "start": 3.70, "end": 3.84, "value": "B" },
+    { "start": 3.84, "end": 4.20, "value": "X" }
+  ]
+}

@@ -17,6 +17,7 @@ import {
   LayoutGrid,
   Leaf,
   Music,
+  Palette,
   Play,
   RotateCcw,
   Sparkles,
@@ -30,7 +31,7 @@ import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { toggleReducedMotion, useReducedMotion } from "@/character/core/reducedMotionStore";
 import { audioEngine, type AudioStatusSnapshot } from "@/lib/audioEngine";
-import { useGameStore, type SubjectCategory } from "@/store/gameStore";
+import { useGameStore, type DifficultyLevel, type SubjectCategory } from "@/store/gameStore";
 
 const LabScene3D = dynamic(
   () => import("@/components/LabScene3D").then((m) => m.LabScene3D),
@@ -59,6 +60,18 @@ const OPTION_INDEX_LABELS = ["क", "ख", "ग", "घ"];
 type AppLanguage = "hi" | "en";
 const LANG_STORAGE_KEY = "teacher_app_lang_v1";
 
+const DIFFICULTIES: {
+  id: DifficultyLevel;
+  labelHi: string;
+  labelEn: string;
+  ageHi: string;
+  ageEn: string;
+}[] = [
+  { id: "easy", labelHi: "आसान", labelEn: "Easy", ageHi: "3–5 साल", ageEn: "3–5 yrs" },
+  { id: "medium", labelHi: "मध्यम", labelEn: "Medium", ageHi: "6–8 साल", ageEn: "6–8 yrs" },
+  { id: "hard", labelHi: "कठिन", labelEn: "Hard", ageHi: "8–10 साल", ageEn: "8–10 yrs" },
+];
+
 const CATEGORIES: {
   id: SubjectCategory;
   labelHi: string;
@@ -70,6 +83,7 @@ const CATEGORIES: {
   { id: "english", labelHi: "अंग्रेज़ी", labelEn: "English", Icon: BookOpen },
   { id: "hindi", labelHi: "हिंदी", labelEn: "Hindi", Icon: Languages },
   { id: "science", labelHi: "विज्ञान", labelEn: "Science", Icon: FlaskConical },
+  { id: "colors", labelHi: "रंग", labelEn: "Colors", Icon: Palette },
 ];
 
 const TEACHER_META = {
@@ -110,6 +124,7 @@ export default function VaigyanikUnclePage() {
     started,
     characterId,
     category,
+    difficulty,
     roundQuestions,
     currentIdx,
     score,
@@ -127,6 +142,7 @@ export default function VaigyanikUnclePage() {
     bgmMuted,
     setCharacterId,
     setCategory,
+    setDifficulty,
     hydrateFromStorage,
     startGame,
     exitToMenu,
@@ -147,10 +163,14 @@ export default function VaigyanikUnclePage() {
     try {
       const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
       if (saved === "en" || saved === "hi") setLang(saved);
+      const savedDiff = window.localStorage.getItem("teacher_app_diff_v1");
+      if (savedDiff === "easy" || savedDiff === "medium" || savedDiff === "hard") {
+        setDifficulty(savedDiff);
+      }
     } catch {
       // Ignore storage read errors
     }
-  }, []);
+  }, [setDifficulty]);
 
   const changeLanguage = (next: AppLanguage) => {
     setLang(next);
@@ -421,6 +441,32 @@ export default function VaigyanikUnclePage() {
             })}
           </div>
 
+          {/* Difficulty Level Selector (Easy 3-5y / Medium 6-8y / Hard 8-10y) */}
+          <div role="group" aria-label="Difficulty level" className="mt-2 flex flex-wrap justify-center gap-2">
+            {DIFFICULTIES.map((d) => {
+              const isSelected = difficulty === d.id;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setDifficulty(d.id)}
+                  className={`rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                    isSelected
+                      ? d.id === "hard"
+                        ? "border-rose-300 bg-rose-500/25 text-rose-100 shadow-sm"
+                        : d.id === "medium"
+                          ? "border-sky-300 bg-sky-500/25 text-sky-100 shadow-sm"
+                          : "border-emerald-300 bg-emerald-500/25 text-emerald-100 shadow-sm"
+                      : "border-white/12 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]"
+                  }`}
+                >
+                  {lang === "hi" ? `${d.labelHi} · ${d.ageHi}` : `${d.labelEn} · ${d.ageEn}`}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             type="button"
             onClick={startGame}
@@ -615,6 +661,15 @@ export default function VaigyanikUnclePage() {
           {!isFinished && currentQ && (
             <div className="quiz-inner">
               <div className="flex flex-col gap-[clamp(8px,2.2cqi,16px)]">
+                {currentQ.colorSwatch && (
+                  <div className="flex justify-center">
+                    <div
+                      aria-label="Color preview"
+                      className="h-16 w-16 sm:h-20 sm:w-20 rounded-full border-4 border-white/80 shadow-[0_0_28px_rgba(255,255,255,0.28)]"
+                      style={{ backgroundColor: currentQ.colorSwatch }}
+                    />
+                  </div>
+                )}
                 <h2 className="quiz-prompt">{currentQ.prompt}</h2>
                 <div className="quiz-actions">
                   <button

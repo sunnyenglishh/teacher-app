@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmprgo1y8ry.wav",
+    "duration": 5.09
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.15, "value": "C" },
+    { "start": 0.15, "end": 0.29, "value": "B" },
+    { "start": 0.29, "end": 0.36, "value": "F" },
+    { "start": 0.36, "end": 0.44, "value": "A" },
+    { "start": 0.44, "end": 0.65, "value": "C" },
+    { "start": 0.65, "end": 0.75, "value": "A" },
+    { "start": 0.75, "end": 0.85, "value": "D" },
+    { "start": 0.85, "end": 0.90, "value": "C" },
+    { "start": 0.90, "end": 0.98, "value": "A" },
+    { "start": 0.98, "end": 1.03, "value": "C" },
+    { "start": 1.03, "end": 1.29, "value": "B" },
+    { "start": 1.29, "end": 1.77, "value": "X" },
+    { "start": 1.77, "end": 1.82, "value": "B" },
+    { "start": 1.82, "end": 1.86, "value": "E" },
+    { "start": 1.86, "end": 1.93, "value": "H" },
+    { "start": 1.93, "end": 2.00, "value": "C" },
+    { "start": 2.00, "end": 2.07, "value": "B" },
+    { "start": 2.07, "end": 2.15, "value": "A" },
+    { "start": 2.15, "end": 2.23, "value": "F" },
+    { "start": 2.23, "end": 2.31, "value": "A" },
+    { "start": 2.31, "end": 3.03, "value": "B" },
+    { "start": 3.03, "end": 3.10, "value": "E" },
+    { "start": 3.10, "end": 3.38, "value": "F" },
+    { "start": 3.38, "end": 3.45, "value": "E" },
+    { "start": 3.45, "end": 3.87, "value": "B" },
+    { "start": 3.87, "end": 3.95, "value": "A" },
+    { "start": 3.95, "end": 4.37, "value": "B" },
+    { "start": 4.37, "end": 4.58, "value": "E" },
+    { "start": 4.58, "end": 4.65, "value": "B" },
+    { "start": 4.65, "end": 5.09, "value": "X" }
+  ]
+}

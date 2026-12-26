@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpxbuhgki_.wav",
+    "duration": 7.13
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.16, "value": "C" },
+    { "start": 0.16, "end": 0.30, "value": "E" },
+    { "start": 0.30, "end": 0.38, "value": "A" },
+    { "start": 0.38, "end": 0.62, "value": "C" },
+    { "start": 0.62, "end": 0.76, "value": "B" },
+    { "start": 0.76, "end": 1.07, "value": "X" },
+    { "start": 1.07, "end": 1.12, "value": "B" },
+    { "start": 1.12, "end": 1.58, "value": "E" },
+    { "start": 1.58, "end": 1.79, "value": "F" },
+    { "start": 1.79, "end": 2.40, "value": "B" },
+    { "start": 2.40, "end": 2.48, "value": "A" },
+    { "start": 2.48, "end": 2.66, "value": "D" },
+    { "start": 2.66, "end": 2.73, "value": "C" },
+    { "start": 2.73, "end": 2.81, "value": "A" },
+    { "start": 2.81, "end": 3.05, "value": "C" },
+    { "start": 3.05, "end": 3.26, "value": "B" },
+    { "start": 3.26, "end": 3.50, "value": "X" },
+    { "start": 3.50, "end": 4.06, "value": "B" },
+    { "start": 4.06, "end": 4.13, "value": "F" },
+    { "start": 4.13, "end": 4.27, "value": "B" },
+    { "start": 4.27, "end": 4.48, "value": "C" },
+    { "start": 4.48, "end": 4.62, "value": "B" },
+    { "start": 4.62, "end": 4.93, "value": "X" },
+    { "start": 4.93, "end": 5.07, "value": "B" },
+    { "start": 5.07, "end": 5.14, "value": "C" },
+    { "start": 5.14, "end": 5.28, "value": "B" },
+    { "start": 5.28, "end": 5.49, "value": "F" },
+    { "start": 5.49, "end": 5.93, "value": "B" },
+    { "start": 5.93, "end": 6.06, "value": "C" },
+    { "start": 6.06, "end": 6.41, "value": "B" },
+    { "start": 6.41, "end": 6.62, "value": "C" },
+    { "start": 6.62, "end": 6.69, "value": "B" },
+    { "start": 6.69, "end": 7.13, "value": "X" }
+  ]
+}

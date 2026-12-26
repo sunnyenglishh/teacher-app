@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpmn3he915.wav",
+    "duration": 3.72
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "B" },
+    { "start": 0.10, "end": 0.17, "value": "C" },
+    { "start": 0.17, "end": 0.37, "value": "D" },
+    { "start": 0.37, "end": 0.45, "value": "C" },
+    { "start": 0.45, "end": 0.59, "value": "G" },
+    { "start": 0.59, "end": 0.80, "value": "B" },
+    { "start": 0.80, "end": 0.89, "value": "A" },
+    { "start": 0.89, "end": 0.95, "value": "B" },
+    { "start": 0.95, "end": 1.00, "value": "C" },
+    { "start": 1.00, "end": 1.70, "value": "B" },
+    { "start": 1.70, "end": 1.95, "value": "X" },
+    { "start": 1.95, "end": 2.17, "value": "B" },
+    { "start": 2.17, "end": 2.45, "value": "C" },
+    { "start": 2.45, "end": 2.53, "value": "A" },
+    { "start": 2.53, "end": 2.62, "value": "C" },
+    { "start": 2.62, "end": 2.69, "value": "B" },
+    { "start": 2.69, "end": 2.90, "value": "F" },
+    { "start": 2.90, "end": 3.32, "value": "B" },
+    { "start": 3.32, "end": 3.72, "value": "X" }
+  ]
+}

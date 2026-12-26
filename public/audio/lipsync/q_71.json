@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpp8zieqa6.wav",
+    "duration": 6.33
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.37, "value": "C" },
+    { "start": 0.37, "end": 0.44, "value": "E" },
+    { "start": 0.44, "end": 0.92, "value": "B" },
+    { "start": 0.92, "end": 1.00, "value": "A" },
+    { "start": 1.00, "end": 1.10, "value": "F" },
+    { "start": 1.10, "end": 1.24, "value": "D" },
+    { "start": 1.24, "end": 1.31, "value": "C" },
+    { "start": 1.31, "end": 1.42, "value": "A" },
+    { "start": 1.42, "end": 1.50, "value": "B" },
+    { "start": 1.50, "end": 1.78, "value": "E" },
+    { "start": 1.78, "end": 1.92, "value": "F" },
+    { "start": 1.92, "end": 1.99, "value": "B" },
+    { "start": 1.99, "end": 2.41, "value": "X" },
+    { "start": 2.41, "end": 2.47, "value": "B" },
+    { "start": 2.47, "end": 2.53, "value": "F" },
+    { "start": 2.53, "end": 2.60, "value": "C" },
+    { "start": 2.60, "end": 2.81, "value": "B" },
+    { "start": 2.81, "end": 3.13, "value": "X" },
+    { "start": 3.13, "end": 3.18, "value": "B" },
+    { "start": 3.18, "end": 3.22, "value": "E" },
+    { "start": 3.22, "end": 3.29, "value": "C" },
+    { "start": 3.29, "end": 3.57, "value": "B" },
+    { "start": 3.57, "end": 3.71, "value": "C" },
+    { "start": 3.71, "end": 3.85, "value": "B" },
+    { "start": 3.85, "end": 4.18, "value": "X" },
+    { "start": 4.18, "end": 4.36, "value": "B" },
+    { "start": 4.36, "end": 4.43, "value": "C" },
+    { "start": 4.43, "end": 4.64, "value": "B" },
+    { "start": 4.64, "end": 4.73, "value": "A" },
+    { "start": 4.73, "end": 5.15, "value": "B" },
+    { "start": 5.15, "end": 5.36, "value": "C" },
+    { "start": 5.36, "end": 5.43, "value": "F" },
+    { "start": 5.43, "end": 5.92, "value": "B" },
+    { "start": 5.92, "end": 6.33, "value": "X" }
+  ]
+}

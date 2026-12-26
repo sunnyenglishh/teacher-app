@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp8y4y5698.wav",
+    "duration": 3.96
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.17, "value": "D" },
+    { "start": 0.17, "end": 0.18, "value": "X" },
+    { "start": 0.18, "end": 0.22, "value": "A" },
+    { "start": 0.22, "end": 0.30, "value": "C" },
+    { "start": 0.30, "end": 0.38, "value": "A" },
+    { "start": 0.38, "end": 1.19, "value": "B" },
+    { "start": 1.19, "end": 1.26, "value": "C" },
+    { "start": 1.26, "end": 1.40, "value": "B" },
+    { "start": 1.40, "end": 1.98, "value": "X" },
+    { "start": 1.98, "end": 2.25, "value": "B" },
+    { "start": 2.25, "end": 2.32, "value": "H" },
+    { "start": 2.32, "end": 2.39, "value": "D" },
+    { "start": 2.39, "end": 2.53, "value": "B" },
+    { "start": 2.53, "end": 2.59, "value": "A" },
+    { "start": 2.59, "end": 2.65, "value": "C" },
+    { "start": 2.65, "end": 2.73, "value": "A" },
+    { "start": 2.73, "end": 2.85, "value": "C" },
+    { "start": 2.85, "end": 2.92, "value": "B" },
+    { "start": 2.92, "end": 3.06, "value": "C" },
+    { "start": 3.06, "end": 3.17, "value": "A" },
+    { "start": 3.17, "end": 3.24, "value": "B" },
+    { "start": 3.24, "end": 3.38, "value": "C" },
+    { "start": 3.38, "end": 3.52, "value": "B" },
+    { "start": 3.52, "end": 3.96, "value": "X" }
+  ]
+}
