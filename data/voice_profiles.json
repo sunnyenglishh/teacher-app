@@ -25,11 +25,13 @@
     },
     "meethi_madam": {
       "name": "मीठी मैडम",
-      "mayaVoice": "auto_female_hi",
+      "engine": "edge-tts",
+      "voice": "hi-IN-SwaraNeural",
+      "pitch": "+6Hz",
+      "rate": "-4%",
       "lang": "hi",
-      "ffmpegFilter": "loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
-      "fallbackPitchFilter": "asetrate=24000*1.26,aresample=24000,atempo=0.81,highshelf=g=3:f=3000,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
-      "tone": "sweet, gentle, warm young Indian female teacher"
+      "ffmpegFilter": "loudnorm=I=-13:TP=-1.0:LRA=7",
+      "tone": "sweet, gentle, warm young Indian female kindergarten teacher"
     }
   }
 }

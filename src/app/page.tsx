@@ -611,18 +611,6 @@ export default function VaigyanikUnclePage() {
             >
               {voiceMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             </button>
-            <button
-              type="button"
-              onClick={toggleBgmMute}
-              aria-label={bgmMuted ? "संगीत चालू करें" : "संगीत बंद करें"}
-              className={`header-icon-btn inline-flex items-center justify-center border ${
-                bgmMuted
-                  ? "bg-rose-500/20 border-rose-300/40 text-rose-100"
-                  : "bg-white/[0.06] hover:bg-white/[0.12] border-white/12 text-slate-100"
-              }`}
-            >
-              <Music className="h-4 w-4" />
-            </button>
           </div>
         </div>
       </header>

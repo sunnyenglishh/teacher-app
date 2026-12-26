@@ -139,7 +139,7 @@ class LabAudioEngine {
     totalBytesPrefetched: 0,
   };
 
-  private static readonly ASSET_VERSION = "3";
+  private static readonly ASSET_VERSION = "4";
   private static readonly STALL_TIMEOUT_MS = 7500;
   private static readonly MAX_RETRIES = 2;
 
@@ -312,7 +312,7 @@ class LabAudioEngine {
       compressor.release.value = 0.12;
 
       this.bgmGain = this.ctx.createGain();
-      this.bgmGain.gain.value = this.bgmMuted ? 0 : 0.04;
+      this.bgmGain.gain.value = 0;
 
       this.voiceGain.connect(this.analyser);
       this.analyser.connect(compressor);
@@ -1038,13 +1038,15 @@ class LabAudioEngine {
     }
   }
 
-  setBgmMuted(muted: boolean): void {
-    this.bgmMuted = muted;
+  setBgmMuted(_muted: boolean): void {
+    // Background music permanently disabled per user request
+    this.bgmMuted = true;
     if (this.bgmAudio) {
-      this.bgmAudio.volume = muted ? 0 : 0.14;
+      this.bgmAudio.pause();
+      this.bgmAudio.volume = 0;
     }
     if (this.bgmGain && this.ctx) {
-      this.bgmGain.gain.setTargetAtTime(muted ? 0 : 0.04, this.ctx.currentTime, 0.04);
+      this.bgmGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.02);
     }
   }
 
