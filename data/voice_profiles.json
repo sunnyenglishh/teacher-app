@@ -1,36 +1,49 @@
 {
   "engine": "maya-research/maya2-native",
-  "loudnessTarget": "loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
+  "package": "maya3 (Maya3TTS.from_pretrained('maya-research/maya2-native'))",
+  "loudnessTarget": "loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.35,alimiter=limit=0.95",
+  "allAvailableMaya2Voices": [
+    "Ahana", "Vaidehi", "Malini", "Charvi", "Jahnavi",
+    "Nivedita", "Ishwari", "Vrinda", "Kayal", "Tanushree",
+    "Abhay", "Siddhant", "Vasant", "Nakul", "Anirban",
+    "Satvik", "Ritvik", "Sreekar", "Shaunak", "Akshat"
+  ],
   "teachers": {
     "scientist": {
       "name": "वैज्ञानिक अंकल",
-      "mayaVoice": "Abhay",
-      "lang": "hi",
-      "ffmpegFilter": "asetrate=24000*1.04,aresample=24000,atempo=0.97,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
-      "tone": "lively, funny, playful male"
+      "nameEn": "Scientist Uncle",
+      "mayaVoice": "Ritvik",
+      "langs": ["hi", "en"],
+      "fallbackEdgeVoiceHi": "hi-IN-MadhurNeural",
+      "fallbackEdgeVoiceEn": "en-IN-PrabhatNeural",
+      "tone": "lively, funny, playful male scientist"
     },
     "aryabhata": {
       "name": "आर्यभट्ट जी",
-      "mayaVoice": "Abhay",
-      "lang": "hi",
-      "ffmpegFilter": "asetrate=24000*0.95,aresample=24000,atempo=1.04,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
-      "tone": "calm, wise, serious Gurukul sage"
+      "nameEn": "Aryabhata Ji",
+      "mayaVoice": "Siddhant",
+      "langs": ["hi", "en"],
+      "fallbackEdgeVoiceHi": "hi-IN-MadhurNeural",
+      "fallbackEdgeVoiceEn": "en-IN-PrabhatNeural",
+      "tone": "calm, wise, dignified Gurukul sage"
     },
     "danda_sir": {
       "name": "डंडा सर",
+      "nameEn": "Danda Sir",
       "mayaVoice": "Abhay",
-      "lang": "hi",
-      "ffmpegFilter": "asetrate=24000*0.89,aresample=24000,atempo=1.10,bass=g=5:f=140,loudnorm=I=-11:TP=-1.0:LRA=6,volume=1.45,alimiter=limit=0.95",
-      "tone": "deep, heavy, booming authoritative schoolmaster"
+      "langs": ["hi", "en"],
+      "ffmpegFilter": "asetrate=24000*0.92,aresample=24000,atempo=1.07,bass=g=4:f=140,loudnorm=I=-11:TP=-1.0:LRA=6",
+      "fallbackEdgeVoiceHi": "hi-IN-MadhurNeural",
+      "fallbackEdgeVoiceEn": "en-IN-PrabhatNeural",
+      "tone": "deep, heavy, booming strict-but-funny schoolmaster"
     },
     "meethi_madam": {
       "name": "मीठी मैडम",
-      "engine": "edge-tts",
-      "voice": "hi-IN-SwaraNeural",
-      "pitch": "+6Hz",
-      "rate": "-4%",
-      "lang": "hi",
-      "ffmpegFilter": "loudnorm=I=-13:TP=-1.0:LRA=7",
+      "nameEn": "Meethi Madam",
+      "mayaVoice": "Ahana",
+      "langs": ["hi", "en"],
+      "fallbackEdgeVoiceHi": "hi-IN-SwaraNeural",
+      "fallbackEdgeVoiceEn": "en-IN-NeerjaNeural",
       "tone": "sweet, gentle, warm young Indian female kindergarten teacher"
     }
   }
