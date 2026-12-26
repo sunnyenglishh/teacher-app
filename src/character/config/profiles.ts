@@ -126,7 +126,7 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
   meethi_madam: {
     id: "meethi_madam",
     displayName: "मीठी मैडम",
-    originalModelUrl: "/models/meethi_madam.glb?v=3",
+    originalModelUrl: "/models/meethi_madam.glb?v=4",
     enhancedModelUrl: undefined,
     baseSkinRgb: [0.99, 0.80, 0.67],
     angrySkinRgb: [0.96, 0.56, 0.52],

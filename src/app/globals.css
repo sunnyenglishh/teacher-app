@@ -544,12 +544,12 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: clamp(48px, 12.5cqi, 88px);
-  padding: clamp(8px, 2.2cqi, 18px) clamp(10px, 2.5cqi, 20px);
+  min-height: clamp(52px, 12.5cqi, 88px);
+  padding: clamp(18px, 3.8cqi, 24px) clamp(10px, 2.5cqi, 20px) clamp(10px, 2.2cqi, 18px);
   border-radius: clamp(14px, 2.4cqi, 20px);
-  font-size: clamp(0.95rem, 4.1cqi, 1.75rem);
+  font-size: clamp(0.84rem, 3.6cqi, 1.65rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.22;
   word-break: break-word;
   cursor: pointer;
 }

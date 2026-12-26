@@ -1,0 +1,106 @@
+{
+  "danda_sir": {
+    "nose": {
+      "hi": "अरेरे! मेरी नाक पर हाथ मत लगाओ बेटा, पढ़ाई करने आए हो या नाक दबाने?",
+      "en": "Hey! Don't poke my nose! Did you come here to study or to press my nose button?",
+      "mood": "angry",
+      "clip": "angry",
+      "fx": "steam",
+      "emoji": "😤"
+    },
+    "head": {
+      "hi": "ओए! सिर मत खुजाओ मेरा, दिमाग बहुत तेज़ चलता है! चलो सवाल का जवाब दो।",
+      "en": "Whoa! Watch the head, my brain is already sharp! Now focus and answer the question!",
+      "mood": "surprised",
+      "clip": "facepalm",
+      "fx": "hop",
+      "emoji": "👓"
+    },
+    "body": {
+      "hi": "हटो-हटो, गुदगुदी हो रही है! तुम बहुत शैतान हो गए हो, अब जल्दी सही जवाब दो!",
+      "en": "Hey, stop tickling me! You're being super naughty today—now give me the right answer!",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "hop",
+      "emoji": "😆"
+    }
+  },
+  "meethi_madam": {
+    "nose": {
+      "hi": "हाय! बीप-बीप! मेरी नाक कोई घंटी है क्या? चलो प्यार से पढ़ाई करते हैं बेटा।",
+      "en": "Beep-beep! Oh my, is my nose a doorbell? Let's be sweet and learn together!",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "hearts",
+      "emoji": "💖"
+    },
+    "head": {
+      "hi": "अरे, मेरे गजरे का ध्यान रखो नन्हे दोस्त! चलो अगला प्यारा सवाल देखें।",
+      "en": "Careful with my hair flowers, little friend! Let's try the next fun question!",
+      "mood": "happy",
+      "clip": "talking",
+      "fx": "hearts",
+      "emoji": "🌸"
+    },
+    "body": {
+      "hi": "ही-ही! मुझे गुदगुदी मत करो, वरना मैं भी तुम्हें गुदगुदी कर दूँगी! चलो गेम खेलें।",
+      "en": "Hee-hee! Don't tickle me, or I'll tickle you back! Ready for the question?",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "confetti",
+      "emoji": "✨"
+    }
+  },
+  "scientist": {
+    "nose": {
+      "hi": "ज़ूम-बज़्ज़! नाक मत दबाओ, मेरी लैब में कोई रॉकेट लॉन्च हो जाएगा! पढ़ाई पर ध्यान दो बेटा।",
+      "en": "Bzzt! Don't push my nose—you might launch a rocket in the lab! Back to science!",
+      "mood": "surprised",
+      "clip": "sneeze",
+      "fx": "dizzy",
+      "emoji": "🚀"
+    },
+    "head": {
+      "hi": "यूरेका! मेरे सिर पर टैप किया और नया आइडिया आ गया! पर अभी सवाल हल करो।",
+      "en": "Eureka! You tapped my head and unlocked a new idea! Now solve this quiz!",
+      "mood": "surprised",
+      "clip": "happy_jump",
+      "fx": "confetti",
+      "emoji": "💡"
+    },
+    "body": {
+      "hi": "अरे! मेरा एक्सपेरिमेंट हिल गया! शैतानी बंद करो और सुपर साइंटिस्ट बनो!",
+      "en": "Whoa! You shook my experiment! Stop playing around and be a super scientist!",
+      "mood": "happy",
+      "clip": "talking",
+      "fx": "hop",
+      "emoji": "🧪"
+    }
+  },
+  "aryabhata": {
+    "nose": {
+      "hi": "बेटा, ध्यान की मुद्रा में नाक को मत छेड़ो! ज्ञान पाने आए हो, चलो सवाल पर ध्यान दो।",
+      "en": "Dear child, please don't poke a meditating sage's nose! Focus your mind on learning!",
+      "mood": "surprised",
+      "clip": "talking",
+      "fx": "none",
+      "emoji": "🙏"
+    },
+    "head": {
+      "hi": "आशीर्वाद है बेटा, पर मेरा सिर छूने से ज़्यादा ज़रूरी अपना दिमाग चलाना है!",
+      "en": "Blessings, child—but using your own brain works better than tapping mine!",
+      "mood": "happy",
+      "clip": "talking",
+      "fx": "confetti",
+      "emoji": "🌟"
+    },
+    "body": {
+      "hi": "अरेरे, यह तो आश्रम का नियम नहीं है! शांति से बैठो और सही उत्तर चुनें।",
+      "en": "Oh my, that's not the Gurukul way! Sit calmly and pick the right answer!",
+      "mood": "happy",
+      "clip": "talking",
+      "fx": "none",
+      "emoji": "🪔"
+    }
+  }
+}

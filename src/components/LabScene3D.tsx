@@ -13,7 +13,56 @@ import {
 } from "@/character";
 import { SceneProps3D } from "./SceneProps3D";
 
-// Simple ErrorBoundary so if GLB fails to load, a clean placeholder appears
+// Check WebGL support safely before mounting R3F <Canvas> so non-WebGL / weak devices never crash!
+function isWebGLAvailable(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    const gl =
+      canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext("experimental-webgl");
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+
+// Graceful 2D Teacher Fallback Stage (renders if device lacks WebGL or loses GPU context — audio & touch keep working!)
+function Fallback2DTeacherStage({
+  characterId,
+  faceMood,
+  onTouch,
+}: {
+  characterId: CharacterId;
+  faceMood: string;
+  onTouch: (zone: "nose" | "head" | "body") => void;
+}) {
+  const palette: Record<CharacterId, { bg: string; label: string; emoji: string; accent: string }> = {
+    scientist: { bg: "from-sky-900 via-indigo-900 to-slate-900", label: "वैज्ञानिक अंकल", emoji: "👨‍🔬", accent: "border-sky-300/40" },
+    aryabhata: { bg: "from-amber-900 via-orange-900 to-slate-900", label: "आर्यभट्ट जी", emoji: "🧙‍♂️", accent: "border-amber-300/40" },
+    danda_sir: { bg: "from-rose-900 via-amber-900 to-slate-900", label: "डंडा सर", emoji: "👨‍🏫", accent: "border-rose-300/40" },
+    meethi_madam: { bg: "from-pink-900 via-fuchsia-900 to-slate-900", label: "मीठी मैडम", emoji: "👩‍🏫", accent: "border-pink-300/40" },
+  };
+  const info = palette[characterId] ?? palette.scientist;
+  return (
+    <div
+      onClick={() => onTouch("body")}
+      className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-b ${info.bg} p-6 text-center select-none cursor-pointer`}
+    >
+      <div
+        className={`flex h-36 w-36 items-center justify-center rounded-full border-4 ${info.accent} bg-white/10 text-7xl shadow-2xl transition-transform duration-200 ${
+          faceMood === "happy" ? "scale-110" : faceMood === "angry" ? "scale-95" : "scale-100"
+        }`}
+      >
+        {info.emoji}
+      </div>
+      <p className="mt-4 text-lg font-extrabold text-amber-200">{info.label}</p>
+    </div>
+  );
+}
+
+// Simple ErrorBoundary so if GLB or WebGL fails to load, a clean 2D fallback appears (never crashes app!)
 class ModelErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },
   { hasError: boolean }
@@ -48,7 +97,8 @@ function polishCharacterMaterials(
     const mesh = obj as THREE.Mesh;
     if (!mesh.isMesh) return;
     mesh.castShadow = shadowsEnabled;
-    mesh.receiveShadow = shadowsEnabled;
+    // Disable self-shadowing on character meshes to eliminate moire / horizontal shadow-acne stripes!
+    mesh.receiveShadow = false;
 
     if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) {
       morphMeshes.push(mesh);
@@ -123,7 +173,8 @@ function CharacterGLB({
   const rareEvent = useGameStore((s) => s.rareEvent);
   const charFx = useGameStore((s) => s.charFx);
   const tally = useGameStore((s) => s.tally);
-  const triggerNoseTap = useGameStore((s) => s.triggerNoseTap);
+  const triggerTouchReaction = useGameStore((s) => s.triggerTouchReaction);
+  const touchBounceAt = useGameStore((s) => s.touchBounceAt);
   const setCharacterLoaded = useGameStore((s) => s.setCharacterLoaded);
 
   const profile = useMemo(() => getCharacterProfile(characterId), [characterId]);
@@ -170,7 +221,8 @@ function CharacterGLB({
         setCharacterLoaded(true);
         onLoadProgress(100);
 
-        if (preloadOthers) {
+        // Skip preloading all other 3D rigs on low-RAM ₹10K Android phones to prevent GPU OOM
+        if (preloadOthers && detectDeviceProfile().tier !== "low") {
           const others = [
             "/models/scientist.glb",
             "/models/aryabhata.glb",
@@ -360,25 +412,42 @@ function CharacterGLB({
       dampKey(["look_right"], gx > 0.1 ? gx : 0, 14);
       dampKey(["look_up"], gy > 0.1 ? gy : 0, 14);
 
-      // Vivid facial moods (brows/eyelids only — zero mouth conflict!)
-      dampKey(["angry"], faceMood === "angry" ? 1.0 : 0, 11);
+      // Vivid facial moods (clamp angry eyelid weight while blinking so lids never double-displace!)
+      dampKey(["angry"], faceMood === "angry" ? (isBlinking ? 0.45 : 1.0) : 0, 11);
       dampKey(["happy"], faceMood === "happy" ? 1.0 : 0, 11);
       dampKey(["surprised"], faceMood === "surprised" ? 1.0 : 0, 11);
+    }
+
+    // Playful 220ms Squash & Stretch spring bounce on direct teacher touch!
+    if (groupRef.current) {
+      const elapsedMs = Date.now() - touchBounceAt;
+      if (touchBounceAt > 0 && elapsedMs >= 0 && elapsedMs < 240) {
+        const p = elapsedMs / 240;
+        const env = Math.sin(p * Math.PI);
+        const sx = 1 + 0.08 * env;
+        const sy = 1 - 0.10 * env;
+        groupRef.current.scale.set(sx, sy, sx);
+      } else {
+        groupRef.current.scale.set(1, 1, 1);
+      }
     }
   });
 
   if (!loadedAsset) return <PlaceholderCharacter />;
 
+  const handleZonePointerDown =
+    (zone: "nose" | "head" | "body") => (e: { stopPropagation: () => void }) => {
+      e.stopPropagation();
+      void triggerTouchReaction(zone);
+    };
+
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
       <primitive object={loadedAsset.scene} />
-      {/* Invisible tap hitbox on teacher's nose -> Sneeze Easter egg! */}
+      {/* 1. Nose hit-zone (highest priority playful poke) */}
       <mesh
         position={[0, 1.76, 0.34]}
-        onClick={(e) => {
-          e.stopPropagation();
-          triggerNoseTap();
-        }}
+        onPointerDown={handleZonePointerDown("nose")}
         onPointerOver={() => {
           document.body.style.cursor = "pointer";
         }}
@@ -386,7 +455,35 @@ function CharacterGLB({
           document.body.style.cursor = "auto";
         }}
       >
-        <sphereGeometry args={[0.16, 10, 10]} />
+        <sphereGeometry args={[0.14, 10, 10]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      {/* 2. Head / hair / glasses hit-zone */}
+      <mesh
+        position={[0, 1.98, 0.05]}
+        onPointerDown={handleZonePointerDown("head")}
+        onPointerOver={() => {
+          document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          document.body.style.cursor = "auto";
+        }}
+      >
+        <sphereGeometry args={[0.28, 10, 10]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      {/* 3. Body / chest / belly / saree hit-zone */}
+      <mesh
+        position={[0, 1.15, 0.08]}
+        onPointerDown={handleZonePointerDown("body")}
+        onPointerOver={() => {
+          document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          document.body.style.cursor = "auto";
+        }}
+      >
+        <sphereGeometry args={[0.34, 10, 10]} />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
     </group>
@@ -684,16 +781,19 @@ function PlaceholderCharacter() {
 }
 
 function CameraRig() {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const screenShake = useGameStore((s) => s.screenShake);
   const clip = useGameStore((s) => s.clip);
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     const isAngry = clip === "angry";
-    const baseZ = isAngry ? 2.58 : 3.28;
+    // Responsive Z pullback on narrow portrait mobile viewports (360x740) so head/hands never clip!
+    const aspect = size.width / Math.max(1, size.height);
+    const portraitPullback = aspect < 0.85 ? THREE.MathUtils.clamp((0.85 - aspect) * 1.45, 0, 0.85) : 0;
+    const baseZ = (isAngry ? 2.68 : 3.28) + portraitPullback;
     let cx = Math.sin(t * 0.45) * (isAngry ? 0.05 : 0.09);
-    let cy = (isAngry ? 1.64 : 1.56) + Math.sin(t * 0.7) * 0.025;
+    let cy = (isAngry ? 1.62 : 1.56) + Math.sin(t * 0.7) * 0.025;
 
     if (screenShake) {
       cx += (Math.random() - 0.5) * 0.16;
@@ -703,7 +803,7 @@ function CameraRig() {
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, cx, 0.14);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.14);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.12);
-    camera.lookAt(0, isAngry ? 1.56 : 1.38, 0);
+    camera.lookAt(0, isAngry ? 1.54 : 1.38, 0);
   });
 
   return null;
@@ -830,9 +930,22 @@ export function LabScene3D() {
   const characterId = useGameStore((s) => s.characterId);
   const sceneEnvFx = useGameStore((s) => s.sceneEnvFx);
   const characterLoaded = useGameStore((s) => s.characterLoaded);
+  const setCharacterLoaded = useGameStore((s) => s.setCharacterLoaded);
+  const triggerTouchReaction = useGameStore((s) => s.triggerTouchReaction);
   const deviceProfile = useMemo(() => detectDeviceProfile(), []);
   const [loadProgress, setLoadProgress] = useState(0);
+  const [webglLost, setWebglLost] = useState(false);
+  const [hasWebGL, setHasWebGL] = useState(true);
   const pointerGazeRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const ok = isWebGLAvailable();
+    setHasWebGL(ok);
+    if (!ok) {
+      // Unblock startGame() immediately so audio & quiz still run cleanly in 2D mode!
+      setCharacterLoaded(true);
+    }
+  }, [setCharacterLoaded]);
 
   const isAngry = faceMood === "angry";
   const isNight = sceneEnvFx === "night";
@@ -897,9 +1010,44 @@ export function LabScene3D() {
           : "linear-gradient(180deg, #dbeafe 0%, #fef3c7 65%, #92400e 100%)",
       }}
     >
+      {(!hasWebGL || webglLost) ? (
+        <Fallback2DTeacherStage
+          characterId={characterId}
+          faceMood={faceMood}
+          onTouch={(z) => void triggerTouchReaction(z)}
+        />
+      ) : (
+        <ModelErrorBoundary
+          fallback={
+            <Fallback2DTeacherStage
+              characterId={characterId}
+              faceMood={faceMood}
+              onTouch={(z) => void triggerTouchReaction(z)}
+            />
+          }
+        >
       <Canvas
         shadows={shadowsEnabled}
         dpr={dprValue}
+        onCreated={({ gl }) => {
+          const dom = gl.domElement;
+          dom.addEventListener(
+            "webglcontextlost",
+            (ev) => {
+              ev.preventDefault();
+              setWebglLost(true);
+              setCharacterLoaded(true);
+            },
+            false
+          );
+          dom.addEventListener(
+            "webglcontextrestored",
+            () => {
+              setWebglLost(false);
+            },
+            false
+          );
+        }}
         gl={{
           antialias: deviceProfile.antialias && !deviceProfile.isSoftwareGl,
           powerPreference: deviceProfile.tier === "low" ? "low-power" : "high-performance",
@@ -926,6 +1074,8 @@ export function LabScene3D() {
           color={isAryabhata ? "#fff7ed" : "#fffbeb"}
           castShadow={shadowsEnabled}
           shadow-mapSize={[deviceProfile.shadowMapSize, deviceProfile.shadowMapSize]}
+          shadow-bias={-0.0008}
+          shadow-normalBias={0.045}
         />
         <pointLight
           position={[-2.5, 2.5, 2.2]}
@@ -1005,6 +1155,8 @@ export function LabScene3D() {
 
         <CameraRig />
       </Canvas>
+        </ModelErrorBoundary>
+      )}
 
       {/* Clean Progress Indicator only while fetching on first load */}
       {!characterLoaded && loadProgress < 100 && (

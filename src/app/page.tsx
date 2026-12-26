@@ -55,6 +55,29 @@ const OPTION_STYLES = [
   "bg-gradient-to-b from-emerald-500 to-teal-600 [--toy-shadow:#115e59] text-white",
 ];
 
+// True-color tiles for Color questions so 3-5 yr non-readers match colors visually (zero Stroop clash!)
+const COLOR_OPTION_SWATCHES: Record<string, { hex: string; tileClass: string }> = {
+  red: { hex: "#ef4444", tileClass: "bg-gradient-to-b from-red-500 to-red-700 [--toy-shadow:#7f1d1d] text-white" },
+  blue: { hex: "#3b82f6", tileClass: "bg-gradient-to-b from-blue-500 to-blue-700 [--toy-shadow:#1e3a8a] text-white" },
+  green: { hex: "#22c55e", tileClass: "bg-gradient-to-b from-green-500 to-green-700 [--toy-shadow:#14532d] text-white" },
+  yellow: { hex: "#facc15", tileClass: "bg-gradient-to-b from-yellow-300 to-amber-400 [--toy-shadow:#854d0e] text-slate-950" },
+  orange: { hex: "#f97316", tileClass: "bg-gradient-to-b from-orange-400 to-orange-600 [--toy-shadow:#9a3412] text-white" },
+  pink: { hex: "#ec4899", tileClass: "bg-gradient-to-b from-pink-400 to-pink-600 [--toy-shadow:#831843] text-white" },
+  purple: { hex: "#9333ea", tileClass: "bg-gradient-to-b from-purple-500 to-purple-700 [--toy-shadow:#581c87] text-white" },
+  violet: { hex: "#7c3aed", tileClass: "bg-gradient-to-b from-violet-500 to-violet-700 [--toy-shadow:#4c1d95] text-white" },
+  white: { hex: "#f8fafc", tileClass: "bg-gradient-to-b from-slate-50 to-slate-200 [--toy-shadow:#64748b] text-slate-950" },
+  black: { hex: "#1e293b", tileClass: "bg-gradient-to-b from-slate-800 to-slate-950 [--toy-shadow:#020617] text-white border border-white/25" },
+  brown: { hex: "#92400e", tileClass: "bg-gradient-to-b from-amber-700 to-amber-900 [--toy-shadow:#451a03] text-white" },
+};
+
+function getColorOptionStyle(optText: string): { hex: string; tileClass: string } | null {
+  const lower = optText.toLowerCase();
+  for (const [key, val] of Object.entries(COLOR_OPTION_SWATCHES)) {
+    if (lower.includes(key)) return val;
+  }
+  return null;
+}
+
 const OPTION_INDEX_LABELS = ["क", "ख", "ग", "घ"];
 
 type AppLanguage = "hi" | "en";
@@ -796,8 +819,14 @@ export default function VaigyanikUnclePage() {
                     selectedOption === opt && opt === currentQ.answer;
                   const isWrongPicked = lastWrongOption === opt;
                   const isSpokenHighlight = highlightedOptionIdx === idx;
+                  const trueColor =
+                    currentQ.category === "colors"
+                      ? getColorOptionStyle(`${opt} ${currentQ.optionsEn?.[idx] ?? ""}`)
+                      : null;
                   const isDarkText =
-                    !isCorrectPicked && !isWrongPicked && idx % 4 === 2;
+                    !isCorrectPicked &&
+                    !isWrongPicked &&
+                    (trueColor ? trueColor.tileClass.includes("text-slate-950") : idx % 4 === 2);
 
                   return (
                     <motion.div
@@ -823,7 +852,9 @@ export default function VaigyanikUnclePage() {
                             ? "bg-gradient-to-b from-emerald-400 to-green-600 [--toy-shadow:#14532d] text-white ring-2 ring-emerald-200"
                             : isWrongPicked
                               ? "bg-gradient-to-b from-rose-600 to-red-700 [--toy-shadow:#7f1d1d] text-white ring-2 ring-rose-300"
-                              : OPTION_STYLES[idx % OPTION_STYLES.length]
+                              : trueColor
+                                ? trueColor.tileClass
+                                : OPTION_STYLES[idx % OPTION_STYLES.length]
                         }`}
                       >
                         <span

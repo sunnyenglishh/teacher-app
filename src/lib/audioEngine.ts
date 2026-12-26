@@ -156,13 +156,9 @@ class LabAudioEngine {
     }
     this.swRegistered = true;
     const reg = () => {
+      // Single consolidated root Service Worker (/sw.js) — avoids dual-SW scope conflicts!
       navigator.serviceWorker
         .register("/sw.js", { scope: "/" })
-        .catch(() => {
-          // Ignore root SW registration failures in private browsing
-        });
-      navigator.serviceWorker
-        .register("/audio-sw.js", { scope: "/audio/" })
         .catch(() => {
           // Optional enhancement; HTTP + Cache API remain active
         });

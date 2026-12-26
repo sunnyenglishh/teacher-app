@@ -8,7 +8,23 @@ import optionAudioMapEnMale from "../../data/option_audio_map_en_male.json";
 import optionAudioMapHiFemale from "../../data/option_audio_map_hi_female.json";
 import dandaSirData from "../../data/teachers/danda_sir.json";
 import meethiMadamData from "../../data/teachers/meethi_madam.json";
+import touchReactionsData from "../../data/touch_reactions.json";
 import { audioEngine } from "@/lib/audioEngine";
+
+export type TouchZone = "nose" | "head" | "body";
+interface TouchReactionSpec {
+  hi: string;
+  en: string;
+  mood: FaceMood;
+  clip: ScientistClip;
+  fx: "steam" | "confetti" | "dizzy" | "hearts" | "hop" | "none";
+  emoji: string;
+}
+const TOUCH_REACTIONS = touchReactionsData as Record<
+  CharacterId,
+  Record<TouchZone, TouchReactionSpec>
+>;
+let lastTouchReactionAt = 0;
 
 const OPT_AUDIO_MAP = optionAudioMap as Record<string, string>;
 const OPT_AUDIO_MAP_EN = optionAudioMapEn as Record<string, string>;
@@ -107,6 +123,11 @@ export interface TopicProp {
   label: string;
 }
 
+function hasWord(text: string, words: string[]): boolean {
+  const pattern = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  return new RegExp(`(?:^|[\\s,?!।"'()\\-])${pattern}(?:$|[\\s,?!।"'()\\-])`, "i").test(text);
+}
+
 function detectSceneContext(text: string): {
   envFx: SceneEnvFx;
   charFx: CharReactionFx;
@@ -128,46 +149,46 @@ function detectSceneContext(text: string): {
   if (text.includes("बाल और खड़े") || text.includes("घंटी") || text.includes("उल्टे") || text.includes("जादू") || text.includes("बूम")) {
     return { envFx: "default", charFx: "hop", prop3D: null, topicProp: null };
   }
-  if (text.includes("रात") || text.includes("चाँद")) {
+  if (hasWord(text, ["रात", "चाँद", "Night", "Moon"])) {
     return { envFx: "night", charFx: "none", prop3D: null, topicProp: { emoji: "🌙", label: "चाँद और तारे" } };
   }
-  if (text.includes("बर्फ़") || text.includes("ठंडी")) {
+  if (hasWord(text, ["बर्फ़", "ठंडी", "Ice", "Snow"])) {
     return { envFx: "snow", charFx: "none", prop3D: null, topicProp: { emoji: "❄️", label: "ठंडी बर्फ़" } };
   }
-  if (text.includes("छाता")) {
+  if (hasWord(text, ["छाता", "Umbrella"])) {
     return { envFx: "rain", charFx: "none", prop3D: "umbrella", topicProp: { emoji: "☂️", label: "बारिश और छाता" } };
   }
-  if (text.includes("बारिश") || text.includes("बादल")) {
+  if (hasWord(text, ["बारिश", "बादल", "Rain", "Clouds"])) {
     return { envFx: "rain", charFx: "none", prop3D: null, topicProp: { emoji: "🌧️", label: "रिमझिम बारिश" } };
   }
-  if (/(?:^|[\s,?!।])(आग|गरम|गर्म)(?:$|[\s,?!।])/.test(text)) {
+  if (hasWord(text, ["आग", "गरम", "गर्म", "Fire"])) {
     return { envFx: "fire", charFx: "none", prop3D: null, topicProp: { emoji: "🔥", label: "गरम आग" } };
   }
-  if (text.includes("इंद्रधनुष") || text.includes("रेनबो") || text.includes("Rainbow")) {
+  if (hasWord(text, ["इंद्रधनुष", "रेनबो", "Rainbow"])) {
     return { envFx: "rainbow", charFx: "none", prop3D: null, topicProp: { emoji: "🌈", label: "7 रंगों का इंद्रधनुष" } };
   }
-  if (text.includes("पतंग")) {
+  if (hasWord(text, ["पतंग", "Kite"])) {
     return { envFx: "sun", charFx: "none", prop3D: "kite", topicProp: { emoji: "🎈", label: "उड़ती पतंग" } };
   }
-  if (text.includes("सूर्य") || text.includes("सूरज") || text.includes("रोशनी") || text.includes("आसमान") || text.includes("Sun")) {
+  if (hasWord(text, ["सूर्य", "सूरज", "रोशनी", "आसमान", "Sun"])) {
     return { envFx: "sun", charFx: "none", prop3D: "sun", topicProp: { emoji: "☀️", label: "चमकता सूरज" } };
   }
-  if (text.includes("गाय") || text.includes("भैंस") || text.includes("दूध")) {
+  if (hasWord(text, ["गाय", "भैंस", "दूध", "Cow"])) {
     return { envFx: "default", charFx: "none", prop3D: "cow", topicProp: { emoji: "🐄", label: "प्यारी गाय (मू-मू!)" } };
   }
-  if (text.includes("शेर") || text.includes("Lion")) {
+  if (hasWord(text, ["शेर", "Lion"])) {
     return { envFx: "default", charFx: "none", prop3D: "lion", topicProp: { emoji: "🦁", label: "जंगल का राजा शेर" } };
   }
-  if (text.includes("हाथी") || text.includes("सूँड") || text.includes("Elephant")) {
+  if (hasWord(text, ["हाथी", "सूँड", "Elephant"])) {
     return { envFx: "default", charFx: "none", prop3D: "elephant", topicProp: { emoji: "🐘", label: "बड़ा हाथी" } };
   }
-  if (text.includes("मछली") || text.includes("तैरती") || text.includes("Fish")) {
+  if (hasWord(text, ["मछली", "तैरती", "Fish"])) {
     return { envFx: "default", charFx: "none", prop3D: "fish", topicProp: { emoji: "🐟", label: "जल की रानी मछली" } };
   }
-  if (text.includes("डॉग") || text.includes("भौंकता") || text.includes("Dog")) {
+  if (hasWord(text, ["डॉग", "भौंकता", "Dog"])) {
     return { envFx: "default", charFx: "none", prop3D: "dog", topicProp: { emoji: "🐶", label: "प्यारा डॉग" } };
   }
-  if (text.includes("बिल्ली") || text.includes("म्याऊँ") || text.includes("Cat")) {
+  if (hasWord(text, ["बिल्ली", "म्याऊँ", "Cat"])) {
     return { envFx: "default", charFx: "none", prop3D: "cat", topicProp: { emoji: "🐱", label: "प्यारी बिल्ली" } };
   }
   if (text.includes("आम") || text.includes("फलों का राजा") || text.includes("गर्मियों का मीठा फल") || text.includes("Mango")) {
@@ -254,6 +275,7 @@ interface GameState {
   voiceMuted: boolean;
   bgmMuted: boolean;
   characterLoaded: boolean;
+  touchBounceAt: number;
 
   setLang: (lang: "hi" | "en") => void;
   setCharacterId: (id: CharacterId) => void;
@@ -267,6 +289,7 @@ interface GameState {
   selectOption: (value: string) => Promise<void>;
   skipToNext: () => Promise<void>;
   triggerNoseTap: () => Promise<void>;
+  triggerTouchReaction: (zone: TouchZone) => Promise<void>;
   replayQuestion: () => Promise<void>;
   toggleVoiceMute: () => void;
   toggleBgmMute: () => void;
@@ -606,10 +629,15 @@ export const useGameStore = create<GameState>((set, get) => ({
   voiceMuted: false,
   bgmMuted: true,
   characterLoaded: false,
+  touchBounceAt: 0,
 
   setLang: (lang) => {
     const cur = get();
-    set({ lang });
+    // Cancel any active Hindi/English explanation timeline so old-language audio never leaks!
+    if (cur.started) {
+      startNewTimeline();
+    }
+    set({ lang, isExplaining: false, isBusy: false, highlightedOptionIdx: null });
     if (cur.started && !cur.isFinished) {
       const q = cur.roundQuestions[cur.currentIdx];
       if (q) {
@@ -683,7 +711,8 @@ export const useGameStore = create<GameState>((set, get) => ({
         : "easy";
     const all = [...(allQuestions as MathQuestion[]), ...(hardQuestionsData as MathQuestion[])];
     const byId = new Map(all.map((q) => [q.id, q]));
-    const restoredRound = saved.questionIds
+    const safeIds = Array.isArray(saved.questionIds) ? saved.questionIds : [];
+    const restoredRound = safeIds
       .map((id) => byId.get(id))
       .filter((q): q is MathQuestion => Boolean(q));
     const round =
@@ -1049,27 +1078,68 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   triggerNoseTap: async () => {
+    await get().triggerTouchReaction("nose");
+  },
+
+  triggerTouchReaction: async (zone: TouchZone) => {
     const state = get();
-    if (!state.started || state.isBusy) return;
+    if (!state.started || state.isExplaining || state.isFinished) return;
+    const now = Date.now();
+    if (now - lastTouchReactionAt < 1800) return;
+    lastTouchReactionAt = now;
+
+    const spec = TOUCH_REACTIONS[state.characterId]?.[zone];
+    if (!spec) return;
+
     const myToken = startNewTimeline();
-    const sneezeEntry = audioEngine.getEntry("sneeze");
+    const clipId = `touch_${state.characterId}_${zone}_${state.lang}`;
+    const line = state.lang === "en" ? spec.en : spec.hi;
+
+    const charFx: CharReactionFx =
+      spec.fx === "steam"
+        ? "steam"
+        : spec.fx === "dizzy"
+          ? "dizzy"
+          : spec.fx === "hop"
+            ? "hop"
+            : "none";
 
     set({
-      isBusy: true,
       highlightedOptionIdx: null,
-      clip: "sneeze",
-      faceMood: "surprised",
-      screenShake: true,
-      subtitle:
-        sneezeEntry?.text ?? "आछीं! अरे बेटा, मेरी नाक पर गुदगुदी मत करो!",
+      touchBounceAt: now,
+      clip: spec.clip,
+      faceMood: spec.mood,
+      charFx,
+      screenShake: spec.fx === "steam" || spec.fx === "dizzy",
+      topicProp: { emoji: spec.emoji, label: state.lang === "en" ? zone.toUpperCase() : spec.emoji },
+      subtitle: line,
     });
+
+    if (spec.fx === "confetti" || spec.fx === "hearts") {
+      confetti({
+        particleCount: spec.fx === "hearts" ? 36 : 55,
+        spread: 65,
+        origin: { y: 0.55 },
+        colors:
+          spec.fx === "hearts"
+            ? ["#f472b6", "#fb7185", "#fde047", "#f9a8d4"]
+            : ["#38bdf8", "#fbbf24", "#34d399", "#f472b6"],
+      });
+    }
+
     scheduleManagedTimeout(() => {
       if (timelineToken === myToken) set({ screenShake: false });
-    }, 550);
+    }, 520);
 
-    await audioEngine.playClip("sneeze");
+    if (audioEngine.getEntry(clipId)) {
+      await audioEngine.playClip(clipId);
+    } else if (zone === "nose" && audioEngine.getEntry("sneeze")) {
+      await audioEngine.playClip("sneeze");
+    } else {
+      await sleep(1100);
+    }
     if (timelineToken !== myToken) return;
-    set({ clip: "idle", faceMood: "neutral", isBusy: false });
+    set({ clip: "idle", faceMood: "happy", charFx: "none" });
   },
 
   selectOption: async (value: string) => {
