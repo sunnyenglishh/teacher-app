@@ -138,8 +138,15 @@ test("All 3 GLBs (scientist, aryabhata, danda_sir) pass clips, Rhubarb A-H/X key
     }
     for (const k of rhubarbKeys) assert.ok(keys.has(k), `${fname} missing Rhubarb shape key: ${k}`);
     // Bounding-box sanity check: no rogue vertices shooting > 2.6m into the sky (catches lip spikes!)
+    // Note: Skip quantized integer accessors (componentType !== 5126 FLOAT) produced by KHR_mesh_quantization/Meshopt.
     for (const acc of gltf.accessors || []) {
-      if (acc.type === "VEC3" && Array.isArray(acc.max) && acc.max.length === 3) {
+      if (
+        acc.type === "VEC3" &&
+        acc.componentType === 5126 &&
+        !acc.normalized &&
+        Array.isArray(acc.max) &&
+        acc.max.length === 3
+      ) {
         assert.ok(acc.max[1] < 2.6, `${fname} has rogue Y-spike vertex (${acc.max[1]}m)`);
         assert.ok(acc.max[2] < 2.6, `${fname} has rogue Z-spike vertex (${acc.max[2]}m)`);
       }
