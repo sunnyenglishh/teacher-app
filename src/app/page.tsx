@@ -576,15 +576,34 @@ export default function VaigyanikUnclePage() {
           </div>
 
           <div className="flex shrink-0 items-center gap-[clamp(4px,0.9vw,10px)]">
-            <button
-              type="button"
-              onClick={() => changeLanguage(lang === "hi" ? "en" : "hi")}
-              title={lang === "hi" ? "Switch to English" : "हिंदी में बदलें"}
-              className="header-icon-btn inline-flex items-center gap-1 border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] px-2 text-xs font-extrabold text-amber-200"
+            <div
+              role="group"
+              aria-label="Language"
+              className="inline-flex items-center rounded-full border border-white/15 bg-slate-950/70 p-0.5 text-[11px] font-extrabold"
             >
-              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{lang === "hi" ? "EN" : "हिं"}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => changeLanguage("hi")}
+                className={`rounded-full px-2 py-1 transition ${
+                  lang === "hi"
+                    ? "bg-amber-400 text-slate-950 shadow-sm"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                हिं
+              </button>
+              <button
+                type="button"
+                onClick={() => changeLanguage("en")}
+                className={`rounded-full px-2 py-1 transition ${
+                  lang === "en"
+                    ? "bg-amber-400 text-slate-950 shadow-sm"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+            </div>
             <button
               type="button"
               onClick={toggleReducedMotion}

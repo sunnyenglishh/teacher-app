@@ -12968,5 +12968,1517 @@
     "opus": "/audio/opus/en_exp_145.opus",
     "text": "The right answer is Bhaalu / Bear!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
+  },
+  "en_mexp_8002": {
+    "file": "/audio/en_mexp_8002.mp3",
+    "opus": "/audio/opus/en_mexp_8002.opus",
+    "text": "The right answer is Jupiter!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mexp_8001": {
+    "file": "/audio/en_mexp_8001.mp3",
+    "opus": "/audio/opus/en_mexp_8001.opus",
+    "text": "The right answer is Mars!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8002": {
+    "file": "/audio/en_mq_8002.mp3",
+    "opus": "/audio/opus/en_mq_8002.opus",
+    "text": "Which is the largest planet in our Solar System?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8001": {
+    "file": "/audio/mq_8001.mp3",
+    "opus": "/audio/opus/mq_8001.opus",
+    "text": "किस ग्रह को 'लाल ग्रह' (Red Planet) कहते हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mq_8001": {
+    "file": "/audio/en_mq_8001.mp3",
+    "opus": "/audio/opus/en_mq_8001.opus",
+    "text": "Which planet is known as the 'Red Planet'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8002": {
+    "file": "/audio/mq_8002.mp3",
+    "opus": "/audio/opus/mq_8002.opus",
+    "text": "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_q_8001": {
+    "file": "/audio/en_q_8001.mp3",
+    "opus": "/audio/opus/en_q_8001.opus",
+    "text": "Which planet is known as the 'Red Planet'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8001": {
+    "file": "/audio/exp_8001.mp3",
+    "opus": "/audio/opus/exp_8001.opus",
+    "text": "सही जवाब है मंगल (Mars)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8002": {
+    "file": "/audio/q_8002.mp3",
+    "opus": "/audio/opus/q_8002.opus",
+    "text": "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8003": {
+    "file": "/audio/en_mq_8003.mp3",
+    "opus": "/audio/opus/en_mq_8003.opus",
+    "text": "How many bones are in an adult human body?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8003": {
+    "file": "/audio/mq_8003.mp3",
+    "opus": "/audio/opus/mq_8003.opus",
+    "text": "वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mexp_8003": {
+    "file": "/audio/en_mexp_8003.mp3",
+    "opus": "/audio/opus/en_mexp_8003.opus",
+    "text": "The right answer is 206!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8003": {
+    "file": "/audio/q_8003.mp3",
+    "opus": "/audio/opus/q_8003.opus",
+    "text": "वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8001": {
+    "file": "/audio/q_8001.mp3",
+    "opus": "/audio/opus/q_8001.opus",
+    "text": "किस ग्रह को 'लाल ग्रह' (Red Planet) कहते हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "exp_8003": {
+    "file": "/audio/exp_8003.mp3",
+    "opus": "/audio/opus/exp_8003.opus",
+    "text": "सही जवाब है 206!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8003": {
+    "file": "/audio/en_exp_8003.mp3",
+    "opus": "/audio/opus/en_exp_8003.opus",
+    "text": "The right answer is 206!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8002": {
+    "file": "/audio/en_exp_8002.mp3",
+    "opus": "/audio/opus/en_exp_8002.opus",
+    "text": "The right answer is Jupiter!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8003": {
+    "file": "/audio/en_q_8003.mp3",
+    "opus": "/audio/opus/en_q_8003.opus",
+    "text": "How many bones are in an adult human body?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8004": {
+    "file": "/audio/mq_8004.mp3",
+    "opus": "/audio/opus/mq_8004.opus",
+    "text": "पौधे धूप से अपना भोजन बनाने की प्रक्रिया को क्या कहते हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mexp_8004": {
+    "file": "/audio/en_mexp_8004.mp3",
+    "opus": "/audio/opus/en_mexp_8004.opus",
+    "text": "The right answer is Photosynthesis!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8004": {
+    "file": "/audio/en_mq_8004.mp3",
+    "opus": "/audio/opus/en_mq_8004.opus",
+    "text": "What is the process by which plants make food using sunlight?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8005": {
+    "file": "/audio/mq_8005.mp3",
+    "opus": "/audio/opus/mq_8005.opus",
+    "text": "पानी कितने डिग्री सेल्सियस पर उबलता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_q_8004": {
+    "file": "/audio/en_q_8004.mp3",
+    "opus": "/audio/opus/en_q_8004.opus",
+    "text": "What is the process by which plants make food using sunlight?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8005": {
+    "file": "/audio/en_mexp_8005.mp3",
+    "opus": "/audio/opus/en_mexp_8005.opus",
+    "text": "The right answer is 100°C!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8005": {
+    "file": "/audio/en_exp_8005.mp3",
+    "opus": "/audio/opus/en_exp_8005.opus",
+    "text": "The right answer is 100°C!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mq_8005": {
+    "file": "/audio/en_mq_8005.mp3",
+    "opus": "/audio/opus/en_mq_8005.opus",
+    "text": "At what temperature in Celsius does water boil?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8004": {
+    "file": "/audio/exp_8004.mp3",
+    "opus": "/audio/opus/exp_8004.opus",
+    "text": "सही जवाब है प्रकाश संश्लेषण (Photosynthesis)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8001": {
+    "file": "/audio/en_exp_8001.mp3",
+    "opus": "/audio/opus/en_exp_8001.opus",
+    "text": "The right answer is Mars!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8005": {
+    "file": "/audio/en_q_8005.mp3",
+    "opus": "/audio/opus/en_q_8005.opus",
+    "text": "At what temperature in Celsius does water boil?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8005": {
+    "file": "/audio/q_8005.mp3",
+    "opus": "/audio/opus/q_8005.opus",
+    "text": "पानी कितने डिग्री सेल्सियस पर उबलता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8006": {
+    "file": "/audio/mq_8006.mp3",
+    "opus": "/audio/opus/mq_8006.opus",
+    "text": "पानी कितने डिग्री सेल्सियस पर बर्फ़ बनकर जमता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "exp_8006": {
+    "file": "/audio/exp_8006.mp3",
+    "opus": "/audio/opus/exp_8006.opus",
+    "text": "सही जवाब है 0°C!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8006": {
+    "file": "/audio/en_mq_8006.mp3",
+    "opus": "/audio/opus/en_mq_8006.opus",
+    "text": "At what temperature in Celsius does water freeze into ice?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8006": {
+    "file": "/audio/en_exp_8006.mp3",
+    "opus": "/audio/opus/en_exp_8006.opus",
+    "text": "The right answer is 0°C!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8006": {
+    "file": "/audio/en_mexp_8006.mp3",
+    "opus": "/audio/opus/en_mexp_8006.opus",
+    "text": "The right answer is 0°C!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8006": {
+    "file": "/audio/en_q_8006.mp3",
+    "opus": "/audio/opus/en_q_8006.opus",
+    "text": "At what temperature in Celsius does water freeze into ice?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8004": {
+    "file": "/audio/q_8004.mp3",
+    "opus": "/audio/opus/q_8004.opus",
+    "text": "पौधे धूप से अपना भोजन बनाने की प्रक्रिया को क्या कहते हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "exp_8005": {
+    "file": "/audio/exp_8005.mp3",
+    "opus": "/audio/opus/exp_8005.opus",
+    "text": "सही जवाब है 100°C!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8007": {
+    "file": "/audio/mq_8007.mp3",
+    "opus": "/audio/opus/mq_8007.opus",
+    "text": "सुबह की धूप से हमें कौन सा विटामिन मिलता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_q_8002": {
+    "file": "/audio/en_q_8002.mp3",
+    "opus": "/audio/opus/en_q_8002.opus",
+    "text": "Which is the largest planet in our Solar System?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8002": {
+    "file": "/audio/exp_8002.mp3",
+    "opus": "/audio/opus/exp_8002.opus",
+    "text": "सही जवाब है बृहस्पति (Jupiter)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8007": {
+    "file": "/audio/en_mexp_8007.mp3",
+    "opus": "/audio/opus/en_mexp_8007.opus",
+    "text": "The right answer is Vitamin D!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8004": {
+    "file": "/audio/en_exp_8004.mp3",
+    "opus": "/audio/opus/en_exp_8004.opus",
+    "text": "The right answer is Photosynthesis!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8008": {
+    "file": "/audio/mq_8008.mp3",
+    "opus": "/audio/opus/mq_8008.opus",
+    "text": "मानव शरीर का सबसे बड़ा अंग कौन सा है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "exp_8007": {
+    "file": "/audio/exp_8007.mp3",
+    "opus": "/audio/opus/exp_8007.opus",
+    "text": "सही जवाब है विटामिन D!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8007": {
+    "file": "/audio/q_8007.mp3",
+    "opus": "/audio/opus/q_8007.opus",
+    "text": "सुबह की धूप से हमें कौन सा विटामिन मिलता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8007": {
+    "file": "/audio/en_mq_8007.mp3",
+    "opus": "/audio/opus/en_mq_8007.opus",
+    "text": "Which vitamin do we get from morning sunlight?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8007": {
+    "file": "/audio/en_exp_8007.mp3",
+    "opus": "/audio/opus/en_exp_8007.opus",
+    "text": "The right answer is Vitamin D!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8006": {
+    "file": "/audio/q_8006.mp3",
+    "opus": "/audio/opus/q_8006.opus",
+    "text": "पानी कितने डिग्री सेल्सियस पर बर्फ़ बनकर जमता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8008": {
+    "file": "/audio/q_8008.mp3",
+    "opus": "/audio/opus/q_8008.opus",
+    "text": "मानव शरीर का सबसे बड़ा अंग कौन सा है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8007": {
+    "file": "/audio/en_q_8007.mp3",
+    "opus": "/audio/opus/en_q_8007.opus",
+    "text": "Which vitamin do we get from morning sunlight?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8008": {
+    "file": "/audio/exp_8008.mp3",
+    "opus": "/audio/opus/exp_8008.opus",
+    "text": "सही जवाब है त्वचा (Skin)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8008": {
+    "file": "/audio/en_mq_8008.mp3",
+    "opus": "/audio/opus/en_mq_8008.opus",
+    "text": "Which is the largest organ of the human body?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8008": {
+    "file": "/audio/en_exp_8008.mp3",
+    "opus": "/audio/opus/en_exp_8008.opus",
+    "text": "The right answer is Skin!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8008": {
+    "file": "/audio/en_mexp_8008.mp3",
+    "opus": "/audio/opus/en_mexp_8008.opus",
+    "text": "The right answer is Skin!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8009": {
+    "file": "/audio/en_mq_8009.mp3",
+    "opus": "/audio/opus/en_mq_8009.opus",
+    "text": "Which gas do humans breathe out?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8008": {
+    "file": "/audio/en_q_8008.mp3",
+    "opus": "/audio/opus/en_q_8008.opus",
+    "text": "Which is the largest organ of the human body?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8009": {
+    "file": "/audio/en_mexp_8009.mp3",
+    "opus": "/audio/opus/en_mexp_8009.opus",
+    "text": "The right answer is Carbon Dioxide (CO₂)!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8009": {
+    "file": "/audio/exp_8009.mp3",
+    "opus": "/audio/opus/exp_8009.opus",
+    "text": "सही जवाब है कार्बन डाइऑक्साइड (CO₂)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8009": {
+    "file": "/audio/q_8009.mp3",
+    "opus": "/audio/opus/q_8009.opus",
+    "text": "हम साँस छोड़ते समय कौन सी गैस बाहर निकालते हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8010": {
+    "file": "/audio/mq_8010.mp3",
+    "opus": "/audio/opus/mq_8010.opus",
+    "text": "पृथ्वी पर हर चीज़ नीचे की ओर किस बल से खिंचती है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "mq_8009": {
+    "file": "/audio/mq_8009.mp3",
+    "opus": "/audio/opus/mq_8009.opus",
+    "text": "हम साँस छोड़ते समय कौन सी गैस बाहर निकालते हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_q_8009": {
+    "file": "/audio/en_q_8009.mp3",
+    "opus": "/audio/opus/en_q_8009.opus",
+    "text": "Which gas do humans breathe out?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8010": {
+    "file": "/audio/en_q_8010.mp3",
+    "opus": "/audio/opus/en_q_8010.opus",
+    "text": "Which force pulls everything downward toward the Earth?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8009": {
+    "file": "/audio/en_exp_8009.mp3",
+    "opus": "/audio/opus/en_exp_8009.opus",
+    "text": "The right answer is Carbon Dioxide (CO₂)!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8010": {
+    "file": "/audio/en_mexp_8010.mp3",
+    "opus": "/audio/opus/en_mexp_8010.opus",
+    "text": "The right answer is Gravity!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8010": {
+    "file": "/audio/exp_8010.mp3",
+    "opus": "/audio/opus/exp_8010.opus",
+    "text": "सही जवाब है गुरुत्वाकर्षण (Gravity)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8010": {
+    "file": "/audio/en_mq_8010.mp3",
+    "opus": "/audio/opus/en_mq_8010.opus",
+    "text": "Which force pulls everything downward toward the Earth?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8010": {
+    "file": "/audio/en_exp_8010.mp3",
+    "opus": "/audio/opus/en_exp_8010.opus",
+    "text": "The right answer is Gravity!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8011": {
+    "file": "/audio/en_exp_8011.mp3",
+    "opus": "/audio/opus/en_exp_8011.opus",
+    "text": "The right answer is Sun!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8011": {
+    "file": "/audio/en_mexp_8011.mp3",
+    "opus": "/audio/opus/en_mexp_8011.opus",
+    "text": "The right answer is Sun!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8010": {
+    "file": "/audio/q_8010.mp3",
+    "opus": "/audio/opus/q_8010.opus",
+    "text": "पृथ्वी पर हर चीज़ नीचे की ओर किस बल से खिंचती है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8011": {
+    "file": "/audio/en_mq_8011.mp3",
+    "opus": "/audio/opus/en_mq_8011.opus",
+    "text": "Which is the closest star to Earth?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8011": {
+    "file": "/audio/mq_8011.mp3",
+    "opus": "/audio/opus/mq_8011.opus",
+    "text": "पृथ्वी के सबसे नज़दीक तारा कौन सा है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "q_8011": {
+    "file": "/audio/q_8011.mp3",
+    "opus": "/audio/opus/q_8011.opus",
+    "text": "पृथ्वी के सबसे नज़दीक तारा कौन सा है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8011": {
+    "file": "/audio/en_q_8011.mp3",
+    "opus": "/audio/opus/en_q_8011.opus",
+    "text": "Which is the closest star to Earth?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8012": {
+    "file": "/audio/exp_8012.mp3",
+    "opus": "/audio/opus/exp_8012.opus",
+    "text": "सही जवाब है खून (Blood)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8012": {
+    "file": "/audio/mq_8012.mp3",
+    "opus": "/audio/opus/mq_8012.opus",
+    "text": "हमारा दिल (Heart) पूरे शरीर में क्या पंप करता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mq_8012": {
+    "file": "/audio/en_mq_8012.mp3",
+    "opus": "/audio/opus/en_mq_8012.opus",
+    "text": "What does the human heart pump throughout the body?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8011": {
+    "file": "/audio/exp_8011.mp3",
+    "opus": "/audio/opus/exp_8011.opus",
+    "text": "सही जवाब है सूर्य (Sun)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8012": {
+    "file": "/audio/q_8012.mp3",
+    "opus": "/audio/opus/q_8012.opus",
+    "text": "हमारा दिल (Heart) पूरे शरीर में क्या पंप करता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8012": {
+    "file": "/audio/en_mexp_8012.mp3",
+    "opus": "/audio/opus/en_mexp_8012.opus",
+    "text": "The right answer is Blood!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8013": {
+    "file": "/audio/mq_8013.mp3",
+    "opus": "/audio/opus/mq_8013.opus",
+    "text": "'Go' का Past Tense (भूतकाल) क्या है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_exp_8012": {
+    "file": "/audio/en_exp_8012.mp3",
+    "opus": "/audio/opus/en_exp_8012.opus",
+    "text": "The right answer is Blood!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8013": {
+    "file": "/audio/en_q_8013.mp3",
+    "opus": "/audio/opus/en_q_8013.opus",
+    "text": "What is the past tense of 'Go'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8013": {
+    "file": "/audio/exp_8013.mp3",
+    "opus": "/audio/opus/exp_8013.opus",
+    "text": "सही जवाब है Went!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8013": {
+    "file": "/audio/en_mexp_8013.mp3",
+    "opus": "/audio/opus/en_mexp_8013.opus",
+    "text": "The right answer is Went!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8013": {
+    "file": "/audio/en_mq_8013.mp3",
+    "opus": "/audio/opus/en_mq_8013.opus",
+    "text": "What is the past tense of 'Go'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8012": {
+    "file": "/audio/en_q_8012.mp3",
+    "opus": "/audio/opus/en_q_8012.opus",
+    "text": "What does the human heart pump throughout the body?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8013": {
+    "file": "/audio/q_8013.mp3",
+    "opus": "/audio/opus/q_8013.opus",
+    "text": "'Go' का Past Tense (भूतकाल) क्या है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8014": {
+    "file": "/audio/mq_8014.mp3",
+    "opus": "/audio/opus/mq_8014.opus",
+    "text": "'Child' का बहुवचन (Plural) क्या होता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mq_8014": {
+    "file": "/audio/en_mq_8014.mp3",
+    "opus": "/audio/opus/en_mq_8014.opus",
+    "text": "What is the plural form of 'Child'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8013": {
+    "file": "/audio/en_exp_8013.mp3",
+    "opus": "/audio/opus/en_exp_8013.opus",
+    "text": "The right answer is Went!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8014": {
+    "file": "/audio/exp_8014.mp3",
+    "opus": "/audio/opus/exp_8014.opus",
+    "text": "सही जवाब है Children!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8014": {
+    "file": "/audio/q_8014.mp3",
+    "opus": "/audio/opus/q_8014.opus",
+    "text": "'Child' का बहुवचन (Plural) क्या होता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8014": {
+    "file": "/audio/en_mexp_8014.mp3",
+    "opus": "/audio/opus/en_mexp_8014.opus",
+    "text": "The right answer is Children!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8014": {
+    "file": "/audio/en_exp_8014.mp3",
+    "opus": "/audio/opus/en_exp_8014.opus",
+    "text": "The right answer is Children!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8014": {
+    "file": "/audio/en_q_8014.mp3",
+    "opus": "/audio/opus/en_q_8014.opus",
+    "text": "What is the plural form of 'Child'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8015": {
+    "file": "/audio/mq_8015.mp3",
+    "opus": "/audio/opus/mq_8015.opus",
+    "text": "'Brave' का समानार्थी शब्द (Synonym) क्या है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mq_8015": {
+    "file": "/audio/en_mq_8015.mp3",
+    "opus": "/audio/opus/en_mq_8015.opus",
+    "text": "Which word is a synonym of 'Brave'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8015": {
+    "file": "/audio/exp_8015.mp3",
+    "opus": "/audio/opus/exp_8015.opus",
+    "text": "सही जवाब है Courageous!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8015": {
+    "file": "/audio/en_q_8015.mp3",
+    "opus": "/audio/opus/en_q_8015.opus",
+    "text": "Which word is a synonym of 'Brave'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8015": {
+    "file": "/audio/en_mexp_8015.mp3",
+    "opus": "/audio/opus/en_mexp_8015.opus",
+    "text": "The right answer is Courageous!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8016": {
+    "file": "/audio/exp_8016.mp3",
+    "opus": "/audio/opus/exp_8016.opus",
+    "text": "सही जवाब है Modern!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8016": {
+    "file": "/audio/en_mq_8016.mp3",
+    "opus": "/audio/opus/en_mq_8016.opus",
+    "text": "What is the antonym (opposite) of 'Ancient'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mexp_8016": {
+    "file": "/audio/en_mexp_8016.mp3",
+    "opus": "/audio/opus/en_mexp_8016.opus",
+    "text": "The right answer is Modern!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8016": {
+    "file": "/audio/en_q_8016.mp3",
+    "opus": "/audio/opus/en_q_8016.opus",
+    "text": "What is the antonym (opposite) of 'Ancient'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8015": {
+    "file": "/audio/q_8015.mp3",
+    "opus": "/audio/opus/q_8015.opus",
+    "text": "'Brave' का समानार्थी शब्द (Synonym) क्या है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8016": {
+    "file": "/audio/q_8016.mp3",
+    "opus": "/audio/opus/q_8016.opus",
+    "text": "'Ancient' (प्राचीन) का विलोम (Antonym) क्या है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8016": {
+    "file": "/audio/en_exp_8016.mp3",
+    "opus": "/audio/opus/en_exp_8016.opus",
+    "text": "The right answer is Modern!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8017": {
+    "file": "/audio/exp_8017.mp3",
+    "opus": "/audio/opus/exp_8017.opus",
+    "text": "सही जवाब है K!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8016": {
+    "file": "/audio/mq_8016.mp3",
+    "opus": "/audio/opus/mq_8016.opus",
+    "text": "'Ancient' (प्राचीन) का विलोम (Antonym) क्या है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "mq_8017": {
+    "file": "/audio/mq_8017.mp3",
+    "opus": "/audio/opus/mq_8017.opus",
+    "text": "'Knife' शब्द में कौन सा अक्षर Silent (मौन) है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_exp_8017": {
+    "file": "/audio/en_exp_8017.mp3",
+    "opus": "/audio/opus/en_exp_8017.opus",
+    "text": "The right answer is K!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8017": {
+    "file": "/audio/en_mexp_8017.mp3",
+    "opus": "/audio/opus/en_mexp_8017.opus",
+    "text": "The right answer is K!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8017": {
+    "file": "/audio/en_mq_8017.mp3",
+    "opus": "/audio/opus/en_mq_8017.opus",
+    "text": "Which letter is silent in the word 'Knife'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8018": {
+    "file": "/audio/mq_8018.mp3",
+    "opus": "/audio/opus/mq_8018.opus",
+    "text": "शेरों के झुंड को इंग्लिश में क्या कहते हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "exp_8018": {
+    "file": "/audio/exp_8018.mp3",
+    "opus": "/audio/opus/exp_8018.opus",
+    "text": "सही जवाब है Pride!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8017": {
+    "file": "/audio/en_q_8017.mp3",
+    "opus": "/audio/opus/en_q_8017.opus",
+    "text": "Which letter is silent in the word 'Knife'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mq_8018": {
+    "file": "/audio/en_mq_8018.mp3",
+    "opus": "/audio/opus/en_mq_8018.opus",
+    "text": "What is a group of lions called?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8018": {
+    "file": "/audio/q_8018.mp3",
+    "opus": "/audio/opus/q_8018.opus",
+    "text": "शेरों के झुंड को इंग्लिश में क्या कहते हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8018": {
+    "file": "/audio/en_mexp_8018.mp3",
+    "opus": "/audio/opus/en_mexp_8018.opus",
+    "text": "The right answer is Pride!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8017": {
+    "file": "/audio/q_8017.mp3",
+    "opus": "/audio/opus/q_8017.opus",
+    "text": "'Knife' शब्द में कौन सा अक्षर Silent (मौन) है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8019": {
+    "file": "/audio/mq_8019.mp3",
+    "opus": "/audio/opus/mq_8019.opus",
+    "text": "अंग्रेज़ी वर्णमाला में कुल कितने स्वर (Vowels) होते हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "q_8019": {
+    "file": "/audio/q_8019.mp3",
+    "opus": "/audio/opus/q_8019.opus",
+    "text": "अंग्रेज़ी वर्णमाला में कुल कितने स्वर (Vowels) होते हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8019": {
+    "file": "/audio/en_mq_8019.mp3",
+    "opus": "/audio/opus/en_mq_8019.opus",
+    "text": "How many vowels are there in the English alphabet?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8018": {
+    "file": "/audio/en_exp_8018.mp3",
+    "opus": "/audio/opus/en_exp_8018.opus",
+    "text": "The right answer is Pride!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8018": {
+    "file": "/audio/en_q_8018.mp3",
+    "opus": "/audio/opus/en_q_8018.opus",
+    "text": "What is a group of lions called?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8020": {
+    "file": "/audio/mq_8020.mp3",
+    "opus": "/audio/opus/mq_8020.opus",
+    "text": "'Good' की Comparative degree क्या है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_q_8019": {
+    "file": "/audio/en_q_8019.mp3",
+    "opus": "/audio/opus/en_q_8019.opus",
+    "text": "How many vowels are there in the English alphabet?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8019": {
+    "file": "/audio/en_mexp_8019.mp3",
+    "opus": "/audio/opus/en_mexp_8019.opus",
+    "text": "The right answer is 5 (A, E, I, O, U)!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8020": {
+    "file": "/audio/en_q_8020.mp3",
+    "opus": "/audio/opus/en_q_8020.opus",
+    "text": "What is the comparative form of 'Good'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8020": {
+    "file": "/audio/exp_8020.mp3",
+    "opus": "/audio/opus/exp_8020.opus",
+    "text": "सही जवाब है Better!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "exp_8019": {
+    "file": "/audio/exp_8019.mp3",
+    "opus": "/audio/opus/exp_8019.opus",
+    "text": "सही जवाब है 5 (A, E, I, O, U)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8019": {
+    "file": "/audio/en_exp_8019.mp3",
+    "opus": "/audio/opus/en_exp_8019.opus",
+    "text": "The right answer is 5 (A, E, I, O, U)!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8020": {
+    "file": "/audio/q_8020.mp3",
+    "opus": "/audio/opus/q_8020.opus",
+    "text": "'Good' की Comparative degree क्या है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8020": {
+    "file": "/audio/en_mq_8020.mp3",
+    "opus": "/audio/opus/en_mq_8020.opus",
+    "text": "What is the comparative form of 'Good'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mexp_8020": {
+    "file": "/audio/en_mexp_8020.mp3",
+    "opus": "/audio/opus/en_mexp_8020.opus",
+    "text": "The right answer is Better!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8021": {
+    "file": "/audio/mq_8021.mp3",
+    "opus": "/audio/opus/mq_8021.opus",
+    "text": "'Mouse' का बहुवचन (Plural) क्या होता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_exp_8020": {
+    "file": "/audio/en_exp_8020.mp3",
+    "opus": "/audio/opus/en_exp_8020.opus",
+    "text": "The right answer is Better!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8021": {
+    "file": "/audio/q_8021.mp3",
+    "opus": "/audio/opus/q_8021.opus",
+    "text": "'Mouse' का बहुवचन (Plural) क्या होता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8021": {
+    "file": "/audio/en_mq_8021.mp3",
+    "opus": "/audio/opus/en_mq_8021.opus",
+    "text": "What is the plural of 'Mouse'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8015": {
+    "file": "/audio/en_exp_8015.mp3",
+    "opus": "/audio/opus/en_exp_8015.opus",
+    "text": "The right answer is Courageous!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8021": {
+    "file": "/audio/en_exp_8021.mp3",
+    "opus": "/audio/opus/en_exp_8021.opus",
+    "text": "The right answer is Mice!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8021": {
+    "file": "/audio/en_mexp_8021.mp3",
+    "opus": "/audio/opus/en_mexp_8021.opus",
+    "text": "The right answer is Mice!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8022": {
+    "file": "/audio/mq_8022.mp3",
+    "opus": "/audio/opus/mq_8022.opus",
+    "text": "'She ___ to school every day.' सही क्रिया चुनें:",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "exp_8021": {
+    "file": "/audio/exp_8021.mp3",
+    "opus": "/audio/opus/exp_8021.opus",
+    "text": "सही जवाब है Mice!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8022": {
+    "file": "/audio/en_mq_8022.mp3",
+    "opus": "/audio/opus/en_mq_8022.opus",
+    "text": "Choose the correct verb: 'She ___ to school every day.'",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mexp_8022": {
+    "file": "/audio/en_mexp_8022.mp3",
+    "opus": "/audio/opus/en_mexp_8022.opus",
+    "text": "The right answer is goes!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8023": {
+    "file": "/audio/en_mq_8023.mp3",
+    "opus": "/audio/opus/en_mq_8023.opus",
+    "text": "What does the Hindi idiom 'Aankhon ka taara' mean?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8022": {
+    "file": "/audio/exp_8022.mp3",
+    "opus": "/audio/opus/exp_8022.opus",
+    "text": "सही जवाब है goes!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8023": {
+    "file": "/audio/mq_8023.mp3",
+    "opus": "/audio/opus/mq_8023.opus",
+    "text": "'आँखों का तारा' मुहावरे का सही अर्थ क्या है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mexp_8023": {
+    "file": "/audio/en_mexp_8023.mp3",
+    "opus": "/audio/opus/en_mexp_8023.opus",
+    "text": "The right answer is Very dear / beloved!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8022": {
+    "file": "/audio/en_q_8022.mp3",
+    "opus": "/audio/opus/en_q_8022.opus",
+    "text": "Choose the correct verb: 'She ___ to school every day.'",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8023": {
+    "file": "/audio/exp_8023.mp3",
+    "opus": "/audio/opus/exp_8023.opus",
+    "text": "सही जवाब है बहुत प्यारा!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8023": {
+    "file": "/audio/en_exp_8023.mp3",
+    "opus": "/audio/opus/en_exp_8023.opus",
+    "text": "The right answer is Very dear / beloved!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8024": {
+    "file": "/audio/q_8024.mp3",
+    "opus": "/audio/opus/q_8024.opus",
+    "text": "'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8024": {
+    "file": "/audio/mq_8024.mp3",
+    "opus": "/audio/opus/mq_8024.opus",
+    "text": "'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mq_8024": {
+    "file": "/audio/en_mq_8024.mp3",
+    "opus": "/audio/opus/en_mq_8024.opus",
+    "text": "What does the Hindi idiom 'Nau do gyarah hona' mean?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8024": {
+    "file": "/audio/exp_8024.mp3",
+    "opus": "/audio/opus/exp_8024.opus",
+    "text": "सही जवाब है भाग जाना!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8021": {
+    "file": "/audio/en_q_8021.mp3",
+    "opus": "/audio/opus/en_q_8021.opus",
+    "text": "What is the plural of 'Mouse'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8024": {
+    "file": "/audio/en_mexp_8024.mp3",
+    "opus": "/audio/opus/en_mexp_8024.opus",
+    "text": "The right answer is To run away!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8022": {
+    "file": "/audio/en_exp_8022.mp3",
+    "opus": "/audio/opus/en_exp_8022.opus",
+    "text": "The right answer is goes!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8025": {
+    "file": "/audio/mq_8025.mp3",
+    "opus": "/audio/opus/mq_8025.opus",
+    "text": "'सूर्य' का पर्यायवाची शब्द कौन सा है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_q_8024": {
+    "file": "/audio/en_q_8024.mp3",
+    "opus": "/audio/opus/en_q_8024.opus",
+    "text": "What does the Hindi idiom 'Nau do gyarah hona' mean?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8022": {
+    "file": "/audio/q_8022.mp3",
+    "opus": "/audio/opus/q_8022.opus",
+    "text": "'She ___ to school every day.' सही क्रिया चुनें:",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8023": {
+    "file": "/audio/en_q_8023.mp3",
+    "opus": "/audio/opus/en_q_8023.opus",
+    "text": "What does the Hindi idiom 'Aankhon ka taara' mean?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8025": {
+    "file": "/audio/en_mexp_8025.mp3",
+    "opus": "/audio/opus/en_mexp_8025.opus",
+    "text": "The right answer is Dinkar!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8025": {
+    "file": "/audio/en_mq_8025.mp3",
+    "opus": "/audio/opus/en_mq_8025.opus",
+    "text": "Which is a Hindi synonym of 'Surya' (Sun)?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8025": {
+    "file": "/audio/en_q_8025.mp3",
+    "opus": "/audio/opus/en_q_8025.opus",
+    "text": "Which is a Hindi synonym of 'Surya' (Sun)?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8025": {
+    "file": "/audio/en_exp_8025.mp3",
+    "opus": "/audio/opus/en_exp_8025.opus",
+    "text": "The right answer is Dinkar!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8026": {
+    "file": "/audio/mq_8026.mp3",
+    "opus": "/audio/opus/mq_8026.opus",
+    "text": "'कमल' का पर्यायवाची शब्द कौन सा है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mq_8026": {
+    "file": "/audio/en_mq_8026.mp3",
+    "opus": "/audio/opus/en_mq_8026.opus",
+    "text": "Which is a Hindi synonym of 'Kamal' (Lotus)?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8026": {
+    "file": "/audio/exp_8026.mp3",
+    "opus": "/audio/opus/exp_8026.opus",
+    "text": "सही जवाब है पंकज!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "exp_8025": {
+    "file": "/audio/exp_8025.mp3",
+    "opus": "/audio/opus/exp_8025.opus",
+    "text": "सही जवाब है दिनकर!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8026": {
+    "file": "/audio/q_8026.mp3",
+    "opus": "/audio/opus/q_8026.opus",
+    "text": "'कमल' का पर्यायवाची शब्द कौन सा है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8026": {
+    "file": "/audio/en_mexp_8026.mp3",
+    "opus": "/audio/opus/en_mexp_8026.opus",
+    "text": "The right answer is Pankaj!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mq_8027": {
+    "file": "/audio/en_mq_8027.mp3",
+    "opus": "/audio/opus/en_mq_8027.opus",
+    "text": "Who wrote India's National Anthem 'Jana Gana Mana'?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8027": {
+    "file": "/audio/mq_8027.mp3",
+    "opus": "/audio/opus/mq_8027.opus",
+    "text": "भारत के राष्ट्रगान 'जन गण मन' के रचयिता कौन हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mexp_8027": {
+    "file": "/audio/en_mexp_8027.mp3",
+    "opus": "/audio/opus/en_mexp_8027.opus",
+    "text": "The right answer is Rabindranath Tagore!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8028": {
+    "file": "/audio/mq_8028.mp3",
+    "opus": "/audio/opus/mq_8028.opus",
+    "text": "दुनिया का सबसे ऊँचा पर्वत कौन सा है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_exp_8027": {
+    "file": "/audio/en_exp_8027.mp3",
+    "opus": "/audio/opus/en_exp_8027.opus",
+    "text": "The right answer is Rabindranath Tagore!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8028": {
+    "file": "/audio/q_8028.mp3",
+    "opus": "/audio/opus/q_8028.opus",
+    "text": "दुनिया का सबसे ऊँचा पर्वत कौन सा है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8023": {
+    "file": "/audio/q_8023.mp3",
+    "opus": "/audio/opus/q_8023.opus",
+    "text": "'आँखों का तारा' मुहावरे का सही अर्थ क्या है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8028": {
+    "file": "/audio/en_mq_8028.mp3",
+    "opus": "/audio/opus/en_mq_8028.opus",
+    "text": "Which is the highest mountain in the world?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8027": {
+    "file": "/audio/en_q_8027.mp3",
+    "opus": "/audio/opus/en_q_8027.opus",
+    "text": "Who wrote India's National Anthem 'Jana Gana Mana'?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8028": {
+    "file": "/audio/exp_8028.mp3",
+    "opus": "/audio/opus/exp_8028.opus",
+    "text": "सही जवाब है माउंट एवरेस्ट!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8028": {
+    "file": "/audio/en_mexp_8028.mp3",
+    "opus": "/audio/opus/en_mexp_8028.opus",
+    "text": "The right answer is Mount Everest!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8028": {
+    "file": "/audio/en_q_8028.mp3",
+    "opus": "/audio/opus/en_q_8028.opus",
+    "text": "Which is the highest mountain in the world?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8027": {
+    "file": "/audio/exp_8027.mp3",
+    "opus": "/audio/opus/exp_8027.opus",
+    "text": "सही जवाब है रबींद्रनाथ टैगोर!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "mq_8029": {
+    "file": "/audio/mq_8029.mp3",
+    "opus": "/audio/opus/mq_8029.opus",
+    "text": "भारत के प्रथम राष्ट्रपति कौन थे?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mq_8029": {
+    "file": "/audio/en_mq_8029.mp3",
+    "opus": "/audio/opus/en_mq_8029.opus",
+    "text": "Who was the first President of India?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8025": {
+    "file": "/audio/q_8025.mp3",
+    "opus": "/audio/opus/q_8025.opus",
+    "text": "'सूर्य' का पर्यायवाची शब्द कौन सा है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8024": {
+    "file": "/audio/en_exp_8024.mp3",
+    "opus": "/audio/opus/en_exp_8024.opus",
+    "text": "The right answer is To run away!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8029": {
+    "file": "/audio/en_q_8029.mp3",
+    "opus": "/audio/opus/en_q_8029.opus",
+    "text": "Who was the first President of India?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8030": {
+    "file": "/audio/mq_8030.mp3",
+    "opus": "/audio/opus/mq_8030.opus",
+    "text": "'जल' का पर्यायवाची शब्द चुनें:",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mexp_8029": {
+    "file": "/audio/en_mexp_8029.mp3",
+    "opus": "/audio/opus/en_mexp_8029.opus",
+    "text": "The right answer is Dr. Rajendra Prasad!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8030": {
+    "file": "/audio/exp_8030.mp3",
+    "opus": "/audio/opus/exp_8030.opus",
+    "text": "सही जवाब है नीर!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8028": {
+    "file": "/audio/en_exp_8028.mp3",
+    "opus": "/audio/opus/en_exp_8028.opus",
+    "text": "The right answer is Mount Everest!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mq_8030": {
+    "file": "/audio/en_mq_8030.mp3",
+    "opus": "/audio/opus/en_mq_8030.opus",
+    "text": "Choose the Hindi synonym of 'Jal' (Water):",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_mexp_8030": {
+    "file": "/audio/en_mexp_8030.mp3",
+    "opus": "/audio/opus/en_mexp_8030.opus",
+    "text": "The right answer is Neer!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8031": {
+    "file": "/audio/mq_8031.mp3",
+    "opus": "/audio/opus/mq_8031.opus",
+    "text": "लाल (Red) और नीला (Blue) मिलाने पर कौन सा रंग बनता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_exp_8030": {
+    "file": "/audio/en_exp_8030.mp3",
+    "opus": "/audio/opus/en_exp_8030.opus",
+    "text": "The right answer is Neer!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mq_8031": {
+    "file": "/audio/en_mq_8031.mp3",
+    "opus": "/audio/opus/en_mq_8031.opus",
+    "text": "Which color do you get when you mix Red and Blue?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8031": {
+    "file": "/audio/en_exp_8031.mp3",
+    "opus": "/audio/opus/en_exp_8031.opus",
+    "text": "The right answer is Purple!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8030": {
+    "file": "/audio/en_q_8030.mp3",
+    "opus": "/audio/opus/en_q_8030.opus",
+    "text": "Choose the Hindi synonym of 'Jal' (Water):",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8031": {
+    "file": "/audio/en_mexp_8031.mp3",
+    "opus": "/audio/opus/en_mexp_8031.opus",
+    "text": "The right answer is Purple!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8026": {
+    "file": "/audio/en_q_8026.mp3",
+    "opus": "/audio/opus/en_q_8026.opus",
+    "text": "Which is a Hindi synonym of 'Kamal' (Lotus)?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8032": {
+    "file": "/audio/mq_8032.mp3",
+    "opus": "/audio/opus/mq_8032.opus",
+    "text": "नीला (Blue) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "q_8032": {
+    "file": "/audio/q_8032.mp3",
+    "opus": "/audio/opus/q_8032.opus",
+    "text": "नीला (Blue) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8032": {
+    "file": "/audio/en_mq_8032.mp3",
+    "opus": "/audio/opus/en_mq_8032.opus",
+    "text": "Which color do you get when you mix Blue and Yellow?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8032": {
+    "file": "/audio/en_exp_8032.mp3",
+    "opus": "/audio/opus/en_exp_8032.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8029": {
+    "file": "/audio/en_exp_8029.mp3",
+    "opus": "/audio/opus/en_exp_8029.opus",
+    "text": "The right answer is Dr. Rajendra Prasad!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8032": {
+    "file": "/audio/exp_8032.mp3",
+    "opus": "/audio/opus/exp_8032.opus",
+    "text": "सही जवाब है हरा (Green)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8032": {
+    "file": "/audio/en_mexp_8032.mp3",
+    "opus": "/audio/opus/en_mexp_8032.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8030": {
+    "file": "/audio/q_8030.mp3",
+    "opus": "/audio/opus/q_8030.opus",
+    "text": "'जल' का पर्यायवाची शब्द चुनें:",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "exp_8029": {
+    "file": "/audio/exp_8029.mp3",
+    "opus": "/audio/opus/exp_8029.opus",
+    "text": "सही जवाब है डॉ. राजेंद्र प्रसाद!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8033": {
+    "file": "/audio/en_mq_8033.mp3",
+    "opus": "/audio/opus/en_mq_8033.opus",
+    "text": "Which color do you get when you mix Red and Yellow?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_exp_8033": {
+    "file": "/audio/en_exp_8033.mp3",
+    "opus": "/audio/opus/en_exp_8033.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8033": {
+    "file": "/audio/en_mexp_8033.mp3",
+    "opus": "/audio/opus/en_mexp_8033.opus",
+    "text": "The right answer is Orange!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8033": {
+    "file": "/audio/mq_8033.mp3",
+    "opus": "/audio/opus/mq_8033.opus",
+    "text": "लाल (Red) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "mq_8034": {
+    "file": "/audio/mq_8034.mp3",
+    "opus": "/audio/opus/mq_8034.opus",
+    "text": "प्राथमिक रंग (Primary Colors) कुल कितने होते हैं?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "exp_8033": {
+    "file": "/audio/exp_8033.mp3",
+    "opus": "/audio/opus/exp_8033.opus",
+    "text": "सही जवाब है नारंगी (Orange)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8034": {
+    "file": "/audio/q_8034.mp3",
+    "opus": "/audio/opus/q_8034.opus",
+    "text": "प्राथमिक रंग (Primary Colors) कुल कितने होते हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8034": {
+    "file": "/audio/en_q_8034.mp3",
+    "opus": "/audio/opus/en_q_8034.opus",
+    "text": "How many Primary Colors are there?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mq_8034": {
+    "file": "/audio/en_mq_8034.mp3",
+    "opus": "/audio/opus/en_mq_8034.opus",
+    "text": "How many Primary Colors are there?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8031": {
+    "file": "/audio/en_q_8031.mp3",
+    "opus": "/audio/opus/en_q_8031.opus",
+    "text": "Which color do you get when you mix Red and Blue?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8034": {
+    "file": "/audio/en_exp_8034.mp3",
+    "opus": "/audio/opus/en_exp_8034.opus",
+    "text": "The right answer is 3 (Red, Blue, Yellow)!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8031": {
+    "file": "/audio/q_8031.mp3",
+    "opus": "/audio/opus/q_8031.opus",
+    "text": "लाल (Red) और नीला (Blue) मिलाने पर कौन सा रंग बनता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8033": {
+    "file": "/audio/en_q_8033.mp3",
+    "opus": "/audio/opus/en_q_8033.opus",
+    "text": "Which color do you get when you mix Red and Yellow?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_exp_8026": {
+    "file": "/audio/en_exp_8026.mp3",
+    "opus": "/audio/opus/en_exp_8026.opus",
+    "text": "The right answer is Pankaj!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "exp_8035": {
+    "file": "/audio/exp_8035.mp3",
+    "opus": "/audio/opus/exp_8035.opus",
+    "text": "सही जवाब है हरा (Green)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mexp_8034": {
+    "file": "/audio/en_mexp_8034.mp3",
+    "opus": "/audio/opus/en_mexp_8034.opus",
+    "text": "The right answer is 3 (Red, Blue, Yellow)!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "exp_8034": {
+    "file": "/audio/exp_8034.mp3",
+    "opus": "/audio/opus/exp_8034.opus",
+    "text": "सही जवाब है 3 (लाल, नीला, पीला)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_exp_8035": {
+    "file": "/audio/en_exp_8035.mp3",
+    "opus": "/audio/opus/en_exp_8035.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "mq_8035": {
+    "file": "/audio/mq_8035.mp3",
+    "opus": "/audio/opus/mq_8035.opus",
+    "text": "इंद्रधनुष (VIBGYOR) के ठीक बीच में कौन सा रंग होता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_mexp_8035": {
+    "file": "/audio/en_mexp_8035.mp3",
+    "opus": "/audio/opus/en_mexp_8035.opus",
+    "text": "The right answer is Green!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8029": {
+    "file": "/audio/q_8029.mp3",
+    "opus": "/audio/opus/q_8029.opus",
+    "text": "भारत के प्रथम राष्ट्रपति कौन थे?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8035": {
+    "file": "/audio/en_mq_8035.mp3",
+    "opus": "/audio/opus/en_mq_8035.opus",
+    "text": "Which color is right in the middle of a Rainbow (VIBGYOR)?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "mq_8036": {
+    "file": "/audio/mq_8036.mp3",
+    "opus": "/audio/opus/mq_8036.opus",
+    "text": "लाल (Red) और सफ़ेद (White) मिलाने से कौन सा रंग बनता है?",
+    "voice": "hi-IN-SwaraNeural"
+  },
+  "en_exp_8036": {
+    "file": "/audio/en_exp_8036.mp3",
+    "opus": "/audio/opus/en_exp_8036.opus",
+    "text": "The right answer is Pink!",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_mexp_8036": {
+    "file": "/audio/en_mexp_8036.mp3",
+    "opus": "/audio/opus/en_mexp_8036.opus",
+    "text": "The right answer is Pink!",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "q_8035": {
+    "file": "/audio/q_8035.mp3",
+    "opus": "/audio/opus/q_8035.opus",
+    "text": "इंद्रधनुष (VIBGYOR) के ठीक बीच में कौन सा रंग होता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8036": {
+    "file": "/audio/q_8036.mp3",
+    "opus": "/audio/opus/q_8036.opus",
+    "text": "लाल (Red) और सफ़ेद (White) मिलाने से कौन सा रंग बनता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_mq_8036": {
+    "file": "/audio/en_mq_8036.mp3",
+    "opus": "/audio/opus/en_mq_8036.opus",
+    "text": "Which color is made by mixing Red and White?",
+    "voice": "en-IN-NeerjaNeural"
+  },
+  "en_q_8036": {
+    "file": "/audio/en_q_8036.mp3",
+    "opus": "/audio/opus/en_q_8036.opus",
+    "text": "Which color is made by mixing Red and White?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "q_8027": {
+    "file": "/audio/q_8027.mp3",
+    "opus": "/audio/opus/q_8027.opus",
+    "text": "भारत के राष्ट्रगान 'जन गण मन' के रचयिता कौन हैं?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "exp_8031": {
+    "file": "/audio/exp_8031.mp3",
+    "opus": "/audio/opus/exp_8031.opus",
+    "text": "सही जवाब है बैंगनी (Purple)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "q_8033": {
+    "file": "/audio/q_8033.mp3",
+    "opus": "/audio/opus/q_8033.opus",
+    "text": "लाल (Red) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "exp_8036": {
+    "file": "/audio/exp_8036.mp3",
+    "opus": "/audio/opus/exp_8036.opus",
+    "text": "सही जवाब है गुलाबी (Pink)!",
+    "voice": "hi-IN-MadhurNeural"
+  },
+  "en_q_8032": {
+    "file": "/audio/en_q_8032.mp3",
+    "opus": "/audio/opus/en_q_8032.opus",
+    "text": "Which color do you get when you mix Blue and Yellow?",
+    "voice": "en-IN-PrabhatNeural"
+  },
+  "en_q_8035": {
+    "file": "/audio/en_q_8035.mp3",
+    "opus": "/audio/opus/en_q_8035.opus",
+    "text": "Which color is right in the middle of a Rainbow (VIBGYOR)?",
+    "voice": "en-IN-PrabhatNeural"
   }
 }

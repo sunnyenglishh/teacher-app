@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import confetti from "canvas-confetti";
 import allQuestions from "../../data/questions.json";
+import hardQuestionsData from "../../data/hard_questions.json";
 import optionAudioMap from "../../data/option_audio_map.json";
 import dandaSirData from "../../data/teachers/danda_sir.json";
 import meethiMadamData from "../../data/teachers/meethi_madam.json";
@@ -251,6 +252,7 @@ const STORAGE_KEY = "teacher_app_progress_v1";
 interface SavedProgress {
   characterId: CharacterId;
   category: SubjectCategory;
+  difficulty?: DifficultyLevel;
   currentIdx: number;
   score: number;
   streak: number;
@@ -260,6 +262,7 @@ interface SavedProgress {
 function saveProgressToStorage(state: {
   characterId: CharacterId;
   category: SubjectCategory;
+  difficulty?: DifficultyLevel;
   currentIdx: number;
   score: number;
   streak: number;
@@ -270,6 +273,7 @@ function saveProgressToStorage(state: {
     const payload: SavedProgress = {
       characterId: state.characterId,
       category: state.category,
+      difficulty: state.difficulty ?? "easy",
       currentIdx: state.currentIdx,
       score: state.score,
       streak: state.streak,
@@ -475,28 +479,57 @@ function generateHardMathQuestions(count = 20): MathQuestion[] {
   return out;
 }
 
+function classifyBaseDifficulty(q: MathQuestion): "easy" | "medium" {
+  if (q.category === "math") {
+    const sum = (q.a ?? 0) + (q.b ?? 0);
+    return sum <= 9 && q.id <= 70 ? "easy" : "medium";
+  }
+  if (q.category === "english") {
+    // Easy (3-5y): A for Apple, alphabet sequence (16..30, 96..112)
+    // Medium (6-8y): Opposites, animal babies, calendar, basic sentences (113..130)
+    return q.id <= 112 ? "easy" : "medium";
+  }
+  if (q.category === "hindi") {
+    // Easy (3-5y): Varnamala क से कमल, अ से अनार (31..45, 131..150)
+    // Medium (6-8y): विलोम शब्द, राष्ट्रीय प्रतीक, सप्ताह (151..165)
+    return q.id <= 150 ? "easy" : "medium";
+  }
+  if (q.category === "science") {
+    // Easy (3-5y): Basic toddler science (46..60)
+    // Medium (6-8y): Organs, directions, habitats, seasons, hygiene (166..200)
+    return q.id <= 60 ? "easy" : "medium";
+  }
+  // Colors: Easy (201..210 pure color swatch) vs Medium (211..220 real-world object color reasoning)
+  return q.id <= 210 ? "easy" : "medium";
+}
+
 function pickRoundQuestions(
   category: SubjectCategory,
   difficulty: DifficultyLevel = "easy"
 ): MathQuestion[] {
   const all = allQuestions as MathQuestion[];
-  let pool =
-    category === "all" ? [...all] : all.filter((q) => q.category === category);
+  const hardBank = hardQuestionsData as MathQuestion[];
+  let pool: MathQuestion[] = [];
 
-  if (difficulty === "hard" && (category === "math" || category === "all")) {
-    const hardMath = generateHardMathQuestions(category === "math" ? 25 : 15);
-    const taggedHard = pool.filter((q) => q.difficulty === "hard");
-    pool = [...hardMath, ...taggedHard];
-    if (pool.length < 15) {
-      pool = [...hardMath, ...all.filter((q) => category === "all" || q.category === category).slice(-15)];
-    }
+  if (difficulty === "hard") {
+    // STRICT 8-10 yrs Hard Pool — ZERO toddler 1+1 or क-ख-ग questions!
+    const hardMath =
+      category === "math" || category === "all"
+        ? generateHardMathQuestions(category === "math" ? 25 : 14)
+        : [];
+    const hardNonMath =
+      category === "all"
+        ? [...hardBank]
+        : hardBank.filter((q) => q.category === category);
+    pool = [...hardMath, ...hardNonMath];
   } else if (difficulty === "medium") {
-    // Medium skips trivial 1+1 and mixes mid-tier questions
-    const mid = pool.filter((q) => (q.difficulty ?? "medium") !== "easy" || (q.a !== undefined && (q.a + (q.b ?? 0)) >= 5));
-    if (mid.length >= 10) pool = mid;
-  } else if (difficulty === "easy") {
-    const ez = pool.filter((q) => (q.difficulty ?? "easy") !== "hard");
-    if (ez.length >= 10) pool = ez;
+    // STRICT 6-8 yrs Medium Pool — NO toddler 1+1, NO A-for-Apple, NO क-से-कमल!
+    const base = category === "all" ? all : all.filter((q) => q.category === category);
+    pool = base.filter((q) => classifyBaseDifficulty(q) === "medium");
+  } else {
+    // STRICT 3-5 yrs Easy Pool — Toddler-friendly only!
+    const base = category === "all" ? all : all.filter((q) => q.category === category);
+    pool = base.filter((q) => classifyBaseDifficulty(q) === "easy");
   }
 
   for (let i = pool.length - 1; i > 0; i--) {
@@ -549,7 +582,16 @@ export const useGameStore = create<GameState>((set, get) => ({
   bgmMuted: true,
   characterLoaded: false,
 
-  setLang: (lang) => set({ lang }),
+  setLang: (lang) => {
+    const cur = get();
+    set({ lang });
+    if (cur.started && !cur.isFinished) {
+      const q = cur.roundQuestions[cur.currentIdx];
+      if (q) {
+        set({ subtitle: lang === "en" ? (q.promptEn ?? q.prompt) : q.prompt });
+      }
+    }
+  },
 
   setCharacterId: (id) => {
     set({ characterId: id });
@@ -590,6 +632,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       lastWrongOption: null,
       highlightedOptionIdx: null,
     });
+    saveProgressToStorage({
+      ...get(),
+      difficulty: diff,
+      roundQuestions: round,
+      currentIdx: 0,
+    });
     try {
       if (typeof window !== "undefined") {
         window.localStorage.setItem("teacher_app_diff_v1", diff);
@@ -604,16 +652,24 @@ export const useGameStore = create<GameState>((set, get) => ({
   hydrateFromStorage: () => {
     const saved = loadProgressFromStorage();
     if (!saved) return;
-    const all = allQuestions as MathQuestion[];
+    const savedDiff: DifficultyLevel =
+      saved.difficulty === "easy" || saved.difficulty === "medium" || saved.difficulty === "hard"
+        ? saved.difficulty
+        : "easy";
+    const all = [...(allQuestions as MathQuestion[]), ...(hardQuestionsData as MathQuestion[])];
     const byId = new Map(all.map((q) => [q.id, q]));
     const restoredRound = saved.questionIds
       .map((id) => byId.get(id))
       .filter((q): q is MathQuestion => Boolean(q));
-    const round = restoredRound.length > 0 ? restoredRound : pickRoundQuestions(saved.category);
+    const round =
+      restoredRound.length > 0 && saved.difficulty === savedDiff
+        ? restoredRound
+        : pickRoundQuestions(saved.category, savedDiff);
     const safeIdx = Math.min(Math.max(0, saved.currentIdx || 0), Math.max(0, round.length - 1));
     set({
       characterId: saved.characterId || "scientist",
       category: saved.category || "all",
+      difficulty: savedDiff,
       roundQuestions: round,
       currentIdx: safeIdx,
       score: saved.score || 0,
