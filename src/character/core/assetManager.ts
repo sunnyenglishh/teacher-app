@@ -82,10 +82,11 @@ class SharedAssetManager {
       // Safe fallback when running in restricted environments
     }
 
-    // Lazily attach DRACOLoader & KTX2Loader without triggering upfront CDN requests
+    // Lazily attach DRACOLoader (WASM for 3-5x faster decode than JS) & KTX2Loader
     const draco = new DRACOLoader();
     draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
-    draco.setDecoderConfig({ type: "js" });
+    draco.setDecoderConfig({ type: "wasm" });
+    draco.preload();
     loader.setDRACOLoader(draco);
     this.dracoLoader = draco;
 
@@ -176,6 +177,8 @@ class SharedAssetManager {
 
     const totalHeader = res.headers.get("content-length") || res.headers.get("x-raw-bytes");
     const total = totalHeader ? Number(totalHeader) : 0;
+    const responseClone =
+      typeof window !== "undefined" && "caches" in window && !res.bodyUsed ? res.clone() : null;
 
     let buffer: ArrayBuffer;
     if (res.body && onProgress && total > 0) {
@@ -208,24 +211,16 @@ class SharedAssetManager {
 
     onProgress?.(0.97);
 
-    // 4. Persist raw bytes into Cache API asynchronously (non-blocking)
-    if (typeof window !== "undefined" && "caches" in window && buffer.byteLength > 0) {
-      void window.caches
-        .open(GLB_CACHE_NAME)
-        .then((store) =>
-          store.put(
-            url,
-            new Response(buffer.slice(0), {
-              headers: {
-                "Content-Type": "model/gltf-binary",
-                "Cache-Control": "public, max-age=31536000, immutable",
-              },
-            })
-          )
-        )
-        .catch(() => {
-          // Ignore quota errors on low-storage devices
-        });
+    // 4. Persist raw bytes into Cache API during idle time (avoids synchronous buffer.slice(0) copy on critical path)
+    if (responseClone && buffer.byteLength > 0) {
+      scheduleIdle(() => {
+        void window.caches
+          .open(GLB_CACHE_NAME)
+          .then((store) => store.put(url, responseClone))
+          .catch(() => {
+            // Ignore quota errors on low-storage devices
+          });
+      });
     }
 
     return { buffer, fromDiskCache: false };
@@ -393,7 +388,7 @@ class SharedAssetManager {
       if (idx >= queue.length) return;
       const handle = scheduleIdle(() => {
         const target = queue[idx];
-        void this.prefetchRaw(target).finally(() => {
+        void this.preloadAndParse(target).finally(() => {
           const timer = window.setTimeout(() => step(idx + 1), 450);
           this.backgroundHandles.push(timer);
         });
