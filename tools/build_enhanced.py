@@ -277,6 +277,13 @@ def sculpt(name, teacher, p, poses, joints):
         z[arm] *= 1.19
         if name == "NehruJacket":
             color *= (1-.42*np.exp(-(x/.016)**2))[:, None]
+    elif name == "Tadpatra":
+        # Extend the subdivided parchment to meet both end caps.
+        x[:] = .44+(x-.44)*1.48
+        z[:] = .06+(z-.06)*1.44
+    elif name == "GoldTrim":
+        caps = joints == 5
+        x[caps] = .44+(x[caps]-.44)*.87
     elif name == "PointerWood":
         # Position the grip on the palm and orient the tip away from the face.
         center = (p.max(axis=0)+p.min(axis=0))/2
