@@ -236,6 +236,12 @@ test("100% English Voiceover Pack (all 4 teachers + 220 Qs) & Meethi Madam GLB +
       assert.ok(manifest[id], `Missing English character clip: ${id}`);
     }
   }
+  // Guardrail: ZERO broken/awkward English TTS strings (no '', no ', ,', no '/', no 'for ...')
+  for (const [k, v] of Object.entries(manifest)) {
+    if (!k.startsWith("en_")) continue;
+    const t = v.text || "";
+    assert.ok(!/''|,\s*,|,\s*\?|\/|for \.\.\./.test(t), `Broken English TTS text in ${k}: "${t}"`);
+  }
   const meethiGlb = parseGlbJson(path.join(ROOT, "public/models/meethi_madam.glb"));
   const mKeys = new Set();
   for (const m of meethiGlb.meshes || []) for (const k of m.extras?.targetNames || []) mKeys.add(k);

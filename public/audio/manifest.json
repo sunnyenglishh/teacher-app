@@ -8034,7 +8034,7 @@
   "en_mq_17": {
     "file": "/audio/en_mq_17.mp3",
     "opus": "/audio/opus/en_mq_17.opus",
-    "text": "A for ... ?",
+    "text": "Tell me, A is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_13": {
@@ -8046,7 +8046,7 @@
   "en_q_17": {
     "file": "/audio/en_q_17.mp3",
     "opus": "/audio/opus/en_q_17.opus",
-    "text": "A for ... ?",
+    "text": "Tell me, A is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_16": {
@@ -8058,7 +8058,7 @@
   "en_q_18": {
     "file": "/audio/en_q_18.mp3",
     "opus": "/audio/opus/en_q_18.opus",
-    "text": "B for ... ?",
+    "text": "Tell me, B is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_17": {
@@ -8070,7 +8070,7 @@
   "en_mq_18": {
     "file": "/audio/en_mq_18.mp3",
     "opus": "/audio/opus/en_mq_18.opus",
-    "text": "B for ... ?",
+    "text": "Tell me, B is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_17": {
@@ -8100,7 +8100,7 @@
   "en_mq_20": {
     "file": "/audio/en_mq_20.mp3",
     "opus": "/audio/opus/en_mq_20.opus",
-    "text": "C for ... ?",
+    "text": "Tell me, C is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_19": {
@@ -8118,7 +8118,7 @@
   "en_q_20": {
     "file": "/audio/en_q_20.mp3",
     "opus": "/audio/opus/en_q_20.opus",
-    "text": "C for ... ?",
+    "text": "Tell me, C is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_19": {
@@ -8130,7 +8130,7 @@
   "en_mq_21": {
     "file": "/audio/en_mq_21.mp3",
     "opus": "/audio/opus/en_mq_21.opus",
-    "text": "D for ... ?",
+    "text": "Tell me, D is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_11": {
@@ -8154,7 +8154,7 @@
   "en_mq_22": {
     "file": "/audio/en_mq_22.mp3",
     "opus": "/audio/opus/en_mq_22.opus",
-    "text": "E for ... ?",
+    "text": "Tell me, E is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_22": {
@@ -8172,13 +8172,13 @@
   "en_q_23": {
     "file": "/audio/en_q_23.mp3",
     "opus": "/audio/opus/en_q_23.opus",
-    "text": "F for ... ?",
+    "text": "Tell me, F is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_23": {
     "file": "/audio/en_mq_23.mp3",
     "opus": "/audio/opus/en_mq_23.opus",
-    "text": "F for ... ?",
+    "text": "Tell me, F is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_23": {
@@ -8190,19 +8190,19 @@
   "en_mq_24": {
     "file": "/audio/en_mq_24.mp3",
     "opus": "/audio/opus/en_mq_24.opus",
-    "text": "G for ... ?",
+    "text": "Tell me, G is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_25": {
     "file": "/audio/en_q_25.mp3",
     "opus": "/audio/opus/en_q_25.opus",
-    "text": "H for ... ?",
+    "text": "Tell me, H is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_25": {
     "file": "/audio/en_mq_25.mp3",
     "opus": "/audio/opus/en_mq_25.opus",
-    "text": "H for ... ?",
+    "text": "Tell me, H is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_24": {
@@ -8256,7 +8256,7 @@
   "en_q_21": {
     "file": "/audio/en_q_21.mp3",
     "opus": "/audio/opus/en_q_21.opus",
-    "text": "D for ... ?",
+    "text": "Tell me, D is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_count_4": {
@@ -8268,19 +8268,19 @@
   "en_q_27": {
     "file": "/audio/en_q_27.mp3",
     "opus": "/audio/opus/en_q_27.opus",
-    "text": "L for ... ?",
+    "text": "Tell me, L is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_27": {
     "file": "/audio/en_mq_27.mp3",
     "opus": "/audio/opus/en_mq_27.opus",
-    "text": "L for ... ?",
+    "text": "Tell me, L is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_28": {
     "file": "/audio/en_mq_28.mp3",
     "opus": "/audio/opus/en_mq_28.opus",
-    "text": "M for ... ?",
+    "text": "Tell me, M is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_27": {
@@ -8310,13 +8310,13 @@
   "en_q_24": {
     "file": "/audio/en_q_24.mp3",
     "opus": "/audio/opus/en_q_24.opus",
-    "text": "G for ... ?",
+    "text": "Tell me, G is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_29": {
     "file": "/audio/en_mq_29.mp3",
     "opus": "/audio/opus/en_mq_29.opus",
-    "text": "S for ... ?",
+    "text": "Tell me, S is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_28": {
@@ -8340,7 +8340,7 @@
   "en_q_29": {
     "file": "/audio/en_q_29.mp3",
     "opus": "/audio/opus/en_q_29.opus",
-    "text": "S for ... ?",
+    "text": "Tell me, S is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_29": {
@@ -8370,7 +8370,7 @@
   "en_mq_31": {
     "file": "/audio/en_mq_31.mp3",
     "opus": "/audio/opus/en_mq_31.opus",
-    "text": "Which vowel comes after , , ?",
+    "text": "Which vowel comes after Aa, Aaa, Ee?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_30": {
@@ -8382,31 +8382,31 @@
   "en_q_31": {
     "file": "/audio/en_q_31.mp3",
     "opus": "/audio/opus/en_q_31.opus",
-    "text": "Which vowel comes after , , ?",
+    "text": "Which vowel comes after Aa, Aaa, Ee?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_31": {
     "file": "/audio/en_mexp_31.mp3",
     "opus": "/audio/opus/en_mexp_31.opus",
-    "text": "The right answer is (Ee)!",
+    "text": "The right answer is Ee!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_28": {
     "file": "/audio/en_q_28.mp3",
     "opus": "/audio/opus/en_q_28.opus",
-    "text": "M for ... ?",
+    "text": "Tell me, M is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_32": {
     "file": "/audio/en_mq_32.mp3",
     "opus": "/audio/opus/en_mq_32.opus",
-    "text": "What word starts with '' (Ka)?",
+    "text": "Tell me, which Hindi word starts with the letter Ka?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_32": {
     "file": "/audio/en_mexp_32.mp3",
     "opus": "/audio/opus/en_mexp_32.opus",
-    "text": "The right answer is Kamal / Lotus!",
+    "text": "The right answer is Kamal, Lotus!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_33": {
@@ -8430,7 +8430,7 @@
   "en_q_22": {
     "file": "/audio/en_q_22.mp3",
     "opus": "/audio/opus/en_q_22.opus",
-    "text": "E for ... ?",
+    "text": "Tell me, E is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_29": {
@@ -8442,37 +8442,37 @@
   "en_mq_34": {
     "file": "/audio/en_mq_34.mp3",
     "opus": "/audio/opus/en_mq_34.opus",
-    "text": "Which letter comes after , ?",
+    "text": "Which letter comes after Ka, Kha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_34": {
     "file": "/audio/en_mexp_34.mp3",
     "opus": "/audio/opus/en_mexp_34.opus",
-    "text": "The right answer is (Ga)!",
+    "text": "The right answer is Ga!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_35": {
     "file": "/audio/en_mq_35.mp3",
     "opus": "/audio/opus/en_mq_35.opus",
-    "text": "What word starts with '' (Ma)?",
+    "text": "Tell me, which Hindi word starts with the letter Ma?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_35": {
     "file": "/audio/en_mexp_35.mp3",
     "opus": "/audio/opus/en_mexp_35.opus",
-    "text": "The right answer is Machhli / Fish!",
+    "text": "The right answer is Machhli, Fish!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_36": {
     "file": "/audio/en_mq_36.mp3",
     "opus": "/audio/opus/en_mq_36.opus",
-    "text": "What word starts with '' (A)?",
+    "text": "Tell me, which Hindi word starts with the letter A?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_32": {
     "file": "/audio/en_exp_32.mp3",
     "opus": "/audio/opus/en_exp_32.opus",
-    "text": "The right answer is Kamal / Lotus!",
+    "text": "The right answer is Kamal, Lotus!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_25": {
@@ -8490,115 +8490,115 @@
   "en_q_34": {
     "file": "/audio/en_q_34.mp3",
     "opus": "/audio/opus/en_q_34.opus",
-    "text": "Which letter comes after , ?",
+    "text": "Which letter comes after Ka, Kha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_36": {
     "file": "/audio/en_exp_36.mp3",
     "opus": "/audio/opus/en_exp_36.opus",
-    "text": "The right answer is Anaar / Pomegranate!",
+    "text": "The right answer is Anaar, Pomegranate!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_36": {
     "file": "/audio/en_mexp_36.mp3",
     "opus": "/audio/opus/en_mexp_36.opus",
-    "text": "The right answer is Anaar / Pomegranate!",
+    "text": "The right answer is Anaar, Pomegranate!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_37": {
     "file": "/audio/en_mq_37.mp3",
     "opus": "/audio/opus/en_mq_37.opus",
-    "text": "What word starts with '' (Aa)?",
+    "text": "Tell me, which Hindi word starts with the letter Aa?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_37": {
     "file": "/audio/en_q_37.mp3",
     "opus": "/audio/opus/en_q_37.opus",
-    "text": "What word starts with '' (Aa)?",
+    "text": "Tell me, which Hindi word starts with the letter Aa?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_35": {
     "file": "/audio/en_q_35.mp3",
     "opus": "/audio/opus/en_q_35.opus",
-    "text": "What word starts with '' (Ma)?",
+    "text": "Tell me, which Hindi word starts with the letter Ma?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_37": {
     "file": "/audio/en_mexp_37.mp3",
     "opus": "/audio/opus/en_mexp_37.opus",
-    "text": "The right answer is Aam / Mango!",
+    "text": "The right answer is Aam, Mango!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_38": {
     "file": "/audio/en_mq_38.mp3",
     "opus": "/audio/opus/en_mq_38.opus",
-    "text": "What word starts with '' (Ga)?",
+    "text": "Tell me, which Hindi word starts with the letter Ga?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_38": {
     "file": "/audio/en_mexp_38.mp3",
     "opus": "/audio/opus/en_mexp_38.opus",
-    "text": "The right answer is Gamla / Pot!",
+    "text": "The right answer is Gamla, Pot!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_35": {
     "file": "/audio/en_exp_35.mp3",
     "opus": "/audio/opus/en_exp_35.opus",
-    "text": "The right answer is Machhli / Fish!",
+    "text": "The right answer is Machhli, Fish!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_39": {
     "file": "/audio/en_mq_39.mp3",
     "opus": "/audio/opus/en_mq_39.opus",
-    "text": "What word starts with '' (Gha)?",
+    "text": "Tell me, which Hindi word starts with the letter Gha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_36": {
     "file": "/audio/en_q_36.mp3",
     "opus": "/audio/opus/en_q_36.opus",
-    "text": "What word starts with '' (A)?",
+    "text": "Tell me, which Hindi word starts with the letter A?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_39": {
     "file": "/audio/en_mexp_39.mp3",
     "opus": "/audio/opus/en_mexp_39.opus",
-    "text": "The right answer is Ghar / House!",
+    "text": "The right answer is Ghar, House!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_31": {
     "file": "/audio/en_exp_31.mp3",
     "opus": "/audio/opus/en_exp_31.opus",
-    "text": "The right answer is (Ee)!",
+    "text": "The right answer is Ee!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_40": {
     "file": "/audio/en_mq_40.mp3",
     "opus": "/audio/opus/en_mq_40.opus",
-    "text": "What word starts with '' (Cha)?",
+    "text": "Tell me, which Hindi word starts with the letter Cha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_32": {
     "file": "/audio/en_q_32.mp3",
     "opus": "/audio/opus/en_q_32.opus",
-    "text": "What word starts with '' (Ka)?",
+    "text": "Tell me, which Hindi word starts with the letter Ka?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_40": {
     "file": "/audio/en_mexp_40.mp3",
     "opus": "/audio/opus/en_mexp_40.opus",
-    "text": "The right answer is Chammach / Spoon!",
+    "text": "The right answer is Chammach, Spoon!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_39": {
     "file": "/audio/en_exp_39.mp3",
     "opus": "/audio/opus/en_exp_39.opus",
-    "text": "The right answer is Ghar / House!",
+    "text": "The right answer is Ghar, House!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_39": {
     "file": "/audio/en_q_39.mp3",
     "opus": "/audio/opus/en_q_39.opus",
-    "text": "What word starts with '' (Gha)?",
+    "text": "Tell me, which Hindi word starts with the letter Gha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_30": {
@@ -8610,61 +8610,61 @@
   "en_mq_41": {
     "file": "/audio/en_mq_41.mp3",
     "opus": "/audio/opus/en_mq_41.opus",
-    "text": "What word starts with '' (Chha)?",
+    "text": "Tell me, which Hindi word starts with the letter Chha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_41": {
     "file": "/audio/en_mexp_41.mp3",
     "opus": "/audio/opus/en_mexp_41.opus",
-    "text": "The right answer is Chhata / Umbrella!",
+    "text": "The right answer is Chhata, Umbrella!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_41": {
     "file": "/audio/en_exp_41.mp3",
     "opus": "/audio/opus/en_exp_41.opus",
-    "text": "The right answer is Chhata / Umbrella!",
+    "text": "The right answer is Chhata, Umbrella!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_40": {
     "file": "/audio/en_q_40.mp3",
     "opus": "/audio/opus/en_q_40.opus",
-    "text": "What word starts with '' (Cha)?",
+    "text": "Tell me, which Hindi word starts with the letter Cha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_41": {
     "file": "/audio/en_q_41.mp3",
     "opus": "/audio/opus/en_q_41.opus",
-    "text": "What word starts with '' (Chha)?",
+    "text": "Tell me, which Hindi word starts with the letter Chha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_42": {
     "file": "/audio/en_mq_42.mp3",
     "opus": "/audio/opus/en_mq_42.opus",
-    "text": "What word starts with '' (Ja)?",
+    "text": "Tell me, which Hindi word starts with the letter Ja?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_37": {
     "file": "/audio/en_exp_37.mp3",
     "opus": "/audio/opus/en_exp_37.opus",
-    "text": "The right answer is Aam / Mango!",
+    "text": "The right answer is Aam, Mango!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_42": {
     "file": "/audio/en_mexp_42.mp3",
     "opus": "/audio/opus/en_mexp_42.opus",
-    "text": "The right answer is Jahaaz / Ship!",
+    "text": "The right answer is Jahaaz, Ship!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_42": {
     "file": "/audio/en_exp_42.mp3",
     "opus": "/audio/opus/en_exp_42.opus",
-    "text": "The right answer is Jahaaz / Ship!",
+    "text": "The right answer is Jahaaz, Ship!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_43": {
     "file": "/audio/en_mq_43.mp3",
     "opus": "/audio/opus/en_mq_43.opus",
-    "text": "What word starts with '' (Ta)?",
+    "text": "Tell me, which Hindi word starts with the letter Ta?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_20": {
@@ -8676,49 +8676,49 @@
   "en_mq_44": {
     "file": "/audio/en_mq_44.mp3",
     "opus": "/audio/opus/en_mq_44.opus",
-    "text": "What word starts with '' (Pa)?",
+    "text": "Tell me, which Hindi word starts with the letter Pa?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_43": {
     "file": "/audio/en_mexp_43.mp3",
     "opus": "/audio/opus/en_mexp_43.opus",
-    "text": "The right answer is Tamatar / Tomato!",
+    "text": "The right answer is Tamatar, Tomato!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_44": {
     "file": "/audio/en_mexp_44.mp3",
     "opus": "/audio/opus/en_mexp_44.opus",
-    "text": "The right answer is Patang / Kite!",
+    "text": "The right answer is Patang, Kite!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_43": {
     "file": "/audio/en_exp_43.mp3",
     "opus": "/audio/opus/en_exp_43.opus",
-    "text": "The right answer is Tamatar / Tomato!",
+    "text": "The right answer is Tamatar, Tomato!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_38": {
     "file": "/audio/en_q_38.mp3",
     "opus": "/audio/opus/en_q_38.opus",
-    "text": "What word starts with '' (Ga)?",
+    "text": "Tell me, which Hindi word starts with the letter Ga?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_34": {
     "file": "/audio/en_exp_34.mp3",
     "opus": "/audio/opus/en_exp_34.opus",
-    "text": "The right answer is (Ga)!",
+    "text": "The right answer is Ga!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_45": {
     "file": "/audio/en_mq_45.mp3",
     "opus": "/audio/opus/en_mq_45.opus",
-    "text": "What word starts with '' (Pha)?",
+    "text": "Tell me, which Hindi word starts with the letter Pha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_45": {
     "file": "/audio/en_mexp_45.mp3",
     "opus": "/audio/opus/en_mexp_45.opus",
-    "text": "The right answer is Phal / Fruit!",
+    "text": "The right answer is Phal, Fruit!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_46": {
@@ -8736,13 +8736,13 @@
   "en_exp_40": {
     "file": "/audio/en_exp_40.mp3",
     "opus": "/audio/opus/en_exp_40.opus",
-    "text": "The right answer is Chammach / Spoon!",
+    "text": "The right answer is Chammach, Spoon!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_45": {
     "file": "/audio/en_exp_45.mp3",
     "opus": "/audio/opus/en_exp_45.opus",
-    "text": "The right answer is Phal / Fruit!",
+    "text": "The right answer is Phal, Fruit!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_47": {
@@ -8868,7 +8868,7 @@
   "en_exp_38": {
     "file": "/audio/en_exp_38.mp3",
     "opus": "/audio/opus/en_exp_38.opus",
-    "text": "The right answer is Gamla / Pot!",
+    "text": "The right answer is Gamla, Pot!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_46": {
@@ -8892,7 +8892,7 @@
   "en_q_45": {
     "file": "/audio/en_q_45.mp3",
     "opus": "/audio/opus/en_q_45.opus",
-    "text": "What word starts with '' (Pha)?",
+    "text": "Tell me, which Hindi word starts with the letter Pha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_54": {
@@ -8928,7 +8928,7 @@
   "en_q_44": {
     "file": "/audio/en_q_44.mp3",
     "opus": "/audio/opus/en_q_44.opus",
-    "text": "What word starts with '' (Pa)?",
+    "text": "Tell me, which Hindi word starts with the letter Pa?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_55": {
@@ -8946,7 +8946,7 @@
   "en_exp_44": {
     "file": "/audio/en_exp_44.mp3",
     "opus": "/audio/opus/en_exp_44.opus",
-    "text": "The right answer is Patang / Kite!",
+    "text": "The right answer is Patang, Kite!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_54": {
@@ -9948,7 +9948,7 @@
   "en_mq_96": {
     "file": "/audio/en_mq_96.mp3",
     "opus": "/audio/opus/en_mq_96.opus",
-    "text": "I for ... ?",
+    "text": "Tell me, I is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_89": {
@@ -9960,7 +9960,7 @@
   "en_mq_97": {
     "file": "/audio/en_mq_97.mp3",
     "opus": "/audio/opus/en_mq_97.opus",
-    "text": "J for ... ?",
+    "text": "Tell me, J is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_97": {
@@ -9978,13 +9978,13 @@
   "en_q_97": {
     "file": "/audio/en_q_97.mp3",
     "opus": "/audio/opus/en_q_97.opus",
-    "text": "J for ... ?",
+    "text": "Tell me, J is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_98": {
     "file": "/audio/en_mq_98.mp3",
     "opus": "/audio/opus/en_mq_98.opus",
-    "text": "K for ... ?",
+    "text": "Tell me, K is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_98": {
@@ -9996,7 +9996,7 @@
   "en_mq_99": {
     "file": "/audio/en_mq_99.mp3",
     "opus": "/audio/opus/en_mq_99.opus",
-    "text": "N for ... ?",
+    "text": "Tell me, N is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_98": {
@@ -10008,7 +10008,7 @@
   "en_q_100": {
     "file": "/audio/en_q_100.mp3",
     "opus": "/audio/opus/en_q_100.opus",
-    "text": "O for ... ?",
+    "text": "Tell me, O is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_99": {
@@ -10020,7 +10020,7 @@
   "en_mq_100": {
     "file": "/audio/en_mq_100.mp3",
     "opus": "/audio/opus/en_mq_100.opus",
-    "text": "O for ... ?",
+    "text": "Tell me, O is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_100": {
@@ -10032,13 +10032,13 @@
   "en_q_96": {
     "file": "/audio/en_q_96.mp3",
     "opus": "/audio/opus/en_q_96.opus",
-    "text": "I for ... ?",
+    "text": "Tell me, I is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_101": {
     "file": "/audio/en_mq_101.mp3",
     "opus": "/audio/opus/en_mq_101.opus",
-    "text": "P for ... ?",
+    "text": "Tell me, P is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_90": {
@@ -10062,13 +10062,13 @@
   "en_mq_102": {
     "file": "/audio/en_mq_102.mp3",
     "opus": "/audio/opus/en_mq_102.opus",
-    "text": "Q for ... ?",
+    "text": "Tell me, Q is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_102": {
     "file": "/audio/en_q_102.mp3",
     "opus": "/audio/opus/en_q_102.opus",
-    "text": "Q for ... ?",
+    "text": "Tell me, Q is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_102": {
@@ -10086,7 +10086,7 @@
   "en_mq_103": {
     "file": "/audio/en_mq_103.mp3",
     "opus": "/audio/opus/en_mq_103.opus",
-    "text": "R for ... ?",
+    "text": "Tell me, R is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_103": {
@@ -10098,19 +10098,19 @@
   "en_mq_104": {
     "file": "/audio/en_mq_104.mp3",
     "opus": "/audio/opus/en_mq_104.opus",
-    "text": "T for ... ?",
+    "text": "Tell me, T is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_99": {
     "file": "/audio/en_q_99.mp3",
     "opus": "/audio/opus/en_q_99.opus",
-    "text": "N for ... ?",
+    "text": "Tell me, N is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_98": {
     "file": "/audio/en_q_98.mp3",
     "opus": "/audio/opus/en_q_98.opus",
-    "text": "K for ... ?",
+    "text": "Tell me, K is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_99": {
@@ -10134,13 +10134,13 @@
   "en_q_105": {
     "file": "/audio/en_q_105.mp3",
     "opus": "/audio/opus/en_q_105.opus",
-    "text": "U for ... ?",
+    "text": "Tell me, U is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_105": {
     "file": "/audio/en_mq_105.mp3",
     "opus": "/audio/opus/en_mq_105.opus",
-    "text": "U for ... ?",
+    "text": "Tell me, U is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_101": {
@@ -10152,7 +10152,7 @@
   "en_mq_106": {
     "file": "/audio/en_mq_106.mp3",
     "opus": "/audio/opus/en_mq_106.opus",
-    "text": "V for ... ?",
+    "text": "Tell me, V is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_105": {
@@ -10170,25 +10170,25 @@
   "en_mq_107": {
     "file": "/audio/en_mq_107.mp3",
     "opus": "/audio/opus/en_mq_107.opus",
-    "text": "W for ... ?",
+    "text": "Tell me, W is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_101": {
     "file": "/audio/en_q_101.mp3",
     "opus": "/audio/opus/en_q_101.opus",
-    "text": "P for ... ?",
+    "text": "Tell me, P is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_104": {
     "file": "/audio/en_q_104.mp3",
     "opus": "/audio/opus/en_q_104.opus",
-    "text": "T for ... ?",
+    "text": "Tell me, T is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_108": {
     "file": "/audio/en_mq_108.mp3",
     "opus": "/audio/opus/en_mq_108.opus",
-    "text": "Z for ... ?",
+    "text": "Tell me, Z is for what?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_97": {
@@ -10200,7 +10200,7 @@
   "en_q_107": {
     "file": "/audio/en_q_107.mp3",
     "opus": "/audio/opus/en_q_107.opus",
-    "text": "W for ... ?",
+    "text": "Tell me, W is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_107": {
@@ -10236,13 +10236,13 @@
   "en_mq_109": {
     "file": "/audio/en_mq_109.mp3",
     "opus": "/audio/opus/en_mq_109.opus",
-    "text": "A, B, C, D, ... ?",
+    "text": "What letter comes next after A, B, C, D?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_106": {
     "file": "/audio/en_q_106.mp3",
     "opus": "/audio/opus/en_q_106.opus",
-    "text": "V for ... ?",
+    "text": "Tell me, V is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_105": {
@@ -10260,7 +10260,7 @@
   "en_q_103": {
     "file": "/audio/en_q_103.mp3",
     "opus": "/audio/opus/en_q_103.opus",
-    "text": "R for ... ?",
+    "text": "Tell me, R is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_109": {
@@ -10272,13 +10272,13 @@
   "en_mq_110": {
     "file": "/audio/en_mq_110.mp3",
     "opus": "/audio/opus/en_mq_110.opus",
-    "text": "M, N, O, ... ?",
+    "text": "What letter comes next after M, N, O?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_110": {
     "file": "/audio/en_q_110.mp3",
     "opus": "/audio/opus/en_q_110.opus",
-    "text": "M, N, O, ... ?",
+    "text": "What letter comes next after M, N, O?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_110": {
@@ -10296,13 +10296,13 @@
   "en_mq_111": {
     "file": "/audio/en_mq_111.mp3",
     "opus": "/audio/opus/en_mq_111.opus",
-    "text": "P, Q, R, ... ?",
+    "text": "What letter comes next after P, Q, R?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_112": {
     "file": "/audio/en_mq_112.mp3",
     "opus": "/audio/opus/en_mq_112.opus",
-    "text": "T, U, V, ... ?",
+    "text": "What letter comes next after T, U, V?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_103": {
@@ -10320,19 +10320,19 @@
   "en_q_112": {
     "file": "/audio/en_q_112.mp3",
     "opus": "/audio/opus/en_q_112.opus",
-    "text": "T, U, V, ... ?",
+    "text": "What letter comes next after T, U, V?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_113": {
     "file": "/audio/en_mq_113.mp3",
     "opus": "/audio/opus/en_mq_113.opus",
-    "text": "Opposite of Big?",
+    "text": "What is the opposite of Big?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_114": {
     "file": "/audio/en_mq_114.mp3",
     "opus": "/audio/opus/en_mq_114.opus",
-    "text": "Opposite of Hot?",
+    "text": "What is the opposite of Hot?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_113": {
@@ -10362,7 +10362,7 @@
   "en_q_111": {
     "file": "/audio/en_q_111.mp3",
     "opus": "/audio/opus/en_q_111.opus",
-    "text": "P, Q, R, ... ?",
+    "text": "What letter comes next after P, Q, R?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_115": {
@@ -10374,7 +10374,7 @@
   "en_mq_115": {
     "file": "/audio/en_mq_115.mp3",
     "opus": "/audio/opus/en_mq_115.opus",
-    "text": "Opposite of Day?",
+    "text": "What is the opposite of Day?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_111": {
@@ -10392,13 +10392,13 @@
   "en_q_108": {
     "file": "/audio/en_q_108.mp3",
     "opus": "/audio/opus/en_q_108.opus",
-    "text": "Z for ... ?",
+    "text": "Tell me, Z is for what?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_116": {
     "file": "/audio/en_mq_116.mp3",
     "opus": "/audio/opus/en_mq_116.opus",
-    "text": "Opposite of Happy?",
+    "text": "What is the opposite of Happy?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_116": {
@@ -10416,13 +10416,13 @@
   "en_mq_117": {
     "file": "/audio/en_mq_117.mp3",
     "opus": "/audio/opus/en_mq_117.opus",
-    "text": "Opposite of Up?",
+    "text": "What is the opposite of Up?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_109": {
     "file": "/audio/en_q_109.mp3",
     "opus": "/audio/opus/en_q_109.opus",
-    "text": "A, B, C, D, ... ?",
+    "text": "What letter comes next after A, B, C, D?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_116": {
@@ -10446,13 +10446,13 @@
   "en_mq_118": {
     "file": "/audio/en_mq_118.mp3",
     "opus": "/audio/opus/en_mq_118.opus",
-    "text": "Color of Banana?",
+    "text": "What is the color of a banana?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_117": {
     "file": "/audio/en_q_117.mp3",
     "opus": "/audio/opus/en_q_117.opus",
-    "text": "Opposite of Up?",
+    "text": "What is the opposite of Up?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_118": {
@@ -10470,25 +10470,25 @@
   "en_q_119": {
     "file": "/audio/en_q_119.mp3",
     "opus": "/audio/opus/en_q_119.opus",
-    "text": "Color of Milk?",
+    "text": "What is the color of milk?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_116": {
     "file": "/audio/en_q_116.mp3",
     "opus": "/audio/opus/en_q_116.opus",
-    "text": "Opposite of Happy?",
+    "text": "What is the opposite of Happy?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_119": {
     "file": "/audio/en_mq_119.mp3",
     "opus": "/audio/opus/en_mq_119.opus",
-    "text": "Color of Milk?",
+    "text": "What is the color of milk?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_113": {
     "file": "/audio/en_q_113.mp3",
     "opus": "/audio/opus/en_q_113.opus",
-    "text": "Opposite of Big?",
+    "text": "What is the opposite of Big?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_119": {
@@ -10500,7 +10500,7 @@
   "en_mq_120": {
     "file": "/audio/en_mq_120.mp3",
     "opus": "/audio/opus/en_mq_120.opus",
-    "text": "Color of Grass?",
+    "text": "What is the color of grass?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_120": {
@@ -10512,13 +10512,13 @@
   "en_q_114": {
     "file": "/audio/en_q_114.mp3",
     "opus": "/audio/opus/en_q_114.opus",
-    "text": "Opposite of Hot?",
+    "text": "What is the opposite of Hot?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_121": {
     "file": "/audio/en_mq_121.mp3",
     "opus": "/audio/opus/en_mq_121.opus",
-    "text": "Baby of Cat?",
+    "text": "What is a baby cat called?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_121": {
@@ -10530,19 +10530,19 @@
   "en_mq_122": {
     "file": "/audio/en_mq_122.mp3",
     "opus": "/audio/opus/en_mq_122.opus",
-    "text": "Baby of Dog?",
+    "text": "What is a baby dog called?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_118": {
     "file": "/audio/en_q_118.mp3",
     "opus": "/audio/opus/en_q_118.opus",
-    "text": "Color of Banana?",
+    "text": "What is the color of a banana?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_115": {
     "file": "/audio/en_q_115.mp3",
     "opus": "/audio/opus/en_q_115.opus",
-    "text": "Opposite of Day?",
+    "text": "What is the opposite of Day?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_122": {
@@ -10554,7 +10554,7 @@
   "en_mq_123": {
     "file": "/audio/en_mq_123.mp3",
     "opus": "/audio/opus/en_mq_123.opus",
-    "text": "Baby of Cow?",
+    "text": "What is a baby cow called?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_122": {
@@ -10584,7 +10584,7 @@
   "en_q_120": {
     "file": "/audio/en_q_120.mp3",
     "opus": "/audio/opus/en_q_120.opus",
-    "text": "Color of Grass?",
+    "text": "What is the color of grass?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_124": {
@@ -10632,7 +10632,7 @@
   "en_q_122": {
     "file": "/audio/en_q_122.mp3",
     "opus": "/audio/opus/en_q_122.opus",
-    "text": "Baby of Dog?",
+    "text": "What is a baby dog called?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_110": {
@@ -10668,7 +10668,7 @@
   "en_mq_127": {
     "file": "/audio/en_mq_127.mp3",
     "opus": "/audio/opus/en_mq_127.opus",
-    "text": "Days in a week?",
+    "text": "How many days are there in a week?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_127": {
@@ -10692,7 +10692,7 @@
   "en_mq_128": {
     "file": "/audio/en_mq_128.mp3",
     "opus": "/audio/opus/en_mq_128.opus",
-    "text": "Months in a year?",
+    "text": "How many months are there in a year?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_128": {
@@ -10704,13 +10704,13 @@
   "en_q_123": {
     "file": "/audio/en_q_123.mp3",
     "opus": "/audio/opus/en_q_123.opus",
-    "text": "Baby of Cow?",
+    "text": "What is a baby cow called?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_129": {
     "file": "/audio/en_mq_129.mp3",
     "opus": "/audio/opus/en_mq_129.opus",
-    "text": "How many eyes?",
+    "text": "How many eyes do we have?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_129": {
@@ -10746,7 +10746,7 @@
   "en_mq_130": {
     "file": "/audio/en_mq_130.mp3",
     "opus": "/audio/opus/en_mq_130.opus",
-    "text": "How many legs on a cow?",
+    "text": "How many legs does a cow have?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_130": {
@@ -10758,7 +10758,7 @@
   "en_q_130": {
     "file": "/audio/en_q_130.mp3",
     "opus": "/audio/opus/en_q_130.opus",
-    "text": "How many legs on a cow?",
+    "text": "How many legs does a cow have?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_126": {
@@ -10770,91 +10770,91 @@
   "en_q_129": {
     "file": "/audio/en_q_129.mp3",
     "opus": "/audio/opus/en_q_129.opus",
-    "text": "How many eyes?",
+    "text": "How many eyes do we have?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_131": {
     "file": "/audio/en_mq_131.mp3",
     "opus": "/audio/opus/en_mq_131.opus",
-    "text": "What word starts with '' (U)?",
+    "text": "Tell me, which Hindi word starts with the letter U?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_131": {
     "file": "/audio/en_mexp_131.mp3",
     "opus": "/audio/opus/en_mexp_131.opus",
-    "text": "The right answer is Ullu / Owl!",
+    "text": "The right answer is Ullu, Owl!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_132": {
     "file": "/audio/en_mexp_132.mp3",
     "opus": "/audio/opus/en_mexp_132.opus",
-    "text": "The right answer is Oon / Wool!",
+    "text": "The right answer is Oon, Wool!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_132": {
     "file": "/audio/en_mq_132.mp3",
     "opus": "/audio/opus/en_mq_132.opus",
-    "text": "What word starts with '' (Oo)?",
+    "text": "Tell me, which Hindi word starts with the letter Oo?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_131": {
     "file": "/audio/en_exp_131.mp3",
     "opus": "/audio/opus/en_exp_131.opus",
-    "text": "The right answer is Ullu / Owl!",
+    "text": "The right answer is Ullu, Owl!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_133": {
     "file": "/audio/en_mq_133.mp3",
     "opus": "/audio/opus/en_mq_133.opus",
-    "text": "What word starts with '' (E)?",
+    "text": "Tell me, which Hindi word starts with the letter E?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_128": {
     "file": "/audio/en_q_128.mp3",
     "opus": "/audio/opus/en_q_128.opus",
-    "text": "Months in a year?",
+    "text": "How many months are there in a year?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_133": {
     "file": "/audio/en_mexp_133.mp3",
     "opus": "/audio/opus/en_mexp_133.opus",
-    "text": "The right answer is Edi / Heel!",
+    "text": "The right answer is Edi, Heel!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_134": {
     "file": "/audio/en_mq_134.mp3",
     "opus": "/audio/opus/en_mq_134.opus",
-    "text": "What word starts with '' (Ai)?",
+    "text": "Tell me, which Hindi word starts with the letter Ai?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_134": {
     "file": "/audio/en_mexp_134.mp3",
     "opus": "/audio/opus/en_mexp_134.opus",
-    "text": "The right answer is Ainak / Glasses!",
+    "text": "The right answer is Ainak, Glasses!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_134": {
     "file": "/audio/en_q_134.mp3",
     "opus": "/audio/opus/en_q_134.opus",
-    "text": "What word starts with '' (Ai)?",
+    "text": "Tell me, which Hindi word starts with the letter Ai?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_133": {
     "file": "/audio/en_exp_133.mp3",
     "opus": "/audio/opus/en_exp_133.opus",
-    "text": "The right answer is Edi / Heel!",
+    "text": "The right answer is Edi, Heel!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_121": {
     "file": "/audio/en_q_121.mp3",
     "opus": "/audio/opus/en_q_121.opus",
-    "text": "Baby of Cat?",
+    "text": "What is a baby cat called?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_135": {
     "file": "/audio/en_mq_135.mp3",
     "opus": "/audio/opus/en_mq_135.opus",
-    "text": "What word starts with '' (O)?",
+    "text": "Tell me, which Hindi word starts with the letter O?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_125": {
@@ -10866,103 +10866,103 @@
   "en_mexp_135": {
     "file": "/audio/en_mexp_135.mp3",
     "opus": "/audio/opus/en_mexp_135.opus",
-    "text": "The right answer is Okhli / Mortar!",
+    "text": "The right answer is Okhli, Mortar!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_132": {
     "file": "/audio/en_exp_132.mp3",
     "opus": "/audio/opus/en_exp_132.opus",
-    "text": "The right answer is Oon / Wool!",
+    "text": "The right answer is Oon, Wool!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_136": {
     "file": "/audio/en_mq_136.mp3",
     "opus": "/audio/opus/en_mq_136.opus",
-    "text": "What word starts with '' (An)?",
+    "text": "Tell me, which Hindi word starts with the letter An?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_135": {
     "file": "/audio/en_exp_135.mp3",
     "opus": "/audio/opus/en_exp_135.opus",
-    "text": "The right answer is Okhli / Mortar!",
+    "text": "The right answer is Okhli, Mortar!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_136": {
     "file": "/audio/en_mexp_136.mp3",
     "opus": "/audio/opus/en_mexp_136.opus",
-    "text": "The right answer is Angoor / Grapes!",
+    "text": "The right answer is Angoor, Grapes!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_136": {
     "file": "/audio/en_exp_136.mp3",
     "opus": "/audio/opus/en_exp_136.opus",
-    "text": "The right answer is Angoor / Grapes!",
+    "text": "The right answer is Angoor, Grapes!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_137": {
     "file": "/audio/en_mq_137.mp3",
     "opus": "/audio/opus/en_mq_137.opus",
-    "text": "What word starts with '' (Kha)?",
+    "text": "Tell me, which Hindi word starts with the letter Kha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_138": {
     "file": "/audio/en_q_138.mp3",
     "opus": "/audio/opus/en_q_138.opus",
-    "text": "Which letter comes after , ?",
+    "text": "Which letter comes after Cha, Chha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_137": {
     "file": "/audio/en_mexp_137.mp3",
     "opus": "/audio/opus/en_mexp_137.opus",
-    "text": "The right answer is Khargosh / Rabbit!",
+    "text": "The right answer is Khargosh, Rabbit!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_133": {
     "file": "/audio/en_q_133.mp3",
     "opus": "/audio/opus/en_q_133.opus",
-    "text": "What word starts with '' (E)?",
+    "text": "Tell me, which Hindi word starts with the letter E?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_138": {
     "file": "/audio/en_mq_138.mp3",
     "opus": "/audio/opus/en_mq_138.opus",
-    "text": "Which letter comes after , ?",
+    "text": "Which letter comes after Cha, Chha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_134": {
     "file": "/audio/en_exp_134.mp3",
     "opus": "/audio/opus/en_exp_134.opus",
-    "text": "The right answer is Ainak / Glasses!",
+    "text": "The right answer is Ainak, Glasses!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_138": {
     "file": "/audio/en_mexp_138.mp3",
     "opus": "/audio/opus/en_mexp_138.opus",
-    "text": "The right answer is (Ja)!",
+    "text": "The right answer is Ja!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_139": {
     "file": "/audio/en_mq_139.mp3",
     "opus": "/audio/opus/en_mq_139.opus",
-    "text": "What word starts with '' (Ta)?",
+    "text": "Tell me, which Hindi word starts with the letter Ta?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_139": {
     "file": "/audio/en_mexp_139.mp3",
     "opus": "/audio/opus/en_mexp_139.opus",
-    "text": "The right answer is Tarbooz / Watermelon!",
+    "text": "The right answer is Tarbooz, Watermelon!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_140": {
     "file": "/audio/en_mq_140.mp3",
     "opus": "/audio/opus/en_mq_140.opus",
-    "text": "What word starts with '' (Tha)?",
+    "text": "Tell me, which Hindi word starts with the letter Tha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_137": {
     "file": "/audio/en_exp_137.mp3",
     "opus": "/audio/opus/en_exp_137.opus",
-    "text": "The right answer is Khargosh / Rabbit!",
+    "text": "The right answer is Khargosh, Rabbit!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_140": {
@@ -10974,103 +10974,103 @@
   "en_q_139": {
     "file": "/audio/en_q_139.mp3",
     "opus": "/audio/opus/en_q_139.opus",
-    "text": "What word starts with '' (Ta)?",
+    "text": "Tell me, which Hindi word starts with the letter Ta?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_138": {
     "file": "/audio/en_exp_138.mp3",
     "opus": "/audio/opus/en_exp_138.opus",
-    "text": "The right answer is (Ja)!",
+    "text": "The right answer is Ja!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_137": {
     "file": "/audio/en_q_137.mp3",
     "opus": "/audio/opus/en_q_137.opus",
-    "text": "What word starts with '' (Kha)?",
+    "text": "Tell me, which Hindi word starts with the letter Kha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_141": {
     "file": "/audio/en_mq_141.mp3",
     "opus": "/audio/opus/en_mq_141.opus",
-    "text": "What word starts with '' (Da)?",
+    "text": "Tell me, which Hindi word starts with the letter Da?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_141": {
     "file": "/audio/en_mexp_141.mp3",
     "opus": "/audio/opus/en_mexp_141.opus",
-    "text": "The right answer is Dawaat / Inkpot!",
+    "text": "The right answer is Dawaat, Inkpot!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_132": {
     "file": "/audio/en_q_132.mp3",
     "opus": "/audio/opus/en_q_132.opus",
-    "text": "What word starts with '' (Oo)?",
+    "text": "Tell me, which Hindi word starts with the letter Oo?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_135": {
     "file": "/audio/en_q_135.mp3",
     "opus": "/audio/opus/en_q_135.opus",
-    "text": "What word starts with '' (O)?",
+    "text": "Tell me, which Hindi word starts with the letter O?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_131": {
     "file": "/audio/en_q_131.mp3",
     "opus": "/audio/opus/en_q_131.opus",
-    "text": "What word starts with '' (U)?",
+    "text": "Tell me, which Hindi word starts with the letter U?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_141": {
     "file": "/audio/en_q_141.mp3",
     "opus": "/audio/opus/en_q_141.opus",
-    "text": "What word starts with '' (Da)?",
+    "text": "Tell me, which Hindi word starts with the letter Da?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_142": {
     "file": "/audio/en_q_142.mp3",
     "opus": "/audio/opus/en_q_142.opus",
-    "text": "What word starts with '' (Dha)?",
+    "text": "Tell me, which Hindi word starts with the letter Dha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_142": {
     "file": "/audio/en_mq_142.mp3",
     "opus": "/audio/opus/en_mq_142.opus",
-    "text": "What word starts with '' (Dha)?",
+    "text": "Tell me, which Hindi word starts with the letter Dha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_141": {
     "file": "/audio/en_exp_141.mp3",
     "opus": "/audio/opus/en_exp_141.opus",
-    "text": "The right answer is Dawaat / Inkpot!",
+    "text": "The right answer is Dawaat, Inkpot!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_140": {
     "file": "/audio/en_q_140.mp3",
     "opus": "/audio/opus/en_q_140.opus",
-    "text": "What word starts with '' (Tha)?",
+    "text": "Tell me, which Hindi word starts with the letter Tha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_143": {
     "file": "/audio/en_mq_143.mp3",
     "opus": "/audio/opus/en_mq_143.opus",
-    "text": "What word starts with '' (Na)?",
+    "text": "Tell me, which Hindi word starts with the letter Na?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_142": {
     "file": "/audio/en_mexp_142.mp3",
     "opus": "/audio/opus/en_mexp_142.opus",
-    "text": "The right answer is Dhanush / Bow!",
+    "text": "The right answer is Dhanush, Bow!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_143": {
     "file": "/audio/en_mexp_143.mp3",
     "opus": "/audio/opus/en_mexp_143.opus",
-    "text": "The right answer is Nal / Tap!",
+    "text": "The right answer is Nal, Tap!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_143": {
     "file": "/audio/en_exp_143.mp3",
     "opus": "/audio/opus/en_exp_143.opus",
-    "text": "The right answer is Nal / Tap!",
+    "text": "The right answer is Nal, Tap!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_140": {
@@ -11082,151 +11082,151 @@
   "en_mq_144": {
     "file": "/audio/en_mq_144.mp3",
     "opus": "/audio/opus/en_mq_144.opus",
-    "text": "What word starts with '' (Ba)?",
+    "text": "Tell me, which Hindi word starts with the letter Ba?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_145": {
     "file": "/audio/en_mexp_145.mp3",
     "opus": "/audio/opus/en_mexp_145.opus",
-    "text": "The right answer is Bhaalu / Bear!",
+    "text": "The right answer is Bhaalu, Bear!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_144": {
     "file": "/audio/en_mexp_144.mp3",
     "opus": "/audio/opus/en_mexp_144.opus",
-    "text": "The right answer is Batakh / Duck!",
+    "text": "The right answer is Batakh, Duck!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_145": {
     "file": "/audio/en_mq_145.mp3",
     "opus": "/audio/opus/en_mq_145.opus",
-    "text": "What word starts with '' (Bha)?",
+    "text": "Tell me, which Hindi word starts with the letter Bha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_146": {
     "file": "/audio/en_q_146.mp3",
     "opus": "/audio/opus/en_q_146.opus",
-    "text": "What word starts with '' (Ra)?",
+    "text": "Tell me, which Hindi word starts with the letter Ra?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_146": {
     "file": "/audio/en_mq_146.mp3",
     "opus": "/audio/opus/en_mq_146.opus",
-    "text": "What word starts with '' (Ra)?",
+    "text": "Tell me, which Hindi word starts with the letter Ra?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_146": {
     "file": "/audio/en_mexp_146.mp3",
     "opus": "/audio/opus/en_mexp_146.opus",
-    "text": "The right answer is Rath / Chariot!",
+    "text": "The right answer is Rath, Chariot!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_127": {
     "file": "/audio/en_q_127.mp3",
     "opus": "/audio/opus/en_q_127.opus",
-    "text": "Days in a week?",
+    "text": "How many days are there in a week?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_142": {
     "file": "/audio/en_exp_142.mp3",
     "opus": "/audio/opus/en_exp_142.opus",
-    "text": "The right answer is Dhanush / Bow!",
+    "text": "The right answer is Dhanush, Bow!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_147": {
     "file": "/audio/en_mq_147.mp3",
     "opus": "/audio/opus/en_mq_147.opus",
-    "text": "What word starts with '' (La)?",
+    "text": "Tell me, which Hindi word starts with the letter La?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_147": {
     "file": "/audio/en_mexp_147.mp3",
     "opus": "/audio/opus/en_mexp_147.opus",
-    "text": "The right answer is Lattu / Spinning Top!",
+    "text": "The right answer is Lattu, Spinning Top!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_147": {
     "file": "/audio/en_exp_147.mp3",
     "opus": "/audio/opus/en_exp_147.opus",
-    "text": "The right answer is Lattu / Spinning Top!",
+    "text": "The right answer is Lattu, Spinning Top!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_148": {
     "file": "/audio/en_mq_148.mp3",
     "opus": "/audio/opus/en_mq_148.opus",
-    "text": "What word starts with '' (Va)?",
+    "text": "Tell me, which Hindi word starts with the letter Va?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_145": {
     "file": "/audio/en_q_145.mp3",
     "opus": "/audio/opus/en_q_145.opus",
-    "text": "What word starts with '' (Bha)?",
+    "text": "Tell me, which Hindi word starts with the letter Bha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_144": {
     "file": "/audio/en_exp_144.mp3",
     "opus": "/audio/opus/en_exp_144.opus",
-    "text": "The right answer is Batakh / Duck!",
+    "text": "The right answer is Batakh, Duck!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_148": {
     "file": "/audio/en_mexp_148.mp3",
     "opus": "/audio/opus/en_mexp_148.opus",
-    "text": "The right answer is Van / Forest!",
+    "text": "The right answer is Van, Forest!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_147": {
     "file": "/audio/en_q_147.mp3",
     "opus": "/audio/opus/en_q_147.opus",
-    "text": "What word starts with '' (La)?",
+    "text": "Tell me, which Hindi word starts with the letter La?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_149": {
     "file": "/audio/en_mq_149.mp3",
     "opus": "/audio/opus/en_mq_149.opus",
-    "text": "What word starts with '' (Sa)?",
+    "text": "Tell me, which Hindi word starts with the letter Sa?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_149": {
     "file": "/audio/en_mexp_149.mp3",
     "opus": "/audio/opus/en_mexp_149.opus",
-    "text": "The right answer is Sapera / Snake Charmer!",
+    "text": "The right answer is Sapera, Snake Charmer!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_146": {
     "file": "/audio/en_exp_146.mp3",
     "opus": "/audio/opus/en_exp_146.opus",
-    "text": "The right answer is Rath / Chariot!",
+    "text": "The right answer is Rath, Chariot!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_143": {
     "file": "/audio/en_q_143.mp3",
     "opus": "/audio/opus/en_q_143.opus",
-    "text": "What word starts with '' (Na)?",
+    "text": "Tell me, which Hindi word starts with the letter Na?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_150": {
     "file": "/audio/en_mq_150.mp3",
     "opus": "/audio/opus/en_mq_150.opus",
-    "text": "What word starts with '' (Ha)?",
+    "text": "Tell me, which Hindi word starts with the letter Ha?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_144": {
     "file": "/audio/en_q_144.mp3",
     "opus": "/audio/opus/en_q_144.opus",
-    "text": "What word starts with '' (Ba)?",
+    "text": "Tell me, which Hindi word starts with the letter Ba?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_150": {
     "file": "/audio/en_mexp_150.mp3",
     "opus": "/audio/opus/en_mexp_150.opus",
-    "text": "The right answer is Haathi / Elephant!",
+    "text": "The right answer is Haathi, Elephant!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_151": {
     "file": "/audio/en_mq_151.mp3",
     "opus": "/audio/opus/en_mq_151.opus",
-    "text": "What is the opposite of Day ?",
+    "text": "What is the opposite of Day?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_151": {
@@ -11244,13 +11244,13 @@
   "en_q_151": {
     "file": "/audio/en_q_151.mp3",
     "opus": "/audio/opus/en_q_151.opus",
-    "text": "What is the opposite of Day ?",
+    "text": "What is the opposite of Day?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_152": {
     "file": "/audio/en_mq_152.mp3",
     "opus": "/audio/opus/en_mq_152.opus",
-    "text": "What is the opposite of Big ?",
+    "text": "What is the opposite of Big?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_152": {
@@ -11262,7 +11262,7 @@
   "en_q_150": {
     "file": "/audio/en_q_150.mp3",
     "opus": "/audio/opus/en_q_150.opus",
-    "text": "What word starts with '' (Ha)?",
+    "text": "Tell me, which Hindi word starts with the letter Ha?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_151": {
@@ -11274,7 +11274,7 @@
   "en_exp_149": {
     "file": "/audio/en_exp_149.mp3",
     "opus": "/audio/opus/en_exp_149.opus",
-    "text": "The right answer is Sapera / Snake Charmer!",
+    "text": "The right answer is Sapera, Snake Charmer!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_153": {
@@ -11292,19 +11292,19 @@
   "en_mq_153": {
     "file": "/audio/en_mq_153.mp3",
     "opus": "/audio/opus/en_mq_153.opus",
-    "text": "What is the opposite of Up ?",
+    "text": "What is the opposite of Up?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_154": {
     "file": "/audio/en_mq_154.mp3",
     "opus": "/audio/opus/en_mq_154.opus",
-    "text": "What is the opposite of Inside ?",
+    "text": "What is the opposite of Inside?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_148": {
     "file": "/audio/en_q_148.mp3",
     "opus": "/audio/opus/en_q_148.opus",
-    "text": "What word starts with '' (Va)?",
+    "text": "Tell me, which Hindi word starts with the letter Va?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_154": {
@@ -11316,19 +11316,19 @@
   "en_q_152": {
     "file": "/audio/en_q_152.mp3",
     "opus": "/audio/opus/en_q_152.opus",
-    "text": "What is the opposite of Big ?",
+    "text": "What is the opposite of Big?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_149": {
     "file": "/audio/en_q_149.mp3",
     "opus": "/audio/opus/en_q_149.opus",
-    "text": "What word starts with '' (Sa)?",
+    "text": "Tell me, which Hindi word starts with the letter Sa?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_139": {
     "file": "/audio/en_exp_139.mp3",
     "opus": "/audio/opus/en_exp_139.opus",
-    "text": "The right answer is Tarbooz / Watermelon!",
+    "text": "The right answer is Tarbooz, Watermelon!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_155": {
@@ -11346,19 +11346,19 @@
   "en_mq_155": {
     "file": "/audio/en_mq_155.mp3",
     "opus": "/audio/opus/en_mq_155.opus",
-    "text": "What is the opposite of Hot ?",
+    "text": "What is the opposite of Hot?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_156": {
     "file": "/audio/en_mq_156.mp3",
     "opus": "/audio/opus/en_mq_156.opus",
-    "text": "What is the opposite of Sweet ?",
+    "text": "What is the opposite of Sweet?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_148": {
     "file": "/audio/en_exp_148.mp3",
     "opus": "/audio/opus/en_exp_148.opus",
-    "text": "The right answer is Van / Forest!",
+    "text": "The right answer is Van, Forest!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_156": {
@@ -11370,13 +11370,13 @@
   "en_q_157": {
     "file": "/audio/en_q_157.mp3",
     "opus": "/audio/opus/en_q_157.opus",
-    "text": "What is the opposite of Black ?",
+    "text": "What is the opposite of Black?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_157": {
     "file": "/audio/en_mq_157.mp3",
     "opus": "/audio/opus/en_mq_157.opus",
-    "text": "What is the opposite of Black ?",
+    "text": "What is the opposite of Black?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_157": {
@@ -11394,13 +11394,13 @@
   "en_mq_158": {
     "file": "/audio/en_mq_158.mp3",
     "opus": "/audio/opus/en_mq_158.opus",
-    "text": "What is the opposite of Laugh ?",
+    "text": "What is the opposite of Laugh?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_154": {
     "file": "/audio/en_q_154.mp3",
     "opus": "/audio/opus/en_q_154.opus",
-    "text": "What is the opposite of Inside ?",
+    "text": "What is the opposite of Inside?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_158": {
@@ -11412,7 +11412,7 @@
   "en_q_136": {
     "file": "/audio/en_q_136.mp3",
     "opus": "/audio/opus/en_q_136.opus",
-    "text": "What word starts with '' (An)?",
+    "text": "Tell me, which Hindi word starts with the letter An?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_158": {
@@ -11430,7 +11430,7 @@
   "en_q_156": {
     "file": "/audio/en_q_156.mp3",
     "opus": "/audio/opus/en_q_156.opus",
-    "text": "What is the opposite of Sweet ?",
+    "text": "What is the opposite of Sweet?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_159": {
@@ -11484,7 +11484,7 @@
   "en_q_153": {
     "file": "/audio/en_q_153.mp3",
     "opus": "/audio/opus/en_q_153.opus",
-    "text": "What is the opposite of Up ?",
+    "text": "What is the opposite of Up?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_162": {
@@ -11556,7 +11556,7 @@
   "en_mq_165": {
     "file": "/audio/en_mq_165.mp3",
     "opus": "/audio/opus/en_mq_165.opus",
-    "text": "Which letter comes after , , ?",
+    "text": "Which letter comes after Pa, Pha, Ba?",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_157": {
@@ -11580,7 +11580,7 @@
   "en_mexp_165": {
     "file": "/audio/en_mexp_165.mp3",
     "opus": "/audio/opus/en_mexp_165.opus",
-    "text": "The right answer is (Bha)!",
+    "text": "The right answer is Bha!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mq_166": {
@@ -11598,7 +11598,7 @@
   "en_q_155": {
     "file": "/audio/en_q_155.mp3",
     "opus": "/audio/opus/en_q_155.opus",
-    "text": "What is the opposite of Hot ?",
+    "text": "What is the opposite of Hot?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_167": {
@@ -11616,7 +11616,7 @@
   "en_exp_150": {
     "file": "/audio/en_exp_150.mp3",
     "opus": "/audio/opus/en_exp_150.opus",
-    "text": "The right answer is Haathi / Elephant!",
+    "text": "The right answer is Haathi, Elephant!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_167": {
@@ -11658,7 +11658,7 @@
   "en_mexp_168": {
     "file": "/audio/en_mexp_168.mp3",
     "opus": "/audio/opus/en_mexp_168.opus",
-    "text": "The right answer is Legs / Feet!",
+    "text": "The right answer is Legs, Feet!",
     "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_mexp_169": {
@@ -11724,7 +11724,7 @@
   "en_q_165": {
     "file": "/audio/en_q_165.mp3",
     "opus": "/audio/opus/en_q_165.opus",
-    "text": "Which letter comes after , , ?",
+    "text": "Which letter comes after Pa, Pha, Ba?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_172": {
@@ -11742,7 +11742,7 @@
   "en_q_158": {
     "file": "/audio/en_q_158.mp3",
     "opus": "/audio/opus/en_q_158.opus",
-    "text": "What is the opposite of Laugh ?",
+    "text": "What is the opposite of Laugh?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_173": {
@@ -11838,7 +11838,7 @@
   "en_exp_168": {
     "file": "/audio/en_exp_168.mp3",
     "opus": "/audio/opus/en_exp_168.opus",
-    "text": "The right answer is Legs / Feet!",
+    "text": "The right answer is Legs, Feet!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_173": {
@@ -11916,7 +11916,7 @@
   "en_exp_165": {
     "file": "/audio/en_exp_165.mp3",
     "opus": "/audio/opus/en_exp_165.opus",
-    "text": "The right answer is (Bha)!",
+    "text": "The right answer is Bha!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_179": {
@@ -12948,13 +12948,13 @@
   "en_q_43": {
     "file": "/audio/en_q_43.mp3",
     "opus": "/audio/opus/en_q_43.opus",
-    "text": "What word starts with '' (Ta)?",
+    "text": "Tell me, which Hindi word starts with the letter Ta?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_q_42": {
     "file": "/audio/en_q_42.mp3",
     "opus": "/audio/opus/en_q_42.opus",
-    "text": "What word starts with '' (Ja)?",
+    "text": "Tell me, which Hindi word starts with the letter Ja?",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_exp_192": {
@@ -12966,7 +12966,7 @@
   "en_exp_145": {
     "file": "/audio/en_exp_145.mp3",
     "opus": "/audio/opus/en_exp_145.opus",
-    "text": "The right answer is Bhaalu / Bear!",
+    "text": "The right answer is Bhaalu, Bear!",
     "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_8002": {
@@ -13110,14 +13110,14 @@
   "en_mexp_8005": {
     "file": "/audio/en_mexp_8005.mp3",
     "opus": "/audio/opus/en_mexp_8005.opus",
-    "text": "The right answer is 100°C!",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "The right answer is 100 C!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_exp_8005": {
     "file": "/audio/en_exp_8005.mp3",
     "opus": "/audio/opus/en_exp_8005.opus",
-    "text": "The right answer is 100°C!",
-    "voice": "en-IN-PrabhatNeural"
+    "text": "The right answer is 100 C!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mq_8005": {
     "file": "/audio/en_mq_8005.mp3",
@@ -13170,14 +13170,14 @@
   "en_exp_8006": {
     "file": "/audio/en_exp_8006.mp3",
     "opus": "/audio/opus/en_exp_8006.opus",
-    "text": "The right answer is 0°C!",
-    "voice": "en-IN-PrabhatNeural"
+    "text": "The right answer is 0 C!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_8006": {
     "file": "/audio/en_mexp_8006.mp3",
     "opus": "/audio/opus/en_mexp_8006.opus",
-    "text": "The right answer is 0°C!",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "The right answer is 0 C!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_8006": {
     "file": "/audio/en_q_8006.mp3",
@@ -13314,8 +13314,8 @@
   "en_mexp_8009": {
     "file": "/audio/en_mexp_8009.mp3",
     "opus": "/audio/opus/en_mexp_8009.opus",
-    "text": "The right answer is Carbon Dioxide (CO₂)!",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "The right answer is Carbon Dioxide (CO )!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "exp_8009": {
     "file": "/audio/exp_8009.mp3",
@@ -13356,8 +13356,8 @@
   "en_exp_8009": {
     "file": "/audio/en_exp_8009.mp3",
     "opus": "/audio/opus/en_exp_8009.opus",
-    "text": "The right answer is Carbon Dioxide (CO₂)!",
-    "voice": "en-IN-PrabhatNeural"
+    "text": "The right answer is Carbon Dioxide (CO )!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "en_mexp_8010": {
     "file": "/audio/en_mexp_8010.mp3",
@@ -13884,8 +13884,8 @@
   "en_mexp_8023": {
     "file": "/audio/en_mexp_8023.mp3",
     "opus": "/audio/opus/en_mexp_8023.opus",
-    "text": "The right answer is Very dear / beloved!",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "The right answer is Very dear, beloved!",
+    "voice": "en-IN-NeerjaNeural_+6Hz_-4%"
   },
   "en_q_8022": {
     "file": "/audio/en_q_8022.mp3",
@@ -13902,8 +13902,8 @@
   "en_exp_8023": {
     "file": "/audio/en_exp_8023.mp3",
     "opus": "/audio/opus/en_exp_8023.opus",
-    "text": "The right answer is Very dear / beloved!",
-    "voice": "en-IN-PrabhatNeural"
+    "text": "The right answer is Very dear, beloved!",
+    "voice": "en-IN-PrabhatNeural_+4Hz_+0%"
   },
   "q_8024": {
     "file": "/audio/q_8024.mp3",
@@ -14808,50 +14808,50 @@
   "en_opt_fa8067e002": {
     "file": "/audio/en_opt_fa8067e002.mp3",
     "opus": "/audio/opus/en_opt_fa8067e002.opus",
-    "text": "(Ee)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ee",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_5c2accf06c": {
     "file": "/audio/en_opt_5c2accf06c.mp3",
     "opus": "/audio/opus/en_opt_5c2accf06c.opus",
-    "text": "(U)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "U",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_064dcda174": {
     "file": "/audio/en_opt_064dcda174.mp3",
     "opus": "/audio/opus/en_opt_064dcda174.opus",
-    "text": "(Ma)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ma",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_d2f2ed4219": {
     "file": "/audio/en_opt_d2f2ed4219.mp3",
     "opus": "/audio/opus/en_opt_d2f2ed4219.opus",
-    "text": "(Ka)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ka",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_25a95d20bf": {
     "file": "/audio/en_opt_25a95d20bf.mp3",
     "opus": "/audio/opus/en_opt_25a95d20bf.opus",
-    "text": "Nal / Tap",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Nal, Tap",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_152b3468e9": {
     "file": "/audio/en_opt_152b3468e9.mp3",
     "opus": "/audio/opus/en_opt_152b3468e9.opus",
-    "text": "Kamal / Lotus",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Kamal, Lotus",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_24f7f196c4": {
     "file": "/audio/en_opt_24f7f196c4.mp3",
     "opus": "/audio/opus/en_opt_24f7f196c4.opus",
-    "text": "Aam / Mango",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Aam, Mango",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_5257ff77c3": {
     "file": "/audio/en_opt_5257ff77c3.mp3",
     "opus": "/audio/opus/en_opt_5257ff77c3.opus",
-    "text": "Machhli / Fish",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Machhli, Fish",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_1ffd9e753c": {
     "file": "/audio/en_opt_1ffd9e753c.mp3",
@@ -14874,8 +14874,8 @@
   "en_opt_ba4c9e2e2e": {
     "file": "/audio/en_opt_ba4c9e2e2e.mp3",
     "opus": "/audio/opus/en_opt_ba4c9e2e2e.opus",
-    "text": "(Ga)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ga",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_d487dd0b55": {
     "file": "/audio/en_opt_d487dd0b55.mp3",
@@ -14886,134 +14886,134 @@
   "en_opt_94838182ea": {
     "file": "/audio/en_opt_94838182ea.mp3",
     "opus": "/audio/opus/en_opt_94838182ea.opus",
-    "text": "(Cha)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Cha",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_900fbabdfb": {
     "file": "/audio/en_opt_900fbabdfb.mp3",
     "opus": "/audio/opus/en_opt_900fbabdfb.opus",
-    "text": "(Ra)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ra",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_e1617d97ad": {
     "file": "/audio/en_opt_e1617d97ad.mp3",
     "opus": "/audio/opus/en_opt_e1617d97ad.opus",
-    "text": "Ghar / House",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ghar, House",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_9f30d63a3f": {
     "file": "/audio/en_opt_9f30d63a3f.mp3",
     "opus": "/audio/opus/en_opt_9f30d63a3f.opus",
-    "text": "(Pa)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Pa",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_a53776fca7": {
     "file": "/audio/en_opt_a53776fca7.mp3",
     "opus": "/audio/opus/en_opt_a53776fca7.opus",
-    "text": "Imli / Tamarind",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Imli, Tamarind",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_1796b3be41": {
     "file": "/audio/en_opt_1796b3be41.mp3",
     "opus": "/audio/opus/en_opt_1796b3be41.opus",
-    "text": "Phal / Fruit",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Phal, Fruit",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_355acdfb66": {
     "file": "/audio/en_opt_355acdfb66.mp3",
     "opus": "/audio/opus/en_opt_355acdfb66.opus",
-    "text": "Anaar / Pomegranate",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Anaar, Pomegranate",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_dabf8e8743": {
     "file": "/audio/en_opt_dabf8e8743.mp3",
     "opus": "/audio/opus/en_opt_dabf8e8743.opus",
-    "text": "Oont / Camel",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Oont, Camel",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_1562a84a9f": {
     "file": "/audio/en_opt_1562a84a9f.mp3",
     "opus": "/audio/opus/en_opt_1562a84a9f.opus",
-    "text": "Chammach / Spoon",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Chammach, Spoon",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_fc75129c1c": {
     "file": "/audio/en_opt_fc75129c1c.mp3",
     "opus": "/audio/opus/en_opt_fc75129c1c.opus",
-    "text": "Gamla / Pot",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Gamla, Pot",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_ad7a99f206": {
     "file": "/audio/en_opt_ad7a99f206.mp3",
     "opus": "/audio/opus/en_opt_ad7a99f206.opus",
-    "text": "Ghadi / Clock",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ghadi, Clock",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_6d3ba04b7b": {
     "file": "/audio/en_opt_6d3ba04b7b.mp3",
     "opus": "/audio/opus/en_opt_6d3ba04b7b.opus",
-    "text": "Bakri / Goat",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Bakri, Goat",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_64d89ce4ef": {
     "file": "/audio/en_opt_64d89ce4ef.mp3",
     "opus": "/audio/opus/en_opt_64d89ce4ef.opus",
-    "text": "Jahaaz / Ship",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Jahaaz, Ship",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_5d325b6afc": {
     "file": "/audio/en_opt_5d325b6afc.mp3",
     "opus": "/audio/opus/en_opt_5d325b6afc.opus",
-    "text": "Chashma / Glasses",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Chashma, Glasses",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_4c9b5e2cbd": {
     "file": "/audio/en_opt_4c9b5e2cbd.mp3",
     "opus": "/audio/opus/en_opt_4c9b5e2cbd.opus",
-    "text": "Tamatar / Tomato",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Tamatar, Tomato",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_736dc266c6": {
     "file": "/audio/en_opt_736dc266c6.mp3",
     "opus": "/audio/opus/en_opt_736dc266c6.opus",
-    "text": "Rath / Chariot",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Rath, Chariot",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_9c0bc8a9a1": {
     "file": "/audio/en_opt_9c0bc8a9a1.mp3",
     "opus": "/audio/opus/en_opt_9c0bc8a9a1.opus",
-    "text": "Damru / Drum",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Damru, Drum",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_254c7a3931": {
     "file": "/audio/en_opt_254c7a3931.mp3",
     "opus": "/audio/opus/en_opt_254c7a3931.opus",
-    "text": "Titli / Butterfly",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Titli, Butterfly",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_aa639e59af": {
     "file": "/audio/en_opt_aa639e59af.mp3",
     "opus": "/audio/opus/en_opt_aa639e59af.opus",
-    "text": "Sher / Lion",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Sher, Lion",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_fefe326151": {
     "file": "/audio/en_opt_fefe326151.mp3",
     "opus": "/audio/opus/en_opt_fefe326151.opus",
-    "text": "Patang / Kite",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Patang, Kite",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_48c5f352c7": {
     "file": "/audio/en_opt_48c5f352c7.mp3",
     "opus": "/audio/opus/en_opt_48c5f352c7.opus",
-    "text": "Haathi / Elephant",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Haathi, Elephant",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_3c4ec682fe": {
     "file": "/audio/en_opt_3c4ec682fe.mp3",
     "opus": "/audio/opus/en_opt_3c4ec682fe.opus",
-    "text": "Chhata / Umbrella",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Chhata, Umbrella",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_f419749a78": {
     "file": "/audio/en_opt_f419749a78.mp3",
@@ -15024,56 +15024,56 @@
   "en_opt_a62ea080f4": {
     "file": "/audio/en_opt_a62ea080f4.mp3",
     "opus": "/audio/opus/en_opt_a62ea080f4.opus",
-    "text": "Jhanda / Flag",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Jhanda, Flag",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_b7ec941ac9": {
     "file": "/audio/en_opt_b7ec941ac9.mp3",
     "opus": "/audio/opus/en_opt_b7ec941ac9.opus",
-    "text": "Kela / Banana",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Kela, Banana",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_c6ea4cd235": {
     "file": "/audio/en_opt_c6ea4cd235.mp3",
     "opus": "/audio/opus/en_opt_c6ea4cd235.opus",
-    "text": "Santra / Orange",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Santra, Orange",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_f16ee19b8a": {
     "file": "/audio/en_opt_f16ee19b8a.mp3",
     "opus": "/audio/opus/en_opt_f16ee19b8a.opus",
-    "text": "Naav / Boat",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Naav, Boat",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_840582cbf0": {
     "file": "/audio/en_opt_840582cbf0.mp3",
     "opus": "/audio/opus/en_opt_840582cbf0.opus",
-    "text": "Angoor / Grapes",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Angoor, Grapes",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_2751e8d014": {
     "file": "/audio/en_opt_2751e8d014.mp3",
     "opus": "/audio/opus/en_opt_2751e8d014.opus",
-    "text": "Gulaab / Rose",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Gulaab, Rose",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_b911b3d00f": {
     "file": "/audio/en_opt_b911b3d00f.mp3",
     "opus": "/audio/opus/en_opt_b911b3d00f.opus",
-    "text": "Chanda / Moon",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Chanda, Moon",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_4ee14a9bdc": {
     "file": "/audio/en_opt_4ee14a9bdc.mp3",
     "opus": "/audio/opus/en_opt_4ee14a9bdc.opus",
-    "text": "Taala / Lock",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Taala, Lock",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_4596ffba4c": {
     "file": "/audio/en_opt_4596ffba4c.mp3",
     "opus": "/audio/opus/en_opt_4596ffba4c.opus",
-    "text": "Jungle / Forest",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Jungle, Forest",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_bda9643ac6": {
     "file": "/audio/en_opt_bda9643ac6.mp3",
@@ -15090,8 +15090,8 @@
   "en_opt_b8b7f12bd4": {
     "file": "/audio/en_opt_b8b7f12bd4.mp3",
     "opus": "/audio/opus/en_opt_b8b7f12bd4.opus",
-    "text": "Sooraj / Sun",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Sooraj, Sun",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_073caed738": {
     "file": "/audio/en_opt_073caed738.mp3",
@@ -15570,62 +15570,62 @@
   "en_opt_aa5e525a8d": {
     "file": "/audio/en_opt_aa5e525a8d.mp3",
     "opus": "/audio/opus/en_opt_aa5e525a8d.opus",
-    "text": "Ullu / Owl",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ullu, Owl",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_0155517fc1": {
     "file": "/audio/en_opt_0155517fc1.mp3",
     "opus": "/audio/opus/en_opt_0155517fc1.opus",
-    "text": "Oon / Wool",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Oon, Wool",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_8d1c1c058b": {
     "file": "/audio/en_opt_8d1c1c058b.mp3",
     "opus": "/audio/opus/en_opt_8d1c1c058b.opus",
-    "text": "Edi / Heel",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Edi, Heel",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_adb85682f6": {
     "file": "/audio/en_opt_adb85682f6.mp3",
     "opus": "/audio/opus/en_opt_adb85682f6.opus",
-    "text": "Ainak / Glasses",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ainak, Glasses",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_9cc5a198a6": {
     "file": "/audio/en_opt_9cc5a198a6.mp3",
     "opus": "/audio/opus/en_opt_9cc5a198a6.opus",
-    "text": "Seb / Apple",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Seb, Apple",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_ff8bf42431": {
     "file": "/audio/en_opt_ff8bf42431.mp3",
     "opus": "/audio/opus/en_opt_ff8bf42431.opus",
-    "text": "Gaay / Cow",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Gaay, Cow",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_c07008d301": {
     "file": "/audio/en_opt_c07008d301.mp3",
     "opus": "/audio/opus/en_opt_c07008d301.opus",
-    "text": "Aag / Fire",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Aag, Fire",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_6e5c077f77": {
     "file": "/audio/en_opt_6e5c077f77.mp3",
     "opus": "/audio/opus/en_opt_6e5c077f77.opus",
-    "text": "(Ja)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ja",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_6e378b0104": {
     "file": "/audio/en_opt_6e378b0104.mp3",
     "opus": "/audio/opus/en_opt_6e378b0104.opus",
-    "text": "Dawaat / Inkpot",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Dawaat, Inkpot",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_0a7cedc8bc": {
     "file": "/audio/en_opt_0a7cedc8bc.mp3",
     "opus": "/audio/opus/en_opt_0a7cedc8bc.opus",
-    "text": "Khargosh / Rabbit",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Khargosh, Rabbit",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_f8e71aa525": {
     "file": "/audio/en_opt_f8e71aa525.mp3",
@@ -15636,98 +15636,98 @@
   "en_opt_6f1a9886ba": {
     "file": "/audio/en_opt_6f1a9886ba.mp3",
     "opus": "/audio/opus/en_opt_6f1a9886ba.opus",
-    "text": "Gend / Ball",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Gend, Ball",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_9d18b76504": {
     "file": "/audio/en_opt_9d18b76504.mp3",
     "opus": "/audio/opus/en_opt_9d18b76504.opus",
-    "text": "Dhanush / Bow",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Dhanush, Bow",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_f048780743": {
     "file": "/audio/en_opt_f048780743.mp3",
     "opus": "/audio/opus/en_opt_f048780743.opus",
-    "text": "Tarbooz / Watermelon",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Tarbooz, Watermelon",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_188e639e58": {
     "file": "/audio/en_opt_188e639e58.mp3",
     "opus": "/audio/opus/en_opt_188e639e58.opus",
-    "text": "Ped / Tree",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ped, Tree",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_e3d8ab5a4b": {
     "file": "/audio/en_opt_e3d8ab5a4b.mp3",
     "opus": "/audio/opus/en_opt_e3d8ab5a4b.opus",
-    "text": "Kitaab / Book",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Kitaab, Book",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_474a76d987": {
     "file": "/audio/en_opt_474a76d987.mp3",
     "opus": "/audio/opus/en_opt_474a76d987.opus",
-    "text": "Bhaalu / Bear",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Bhaalu, Bear",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_513d7eeccf": {
     "file": "/audio/en_opt_513d7eeccf.mp3",
     "opus": "/audio/opus/en_opt_513d7eeccf.opus",
-    "text": "Okhli / Mortar",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Okhli, Mortar",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_7bb286e2de": {
     "file": "/audio/en_opt_7bb286e2de.mp3",
     "opus": "/audio/opus/en_opt_7bb286e2de.opus",
-    "text": "Talwaar / Sword",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Talwaar, Sword",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_1aa1702bd6": {
     "file": "/audio/en_opt_1aa1702bd6.mp3",
     "opus": "/audio/opus/en_opt_1aa1702bd6.opus",
-    "text": "Chaand / Moon",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Chaand, Moon",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_c36969c7df": {
     "file": "/audio/en_opt_c36969c7df.mp3",
     "opus": "/audio/opus/en_opt_c36969c7df.opus",
-    "text": "Batakh / Duck",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Batakh, Duck",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_ebf48eac93": {
     "file": "/audio/en_opt_ebf48eac93.mp3",
     "opus": "/audio/opus/en_opt_ebf48eac93.opus",
-    "text": "Chooha / Mouse",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Chooha, Mouse",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_3b7950763e": {
     "file": "/audio/en_opt_3b7950763e.mp3",
     "opus": "/audio/opus/en_opt_3b7950763e.opus",
-    "text": "Lattu / Spinning Top",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Lattu, Spinning Top",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_54d0d8b5a2": {
     "file": "/audio/en_opt_54d0d8b5a2.mp3",
     "opus": "/audio/opus/en_opt_54d0d8b5a2.opus",
-    "text": "Van / Forest",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Van, Forest",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_59bc48a2c7": {
     "file": "/audio/en_opt_59bc48a2c7.mp3",
     "opus": "/audio/opus/en_opt_59bc48a2c7.opus",
-    "text": "Billi / Cat",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Billi, Cat",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_0384c87333": {
     "file": "/audio/en_opt_0384c87333.mp3",
     "opus": "/audio/opus/en_opt_0384c87333.opus",
-    "text": "Kamra / Room",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Kamra, Room",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_fbdcc41cf4": {
     "file": "/audio/en_opt_fbdcc41cf4.mp3",
     "opus": "/audio/opus/en_opt_fbdcc41cf4.opus",
-    "text": "Sadak / Road",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Sadak, Road",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_f9f16d97c9": {
     "file": "/audio/en_opt_f9f16d97c9.mp3",
@@ -15738,8 +15738,8 @@
   "en_opt_f4ca80cb56": {
     "file": "/audio/en_opt_f4ca80cb56.mp3",
     "opus": "/audio/opus/en_opt_f4ca80cb56.opus",
-    "text": "Kisaan / Farmer",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Kisaan, Farmer",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_6ee3d2bff7": {
     "file": "/audio/en_opt_6ee3d2bff7.mp3",
@@ -15750,8 +15750,8 @@
   "en_opt_4e78e7d406": {
     "file": "/audio/en_opt_4e78e7d406.mp3",
     "opus": "/audio/opus/en_opt_4e78e7d406.opus",
-    "text": "Sapera / Snake Charmer",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Sapera, Snake Charmer",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_8d78838543": {
     "file": "/audio/en_opt_8d78838543.mp3",
@@ -15774,8 +15774,8 @@
   "en_opt_1ba2064caa": {
     "file": "/audio/en_opt_1ba2064caa.mp3",
     "opus": "/audio/opus/en_opt_1ba2064caa.opus",
-    "text": "Hiran / Deer",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Hiran, Deer",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_ee1150845f": {
     "file": "/audio/en_opt_ee1150845f.mp3",
@@ -15798,8 +15798,8 @@
   "en_opt_9bb8d968f6": {
     "file": "/audio/en_opt_9bb8d968f6.mp3",
     "opus": "/audio/opus/en_opt_9bb8d968f6.opus",
-    "text": "Bandar / Monkey",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Bandar, Monkey",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_f50e6c3593": {
     "file": "/audio/en_opt_f50e6c3593.mp3",
@@ -15924,8 +15924,8 @@
   "en_opt_9ef856bd10": {
     "file": "/audio/en_opt_9ef856bd10.mp3",
     "opus": "/audio/opus/en_opt_9ef856bd10.opus",
-    "text": "(Ta)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Ta",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_944ba223a5": {
     "file": "/audio/en_opt_944ba223a5.mp3",
@@ -15936,8 +15936,8 @@
   "en_opt_ce7a927048": {
     "file": "/audio/en_opt_ce7a927048.mp3",
     "opus": "/audio/opus/en_opt_ce7a927048.opus",
-    "text": "(Bha)",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Bha",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_cc99541ff1": {
     "file": "/audio/en_opt_cc99541ff1.mp3",
@@ -15960,8 +15960,8 @@
   "en_opt_6606becb73": {
     "file": "/audio/en_opt_6606becb73.mp3",
     "opus": "/audio/opus/en_opt_6606becb73.opus",
-    "text": "Legs / Feet",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Legs, Feet",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_5d08cd3b9b": {
     "file": "/audio/en_opt_5d08cd3b9b.mp3",
@@ -16734,8 +16734,8 @@
   "en_opt_b032dcc8f6": {
     "file": "/audio/en_opt_b032dcc8f6.mp3",
     "opus": "/audio/opus/en_opt_b032dcc8f6.opus",
-    "text": "Very dear / beloved",
-    "voice": "en-IN-NeerjaNeural"
+    "text": "Very dear, beloved",
+    "voice": "en-IN-NeerjaNeural_+4Hz_-2%"
   },
   "en_opt_04339447ad": {
     "file": "/audio/en_opt_04339447ad.mp3",
