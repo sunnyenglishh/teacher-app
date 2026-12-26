@@ -2,7 +2,9 @@
 
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, useAnimations, useGLTF } from "@react-three/drei";
+import { Environment, useAnimations, useGLTF } from "@react-three/drei";
+import { clone } from "three/addons/utils/SkeletonUtils.js";
+import { useReducedMotion } from "motion/react";
 import * as THREE from "three";
 import { audioEngine } from "@/lib/audioEngine";
 import { useGameStore } from "@/store/gameStore";
@@ -33,7 +35,10 @@ class ModelErrorBoundary extends Component<
  */
 function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   const groupRef = useRef<THREE.Group>(null);
-  const { scene, animations } = useGLTF(modelUrl);
+  const { scene: cached, animations } = useGLTF(modelUrl);
+  const scene = useMemo(() => clone(cached), [cached]);
+  const reduced = useReducedMotion();
+  const enhanced = modelUrl.includes("/enhanced/");
   const { actions } = useAnimations(animations, groupRef);
 
   const clip = useGameStore((s) => s.clip);
@@ -50,23 +55,17 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
   }, [setCharacterLoaded, modelUrl]);
 
   const morphMeshesRef = useRef<(THREE.SkinnedMesh | THREE.Mesh)[]>([]);
-  const skinMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
-  const baseSkinColor = useMemo(
-    () =>
-      modelUrl.includes("aryabhata")
-        ? new THREE.Color(0.86, 0.62, 0.44)
-        : new THREE.Color(0.97, 0.75, 0.59),
-    [modelUrl]
-  );
-  const angrySkinColor = useMemo(() => new THREE.Color(0.96, 0.36, 0.34), []);
-  const blinkTimerRef = useRef(1.6);
-  const gazeTimerRef = useRef(1.2);
+  const blinkTimerRef = useRef(2.1);
+  const gazeTimerRef = useRef(1.8);
+  const chestRef = useRef<THREE.Bone | null>(null);
+  const lastMood = useRef(faceMood);
   const gazeTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
   useEffect(() => {
     const collectedMorphMeshes: (THREE.SkinnedMesh | THREE.Mesh)[] = [];
     const discoveredKeys = new Set<string>();
     scene.traverse((obj) => {
+      if (obj instanceof THREE.Bone && obj.name === "Spine") chestRef.current = obj;
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
         mesh.castShadow = true;
@@ -77,17 +76,10 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
             discoveredKeys.add(k);
           }
         }
-        const mats = Array.isArray(mesh.material)
-          ? mesh.material
-          : [mesh.material];
-        for (const m of mats) {
-          if (m && m.name === "Skin" && m instanceof THREE.MeshStandardMaterial) {
-            skinMatRef.current = m;
-          }
-        }
       }
     });
     morphMeshesRef.current = collectedMorphMeshes;
+    // Cached GLTF materials and geometry remain immutable. Only the rig is local.
     if (process.env.NODE_ENV !== "production") {
       console.info(
         `[LipSync] Loaded ${modelUrl} | morphMeshes=${collectedMorphMeshes.length} | keys=`,
@@ -193,12 +185,12 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       );
     }
 
-    // Angry red face tint
-    if (skinMatRef.current) {
-      skinMatRef.current.color.lerp(
-        faceMood === "angry" ? angrySkinColor : baseSkinColor,
-        Math.min(delta * 6, 1)
-      );
+    // The baked tracks sample absolute TRS on every frame. Apply breath
+    // to the fresh local pose after the mixer, never to the cached skeleton.
+    const chest = chestRef.current;
+    if (enhanced && chest && !reduced && (clip === "idle" || clip === "talking")) {
+      const phase = t * 1.53 + 0.24 * Math.sin(0.71 * t);
+      chest.scale.y = 1 + Math.sin(phase) * (clip === "idle" ? 0.009 : 0.005);
     }
 
     // Shape Keys: Mutually-exclusive Visemes + Frame-Rate-Independent Damping (THREE.MathUtils.damp)
@@ -220,7 +212,7 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       };
 
       const lip = audioEngine.getLipSyncFrame();
-      const lerpAlpha = Math.min(1, delta * 21); // ~0.35 per 60fps frame
+      const lerpAlpha = 1 - Math.exp(-26 * delta);
 
       // Rhubarb 9 exact shape keys (A, B, C, D, E, F, G, H, X) — Basis = CLOSED mouth!
       // When silent/stopped, ALL keys lerp smoothly to 0 -> 100% closed mouth!
@@ -246,34 +238,47 @@ function CharacterGLB({ modelUrl }: { modelUrl: string }) {
       dampKey(["mouth_uu", "viseme_U"], lip.viseme === "uu" ? lip.weight : 0, 18);
       dampKey(["mouth_m", "viseme_PP"], lip.viseme === "m" ? lip.weight : 0, 20);
 
-      // Real 3D Eyelid Blinking every ~1.8–3.0s (clear, unmistakable close & open!)
-      blinkTimerRef.current -= delta;
-      if (blinkTimerRef.current <= -0.18) {
-        blinkTimerRef.current = 1.6 + Math.random() * 1.5;
-      }
-      const isBlinking = blinkTimerRef.current < 0;
-      dampKey(["blink", "eyeBlinkLeft", "eyeBlinkRight"], isBlinking ? 1.0 : 0.0, isBlinking ? 52 : 34);
+      // Blink with a quick closure and slower release. Shorten large time
+      // steps after tab suspension so a blink never gets stuck on return.
+      const dt = Math.min(delta, 0.05);
+      blinkTimerRef.current -= dt;
+      const elapsed = -blinkTimerRef.current;
+      const blink = THREE.MathUtils.smoothstep(elapsed, 0, 0.072)
+        * (1 - THREE.MathUtils.smoothstep(elapsed, 0.098, 0.232));
+      if (elapsed >= 0.232) blinkTimerRef.current = 2.2 + Math.random() * 3.5;
+      dampKey(["blink", "eyeBlinkLeft", "eyeBlinkRight"], blink, 90);
 
-      // Natural Pixar Eye Saccades ("इधर-उधर देखना"): dart eyes every ~1.3–2.6s!
-      gazeTimerRef.current -= delta;
-      if (gazeTimerRef.current <= 0) {
-        gazeTimerRef.current = 1.3 + Math.random() * 1.5;
-        const r = Math.random();
-        if (r < 0.32) gazeTargetRef.current = { x: -1, y: 0 };       // Look left
-        else if (r < 0.64) gazeTargetRef.current = { x: 1, y: 0 };   // Look right
-        else if (r < 0.80) gazeTargetRef.current = { x: 0, y: 1 };   // Look up (thinking!)
-        else gazeTargetRef.current = { x: 0, y: 0 };                 // Direct eye contact
+      // Hold a conversational target. Only idle glances are stochastic.
+      const gaze = gazeTargetRef.current;
+      gazeTimerRef.current -= dt;
+      if (lastMood.current !== faceMood || reduced) {
+        lastMood.current = faceMood;
+        gazeTimerRef.current = 1.8;
+        gaze.x = gaze.y = 0;
       }
-      const gx = faceMood === "thinking" ? 0.85 : gazeTargetRef.current.x;
-      const gy = faceMood === "thinking" ? 0.9 : gazeTargetRef.current.y;
-      dampKey(["look_left"], gx < -0.1 ? Math.abs(gx) : 0, 14);
-      dampKey(["look_right"], gx > 0.1 ? gx : 0, 14);
-      dampKey(["look_up"], gy > 0.1 ? gy : 0, 14);
+      if (clip === "counting" && !reduced) {
+        const progress = (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b);
+        gaze.x = -0.7 + 1.1 * Math.min(progress, 1);
+        gaze.y = 0.1;
+        gazeTimerRef.current = 0;
+      } else if (faceMood === "thinking" && !reduced) {
+        gaze.x = 0.58;
+        gaze.y = 0.68;
+      } else if (gazeTimerRef.current <= 0) {
+        const away = gaze.x !== 0 || gaze.y !== 0;
+        gaze.x = away ? 0 : (Math.random() - 0.5) * (lip.isSpeaking ? 0.46 : 0.95);
+        gaze.y = away ? 0 : Math.random() * 0.25;
+        gazeTimerRef.current = away ? 1.7 + Math.random() * 2.6 : 0.28 + Math.random() * 0.45;
+      }
+      const visible = 1 - blink;
+      dampKey(["look_left"], Math.max(0, -gaze.x) * visible, 24);
+      dampKey(["look_right"], Math.max(0, gaze.x) * visible, 24);
+      dampKey(["look_up"], gaze.y * visible, 24);
 
-      // Vivid facial moods (brows + eyelids + cheeks — zero mouth conflict!)
-      dampKey(["angry"], faceMood === "angry" ? 1.0 : 0, 11);
-      dampKey(["happy"], faceMood === "happy" ? 1.0 : 0, 11);
-      dampKey(["surprised"], faceMood === "surprised" ? 1.0 : 0, 11);
+      // Limit overlap on shared lids and lip corners during speech.
+      dampKey(["angry"], faceMood === "angry" ? 0.48 * visible : 0, 12);
+      dampKey(["happy"], faceMood === "happy" ? (lip.isSpeaking ? 0.54 : 0.88) : 0, 9);
+      dampKey(["surprised"], faceMood === "surprised" ? 0.7 * visible : 0, 11);
     }
   });
 
@@ -747,11 +752,9 @@ export function LabScene3D() {
   const isAngry = faceMood === "angry";
   const isAryabhata = characterId === "aryabhata";
   const isDandaSir = characterId === "danda_sir";
-  const modelUrl = isDandaSir
-    ? "/models/danda_sir.glb"
-    : isAryabhata
-      ? "/models/aryabhata.glb"
-      : "/models/scientist.glb";
+  const teacher = isDandaSir ? "danda_sir" : isAryabhata ? "aryabhata" : "scientist";
+  const original = `/models/${teacher}.glb`;
+  const enhanced = `/models/enhanced/${teacher}.glb`;
 
   const bgColor =
     sceneEnvFx === "night"
@@ -798,34 +801,37 @@ export function LabScene3D() {
         <color attach="background" args={[bgColor]} />
         <fog attach="fog" args={[bgColor, 8, 22]} />
 
-        {/* Bright Warm Pixar-style Studio Lighting + Environment Reflections */}
-        <Environment preset={isAryabhata ? "park" : "apartment"} environmentIntensity={0.85} />
-        <hemisphereLight args={["#ffffff", isAryabhata ? "#22c55e" : "#f59e0b", 1.2]} />
+        {/* Soft key, neutral fill and warm edge light. Use one shadow pass. */}
+        <Environment preset={isAryabhata ? "park" : "apartment"} environmentIntensity={0.46} />
+        <hemisphereLight args={["#fffaf5", "#dbcbbe", 1.05]} />
         <directionalLight
-          position={[2.8, 5.5, 4.5]}
+          position={[-2.7, 5, 4.5]}
           intensity={1.65}
           castShadow
           shadow-mapSize={[1024, 1024]}
+          shadow-normalBias={0.014}
+          shadow-bias={-0.0001}
         />
+        <directionalLight position={[2.3, 3.6, -3]} intensity={1.08} color="#ffe6c8" />
         <pointLight
-          position={[-2.4, 2.8, 2.2]}
+          position={[2.4, 2.8, 2.2]}
           intensity={1.1}
-          color="#fef08a"
+          color="#fff4e3"
           distance={8}
         />
         {!isAryabhata && (
           <pointLight
             position={[1.4, 1.4, 0.6]}
-            intensity={1.4}
-            color="#4ade80"
+            intensity={0.32}
+            color="#c7f4ff"
             distance={4.5}
           />
         )}
         {isAngry && (
           <pointLight
             position={[0, 2.1, 2.2]}
-            intensity={4.2}
-            color="#ef4444"
+            intensity={1.3}
+            color="#ff9072"
             distance={6}
           />
         )}
@@ -868,7 +874,7 @@ export function LabScene3D() {
           <meshStandardMaterial color={floorColor} roughness={isAryabhata ? 0.9 : 0.68} />
         </mesh>
 
-        <ModelErrorBoundary fallback={<PlaceholderCharacter />}>
+        <ModelErrorBoundary key={characterId} fallback={<PlaceholderCharacter />}>
           <Suspense fallback={<PlaceholderCharacter />}>
             {isAryabhata ? (
               <ForestGurukulProps />
@@ -879,24 +885,14 @@ export function LabScene3D() {
             )}
             <DynamicSceneEffects />
             <SceneProps3D />
-            <CharacterGLB key={modelUrl} modelUrl={modelUrl} />
+            <ModelErrorBoundary fallback={<CharacterGLB key={original} modelUrl={original} />}>
+              <CharacterGLB key={enhanced} modelUrl={enhanced} />
+            </ModelErrorBoundary>
           </Suspense>
         </ModelErrorBoundary>
 
-        <ContactShadows
-          position={[0, 0.01, 0]}
-          opacity={0.55}
-          scale={7}
-          blur={2.2}
-          far={3.5}
-        />
         <CameraRig />
       </Canvas>
     </div>
   );
 }
-
-useGLTF.preload("/models/scientist.glb");
-useGLTF.preload("/models/aryabhata.glb");
-useGLTF.preload("/models/danda_sir.glb");
-useGLTF.preload("/models/lab.glb");
