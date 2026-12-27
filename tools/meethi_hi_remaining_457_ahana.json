@@ -1,0 +1,2744 @@
+[
+  {
+    "id": "meethi_welcome_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नमस्ते प्यारे बच्चों! मैं हूँ आपकी मीठी मैडम! चलो आज खेल-खेल में मज़ेदार सवाल सीखते हैं!"
+  },
+  {
+    "id": "meethi_question_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्यारे बच्चे, ध्यान से देखो और बताओ इसका सही जवाब क्या है?"
+  },
+  {
+    "id": "meethi_correct_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वाह बेटा! बहुत प्यारा और बिल्कुल सही जवाब! शाबाश!"
+  },
+  {
+    "id": "meethi_correct_2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अरे वाह! तुम तो बहुत होशियार हो! गोल्डन स्टार तुम्हारा!"
+  },
+  {
+    "id": "meethi_correct_3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बहुत बढ़िया मेरे प्यारे बच्चे! ऐसे ही चमकते रहो!"
+  },
+  {
+    "id": "meethi_wrong_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कोई बात नहीं प्यारे बच्चे, फिर से आराम से सोचो! तुम कर सकते हो!"
+  },
+  {
+    "id": "meethi_wrong_2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लगभग सही था बेटा! चलो एक बार और कोशिश करते हैं!"
+  },
+  {
+    "id": "meethi_wrong_3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अरे कोई बात नहीं! मैडम साथ हैं, दोबारा सही ऑप्शन चुनो!"
+  },
+  {
+    "id": "meethi_late_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अरे मेरे प्यारे बच्चे, कहाँ खो गए? चलो जल्दी से सही बटन दबाओ!"
+  },
+  {
+    "id": "meethi_streak_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वाह! लगातार तीन सही जवाब! तुम तो सच में क्लास के सुपरस्टार हो!"
+  },
+  {
+    "id": "meethi_farewell_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बहुत अच्छा खेले प्यारे बच्चे! अब थोड़ा आराम करो, कल फिर मिलेंगे!"
+  },
+  {
+    "id": "hi_opt_f_c4ca4238a0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "1"
+  },
+  {
+    "id": "hi_opt_f_c81e728d9d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "2"
+  },
+  {
+    "id": "hi_opt_f_eccbc87e4b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "3"
+  },
+  {
+    "id": "hi_opt_f_a87ff679a2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "4"
+  },
+  {
+    "id": "hi_opt_f_e4da3b7fbb",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "5"
+  },
+  {
+    "id": "hi_opt_f_1679091c5a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "6"
+  },
+  {
+    "id": "hi_opt_f_8f14e45fce",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "7"
+  },
+  {
+    "id": "hi_opt_f_c9f0f895fb",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "8"
+  },
+  {
+    "id": "hi_opt_f_45c48cce2e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "9"
+  },
+  {
+    "id": "hi_opt_f_d3d9446802",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "10"
+  },
+  {
+    "id": "hi_opt_f_c20ad4d76f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "12"
+  },
+  {
+    "id": "hi_opt_f_f0935e4cd5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "106"
+  },
+  {
+    "id": "hi_opt_f_7ef605fc8d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "150"
+  },
+  {
+    "id": "hi_opt_f_7eabe3a164",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "206"
+  },
+  {
+    "id": "hi_opt_f_b2eb734903",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "306"
+  },
+  {
+    "id": "hi_opt_f_8277e0910d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "D"
+  },
+  {
+    "id": "hi_opt_f_8fa14cdd75",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "F"
+  },
+  {
+    "id": "hi_opt_f_fbade9e36a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Z"
+  },
+  {
+    "id": "hi_opt_f_6f8f577150",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "M"
+  },
+  {
+    "id": "hi_opt_f_1f3870be27",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Apple"
+  },
+  {
+    "id": "hi_opt_f_7a10ea1b9b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Ball"
+  },
+  {
+    "id": "hi_opt_f_d077f244de",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Cat"
+  },
+  {
+    "id": "hi_opt_f_06d80eb0c5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Dog"
+  },
+  {
+    "id": "hi_opt_f_83e4a96aed",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Fish"
+  },
+  {
+    "id": "hi_opt_f_ebd556e6df",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Sun"
+  },
+  {
+    "id": "hi_opt_f_8ce4b16b22",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "K"
+  },
+  {
+    "id": "hi_opt_f_2510c39011",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "H"
+  },
+  {
+    "id": "hi_opt_f_83878c9117",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "P"
+  },
+  {
+    "id": "hi_opt_f_e358efa489",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "T"
+  },
+  {
+    "id": "hi_opt_f_0e9312087f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Egg"
+  },
+  {
+    "id": "hi_opt_f_46b5e59b2f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Hat"
+  },
+  {
+    "id": "hi_opt_f_e6d9650259",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Car"
+  },
+  {
+    "id": "hi_opt_f_8ff953dd97",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Star"
+  },
+  {
+    "id": "hi_opt_f_e4b48fd541",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Elephant"
+  },
+  {
+    "id": "hi_opt_f_6b42d00c4c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Lion"
+  },
+  {
+    "id": "hi_opt_f_36846677e3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Duck"
+  },
+  {
+    "id": "hi_opt_f_a94aa000f9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Goat"
+  },
+  {
+    "id": "hi_opt_f_abaecf8ca3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Bird"
+  },
+  {
+    "id": "hi_opt_f_f3f58ee455",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Cup"
+  },
+  {
+    "id": "hi_opt_f_15a8de2658",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Grapes"
+  },
+  {
+    "id": "hi_opt_f_aa00faf97d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Mango"
+  },
+  {
+    "id": "hi_opt_f_c0af77cf82",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Tree"
+  },
+  {
+    "id": "hi_opt_f_2ca63cddd5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "House"
+  },
+  {
+    "id": "hi_opt_f_821f032888",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Book"
+  },
+  {
+    "id": "hi_opt_f_03f00e8e9d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Pen"
+  },
+  {
+    "id": "hi_opt_f_2db95e8e1a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "L"
+  },
+  {
+    "id": "hi_opt_f_7b8b965ad4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "N"
+  },
+  {
+    "id": "hi_opt_f_7694f4a663",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Q"
+  },
+  {
+    "id": "hi_opt_f_4b43b0aee3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "R"
+  },
+  {
+    "id": "hi_opt_f_893b56e3cf",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Bear"
+  },
+  {
+    "id": "hi_opt_f_938c2cc0dc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Frog"
+  },
+  {
+    "id": "hi_opt_f_fe01d67a00",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Orange"
+  },
+  {
+    "id": "hi_opt_f_72b302bf29",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Banana"
+  },
+  {
+    "id": "hi_opt_f_6d4db5ff0c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Moon"
+  },
+  {
+    "id": "hi_opt_f_a1234b3161",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Cloud"
+  },
+  {
+    "id": "hi_opt_f_23678db5ef",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Rain"
+  },
+  {
+    "id": "hi_opt_f_f1290186a5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "W"
+  },
+  {
+    "id": "hi_opt_f_9e3669d19b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "V"
+  },
+  {
+    "id": "hi_opt_f_7b774effe4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "U"
+  },
+  {
+    "id": "hi_opt_f_34103d6815",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ई"
+  },
+  {
+    "id": "hi_opt_f_55258f8e61",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उ"
+  },
+  {
+    "id": "hi_opt_f_920cc33083",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "क"
+  },
+  {
+    "id": "hi_opt_f_7dd7ec2093",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "म"
+  },
+  {
+    "id": "hi_opt_f_1105724721",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कमल"
+  },
+  {
+    "id": "hi_opt_f_33c1f5764c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आम"
+  },
+  {
+    "id": "hi_opt_f_36906b4c96",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मछली"
+  },
+  {
+    "id": "hi_opt_f_adee128cb8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नल"
+  },
+  {
+    "id": "hi_opt_f_b8959dae30",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पीला"
+  },
+  {
+    "id": "hi_opt_f_3d411ee512",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नीला"
+  },
+  {
+    "id": "hi_opt_f_713211c9b8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "काला"
+  },
+  {
+    "id": "hi_opt_f_2f7e5c1092",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सफ़ेद"
+  },
+  {
+    "id": "hi_opt_f_c9b56ebff7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ग"
+  },
+  {
+    "id": "hi_opt_f_c23e8a4901",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "च"
+  },
+  {
+    "id": "hi_opt_f_971f592e1c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प"
+  },
+  {
+    "id": "hi_opt_f_91e8193d77",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "र"
+  },
+  {
+    "id": "hi_opt_f_b779c82204",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घर"
+  },
+  {
+    "id": "hi_opt_f_7cf96a6768",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "फल"
+  },
+  {
+    "id": "hi_opt_f_69889bcdf0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अनार"
+  },
+  {
+    "id": "hi_opt_f_7bffcad41f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "इमली"
+  },
+  {
+    "id": "hi_opt_f_a71c99b435",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊँट"
+  },
+  {
+    "id": "hi_opt_f_11cfefb327",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चम्मच"
+  },
+  {
+    "id": "hi_opt_f_b484182a1e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गमला"
+  },
+  {
+    "id": "hi_opt_f_1e70219d64",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घड़ी"
+  },
+  {
+    "id": "hi_opt_f_c6f7fe39bd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चश्मा"
+  },
+  {
+    "id": "hi_opt_f_508eac02f8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "छाता"
+  },
+  {
+    "id": "hi_opt_f_b0d4fd94fc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बकरी"
+  },
+  {
+    "id": "hi_opt_f_bc2dbde4ca",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रथ"
+  },
+  {
+    "id": "hi_opt_f_4f5240721b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जहाज़"
+  },
+  {
+    "id": "hi_opt_f_bcecdc730d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टमाटर"
+  },
+  {
+    "id": "hi_opt_f_59950635dc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तितली"
+  },
+  {
+    "id": "hi_opt_f_a83118b4d7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "झंडा"
+  },
+  {
+    "id": "hi_opt_f_df987421cd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डमरू"
+  },
+  {
+    "id": "hi_opt_f_afad092ec2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पतंग"
+  },
+  {
+    "id": "hi_opt_f_2345cc4f08",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लड्डू"
+  },
+  {
+    "id": "hi_opt_f_aeae305983",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हाथी"
+  },
+  {
+    "id": "hi_opt_f_26ba501545",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शेर"
+  },
+  {
+    "id": "hi_opt_f_51b23d1119",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "केला"
+  },
+  {
+    "id": "hi_opt_f_8e291aae19",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "संतरा"
+  },
+  {
+    "id": "hi_opt_f_55e17cf765",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अंगूर"
+  },
+  {
+    "id": "hi_opt_f_566fe75ff0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नाव"
+  },
+  {
+    "id": "hi_opt_f_dbf4b9962a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गुलाब"
+  },
+  {
+    "id": "hi_opt_f_ac81a6c1c3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ताला"
+  },
+  {
+    "id": "hi_opt_f_e8a4568e5f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जंगल"
+  },
+  {
+    "id": "hi_opt_f_0a7cf4404d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चंदा"
+  },
+  {
+    "id": "hi_opt_f_22e2e4b686",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूरज"
+  },
+  {
+    "id": "hi_opt_f_af70ca068b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हरा"
+  },
+  {
+    "id": "hi_opt_f_3edb721998",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लाल"
+  },
+  {
+    "id": "hi_opt_f_e8df788f5a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूर्य"
+  },
+  {
+    "id": "hi_opt_f_2e883d4d86",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चाँद"
+  },
+  {
+    "id": "hi_opt_f_157ce71e8e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बादल"
+  },
+  {
+    "id": "hi_opt_f_903731fde8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़"
+  },
+  {
+    "id": "hi_opt_f_bd0376c502",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऑक्सीजन"
+  },
+  {
+    "id": "hi_opt_f_e7c5c8a022",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "धुआँ"
+  },
+  {
+    "id": "hi_opt_f_f425d8be0e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रेत"
+  },
+  {
+    "id": "hi_opt_f_4666241c5e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बर्फ़"
+  },
+  {
+    "id": "hi_opt_f_1e690ff3e5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चाँद और तारे"
+  },
+  {
+    "id": "hi_opt_f_77f6919033",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "इंद्रधनुष"
+  },
+  {
+    "id": "hi_opt_f_5ce419b160",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पानी में"
+  },
+  {
+    "id": "hi_opt_f_a86d479374",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ पर"
+  },
+  {
+    "id": "hi_opt_f_8229e51737",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आसमान में"
+  },
+  {
+    "id": "hi_opt_f_da575615b9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रेत में"
+  },
+  {
+    "id": "hi_opt_f_0a1794d435",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गुलाबी"
+  },
+  {
+    "id": "hi_opt_f_9fb0aba0b6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बैंगनी"
+  },
+  {
+    "id": "hi_opt_f_1074401075",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गाय"
+  },
+  {
+    "id": "hi_opt_f_498ba8f9b0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कौआ"
+  },
+  {
+    "id": "hi_opt_f_15b201fa96",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ठंडी"
+  },
+  {
+    "id": "hi_opt_f_2bf55997e9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गरम"
+  },
+  {
+    "id": "hi_opt_f_af94a52352",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठी"
+  },
+  {
+    "id": "hi_opt_f_c361ed6f44",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तीखी"
+  },
+  {
+    "id": "hi_opt_f_b010b27e0c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बादलों से"
+  },
+  {
+    "id": "hi_opt_f_a344933a42",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पहाड़ों से"
+  },
+  {
+    "id": "hi_opt_f_2304a4d5a7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ों से"
+  },
+  {
+    "id": "hi_opt_f_635cb9b5cf",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सड़क से"
+  },
+  {
+    "id": "hi_opt_f_f1372a4818",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आँखें"
+  },
+  {
+    "id": "hi_opt_f_36baea8fbf",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कान"
+  },
+  {
+    "id": "hi_opt_f_4aac0dab9f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हाथ"
+  },
+  {
+    "id": "hi_opt_f_cbb0e43b5c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पैर"
+  },
+  {
+    "id": "hi_opt_f_224509fef2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नाक"
+  },
+  {
+    "id": "hi_opt_f_5c6bc01cd9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बिल्ली"
+  },
+  {
+    "id": "hi_opt_f_f021eed014",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खरगोश"
+  },
+  {
+    "id": "hi_opt_f_37608559b3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गीली"
+  },
+  {
+    "id": "hi_opt_f_2d6cfc502a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Ice Cream"
+  },
+  {
+    "id": "hi_opt_f_b860d356d9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Jug"
+  },
+  {
+    "id": "hi_opt_f_4781ac9273",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Kite"
+  },
+  {
+    "id": "hi_opt_f_99475e3ed1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Nest"
+  },
+  {
+    "id": "hi_opt_f_d20f83ee69",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Bus"
+  },
+  {
+    "id": "hi_opt_f_68238cd792",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Parrot"
+  },
+  {
+    "id": "hi_opt_f_81566e986c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Cow"
+  },
+  {
+    "id": "hi_opt_f_72545f3f86",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Queen"
+  },
+  {
+    "id": "hi_opt_f_b2086154f1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "King"
+  },
+  {
+    "id": "hi_opt_f_1a699ad5e0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Boy"
+  },
+  {
+    "id": "hi_opt_f_a51e47f646",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Rabbit"
+  },
+  {
+    "id": "hi_opt_f_43b9092040",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Tiger"
+  },
+  {
+    "id": "hi_opt_f_63b07e828b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Ant"
+  },
+  {
+    "id": "hi_opt_f_b74012a0fb",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Umbrella"
+  },
+  {
+    "id": "hi_opt_f_d8a48e3f0e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Shoe"
+  },
+  {
+    "id": "hi_opt_f_957d2fa52c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Van"
+  },
+  {
+    "id": "hi_opt_f_dd8fc45d87",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Boat"
+  },
+  {
+    "id": "hi_opt_f_d2974c96dc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Watch"
+  },
+  {
+    "id": "hi_opt_f_4a82715423",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Bag"
+  },
+  {
+    "id": "hi_opt_f_69c459dd76",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Zebra"
+  },
+  {
+    "id": "hi_opt_f_e1671797c5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "E"
+  },
+  {
+    "id": "hi_opt_f_b2f5ff4743",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "G"
+  },
+  {
+    "id": "hi_opt_f_03c7c0ace3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "S"
+  },
+  {
+    "id": "hi_opt_f_9dd4e46126",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "X"
+  },
+  {
+    "id": "hi_opt_f_4152907695",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Y"
+  },
+  {
+    "id": "hi_opt_f_eb5c1399a8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Small"
+  },
+  {
+    "id": "hi_opt_f_6ce1a133fa",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Tall"
+  },
+  {
+    "id": "hi_opt_f_31d4541b8e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Fast"
+  },
+  {
+    "id": "hi_opt_f_27369b3bf4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Hot"
+  },
+  {
+    "id": "hi_opt_f_75e52a0ecf",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Cold"
+  },
+  {
+    "id": "hi_opt_f_a957a3153e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Warm"
+  },
+  {
+    "id": "hi_opt_f_bda9643ac6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Red"
+  },
+  {
+    "id": "hi_opt_f_81e047aa90",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Dry"
+  },
+  {
+    "id": "hi_opt_f_93a04b066f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Night"
+  },
+  {
+    "id": "hi_opt_f_c7c3169c21",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Morning"
+  },
+  {
+    "id": "hi_opt_f_630196c27a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Noon"
+  },
+  {
+    "id": "hi_opt_f_49f0bad299",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Sad"
+  },
+  {
+    "id": "hi_opt_f_755f85c272",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Good"
+  },
+  {
+    "id": "hi_opt_f_d861877da5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Big"
+  },
+  {
+    "id": "hi_opt_f_74e8333ad1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Down"
+  },
+  {
+    "id": "hi_opt_f_13b5bfe96f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "In"
+  },
+  {
+    "id": "hi_opt_f_c68271a63d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Out"
+  },
+  {
+    "id": "hi_opt_f_811882fecd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Left"
+  },
+  {
+    "id": "hi_opt_f_d487dd0b55",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Yellow"
+  },
+  {
+    "id": "hi_opt_f_48d6215903",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Blue"
+  },
+  {
+    "id": "hi_opt_f_1ffd9e753c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Black"
+  },
+  {
+    "id": "hi_opt_f_4a0b0dcedd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Pink"
+  },
+  {
+    "id": "hi_opt_f_d508fe45ce",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "White"
+  },
+  {
+    "id": "hi_opt_f_9f27410725",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Green"
+  },
+  {
+    "id": "hi_opt_f_bb7aedfa61",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Purple"
+  },
+  {
+    "id": "hi_opt_f_6da89cd09a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Kitten"
+  },
+  {
+    "id": "hi_opt_f_9095eae491",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Puppy"
+  },
+  {
+    "id": "hi_opt_f_6ece4fa02d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Calf"
+  },
+  {
+    "id": "hi_opt_f_b8dbeae2cc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Cub"
+  },
+  {
+    "id": "hi_opt_f_f316774b06",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Duckling"
+  },
+  {
+    "id": "hi_opt_f_9460370bb0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Water"
+  },
+  {
+    "id": "hi_opt_f_0a840ef454",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Stone"
+  },
+  {
+    "id": "hi_opt_f_7e3f660480",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Paper"
+  },
+  {
+    "id": "hi_opt_f_a09272b534",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Chair"
+  },
+  {
+    "id": "hi_opt_f_f4aa766d76",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उल्लू"
+  },
+  {
+    "id": "hi_opt_f_28f1a9803e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊन"
+  },
+  {
+    "id": "hi_opt_f_220dfad13a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बस"
+  },
+  {
+    "id": "hi_opt_f_feb640d95a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एड़ी"
+  },
+  {
+    "id": "hi_opt_f_7a4ff154a9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आग"
+  },
+  {
+    "id": "hi_opt_f_28e6117e00",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऐनक"
+  },
+  {
+    "id": "hi_opt_f_893e0c4b77",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ओखली"
+  },
+  {
+    "id": "hi_opt_f_fd24300c5b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सेब"
+  },
+  {
+    "id": "hi_opt_f_3fbc5adc0c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ज"
+  },
+  {
+    "id": "hi_opt_f_eef57c4058",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तरबूज़"
+  },
+  {
+    "id": "hi_opt_f_2a3e23c172",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "थर्मस"
+  },
+  {
+    "id": "hi_opt_f_6cf580e2b2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दवात"
+  },
+  {
+    "id": "hi_opt_f_bc3f991780",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "किताब"
+  },
+  {
+    "id": "hi_opt_f_4740016cb2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेन"
+  },
+  {
+    "id": "hi_opt_f_a5d3428016",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बॉल"
+  },
+  {
+    "id": "hi_opt_f_3f5b94b1c5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "धनुष"
+  },
+  {
+    "id": "hi_opt_f_012bd289f4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तलवार"
+  },
+  {
+    "id": "hi_opt_f_6beb1da1cd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गेंद"
+  },
+  {
+    "id": "hi_opt_f_39449b1685",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बतख"
+  },
+  {
+    "id": "hi_opt_f_2c35d9a92f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भालू"
+  },
+  {
+    "id": "hi_opt_f_2bbf2f3fe1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चूहा"
+  },
+  {
+    "id": "hi_opt_f_c83adc0b84",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लट्टू"
+  },
+  {
+    "id": "hi_opt_f_f5a7e673d3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कार"
+  },
+  {
+    "id": "hi_opt_f_17caabe957",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वन"
+  },
+  {
+    "id": "hi_opt_f_920a1df2e3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कमरा"
+  },
+  {
+    "id": "hi_opt_f_a687fd386c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सड़क"
+  },
+  {
+    "id": "hi_opt_f_2debcf6193",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सपेरा"
+  },
+  {
+    "id": "hi_opt_f_77ec194fde",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डॉक्टर"
+  },
+  {
+    "id": "hi_opt_f_af930664e1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "किसान"
+  },
+  {
+    "id": "hi_opt_f_57b9258925",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टीचर"
+  },
+  {
+    "id": "hi_opt_f_8a32fee56f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बंदर"
+  },
+  {
+    "id": "hi_opt_f_0b074dcf26",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हिरण"
+  },
+  {
+    "id": "hi_opt_f_511737eee1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रात"
+  },
+  {
+    "id": "hi_opt_f_8a9a4efc6a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सुबह"
+  },
+  {
+    "id": "hi_opt_f_18b2c1ae36",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शाम"
+  },
+  {
+    "id": "hi_opt_f_cc8cb900b4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "धूप"
+  },
+  {
+    "id": "hi_opt_f_1140d9ee44",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "छोटा"
+  },
+  {
+    "id": "hi_opt_f_c523aa9cd0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लंबा"
+  },
+  {
+    "id": "hi_opt_f_9655e2f498",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मोटा"
+  },
+  {
+    "id": "hi_opt_f_683bcdf345",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तेज़"
+  },
+  {
+    "id": "hi_opt_f_12087784de",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नीचे"
+  },
+  {
+    "id": "hi_opt_f_2e4f2560fc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अंदर"
+  },
+  {
+    "id": "hi_opt_f_9772d5a940",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बाहर"
+  },
+  {
+    "id": "hi_opt_f_cdbe36954c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पास"
+  },
+  {
+    "id": "hi_opt_f_187f5a6620",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आगे"
+  },
+  {
+    "id": "hi_opt_f_d5843690a4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पीछे"
+  },
+  {
+    "id": "hi_opt_f_029ad85f50",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ठंडा"
+  },
+  {
+    "id": "hi_opt_f_c50419b936",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठा"
+  },
+  {
+    "id": "hi_opt_f_82a8ff4965",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खट्टा"
+  },
+  {
+    "id": "hi_opt_f_e774b7df23",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कड़वा"
+  },
+  {
+    "id": "hi_opt_f_f6cf4d2fa1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नमकीन"
+  },
+  {
+    "id": "hi_opt_f_3a2d49fe4c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रोना"
+  },
+  {
+    "id": "hi_opt_f_ffb7198e17",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सोना"
+  },
+  {
+    "id": "hi_opt_f_d828ac20b1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खाना"
+  },
+  {
+    "id": "hi_opt_f_1c89a8ca3d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खेलना"
+  },
+  {
+    "id": "hi_opt_f_c86a0fd0c2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत"
+  },
+  {
+    "id": "hi_opt_f_334aa49f72",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हिमालय"
+  },
+  {
+    "id": "hi_opt_f_d360b30a19",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मोर"
+  },
+  {
+    "id": "hi_opt_f_41539aaeb6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तोता"
+  },
+  {
+    "id": "hi_opt_f_8b32820c21",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कबूतर"
+  },
+  {
+    "id": "hi_opt_f_c0900fe555",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गेंदा"
+  },
+  {
+    "id": "hi_opt_f_1237cc9734",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चमेली"
+  },
+  {
+    "id": "hi_opt_f_4f811a58bd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बाघ"
+  },
+  {
+    "id": "hi_opt_f_77601d5059",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घोड़ा"
+  },
+  {
+    "id": "hi_opt_f_9701a740b4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सोमवार"
+  },
+  {
+    "id": "hi_opt_f_cde7873017",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रविवार"
+  },
+  {
+    "id": "hi_opt_f_6fba8a1359",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शुक्रवार"
+  },
+  {
+    "id": "hi_opt_f_c40a459a7c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शनिवार"
+  },
+  {
+    "id": "hi_opt_f_98f710083a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भ"
+  },
+  {
+    "id": "hi_opt_f_3d52a33e0a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ट"
+  },
+  {
+    "id": "hi_opt_f_08e7ec29d0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आँख"
+  },
+  {
+    "id": "hi_opt_f_ececacd7ba",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जीभ"
+  },
+  {
+    "id": "hi_opt_f_097f430ffe",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पानी और धूप"
+  },
+  {
+    "id": "hi_opt_f_a8a3e1597b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खिलौने"
+  },
+  {
+    "id": "hi_opt_f_06c277b2bd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टीवी"
+  },
+  {
+    "id": "hi_opt_f_2b21fc7a82",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मधुमक्खी"
+  },
+  {
+    "id": "hi_opt_f_30539a5247",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मुर्गी"
+  },
+  {
+    "id": "hi_opt_f_ad35658c0a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कुत्ता"
+  },
+  {
+    "id": "hi_opt_f_f13c5e93b7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भेड़"
+  },
+  {
+    "id": "hi_opt_f_fc323a7060",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चीता"
+  },
+  {
+    "id": "hi_opt_f_bcc46411f5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कछुआ"
+  },
+  {
+    "id": "hi_opt_f_b8fc033e4b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जिराफ़"
+  },
+  {
+    "id": "hi_opt_f_90dfe0c71f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मेंढक"
+  },
+  {
+    "id": "hi_opt_f_1d9b5ef8a4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "फल और छाया"
+  },
+  {
+    "id": "hi_opt_f_a47961abe9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्लास्टिक"
+  },
+  {
+    "id": "hi_opt_f_2e66959c3d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मोबाइल"
+  },
+  {
+    "id": "hi_opt_f_a7f5e2c07a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लोहा"
+  },
+  {
+    "id": "hi_opt_f_0a3373f3fc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रंगहीन"
+  },
+  {
+    "id": "hi_opt_f_d2f2723c16",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पूर्व"
+  },
+  {
+    "id": "hi_opt_f_e9557ef41a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पश्चिम"
+  },
+  {
+    "id": "hi_opt_f_5c38f9c1b2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उत्तर"
+  },
+  {
+    "id": "hi_opt_f_15e35f1222",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दक्षिण"
+  },
+  {
+    "id": "hi_opt_f_b5aba9b5d7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पृथ्वी"
+  },
+  {
+    "id": "hi_opt_f_e83bb59fa2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तारे"
+  },
+  {
+    "id": "hi_opt_f_9643a36f4d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ज़मीन के अंदर"
+  },
+  {
+    "id": "hi_opt_f_c02814b366",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सड़क पर"
+  },
+  {
+    "id": "hi_opt_f_83d0b4cd03",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूती हल्के"
+  },
+  {
+    "id": "hi_opt_f_9c8a62614a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊनी स्वेटर"
+  },
+  {
+    "id": "hi_opt_f_72e218b3d5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रेनकोट"
+  },
+  {
+    "id": "hi_opt_f_5146dea437",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कंबल"
+  },
+  {
+    "id": "hi_opt_f_b8b1bf9675",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "स्वेटर"
+  },
+  {
+    "id": "hi_opt_f_eda4088a84",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "छतरी"
+  },
+  {
+    "id": "hi_opt_f_795fd884d6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "धूप का चश्मा"
+  },
+  {
+    "id": "hi_opt_f_33008e1b72",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पंखा"
+  },
+  {
+    "id": "hi_opt_f_ac0042e283",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लाल-नारंगी"
+  },
+  {
+    "id": "hi_opt_f_3d84b408bc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नीली"
+  },
+  {
+    "id": "hi_opt_f_d9b9624bb2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "काली"
+  },
+  {
+    "id": "hi_opt_f_a9e553f282",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ के ऊपर"
+  },
+  {
+    "id": "hi_opt_f_297eaaf9f1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पंखों से"
+  },
+  {
+    "id": "hi_opt_f_23e3ad030f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पैरों से"
+  },
+  {
+    "id": "hi_opt_f_72b166d9a9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दाँतों से"
+  },
+  {
+    "id": "hi_opt_f_9a711f48f4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पूंछ से"
+  },
+  {
+    "id": "hi_opt_f_559a320d34",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मिर्च"
+  },
+  {
+    "id": "hi_opt_f_f4f81ec0d5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नींबू"
+  },
+  {
+    "id": "hi_opt_f_1a505c414c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्याज़"
+  },
+  {
+    "id": "hi_opt_f_76ce2f4f3c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पानी और ज़मीन दोनों"
+  },
+  {
+    "id": "hi_opt_f_6dc5b374c7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सिर्फ़ आग में"
+  },
+  {
+    "id": "hi_opt_f_5e2599c18d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सिर्फ़ आसमान में"
+  },
+  {
+    "id": "hi_opt_f_106d24c7c4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सिर्फ़ पेड़ में"
+  },
+  {
+    "id": "hi_opt_f_2e3fd876c5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हाथ धोएँ"
+  },
+  {
+    "id": "hi_opt_f_a5aa63bbde",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टीवी देखें"
+  },
+  {
+    "id": "hi_opt_f_d2049cf841",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कूदें"
+  },
+  {
+    "id": "hi_opt_f_20c65a6a73",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सो जाएँ"
+  },
+  {
+    "id": "hi_opt_f_d270a6057b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "2 बार"
+  },
+  {
+    "id": "hi_opt_f_9f255efd19",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "0 बार"
+  },
+  {
+    "id": "hi_opt_f_d52fd47a1f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "10 बार"
+  },
+  {
+    "id": "hi_opt_f_20a0eb7042",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "5 बार"
+  },
+  {
+    "id": "hi_opt_f_c64c729be6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कूड़ेदान में"
+  },
+  {
+    "id": "hi_opt_f_7bfa762d03",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बिस्तर पर"
+  },
+  {
+    "id": "hi_opt_f_7573073ca4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नदी में"
+  },
+  {
+    "id": "hi_opt_f_7cfc169c77",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हरी सब्ज़ियाँ"
+  },
+  {
+    "id": "hi_opt_f_adcdd451cb",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बहुत ज़्यादा मोबाइल"
+  },
+  {
+    "id": "hi_opt_f_527837b7b5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मिट्टी"
+  },
+  {
+    "id": "hi_opt_f_2271e7ac47",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कैंडी"
+  },
+  {
+    "id": "hi_opt_f_16db69eee4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लाल Red"
+  },
+  {
+    "id": "hi_opt_f_93cd381fe1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नीला Blue"
+  },
+  {
+    "id": "hi_opt_f_90970746fc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हरा Green"
+  },
+  {
+    "id": "hi_opt_f_4bff8d56f7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पीला Yellow"
+  },
+  {
+    "id": "hi_opt_f_1706531018",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "काला Black"
+  },
+  {
+    "id": "hi_opt_f_1d7c95cf5c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गुलाबी Pink"
+  },
+  {
+    "id": "hi_opt_f_5441ab07c6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नारंगी Orange"
+  },
+  {
+    "id": "hi_opt_f_510e9c5ea2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भूरा Brown"
+  },
+  {
+    "id": "hi_opt_f_ad346743fd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सफ़ेद White"
+  },
+  {
+    "id": "hi_opt_f_29d1447c55",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बैंगनी Purple"
+  },
+  {
+    "id": "hi_opt_f_f4691177b0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मंगल Mars"
+  },
+  {
+    "id": "hi_opt_f_c8725d0565",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शुक्र Venus"
+  },
+  {
+    "id": "hi_opt_f_6d913a15a8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शनि Saturn"
+  },
+  {
+    "id": "hi_opt_f_5bd2dc5b2c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बुध Mercury"
+  },
+  {
+    "id": "hi_opt_f_347c9a4a40",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बृहस्पति Jupiter"
+  },
+  {
+    "id": "hi_opt_f_41ba66eca5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पृथ्वी Earth"
+  },
+  {
+    "id": "hi_opt_f_55c293d783",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्रकाश संश्लेषण Photosynthesis"
+  },
+  {
+    "id": "hi_opt_f_7a3662131c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वाष्पीकरण Evaporation"
+  },
+  {
+    "id": "hi_opt_f_b028b0df3a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पाचन Digestion"
+  },
+  {
+    "id": "hi_opt_f_40de7db694",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "श्वसन Respiration"
+  },
+  {
+    "id": "hi_opt_f_8dc5d41e32",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "100 C"
+  },
+  {
+    "id": "hi_opt_f_2fcb75cdb4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "50 C"
+  },
+  {
+    "id": "hi_opt_f_81ea95db56",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "0 C"
+  },
+  {
+    "id": "hi_opt_f_3e687e8111",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "200 C"
+  },
+  {
+    "id": "hi_opt_f_7b8577ae9a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "10 C"
+  },
+  {
+    "id": "hi_opt_f_ec1049a356",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "विटामिन D"
+  },
+  {
+    "id": "hi_opt_f_4f3f49f34a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "विटामिन C"
+  },
+  {
+    "id": "hi_opt_f_ce0a2af838",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "विटामिन B"
+  },
+  {
+    "id": "hi_opt_f_687925d36a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "विटामिन K"
+  },
+  {
+    "id": "hi_opt_f_6c273cf59a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "त्वचा Skin"
+  },
+  {
+    "id": "hi_opt_f_5226964579",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हृदय Heart"
+  },
+  {
+    "id": "hi_opt_f_4cde413012",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मस्तिष्क Brain"
+  },
+  {
+    "id": "hi_opt_f_ce78086d21",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "फेफड़े Lungs"
+  },
+  {
+    "id": "hi_opt_f_9db8d85640",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कार्बन डाइऑक्साइड CO"
+  },
+  {
+    "id": "hi_opt_f_3e6fe10e7c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऑक्सीजन O"
+  },
+  {
+    "id": "hi_opt_f_45f5aca6b4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हीलियम"
+  },
+  {
+    "id": "hi_opt_f_e1cb65f633",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नाइट्रोजन"
+  },
+  {
+    "id": "hi_opt_f_72381f3114",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गुरुत्वाकर्षण Gravity"
+  },
+  {
+    "id": "hi_opt_f_1b63d98c08",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घर्षण Friction"
+  },
+  {
+    "id": "hi_opt_f_5dec0ccf94",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चुंबकत्व Magnetism"
+  },
+  {
+    "id": "hi_opt_f_f6ec39c7a3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "विद्युत Electricity"
+  },
+  {
+    "id": "hi_opt_f_f9dca61d15",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूर्य Sun"
+  },
+  {
+    "id": "hi_opt_f_f98e13c981",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ध्रुव तारा"
+  },
+  {
+    "id": "hi_opt_f_c8a3cd0151",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चाँद Moon"
+  },
+  {
+    "id": "hi_opt_f_e6e3884738",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खून Blood"
+  },
+  {
+    "id": "hi_opt_f_c7e88e9389",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पानी Water"
+  },
+  {
+    "id": "hi_opt_f_9936fd7688",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हवा Air"
+  },
+  {
+    "id": "hi_opt_f_8be742e11c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भोजन Food"
+  },
+  {
+    "id": "hi_opt_f_dd22b70914",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Went"
+  },
+  {
+    "id": "hi_opt_f_f7534cc97c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Goed"
+  },
+  {
+    "id": "hi_opt_f_f2bab06044",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Going"
+  },
+  {
+    "id": "hi_opt_f_89fe7b5ca5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Goes"
+  },
+  {
+    "id": "hi_opt_f_268184c12d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Children"
+  },
+  {
+    "id": "hi_opt_f_adce578d04",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Childs"
+  },
+  {
+    "id": "hi_opt_f_69edc799fd",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Childes"
+  },
+  {
+    "id": "hi_opt_f_fe0f073cf1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Childrens"
+  },
+  {
+    "id": "hi_opt_f_b011ea5292",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Courageous"
+  },
+  {
+    "id": "hi_opt_f_df97e07789",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Scared"
+  },
+  {
+    "id": "hi_opt_f_0ffe34b4e0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Lazy"
+  },
+  {
+    "id": "hi_opt_f_7ecc19e1a0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Weak"
+  },
+  {
+    "id": "hi_opt_f_ae74ea4e2e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Modern"
+  },
+  {
+    "id": "hi_opt_f_149603e6c0",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Old"
+  },
+  {
+    "id": "hi_opt_f_68e2d83709",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Past"
+  },
+  {
+    "id": "hi_opt_f_9cda317838",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Historic"
+  },
+  {
+    "id": "hi_opt_f_4860d4da85",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Pride"
+  },
+  {
+    "id": "hi_opt_f_f5f43dd44a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Flock"
+  },
+  {
+    "id": "hi_opt_f_cc249d0a91",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Herd"
+  },
+  {
+    "id": "hi_opt_f_7516c3b355",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "School"
+  },
+  {
+    "id": "hi_opt_f_4852c32aa3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "5 A, E, I, O, U"
+  },
+  {
+    "id": "hi_opt_f_8518008e88",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Better"
+  },
+  {
+    "id": "hi_opt_f_838c32478f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Gooder"
+  },
+  {
+    "id": "hi_opt_f_9b8e34c487",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "More good"
+  },
+  {
+    "id": "hi_opt_f_db82206b1d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Best"
+  },
+  {
+    "id": "hi_opt_f_51a75d7efc",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Mice"
+  },
+  {
+    "id": "hi_opt_f_28738bca9d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Mouses"
+  },
+  {
+    "id": "hi_opt_f_04339447ad",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Mices"
+  },
+  {
+    "id": "hi_opt_f_9d5d76a2ca",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "Mousies"
+  },
+  {
+    "id": "hi_opt_f_34d1f91fb2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "go"
+  },
+  {
+    "id": "hi_opt_f_50c1f58be7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "gone"
+  },
+  {
+    "id": "hi_opt_f_7b59874192",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बहुत प्यारा"
+  },
+  {
+    "id": "hi_opt_f_04b0ef9273",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बहुत दूर"
+  },
+  {
+    "id": "hi_opt_f_47a992b0d4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गुस्सा होना"
+  },
+  {
+    "id": "hi_opt_f_c8ec2d8926",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नींद आना"
+  },
+  {
+    "id": "hi_opt_f_6fab593041",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भाग जाना"
+  },
+  {
+    "id": "hi_opt_f_f787178d67",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जोड़ करना"
+  },
+  {
+    "id": "hi_opt_f_0c86cf9220",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सो जाना"
+  },
+  {
+    "id": "hi_opt_f_319b8ef76e",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जीत जाना"
+  },
+  {
+    "id": "hi_opt_f_0d043709f8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दिनकर"
+  },
+  {
+    "id": "hi_opt_f_c90cf6af68",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शशि"
+  },
+  {
+    "id": "hi_opt_f_f82a761d7f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नीर"
+  },
+  {
+    "id": "hi_opt_f_1d43cce7fa",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पवन"
+  },
+  {
+    "id": "hi_opt_f_d42c4eb08b",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पंकज"
+  },
+  {
+    "id": "hi_opt_f_c628285a10",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गगन"
+  },
+  {
+    "id": "hi_opt_f_c94db25636",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अग्नि"
+  },
+  {
+    "id": "hi_opt_f_ac120c617d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पर्वत"
+  },
+  {
+    "id": "hi_opt_f_113c1501e6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रबींद्रनाथ टैगोर"
+  },
+  {
+    "id": "hi_opt_f_93ad3ee803",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "महात्मा गांधी"
+  },
+  {
+    "id": "hi_opt_f_97f2ad608a",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मुंशी प्रेमचंद"
+  },
+  {
+    "id": "hi_opt_f_82d343d9b4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूरदास"
+  },
+  {
+    "id": "hi_opt_f_790e100adf",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "माउंट एवरेस्ट"
+  },
+  {
+    "id": "hi_opt_f_628d33182f",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अरावली"
+  },
+  {
+    "id": "hi_opt_f_5aff7996e7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "विंध्याचल"
+  },
+  {
+    "id": "hi_opt_f_2d5147ace9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नीलगिरि"
+  },
+  {
+    "id": "hi_opt_f_e4625e593c",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डॉ. राजेंद्र प्रसाद"
+  },
+  {
+    "id": "hi_opt_f_ea390622d2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जवाहरलाल नेहरू"
+  },
+  {
+    "id": "hi_opt_f_3024ea5102",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डॉ. एपीजे अब्दुल कलाम"
+  },
+  {
+    "id": "hi_opt_f_1fcf059629",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सरदार पटेल"
+  },
+  {
+    "id": "hi_opt_f_7b107ebab8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अनल"
+  },
+  {
+    "id": "hi_opt_f_1e0ba33ab7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नभ"
+  },
+  {
+    "id": "hi_opt_f_519ef35718",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "धरा"
+  },
+  {
+    "id": "hi_opt_f_ace8020c1d",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "3 लाल, नीला, पीला"
+  },
+  {
+    "id": "hi_opt_f_e43cf4b330",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बैंगनी Violet"
+  }
+]
