@@ -750,15 +750,14 @@ export default function VaigyanikUnclePage() {
                         title={lang === "hi" ? "बोलकर जवाब दें" : "Answer by voice"}
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-extrabold transition ${
                           mic.micState === "listening"
-                            ? "border-rose-300 bg-rose-600 text-white shadow-lg"
+                            ? "border-emerald-300 bg-emerald-600 text-white shadow-[0_0_12px_rgba(16,185,129,0.65)]"
                             : "border-sky-300/40 bg-sky-800/80 text-sky-50 hover:bg-sky-700/90 disabled:opacity-45"
                         }`}
                       >
-                        {mic.micState === "listening" ? (
-                          <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <Mic className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
+                        <Mic
+                          className={`h-3.5 w-3.5 ${mic.micState === "listening" ? "animate-pulse" : ""}`}
+                          aria-hidden="true"
+                        />
                         <span>
                           {mic.micState === "listening"
                             ? lang === "hi" ? "सुन रहा..." : "Listening..."
