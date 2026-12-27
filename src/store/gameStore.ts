@@ -901,9 +901,15 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: qText,
     });
     const nextAfterFirst = get().roundQuestions[get().currentIdx + 1];
+    const expPrefix = charId === "meethi_madam"
+      ? (curLang === "en" ? "en_mexp_" : "mexp_")
+      : (curLang === "en" ? "en_exp_" : "exp_");
+    const qPrefix = charId === "meethi_madam"
+      ? (curLang === "en" ? "en_mq_" : "mq_")
+      : (curLang === "en" ? "en_q_" : "q_");
     void audioEngine.prefetchClipIds([
-      ...(charId === "meethi_madam" ? [`mexp_${q.id}`] : [`exp_${q.id}`]),
-      ...(nextAfterFirst ? [charId === "meethi_madam" ? `mq_${nextAfterFirst.id}` : `q_${nextAfterFirst.id}`] : []),
+      `${expPrefix}${q.id}`,
+      ...(nextAfterFirst ? [`${qPrefix}${nextAfterFirst.id}`] : []),
     ]);
     if (qId) await audioEngine.playClip(qId);
     else await sleep(600);
@@ -1118,9 +1124,16 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
     saveProgressToStorage(get());
     const upcoming = state.roundQuestions[nextIdx + 1];
+    const curLangNext = get().lang;
+    const expPrefixNext = state.characterId === "meethi_madam"
+      ? (curLangNext === "en" ? "en_mexp_" : "mexp_")
+      : (curLangNext === "en" ? "en_exp_" : "exp_");
+    const qPrefixNext = state.characterId === "meethi_madam"
+      ? (curLangNext === "en" ? "en_mq_" : "mq_")
+      : (curLangNext === "en" ? "en_q_" : "q_");
     void audioEngine.prefetchClipIds([
-      ...(state.characterId === "meethi_madam" ? [`mexp_${nextQ.id}`] : [`exp_${nextQ.id}`]),
-      ...(upcoming ? [state.characterId === "meethi_madam" ? `mq_${upcoming.id}` : `q_${upcoming.id}`] : []),
+      `${expPrefixNext}${nextQ.id}`,
+      ...(upcoming ? [`${qPrefixNext}${upcoming.id}`] : []),
     ]);
     if (nextQId) await audioEngine.playClip(nextQId);
     else await sleep(600);
@@ -1369,9 +1382,16 @@ export const useGameStore = create<GameState>((set, get) => ({
       });
       saveProgressToStorage(get());
       const afterNext = state.roundQuestions[nextQuestionIdx + 1];
+      const curLangAns = get().lang;
+      const expPrefixAns = state.characterId === "meethi_madam"
+        ? (curLangAns === "en" ? "en_mexp_" : "mexp_")
+        : (curLangAns === "en" ? "en_exp_" : "exp_");
+      const qPrefixAns = state.characterId === "meethi_madam"
+        ? (curLangAns === "en" ? "en_mq_" : "mq_")
+        : (curLangAns === "en" ? "en_q_" : "q_");
       void audioEngine.prefetchClipIds([
-        ...(state.characterId === "meethi_madam" ? [`mexp_${nextQ.id}`] : [`exp_${nextQ.id}`]),
-        ...(afterNext ? [state.characterId === "meethi_madam" ? `mq_${afterNext.id}` : `q_${afterNext.id}`] : []),
+        `${expPrefixAns}${nextQ.id}`,
+        ...(afterNext ? [`${qPrefixAns}${afterNext.id}`] : []),
       ]);
       if (nextQId) await audioEngine.playClip(nextQId);
       else await sleep(600);

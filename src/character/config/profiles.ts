@@ -51,7 +51,7 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
   scientist: {
     id: "scientist",
     displayName: "वैज्ञानिक अंकल",
-    originalModelUrl: "/models/scientist.glb?v=5",
+    originalModelUrl: "/models/scientist.glb",
     enhancedModelUrl: undefined, // Ready for Phase 2 enhanced v2 GLB drop-in
     baseSkinRgb: [0.89, 0.65, 0.49],
     angrySkinRgb: [0.90, 0.34, 0.28],
@@ -76,7 +76,7 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
   aryabhata: {
     id: "aryabhata",
     displayName: "आर्यभट्ट जी",
-    originalModelUrl: "/models/aryabhata.glb?v=5",
+    originalModelUrl: "/models/aryabhata.glb",
     enhancedModelUrl: undefined,
     baseSkinRgb: [0.76, 0.50, 0.34],
     angrySkinRgb: [0.84, 0.33, 0.24],
@@ -101,7 +101,7 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
   danda_sir: {
     id: "danda_sir",
     displayName: "जादू सर",
-    originalModelUrl: "/models/danda_sir.glb?v=5",
+    originalModelUrl: "/models/danda_sir.glb",
     enhancedModelUrl: undefined,
     baseSkinRgb: [0.80, 0.54, 0.37],
     angrySkinRgb: [0.88, 0.30, 0.23],
@@ -126,7 +126,7 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
   meethi_madam: {
     id: "meethi_madam",
     displayName: "मीठी मैडम",
-    originalModelUrl: "/models/meethi_madam.glb?v=5",
+    originalModelUrl: "/models/meethi_madam.glb",
     enhancedModelUrl: undefined,
     baseSkinRgb: [0.99, 0.80, 0.67],
     angrySkinRgb: [0.96, 0.56, 0.52],

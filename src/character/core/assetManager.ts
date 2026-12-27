@@ -71,7 +71,7 @@ const cancelIdle = (id: IdleHandle): void => {
 };
 
 function toFallbackApiUrl(url: string): string {
-  const match = /^\/models\/((?:scientist|aryabhata|danda_sir|lab)\.glb)$/.exec(url);
+  const match = /^\/models\/((?:scientist|aryabhata|danda_sir|meethi_madam|lab)\.glb)(?:\?.*)?$/.exec(url);
   return match ? `/api/models/${match[1]}` : url;
 }
 

@@ -197,6 +197,8 @@ class LabAudioEngine {
       return;
     }
     this.swRegistered = true;
+    // Guard against duplicate Service Worker registration on slow mobile devices
+    if (navigator.serviceWorker.controller) return;
     const reg = () => {
       // Single consolidated root Service Worker (/sw.js) — avoids dual-SW scope conflicts!
       navigator.serviceWorker

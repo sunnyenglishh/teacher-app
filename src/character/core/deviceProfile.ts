@@ -39,9 +39,12 @@ function getWebGLRendererString(): { isSoftwareGl: boolean; isLowEndGpu: boolean
   }
 }
 
+let cachedDeviceProfile: DevicePerformanceProfile | null = null;
+
 /**
  * Classifies the client device on frame 0 (CPU cores, RAM, Save-Data, mobile GPU)
  * so budget phones render silky-smooth immediately instead of lagging while waiting to throttle.
+ * Cached so we never probe/leak multiple temporary WebGL contexts on budget Android phones.
  */
 export function detectDeviceProfile(): DevicePerformanceProfile {
   if (typeof window === "undefined") {
@@ -59,6 +62,7 @@ export function detectDeviceProfile(): DevicePerformanceProfile {
       preloadOthers: true,
     };
   }
+  if (cachedDeviceProfile) return cachedDeviceProfile;
 
   const nav = navigator as Navigator & {
     deviceMemory?: number;
@@ -83,7 +87,7 @@ export function detectDeviceProfile(): DevicePerformanceProfile {
   }
 
   if (tier === "low") {
-    return {
+    cachedDeviceProfile = {
       tier: "low",
       isSoftwareGl,
       isMobile,
@@ -96,10 +100,11 @@ export function detectDeviceProfile(): DevicePerformanceProfile {
       liteMaterials: true,
       preloadOthers: false,
     };
+    return cachedDeviceProfile;
   }
 
   if (tier === "medium") {
-    return {
+    cachedDeviceProfile = {
       tier: "medium",
       isSoftwareGl,
       isMobile,
@@ -112,9 +117,10 @@ export function detectDeviceProfile(): DevicePerformanceProfile {
       liteMaterials: false,
       preloadOthers: !isSlowNetwork,
     };
+    return cachedDeviceProfile;
   }
 
-  return {
+  cachedDeviceProfile = {
     tier: "high",
     isSoftwareGl,
     isMobile,
@@ -127,4 +133,5 @@ export function detectDeviceProfile(): DevicePerformanceProfile {
     liteMaterials: false,
     preloadOthers: !isSlowNetwork,
   };
+  return cachedDeviceProfile;
 }

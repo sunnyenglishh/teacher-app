@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
 import { OptionArtwork, getAliveWrongReaction, stripOptionEmoji } from "@/components/OptionArtwork";
+import { StudyingLoader } from "@/components/StudyingLoader";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { toggleReducedMotion, useReducedMotion } from "@/character/core/reducedMotionStore";
@@ -39,12 +40,10 @@ const LabScene3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-b from-sky-200 via-amber-100 to-amber-200 text-slate-900 px-4 text-center">
-        <div className="h-[clamp(32px,6cqi,46px)] w-[clamp(32px,6cqi,46px)] animate-spin rounded-full border-[3px] border-amber-600 border-t-transparent" />
-        <p className="text-[clamp(0.82rem,2.4cqi,1.08rem)] font-bold tracking-tight">
-          3D दुनिया तैयार हो रही है...
-        </p>
-      </div>
+      <StudyingLoader
+        message="3D दुनिया तैयार हो रही है..."
+        subMessage="बस एक पल, पढ़ाई शुरू होने वाली है!"
+      />
     ),
   }
 );
@@ -216,20 +215,17 @@ export default function VaigyanikUnclePage() {
   );
 
   useEffect(() => {
+    hydrateFromStorage();
     try {
       const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
       if (saved === "en" || saved === "hi") {
         setLang(saved);
         setStoreLang(saved);
       }
-      const savedDiff = window.localStorage.getItem("teacher_app_diff_v1");
-      if (savedDiff === "easy" || savedDiff === "medium" || savedDiff === "hard") {
-        setDifficulty(savedDiff);
-      }
     } catch {
       // Ignore storage read errors
     }
-  }, [setDifficulty]);
+  }, [hydrateFromStorage, setStoreLang]);
 
   const changeLanguage = (next: AppLanguage) => {
     setLang(next);
@@ -245,26 +241,21 @@ export default function VaigyanikUnclePage() {
     return audioEngine.subscribeStatus(setAudioStatus);
   }, []);
 
-  useEffect(() => {
-    hydrateFromStorage();
-  }, [hydrateFromStorage]);
-
   // Start-screen fast prefetch: pre-parse active teacher GLB, warm 3D chunk, and
   // preload ONLY manifest + selected teacher's tiny intro clip (~18KB Opus).
   useEffect(() => {
     if (started) return;
-    const activeUrl =
-      characterId === "danda_sir"
-        ? "/models/danda_sir.glb"
-        : characterId === "aryabhata"
-          ? "/models/aryabhata.glb"
-          : "/models/scientist.glb";
+    const activeUrl = TEACHER_META[characterId].modelUrl;
     const introId =
-      characterId === "danda_sir"
-        ? "danda_welcome_1"
-        : characterId === "aryabhata"
-          ? "intro_aryabhata"
-          : "intro";
+      lang === "en"
+        ? `en_${characterId}_welcome`
+        : characterId === "meethi_madam"
+          ? "meethi_welcome_1"
+          : characterId === "danda_sir"
+            ? "danda_welcome_1"
+            : characterId === "aryabhata"
+              ? "intro_aryabhata"
+              : "intro";
     const prof = detectDeviceProfile();
     const tid = window.setTimeout(() => {
       void sharedAssetManager.preloadAndParse(activeUrl);
@@ -277,7 +268,7 @@ export default function VaigyanikUnclePage() {
       }
     }, 80);
     return () => window.clearTimeout(tid);
-  }, [started, characterId]);
+  }, [started, characterId, lang]);
 
   const currentQ = roundQuestions[currentIdx];
   const totalQuestions = Math.max(1, roundQuestions.length);

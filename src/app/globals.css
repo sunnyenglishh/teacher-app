@@ -299,7 +299,7 @@ button:focus-visible {
   }
 
   .teacher-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .teacher-card {
@@ -313,6 +313,12 @@ button:focus-visible {
   .teacher-avatar {
     width: clamp(62px, 10cqi, 96px);
     height: clamp(62px, 10cqi, 96px);
+  }
+}
+
+@container startcard (min-width: 720px) {
+  .teacher-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -670,5 +676,81 @@ button:focus-visible {
   .option-spoken-active {
     animation: none;
     box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.95);
+  }
+}
+
+/* ==================== STUDYING CHILD LOADER ANIMATIONS ==================== */
+@keyframes loader-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(3px) rotate(1.5deg); }
+}
+
+@keyframes loader-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94%, 96% { transform: scaleY(0.12); }
+}
+
+@keyframes loader-page-flip {
+  0%, 15% { transform: scaleX(1); opacity: 0.95; }
+  50% { transform: scaleX(-0.95); opacity: 0.85; }
+  85%, 100% { transform: scaleX(1); opacity: 0.95; }
+}
+
+@keyframes loader-float {
+  0%, 100% { transform: translateY(0px); opacity: 0.92; }
+  50% { transform: translateY(-7px); opacity: 0.55; }
+}
+
+@keyframes loader-glow-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes loader-pencil-tap {
+  0%, 100% { transform: translate(158px, 134px) rotate(-14deg); }
+  50% { transform: translate(158px, 131px) rotate(-22deg); }
+}
+
+@keyframes loader-bar-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(300%); }
+}
+
+.loader-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: loader-bob 2.2s ease-in-out infinite;
+}
+
+.loader-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loader-blink 3.4s ease-in-out infinite;
+}
+
+.loader-page {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: loader-page-flip 2.4s ease-in-out infinite;
+}
+
+.loader-float-1 { animation: loader-float 2.6s ease-in-out infinite; }
+.loader-float-2 { animation: loader-float 3.1s ease-in-out 0.4s infinite; }
+.loader-float-3 { animation: loader-float 2.9s ease-in-out 0.8s infinite; }
+.loader-glow { animation: loader-glow-pulse 2.5s ease-in-out infinite; }
+.loader-pencil { animation: loader-pencil-tap 1.6s ease-in-out infinite; }
+.loader-bar-indeterminate { animation: loader-bar-slide 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-head,
+  .loader-blink,
+  .loader-page,
+  .loader-float-1,
+  .loader-float-2,
+  .loader-float-3,
+  .loader-glow,
+  .loader-pencil,
+  .loader-bar-indeterminate {
+    animation: none;
   }
 }

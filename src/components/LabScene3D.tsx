@@ -19,6 +19,7 @@ import {
   type CharacterId,
 } from "@/character";
 import { SceneProps3D } from "./SceneProps3D";
+import { StudyingLoader } from "./StudyingLoader";
 
 // Check WebGL support safely before mounting R3F <Canvas> so non-WebGL / weak devices never crash!
 function isWebGLAvailable(): boolean {
@@ -161,6 +162,7 @@ function CharacterGLB({
   preloadOthers,
   pointerGazeRef,
   onLoadProgress,
+  onLoadError,
 }: {
   characterId: CharacterId;
   modelUrl: string;
@@ -168,6 +170,7 @@ function CharacterGLB({
   preloadOthers: boolean;
   pointerGazeRef: React.MutableRefObject<{ x: number; y: number }>;
   onLoadProgress: (pct: number) => void;
+  onLoadError?: () => void;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const [loadedAsset, setLoadedAsset] = useState<{
@@ -267,22 +270,27 @@ function CharacterGLB({
         // Skip preloading all other 3D rigs on low-RAM ₹10K Android phones to prevent GPU OOM
         if (preloadOthers && detectDeviceProfile().tier !== "low") {
           const others = [
-            "/models/scientist.glb?v=5",
-            "/models/aryabhata.glb?v=5",
-            "/models/danda_sir.glb?v=5",
-            "/models/meethi_madam.glb?v=5",
+            "/models/scientist.glb",
+            "/models/aryabhata.glb",
+            "/models/danda_sir.glb",
+            "/models/meethi_madam.glb",
             "/models/lab.glb",
           ].filter((u) => u !== modelUrl);
           sharedAssetManager.preloadInBackground(others);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!active) return;
+        setCharacterLoaded(true);
+        onLoadProgress(100);
+        onLoadError?.();
+      });
 
     return () => {
       active = false;
       setCharacterLoaded(false);
     };
-  }, [modelUrl, preloadOthers, setCharacterLoaded, onLoadProgress]);
+  }, [modelUrl, preloadOthers, setCharacterLoaded, onLoadProgress, onLoadError]);
 
   // Bind AnimationMixer & polish materials once when model loads
   useEffect(() => {
@@ -1390,6 +1398,7 @@ export function LabScene3D() {
   const triggerTouchReaction = useGameStore((s) => s.triggerTouchReaction);
   const deviceProfile = useMemo(() => detectDeviceProfile(), []);
   const [loadProgress, setLoadProgress] = useState(0);
+  const [failedModelUrl, setFailedModelUrl] = useState<string | null>(null);
   const [webglLost, setWebglLost] = useState(false);
   const [hasWebGL, setHasWebGL] = useState(true);
   const pointerGazeRef = useRef({ x: 0, y: 0 });
@@ -1466,7 +1475,7 @@ export function LabScene3D() {
           : "linear-gradient(180deg, #dbeafe 0%, #fef3c7 65%, #92400e 100%)",
       }}
     >
-      {(!hasWebGL || webglLost) ? (
+      {(!hasWebGL || webglLost || failedModelUrl === modelUrl) ? (
         <Fallback2DTeacherStage
           characterId={characterId}
           faceMood={faceMood}
@@ -1605,6 +1614,7 @@ export function LabScene3D() {
               preloadOthers={deviceProfile.preloadOthers}
               pointerGazeRef={pointerGazeRef}
               onLoadProgress={setLoadProgress}
+              onLoadError={() => setFailedModelUrl(modelUrl)}
             />
           </Suspense>
         </ModelErrorBoundary>
@@ -1614,10 +1624,15 @@ export function LabScene3D() {
         </ModelErrorBoundary>
       )}
 
-      {/* Clean Progress Indicator only while fetching on first load */}
+      {/* Clean Studying Child Progress Overlay while fetching on first load */}
       {!characterLoaded && loadProgress < 100 && (
-        <div className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 rounded-full bg-slate-950/75 px-4 py-1.5 text-xs font-bold text-amber-300 backdrop-blur">
-          टीचर तैयार हो रहे हैं... {loadProgress}%
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-slate-950/35 backdrop-blur-[2px]">
+          <StudyingLoader
+            compact
+            message="टीचर तैयार हो रहे हैं..."
+            subMessage="किताबें खुल रही हैं!"
+            progress={loadProgress}
+          />
         </div>
       )}
     </div>

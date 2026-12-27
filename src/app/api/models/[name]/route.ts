@@ -6,6 +6,7 @@ const ALLOWED_MODELS = new Set([
   "scientist.glb",
   "aryabhata.glb",
   "danda_sir.glb",
+  "meethi_madam.glb",
   "lab.glb",
 ]);
 
