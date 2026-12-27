@@ -158,7 +158,7 @@ export function SmartLEDBoard3D() {
   const currentIdx = useGameStore((s) => s.currentIdx);
   const lang = useGameStore((s) => s.lang);
   const phase = useGameStore((s) => s.phase);
-  const countingActive = useGameStore((s) => s.countingActive);
+  const countingActive = useGameStore((s) => s.clip === "counting");
 
   const currentQ = roundQuestions[currentIdx];
   const entry = currentQ ? BOARD_MAP.get(currentQ.id) : undefined;

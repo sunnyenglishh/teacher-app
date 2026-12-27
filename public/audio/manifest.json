@@ -22058,5 +22058,2543 @@
     "opus": "/audio/opus/en_opt_m_13b5bfe96f.opus",
     "text": "In",
     "voice": "en-IN-PrabhatNeural"
+  },
+  "mexp_1": {
+    "file": "/audio/mexp_1.mp3",
+    "text": "देखो बेटा, 2 और 2 जोड़ने पर 4 आता है! अब 4 दबाओ!",
+    "duration": 4.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_2": {
+    "file": "/audio/mexp_2.mp3",
+    "text": "3 के बाद 1 और गिनो तो 4 बन जाता है! सही जवाब 4 है!",
+    "duration": 4.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_3": {
+    "file": "/audio/mexp_3.mp3",
+    "text": "4 और 2 मिलकर 6 होते हैं! चलो 6 चुनो!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_4": {
+    "file": "/audio/mexp_4.mp3",
+    "text": "5 और 3 गिनने पर 8 आता है! सही बटन 8 है!",
+    "duration": 4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_5": {
+    "file": "/audio/mexp_5.mp3",
+    "text": "दोनों हाथों की 5 और 5 उंगलियाँ मिलकर 10 होती हैं!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_6": {
+    "file": "/audio/mexp_6.mp3",
+    "text": "1 और 1 जोड़कर 2 बनता है! बहुत आसान है!",
+    "duration": 3.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_7": {
+    "file": "/audio/mexp_7.mp3",
+    "text": "1 में 2 मिलाने पर 3 हो जाता है! अब 3 दबाओ!",
+    "duration": 3.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8": {
+    "file": "/audio/mexp_8.mp3",
+    "text": "2 और 3 गिनो तो 5 आता है! सही जवाब 5 है!",
+    "duration": 4.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_9": {
+    "file": "/audio/mexp_9.mp3",
+    "text": "3 और 3 को साथ रखोगे तो 6 बनेगा!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_10": {
+    "file": "/audio/mexp_10.mp3",
+    "text": "4 और 3 जोड़ने पर 7 मिलता है! अब 7 चुनो!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_11": {
+    "file": "/audio/mexp_11.mp3",
+    "text": "5 के आगे 2 गिनो, छह और सात! यानी 5 और 2 हुए 7!",
+    "duration": 5.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_12": {
+    "file": "/audio/mexp_12.mp3",
+    "text": "4 और 4 मिलकर पूरे 8 होते हैं! चलो 8 दबाओ!",
+    "duration": 3.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_13": {
+    "file": "/audio/mexp_13.mp3",
+    "text": "6 में 2 जोड़ने पर 8 आता है! सही उत्तर 8 है!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_14": {
+    "file": "/audio/mexp_14.mp3",
+    "text": "5 और 4 गिनने पर 9 बनता है! अब 9 पर टैप करो!",
+    "duration": 3.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_15": {
+    "file": "/audio/mexp_15.mp3",
+    "text": "6 और 4 मिलकर पूरे 10 बनते हैं! सही जवाब 10 है!",
+    "duration": 3.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_16": {
+    "file": "/audio/mexp_16.mp3",
+    "text": "ए, बी, सी के तुरंत बाद डी आता है! अब डी चुनो!",
+    "duration": 3.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_17": {
+    "file": "/audio/mexp_17.mp3",
+    "text": "ए फॉर एप्पल होता है, जो लाल और मीठा सेब है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_18": {
+    "file": "/audio/mexp_18.mp3",
+    "text": "बी फॉर बॉल होता है जिससे हम क्रिकेट और फुटबॉल खेलते हैं!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_19": {
+    "file": "/audio/mexp_19.mp3",
+    "text": "ई, एफ़, जी के बाद एच आता है! एच फॉर हाउस!",
+    "duration": 3.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_20": {
+    "file": "/audio/mexp_20.mp3",
+    "text": "सी फॉर कैट यानी प्यारी बिल्ली होती है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_21": {
+    "file": "/audio/mexp_21.mp3",
+    "text": "डी फॉर डॉग होता है जो हमारा वफ़ादार दोस्त है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_22": {
+    "file": "/audio/mexp_22.mp3",
+    "text": "ई फॉर एलीफ़ेंट यानी बड़ा हाथी होता है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_23": {
+    "file": "/audio/mexp_23.mp3",
+    "text": "एफ़ फॉर फ़िश यानी मछली होती है!",
+    "duration": 2.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_24": {
+    "file": "/audio/mexp_24.mp3",
+    "text": "जी फॉर ग्रेप्स यानी खट्टे-मीठे अंगूर होते हैं!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_25": {
+    "file": "/audio/mexp_25.mp3",
+    "text": "एच फॉर हाउस यानी हमारा सुंदर घर होता है!",
+    "duration": 3.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_26": {
+    "file": "/audio/mexp_26.mp3",
+    "text": "आई, जे, के के बाद एल आता है! अब एल दबाओ!",
+    "duration": 2.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_27": {
+    "file": "/audio/mexp_27.mp3",
+    "text": "एल फॉर लायन यानी जंगल का राजा शेर होता है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_28": {
+    "file": "/audio/mexp_28.mp3",
+    "text": "एम फॉर मैंगो यानी मीठा आम होता है!",
+    "duration": 4.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_29": {
+    "file": "/audio/mexp_29.mp3",
+    "text": "एस फॉर सन यानी चमकता सूरज होता है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_30": {
+    "file": "/audio/mexp_30.mp3",
+    "text": "एक्स और वाई के बाद आख़िरी अक्षर ज़ेड आता है!",
+    "duration": 2.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_31": {
+    "file": "/audio/mexp_31.mp3",
+    "text": "अ, आ, इ के बाद बड़ी ई आती है! अब ई दबाओ!",
+    "duration": 4.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_32": {
+    "file": "/audio/mexp_32.mp3",
+    "text": "क से कमल होता है जो तालाब में खिलता है!",
+    "duration": 3.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_33": {
+    "file": "/audio/mexp_33.mp3",
+    "text": "पका हुआ मीठा आम हमेशा पीले रंग का होता है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_34": {
+    "file": "/audio/mexp_34.mp3",
+    "text": "क और ख के बाद ग आता है! ग से गमला!",
+    "duration": 3.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_35": {
+    "file": "/audio/mexp_35.mp3",
+    "text": "म से मछली होती है जो पानी में तैरती है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_36": {
+    "file": "/audio/mexp_36.mp3",
+    "text": "अ से अनार होता है जिसके दाने लाल और मीठे होते हैं!",
+    "duration": 4.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_37": {
+    "file": "/audio/mexp_37.mp3",
+    "text": "आ से आम होता है जो सबको बहुत पसंद है!",
+    "duration": 3.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_38": {
+    "file": "/audio/mexp_38.mp3",
+    "text": "ग से गमला होता है जिसमें सुंदर फूल उगते हैं!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_39": {
+    "file": "/audio/mexp_39.mp3",
+    "text": "घ से घर होता है जहाँ हम प्यार से रहते हैं!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_40": {
+    "file": "/audio/mexp_40.mp3",
+    "text": "च से चम्मच होता है जिससे हम खीर खाते हैं!",
+    "duration": 3.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_41": {
+    "file": "/audio/mexp_41.mp3",
+    "text": "छ से छाता होता है जो धूप और बारिश से बचाता है!",
+    "duration": 3.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_42": {
+    "file": "/audio/mexp_42.mp3",
+    "text": "ज से जहाज़ होता है जो पानी की लहरों पर चलता है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_43": {
+    "file": "/audio/mexp_43.mp3",
+    "text": "ट से टमाटर होता है जो एकदम लाल और गोल है!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_44": {
+    "file": "/audio/mexp_44.mp3",
+    "text": "प से पतंग होती है जो हवा में ऊँची उड़ती है!",
+    "duration": 3.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_45": {
+    "file": "/audio/mexp_45.mp3",
+    "text": "फ से फल होते हैं जो हमारी सेहत के लिए अच्छे हैं!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_46": {
+    "file": "/audio/mexp_46.mp3",
+    "text": "दिन में साफ़ आसमान नीले रंग का दिखाई देता है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_47": {
+    "file": "/audio/mexp_47.mp3",
+    "text": "एक हाथ में पूरी 5 उंगलियाँ होती हैं! गिनकर देखो!",
+    "duration": 3.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_48": {
+    "file": "/audio/mexp_48.mp3",
+    "text": "सूर्य यानी सूरज हमें दिन में रोशनी और गर्मी देता है!",
+    "duration": 4.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_49": {
+    "file": "/audio/mexp_49.mp3",
+    "text": "पौधे हमें साँस लेने के लिए ताज़ी ऑक्सीजन देते हैं!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_50": {
+    "file": "/audio/mexp_50.mp3",
+    "text": "इंद्रधनुष में पूरे 7 सुंदर रंग होते हैं!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_51": {
+    "file": "/audio/mexp_51.mp3",
+    "text": "रात के आसमान में चाँद और टिमटिमाते तारे चमकते हैं!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_52": {
+    "file": "/audio/mexp_52.mp3",
+    "text": "मछली हमेशा पानी में रहती है, बाहर नहीं रह सकती!",
+    "duration": 3.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_53": {
+    "file": "/audio/mexp_53.mp3",
+    "text": "पेड़ के पत्ते ज़्यादातर हरे रंग के होते हैं!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_54": {
+    "file": "/audio/mexp_54.mp3",
+    "text": "गाय हमें सेहतमंद और मीठा दूध देती है!",
+    "duration": 3.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_55": {
+    "file": "/audio/mexp_55.mp3",
+    "text": "बर्फ़ जमे हुए पानी से बनती है इसलिए बहुत ठंडी होती है!",
+    "duration": 3.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_56": {
+    "file": "/audio/mexp_56.mp3",
+    "text": "बारिश आसमान के काले-घने बादलों से आती है!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_57": {
+    "file": "/audio/mexp_57.mp3",
+    "text": "हम अपनी आँखों से रंग-बिरंगी दुनिया देखते हैं!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_58": {
+    "file": "/audio/mexp_58.mp3",
+    "text": "हम अपने कानों से मधुर संगीत और आवाज़ें सुनते हैं!",
+    "duration": 4.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_59": {
+    "file": "/audio/mexp_59.mp3",
+    "text": "शेर को उसकी ताक़त के कारण जंगल का राजा कहते हैं!",
+    "duration": 3.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_60": {
+    "file": "/audio/mexp_60.mp3",
+    "text": "आग बहुत गरम होती है, इसलिए उससे दूर रहना चाहिए!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_61": {
+    "file": "/audio/mexp_61.mp3",
+    "text": "देखो बेटा, एक, वन और तीन, थ्री मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!",
+    "duration": 6.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_62": {
+    "file": "/audio/mexp_62.mp3",
+    "text": "देखो बेटा, एक, वन और चार, फोर मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!",
+    "duration": 5.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_63": {
+    "file": "/audio/mexp_63.mp3",
+    "text": "देखो बेटा, एक, वन और पाँच, फ़ाइव मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 5.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_64": {
+    "file": "/audio/mexp_64.mp3",
+    "text": "देखो बेटा, एक, वन और छह, सिक्स मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_65": {
+    "file": "/audio/mexp_65.mp3",
+    "text": "देखो बेटा, एक, वन और सात, सेवन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 7.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_66": {
+    "file": "/audio/mexp_66.mp3",
+    "text": "देखो बेटा, एक, वन और आठ, एट मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 5.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_67": {
+    "file": "/audio/mexp_67.mp3",
+    "text": "देखो बेटा, एक, वन और नौ, नाइन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_68": {
+    "file": "/audio/mexp_68.mp3",
+    "text": "देखो बेटा, दो, टू और एक, वन मिलकर तीन, थ्री होते हैं! सही जवाब तीन, थ्री है!",
+    "duration": 6.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_69": {
+    "file": "/audio/mexp_69.mp3",
+    "text": "देखो बेटा, दो, टू और चार, फोर मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 6.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_70": {
+    "file": "/audio/mexp_70.mp3",
+    "text": "देखो बेटा, दो, टू और पाँच, फ़ाइव मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_71": {
+    "file": "/audio/mexp_71.mp3",
+    "text": "देखो बेटा, दो, टू और छह, सिक्स मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 7.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_72": {
+    "file": "/audio/mexp_72.mp3",
+    "text": "देखो बेटा, दो, टू और सात, सेवन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 6.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_73": {
+    "file": "/audio/mexp_73.mp3",
+    "text": "देखो बेटा, दो, टू और आठ, एट मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_74": {
+    "file": "/audio/mexp_74.mp3",
+    "text": "देखो बेटा, तीन, थ्री और दो, टू मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!",
+    "duration": 7.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_75": {
+    "file": "/audio/mexp_75.mp3",
+    "text": "देखो बेटा, तीन, थ्री और चार, फोर मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 6.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_76": {
+    "file": "/audio/mexp_76.mp3",
+    "text": "देखो बेटा, तीन, थ्री और पाँच, फ़ाइव मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 5.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_77": {
+    "file": "/audio/mexp_77.mp3",
+    "text": "देखो बेटा, तीन, थ्री और छह, सिक्स मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 8.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_78": {
+    "file": "/audio/mexp_78.mp3",
+    "text": "देखो बेटा, तीन, थ्री और सात, सेवन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_79": {
+    "file": "/audio/mexp_79.mp3",
+    "text": "देखो बेटा, चार, फोर और एक, वन मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!",
+    "duration": 6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_80": {
+    "file": "/audio/mexp_80.mp3",
+    "text": "देखो बेटा, चार, फोर और पाँच, फ़ाइव मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 7.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_81": {
+    "file": "/audio/mexp_81.mp3",
+    "text": "देखो बेटा, चार, फोर और छह, सिक्स मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_82": {
+    "file": "/audio/mexp_82.mp3",
+    "text": "देखो बेटा, पाँच, फ़ाइव और एक, वन मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 7.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_83": {
+    "file": "/audio/mexp_83.mp3",
+    "text": "देखो बेटा, छह, सिक्स और एक, वन मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 6.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_84": {
+    "file": "/audio/mexp_84.mp3",
+    "text": "देखो बेटा, छह, सिक्स और तीन, थ्री मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_85": {
+    "file": "/audio/mexp_85.mp3",
+    "text": "देखो बेटा, सात, सेवन और एक, वन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 6.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_86": {
+    "file": "/audio/mexp_86.mp3",
+    "text": "देखो बेटा, सात, सेवन और दो, टू मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 6.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_87": {
+    "file": "/audio/mexp_87.mp3",
+    "text": "देखो बेटा, सात, सेवन और तीन, थ्री मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_88": {
+    "file": "/audio/mexp_88.mp3",
+    "text": "देखो बेटा, आठ, एट और एक, वन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!",
+    "duration": 6.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_89": {
+    "file": "/audio/mexp_89.mp3",
+    "text": "देखो बेटा, आठ, एट और दो, टू मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_90": {
+    "file": "/audio/mexp_90.mp3",
+    "text": "देखो बेटा, नौ, नाइन और एक, वन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 6.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_91": {
+    "file": "/audio/mexp_91.mp3",
+    "text": "देखो बेटा, दो, टू और दो, टू मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!",
+    "duration": 5.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_92": {
+    "file": "/audio/mexp_92.mp3",
+    "text": "देखो बेटा, तीन, थ्री और तीन, थ्री मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!",
+    "duration": 8.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_93": {
+    "file": "/audio/mexp_93.mp3",
+    "text": "देखो बेटा, चार, फोर और चार, फोर मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!",
+    "duration": 5.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_94": {
+    "file": "/audio/mexp_94.mp3",
+    "text": "देखो बेटा, पाँच, फ़ाइव और पाँच, फ़ाइव मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!",
+    "duration": 8.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_95": {
+    "file": "/audio/mexp_95.mp3",
+    "text": "देखो बेटा, चार, फोर और तीन, थ्री मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!",
+    "duration": 7.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_96": {
+    "file": "/audio/mexp_96.mp3",
+    "text": "आई फॉर आइसक्रीम होती है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_97": {
+    "file": "/audio/mexp_97.mp3",
+    "text": "जे फॉर जग होता है!",
+    "duration": 1.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_98": {
+    "file": "/audio/mexp_98.mp3",
+    "text": "के फॉर काइट यानी पतंग होती है!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_99": {
+    "file": "/audio/mexp_99.mp3",
+    "text": "एन फॉर नेस्ट यानी घोंसला होता है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_100": {
+    "file": "/audio/mexp_100.mp3",
+    "text": "ओ फॉर ऑरेंज यानी संतरा होता है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_101": {
+    "file": "/audio/mexp_101.mp3",
+    "text": "पी फॉर पैरेट यानी तोता होता है!",
+    "duration": 2.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_102": {
+    "file": "/audio/mexp_102.mp3",
+    "text": "क्यू फॉर क्वीन यानी रानी होती हैं!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_103": {
+    "file": "/audio/mexp_103.mp3",
+    "text": "आर फॉर रैबिट यानी खरगोश होता है!",
+    "duration": 4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_104": {
+    "file": "/audio/mexp_104.mp3",
+    "text": "टी फॉर टाइगर यानी बाघ होता है!",
+    "duration": 2.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_105": {
+    "file": "/audio/mexp_105.mp3",
+    "text": "यू फॉर अम्ब्रेला यानी छाता होता है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_106": {
+    "file": "/audio/mexp_106.mp3",
+    "text": "वी फॉर वैन होती है!",
+    "duration": 1.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_107": {
+    "file": "/audio/mexp_107.mp3",
+    "text": "डब्ल्यू फॉर वॉच यानी घड़ी होती है!",
+    "duration": 2.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_108": {
+    "file": "/audio/mexp_108.mp3",
+    "text": "ज़ेड फॉर ज़ेब्रा होता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_109": {
+    "file": "/audio/mexp_109.mp3",
+    "text": "डी के बाद ई आता है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_110": {
+    "file": "/audio/mexp_110.mp3",
+    "text": "ओ के बाद पी आता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_111": {
+    "file": "/audio/mexp_111.mp3",
+    "text": "आर के बाद एस आता है!",
+    "duration": 1.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_112": {
+    "file": "/audio/mexp_112.mp3",
+    "text": "वी के बाद डब्ल्यू आता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_113": {
+    "file": "/audio/mexp_113.mp3",
+    "text": "बिग का उल्टा स्मॉल यानी छोटा होता है!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_114": {
+    "file": "/audio/mexp_114.mp3",
+    "text": "हॉट का उल्टा कोल्ड यानी ठंडा होता है!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_115": {
+    "file": "/audio/mexp_115.mp3",
+    "text": "डे का उल्टा नाइट यानी रात होता है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_116": {
+    "file": "/audio/mexp_116.mp3",
+    "text": "हैप्पी का उल्टा सैड यानी उदास होता है!",
+    "duration": 2.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_117": {
+    "file": "/audio/mexp_117.mp3",
+    "text": "अप का उल्टा डाउन यानी नीचे होता है!",
+    "duration": 2.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_118": {
+    "file": "/audio/mexp_118.mp3",
+    "text": "बनाना का रंग येलो यानी पीला होता है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_119": {
+    "file": "/audio/mexp_119.mp3",
+    "text": "दूध का रंग व्हाइट यानी सफ़ेद होता है!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_120": {
+    "file": "/audio/mexp_120.mp3",
+    "text": "घास का रंग ग्रीन यानी हरा होता है!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_121": {
+    "file": "/audio/mexp_121.mp3",
+    "text": "बिल्ली के बच्चे को किटन कहते हैं!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_122": {
+    "file": "/audio/mexp_122.mp3",
+    "text": "डॉग के बच्चे को पप्पी कहते हैं!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_123": {
+    "file": "/audio/mexp_123.mp3",
+    "text": "गाय के बच्चे को काफ़ कहते हैं!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_124": {
+    "file": "/audio/mexp_124.mp3",
+    "text": "बर्ड यानी चिड़िया आसमान में उड़ती है!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_125": {
+    "file": "/audio/mexp_125.mp3",
+    "text": "हम बुक यानी किताब पढ़ते हैं!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_126": {
+    "file": "/audio/mexp_126.mp3",
+    "text": "प्यास लगने पर हम वॉटर यानी पानी पीते हैं!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_127": {
+    "file": "/audio/mexp_127.mp3",
+    "text": "एक हफ़्ते में सात, सेवन दिन होते हैं!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_128": {
+    "file": "/audio/mexp_128.mp3",
+    "text": "एक साल में बारह, ट्वेल्व महीने होते हैं!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_129": {
+    "file": "/audio/mexp_129.mp3",
+    "text": "हमारी दो, टू आँखें होती हैं!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_130": {
+    "file": "/audio/mexp_130.mp3",
+    "text": "गाय के चार, फोर पैर होते हैं!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_131": {
+    "file": "/audio/mexp_131.mp3",
+    "text": "उ से उल्लू होता है!",
+    "duration": 1.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_132": {
+    "file": "/audio/mexp_132.mp3",
+    "text": "ऊ से ऊन होता है!",
+    "duration": 1.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_133": {
+    "file": "/audio/mexp_133.mp3",
+    "text": "ए से एड़ी होती है!",
+    "duration": 1.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_134": {
+    "file": "/audio/mexp_134.mp3",
+    "text": "ऐ से ऐनक यानी चश्मा होता है!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_135": {
+    "file": "/audio/mexp_135.mp3",
+    "text": "ओ से ओखली होती है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_136": {
+    "file": "/audio/mexp_136.mp3",
+    "text": "अं से अंगूर होता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_137": {
+    "file": "/audio/mexp_137.mp3",
+    "text": "ख से खरगोश होता है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_138": {
+    "file": "/audio/mexp_138.mp3",
+    "text": "च और छ के बाद ज आता है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_139": {
+    "file": "/audio/mexp_139.mp3",
+    "text": "त से तरबूज़ होता है!",
+    "duration": 2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_140": {
+    "file": "/audio/mexp_140.mp3",
+    "text": "थ से थर्मस होता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_141": {
+    "file": "/audio/mexp_141.mp3",
+    "text": "द से दवात होती है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_142": {
+    "file": "/audio/mexp_142.mp3",
+    "text": "ध से धनुष होता है!",
+    "duration": 1.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_143": {
+    "file": "/audio/mexp_143.mp3",
+    "text": "न से नल होता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_144": {
+    "file": "/audio/mexp_144.mp3",
+    "text": "ब से बतख होती है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_145": {
+    "file": "/audio/mexp_145.mp3",
+    "text": "भ से भालू होता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_146": {
+    "file": "/audio/mexp_146.mp3",
+    "text": "र से रथ होता है!",
+    "duration": 1.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_147": {
+    "file": "/audio/mexp_147.mp3",
+    "text": "ल से लट्टू होता है!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_148": {
+    "file": "/audio/mexp_148.mp3",
+    "text": "व से वन यानी जंगल होता है!",
+    "duration": 3.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_149": {
+    "file": "/audio/mexp_149.mp3",
+    "text": "स से सपेरा होता है!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_150": {
+    "file": "/audio/mexp_150.mp3",
+    "text": "ह से हाथी होता है!",
+    "duration": 2.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_151": {
+    "file": "/audio/mexp_151.mp3",
+    "text": "दिन का विलोम रात होता है!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_152": {
+    "file": "/audio/mexp_152.mp3",
+    "text": "बड़ा का उल्टा छोटा होता है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_153": {
+    "file": "/audio/mexp_153.mp3",
+    "text": "ऊपर का उल्टा नीचे होता है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_154": {
+    "file": "/audio/mexp_154.mp3",
+    "text": "अंदर का उल्टा बाहर होता है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_155": {
+    "file": "/audio/mexp_155.mp3",
+    "text": "गर्म का उल्टा ठंडा होता है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_156": {
+    "file": "/audio/mexp_156.mp3",
+    "text": "मीठा का उल्टा कड़वा होता है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_157": {
+    "file": "/audio/mexp_157.mp3",
+    "text": "काला का उल्टा सफ़ेद होता है!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_158": {
+    "file": "/audio/mexp_158.mp3",
+    "text": "हँसना का उल्टा रोना होता है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_159": {
+    "file": "/audio/mexp_159.mp3",
+    "text": "हमारे देश का नाम भारत है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_160": {
+    "file": "/audio/mexp_160.mp3",
+    "text": "हमारा राष्ट्रीय पक्षी मोर है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_161": {
+    "file": "/audio/mexp_161.mp3",
+    "text": "भारत का राष्ट्रीय फूल कमल है!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_162": {
+    "file": "/audio/mexp_162.mp3",
+    "text": "भारत का राष्ट्रीय पशु बाघ है!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_163": {
+    "file": "/audio/mexp_163.mp3",
+    "text": "पहला दिन सोमवार होता है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_164": {
+    "file": "/audio/mexp_164.mp3",
+    "text": "तिरंगे में तीन, थ्री मुख्य रंग होते हैं!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_165": {
+    "file": "/audio/mexp_165.mp3",
+    "text": "ब के बाद भ आता है!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_166": {
+    "file": "/audio/mexp_166.mp3",
+    "text": "हम अपनी नाक से सूँघते हैं!",
+    "duration": 2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_167": {
+    "file": "/audio/mexp_167.mp3",
+    "text": "हमें अपनी जीभ से स्वाद पता चलता है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_168": {
+    "file": "/audio/mexp_168.mp3",
+    "text": "हम अपने पैरों से चलते हैं!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_169": {
+    "file": "/audio/mexp_169.mp3",
+    "text": "साफ़ दाँतों का रंग सफ़ेद होता है!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_170": {
+    "file": "/audio/mexp_170.mp3",
+    "text": "कार के चार, फोर पहिये होते हैं!",
+    "duration": 2.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_171": {
+    "file": "/audio/mexp_171.mp3",
+    "text": "साइकिल में दो, टू पहिये होते हैं!",
+    "duration": 2.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_172": {
+    "file": "/audio/mexp_172.mp3",
+    "text": "पौधे को पानी और धूप चाहिए!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_173": {
+    "file": "/audio/mexp_173.mp3",
+    "text": "मीठा शहद मधुमक्खी बनाती है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_174": {
+    "file": "/audio/mexp_174.mp3",
+    "text": "मुर्गी अंडे देती है!",
+    "duration": 1.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_175": {
+    "file": "/audio/mexp_175.mp3",
+    "text": "ऊन हमें भेड़ से मिलती है!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_176": {
+    "file": "/audio/mexp_176.mp3",
+    "text": "चीता सबसे तेज़ दौड़ता है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_177": {
+    "file": "/audio/mexp_177.mp3",
+    "text": "जिराफ़ सबसे लंबा जानवर है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_178": {
+    "file": "/audio/mexp_178.mp3",
+    "text": "ऊँट को रेगिस्तान का जहाज़ कहते हैं!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_179": {
+    "file": "/audio/mexp_179.mp3",
+    "text": "पेड़ों से हमें मीठे फल और ठंडी छाया मिलती है!",
+    "duration": 3.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_180": {
+    "file": "/audio/mexp_180.mp3",
+    "text": "साफ़ पानी रंगहीन यानी बिना रंग का होता है!",
+    "duration": 3.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_181": {
+    "file": "/audio/mexp_181.mp3",
+    "text": "सूरज हमेशा पूर्व दिशा से निकलता है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_182": {
+    "file": "/audio/mexp_182.mp3",
+    "text": "सूरज पश्चिम दिशा में डूबता है!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_183": {
+    "file": "/audio/mexp_183.mp3",
+    "text": "हम पृथ्वी ग्रह पर रहते हैं!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_184": {
+    "file": "/audio/mexp_184.mp3",
+    "text": "हवाई जहाज़ ऊँचे आसमान में उड़ता है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_185": {
+    "file": "/audio/mexp_185.mp3",
+    "text": "नाव पानी में चलती है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_186": {
+    "file": "/audio/mexp_186.mp3",
+    "text": "लाल बत्ती देखकर रुकना चाहिए!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_187": {
+    "file": "/audio/mexp_187.mp3",
+    "text": "हरी बत्ती होने पर आगे चलते हैं!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_188": {
+    "file": "/audio/mexp_188.mp3",
+    "text": "गर्मियों में हल्के सूती कपड़े पहनते हैं!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_189": {
+    "file": "/audio/mexp_189.mp3",
+    "text": "सर्दियों में हम गरम स्वेटर पहनते हैं!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_190": {
+    "file": "/audio/mexp_190.mp3",
+    "text": "बारिश में छाता हमें भीगने से बचाता है!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_191": {
+    "file": "/audio/mexp_191.mp3",
+    "text": "गाजर लाल-नारंगी रंग की होती है!",
+    "duration": 2.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_192": {
+    "file": "/audio/mexp_192.mp3",
+    "text": "आलू मिट्टी के नीचे उगता है!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_193": {
+    "file": "/audio/mexp_193.mp3",
+    "text": "चिड़िया अपने पंखों से उड़ती है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_194": {
+    "file": "/audio/mexp_194.mp3",
+    "text": "बंदर को केला बहुत पसंद है!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_195": {
+    "file": "/audio/mexp_195.mp3",
+    "text": "मेंढक पानी और ज़मीन दोनों जगह रहता है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_196": {
+    "file": "/audio/mexp_196.mp3",
+    "text": "खाना खाने से पहले साबुन से हाथ धोते हैं!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_197": {
+    "file": "/audio/mexp_197.mp3",
+    "text": "सुबह और रात, दो, टू बार ब्रश करना चाहिए!",
+    "duration": 3.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_198": {
+    "file": "/audio/mexp_198.mp3",
+    "text": "कचरा हमेशा कूड़ेदान में डालना चाहिए!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_199": {
+    "file": "/audio/mexp_199.mp3",
+    "text": "हरी सब्ज़ियाँ और गाजर खाने से आँखें तेज़ होती हैं!",
+    "duration": 3.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_200": {
+    "file": "/audio/mexp_200.mp3",
+    "text": "तीन, थ्री मुख्य मौसम होते हैं: गर्मी, सर्दी और बारिश!",
+    "duration": 4.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_201": {
+    "file": "/audio/mexp_201.mp3",
+    "text": "यह लाल यानी रेड रंग है — बिल्कुल मीठे सेब जैसा!",
+    "duration": 4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_202": {
+    "file": "/audio/mexp_202.mp3",
+    "text": "यह नीला यानी ब्लू रंग है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_203": {
+    "file": "/audio/mexp_203.mp3",
+    "text": "यह हरा यानी ग्रीन रंग है!",
+    "duration": 2.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_204": {
+    "file": "/audio/mexp_204.mp3",
+    "text": "यह पीला यानी येलो रंग है!",
+    "duration": 2.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_205": {
+    "file": "/audio/mexp_205.mp3",
+    "text": "यह नारंगी यानी ऑरेंज रंग है!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_206": {
+    "file": "/audio/mexp_206.mp3",
+    "text": "यह गुलाबी यानी पिंक रंग है!",
+    "duration": 3.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_207": {
+    "file": "/audio/mexp_207.mp3",
+    "text": "यह बैंगनी यानी पर्पल रंग है!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_208": {
+    "file": "/audio/mexp_208.mp3",
+    "text": "यह सफ़ेद यानी व्हाइट रंग है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_209": {
+    "file": "/audio/mexp_209.mp3",
+    "text": "यह काला यानी ब्लैक रंग है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_210": {
+    "file": "/audio/mexp_210.mp3",
+    "text": "यह भूरा यानी ब्राउन रंग है!",
+    "duration": 2.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_211": {
+    "file": "/audio/mexp_211.mp3",
+    "text": "टमाटर का रंग लाल यानी रेड होता है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_212": {
+    "file": "/audio/mexp_212.mp3",
+    "text": "पके केले का रंग पीला यानी येलो होता है!",
+    "duration": 4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_213": {
+    "file": "/audio/mexp_213.mp3",
+    "text": "घास का रंग हरा यानी ग्रीन होता है!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_214": {
+    "file": "/audio/mexp_214.mp3",
+    "text": "समुद्र का रंग नीला यानी ब्लू दिखता है!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_215": {
+    "file": "/audio/mexp_215.mp3",
+    "text": "खरगोश का रंग सफ़ेद यानी व्हाइट होता है!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_216": {
+    "file": "/audio/mexp_216.mp3",
+    "text": "संतरे का रंग नारंगी यानी ऑरेंज होता है!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_217": {
+    "file": "/audio/mexp_217.mp3",
+    "text": "कमल का रंग गुलाबी यानी पिंक होता है!",
+    "duration": 3.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_218": {
+    "file": "/audio/mexp_218.mp3",
+    "text": "बैंगन का रंग बैंगनी यानी पर्पल होता है!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_219": {
+    "file": "/audio/mexp_219.mp3",
+    "text": "चॉकलेट का रंग भूरा यानी ब्राउन होता है!",
+    "duration": 3.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_220": {
+    "file": "/audio/mexp_220.mp3",
+    "text": "कौए का रंग काला यानी ब्लैक होता है!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8001": {
+    "file": "/audio/mexp_8001.mp3",
+    "text": "सही जवाब है मंगल!",
+    "duration": 1.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8002": {
+    "file": "/audio/mexp_8002.mp3",
+    "text": "सही जवाब है बृहस्पति!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8003": {
+    "file": "/audio/mexp_8003.mp3",
+    "text": "सही जवाब है 206!",
+    "duration": 2.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8004": {
+    "file": "/audio/mexp_8004.mp3",
+    "text": "सही जवाब है प्रकाश संश्लेषण!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8005": {
+    "file": "/audio/mexp_8005.mp3",
+    "text": "सही जवाब है 100°C!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8006": {
+    "file": "/audio/mexp_8006.mp3",
+    "text": "सही जवाब है 0°C!",
+    "duration": 2.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8007": {
+    "file": "/audio/mexp_8007.mp3",
+    "text": "सही जवाब है विटामिन D!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8008": {
+    "file": "/audio/mexp_8008.mp3",
+    "text": "सही जवाब है त्वचा!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8009": {
+    "file": "/audio/mexp_8009.mp3",
+    "text": "सही जवाब है कार्बन डाइऑक्साइड!",
+    "duration": 2.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8010": {
+    "file": "/audio/mexp_8010.mp3",
+    "text": "सही जवाब है गुरुत्वाकर्षण!",
+    "duration": 2.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8011": {
+    "file": "/audio/mexp_8011.mp3",
+    "text": "सही जवाब है सूर्य!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8012": {
+    "file": "/audio/mexp_8012.mp3",
+    "text": "सही जवाब है खून!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8013": {
+    "file": "/audio/mexp_8013.mp3",
+    "text": "सही जवाब है Went!",
+    "duration": 1.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8014": {
+    "file": "/audio/mexp_8014.mp3",
+    "text": "सही जवाब है Children!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8015": {
+    "file": "/audio/mexp_8015.mp3",
+    "text": "सही जवाब है Courageous!",
+    "duration": 2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8016": {
+    "file": "/audio/mexp_8016.mp3",
+    "text": "सही जवाब है Modern!",
+    "duration": 2.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8017": {
+    "file": "/audio/mexp_8017.mp3",
+    "text": "सही जवाब है K!",
+    "duration": 1.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8018": {
+    "file": "/audio/mexp_8018.mp3",
+    "text": "सही जवाब है Pride!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8019": {
+    "file": "/audio/mexp_8019.mp3",
+    "text": "सही जवाब है 5!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8020": {
+    "file": "/audio/mexp_8020.mp3",
+    "text": "सही जवाब है Better!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8021": {
+    "file": "/audio/mexp_8021.mp3",
+    "text": "सही जवाब है Mice!",
+    "duration": 1.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8022": {
+    "file": "/audio/mexp_8022.mp3",
+    "text": "सही जवाब है goes!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8023": {
+    "file": "/audio/mexp_8023.mp3",
+    "text": "सही जवाब है बहुत प्यारा!",
+    "duration": 2.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8024": {
+    "file": "/audio/mexp_8024.mp3",
+    "text": "सही जवाब है भाग जाना!",
+    "duration": 2.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8025": {
+    "file": "/audio/mexp_8025.mp3",
+    "text": "सही जवाब है दिनकर!",
+    "duration": 1.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8026": {
+    "file": "/audio/mexp_8026.mp3",
+    "text": "सही जवाब है पंकज!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8027": {
+    "file": "/audio/mexp_8027.mp3",
+    "text": "सही जवाब है रबींद्रनाथ टैगोर!",
+    "duration": 2.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8028": {
+    "file": "/audio/mexp_8028.mp3",
+    "text": "सही जवाब है माउंट एवरेस्ट!",
+    "duration": 2.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8029": {
+    "file": "/audio/mexp_8029.mp3",
+    "text": "सही जवाब है डॉ. राजेंद्र प्रसाद!",
+    "duration": 3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8030": {
+    "file": "/audio/mexp_8030.mp3",
+    "text": "सही जवाब है नीर!",
+    "duration": 1.6,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8031": {
+    "file": "/audio/mexp_8031.mp3",
+    "text": "सही जवाब है बैंगनी!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8032": {
+    "file": "/audio/mexp_8032.mp3",
+    "text": "सही जवाब है हरा!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8033": {
+    "file": "/audio/mexp_8033.mp3",
+    "text": "सही जवाब है नारंगी!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8034": {
+    "file": "/audio/mexp_8034.mp3",
+    "text": "सही जवाब है 3!",
+    "duration": 1.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8035": {
+    "file": "/audio/mexp_8035.mp3",
+    "text": "सही जवाब है हरा!",
+    "duration": 1.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mexp_8036": {
+    "file": "/audio/mexp_8036.mp3",
+    "text": "सही जवाब है गुलाबी!",
+    "duration": 1.8,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "mcount_1": {
+    "file": "/audio/mcount_1.mp3",
+    "text": "एक",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_1": {
+    "file": "/audio/en_mcount_1.mp3",
+    "text": "One",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_2": {
+    "file": "/audio/mcount_2.mp3",
+    "text": "दो",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_2": {
+    "file": "/audio/en_mcount_2.mp3",
+    "text": "Two",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_3": {
+    "file": "/audio/mcount_3.mp3",
+    "text": "तीन",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_3": {
+    "file": "/audio/en_mcount_3.mp3",
+    "text": "Three",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_4": {
+    "file": "/audio/mcount_4.mp3",
+    "text": "चार",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_4": {
+    "file": "/audio/en_mcount_4.mp3",
+    "text": "Four",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_5": {
+    "file": "/audio/mcount_5.mp3",
+    "text": "पाँच",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_5": {
+    "file": "/audio/en_mcount_5.mp3",
+    "text": "Five",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_6": {
+    "file": "/audio/mcount_6.mp3",
+    "text": "छह",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_6": {
+    "file": "/audio/en_mcount_6.mp3",
+    "text": "Six",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_7": {
+    "file": "/audio/mcount_7.mp3",
+    "text": "सात",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_7": {
+    "file": "/audio/en_mcount_7.mp3",
+    "text": "Seven",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_8": {
+    "file": "/audio/mcount_8.mp3",
+    "text": "आठ",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_8": {
+    "file": "/audio/en_mcount_8.mp3",
+    "text": "Eight",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_9": {
+    "file": "/audio/mcount_9.mp3",
+    "text": "नौ",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_9": {
+    "file": "/audio/en_mcount_9.mp3",
+    "text": "Nine",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "mcount_10": {
+    "file": "/audio/mcount_10.mp3",
+    "text": "दस",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_mcount_10": {
+    "file": "/audio/en_mcount_10.mp3",
+    "text": "Ten",
+    "duration": 1.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_meethi_madam_nose_hi": {
+    "file": "/audio/touch_meethi_madam_nose_hi.mp3",
+    "text": "हाय! बीप-बीप! मेरी नाक कोई घंटी है क्या? चलो प्यार से पढ़ाई करते हैं बेटा।",
+    "duration": 5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_meethi_madam_nose_en": {
+    "file": "/audio/touch_meethi_madam_nose_en.mp3",
+    "text": "Beep-beep! Oh my, is my nose a doorbell? Let's be sweet and learn together!",
+    "duration": 6.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_meethi_madam_head_hi": {
+    "file": "/audio/touch_meethi_madam_head_hi.mp3",
+    "text": "अरे, मेरे गजरे का ध्यान रखो नन्हे दोस्त! चलो अगला प्यारा सवाल देखें।",
+    "duration": 5.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_meethi_madam_head_en": {
+    "file": "/audio/touch_meethi_madam_head_en.mp3",
+    "text": "Careful with my hair flowers, little friend! Let's try the next fun question!",
+    "duration": 4.4,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_meethi_madam_body_hi": {
+    "file": "/audio/touch_meethi_madam_body_hi.mp3",
+    "text": "ही-ही! मुझे गुदगुदी मत करो, वरना मैं भी तुम्हें गुदगुदी कर दूँगी! चलो गेम खेलें।",
+    "duration": 5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_meethi_madam_body_en": {
+    "file": "/audio/touch_meethi_madam_body_en.mp3",
+    "text": "Hee-hee! Don't tickle me, or I'll tickle you back! Ready for the question?",
+    "duration": 4.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
   }
 }
