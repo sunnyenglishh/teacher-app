@@ -5,8 +5,18 @@
     "difficulty": "hard",
     "prompt": "किस ग्रह को 'लाल ग्रह' (Red Planet) कहते हैं?",
     "promptEn": "Which planet is known as the 'Red Planet'?",
-    "options": ["मंगल (Mars)", "शुक्र (Venus)", "शनि (Saturn)", "बुध (Mercury)"],
-    "optionsEn": ["Mars", "Venus", "Saturn", "Mercury"],
+    "options": [
+      "मंगल (Mars)",
+      "शुक्र (Venus)",
+      "शनि (Saturn)",
+      "बुध (Mercury)"
+    ],
+    "optionsEn": [
+      "Mars",
+      "Venus",
+      "Saturn",
+      "Mercury"
+    ],
     "answer": "मंगल (Mars)"
   },
   {
@@ -15,8 +25,18 @@
     "difficulty": "hard",
     "prompt": "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",
     "promptEn": "Which is the largest planet in our Solar System?",
-    "options": ["बृहस्पति (Jupiter)", "पृथ्वी (Earth)", "मंगल (Mars)", "शनि (Saturn)"],
-    "optionsEn": ["Jupiter", "Earth", "Mars", "Saturn"],
+    "options": [
+      "बृहस्पति (Jupiter)",
+      "पृथ्वी (Earth)",
+      "मंगल (Mars)",
+      "शनि (Saturn)"
+    ],
+    "optionsEn": [
+      "Jupiter",
+      "Earth",
+      "Mars",
+      "Saturn"
+    ],
     "answer": "बृहस्पति (Jupiter)"
   },
   {
@@ -25,8 +45,18 @@
     "difficulty": "hard",
     "prompt": "वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?",
     "promptEn": "How many bones are in an adult human body?",
-    "options": ["206", "106", "306", "150"],
-    "optionsEn": ["206", "106", "306", "150"],
+    "options": [
+      "206",
+      "106",
+      "306",
+      "150"
+    ],
+    "optionsEn": [
+      "206",
+      "106",
+      "306",
+      "150"
+    ],
     "answer": "206"
   },
   {
@@ -35,8 +65,18 @@
     "difficulty": "hard",
     "prompt": "पौधे धूप से अपना भोजन बनाने की प्रक्रिया को क्या कहते हैं?",
     "promptEn": "What is the process by which plants make food using sunlight?",
-    "options": ["प्रकाश संश्लेषण (Photosynthesis)", "वाष्पीकरण (Evaporation)", "पाचन (Digestion)", "श्वसन (Respiration)"],
-    "optionsEn": ["Photosynthesis", "Evaporation", "Digestion", "Respiration"],
+    "options": [
+      "प्रकाश संश्लेषण (Photosynthesis)",
+      "वाष्पीकरण (Evaporation)",
+      "पाचन (Digestion)",
+      "श्वसन (Respiration)"
+    ],
+    "optionsEn": [
+      "Photosynthesis",
+      "Evaporation",
+      "Digestion",
+      "Respiration"
+    ],
     "answer": "प्रकाश संश्लेषण (Photosynthesis)"
   },
   {
@@ -45,8 +85,18 @@
     "difficulty": "hard",
     "prompt": "पानी कितने डिग्री सेल्सियस पर उबलता है?",
     "promptEn": "At what temperature in Celsius does water boil?",
-    "options": ["100°C", "50°C", "0°C", "200°C"],
-    "optionsEn": ["100°C", "50°C", "0°C", "200°C"],
+    "options": [
+      "100°C",
+      "50°C",
+      "0°C",
+      "200°C"
+    ],
+    "optionsEn": [
+      "100°C",
+      "50°C",
+      "0°C",
+      "200°C"
+    ],
     "answer": "100°C"
   },
   {
@@ -55,8 +105,18 @@
     "difficulty": "hard",
     "prompt": "पानी कितने डिग्री सेल्सियस पर बर्फ़ बनकर जमता है?",
     "promptEn": "At what temperature in Celsius does water freeze into ice?",
-    "options": ["0°C", "10°C", "50°C", "100°C"],
-    "optionsEn": ["0°C", "10°C", "50°C", "100°C"],
+    "options": [
+      "0°C",
+      "10°C",
+      "50°C",
+      "100°C"
+    ],
+    "optionsEn": [
+      "0°C",
+      "10°C",
+      "50°C",
+      "100°C"
+    ],
     "answer": "0°C"
   },
   {
@@ -65,8 +125,18 @@
     "difficulty": "hard",
     "prompt": "सुबह की धूप से हमें कौन सा विटामिन मिलता है?",
     "promptEn": "Which vitamin do we get from morning sunlight?",
-    "options": ["विटामिन D", "विटामिन C", "विटामिन B", "विटामिन K"],
-    "optionsEn": ["Vitamin D", "Vitamin C", "Vitamin B", "Vitamin K"],
+    "options": [
+      "विटामिन D",
+      "विटामिन C",
+      "विटामिन B",
+      "विटामिन K"
+    ],
+    "optionsEn": [
+      "Vitamin D",
+      "Vitamin C",
+      "Vitamin B",
+      "Vitamin K"
+    ],
     "answer": "विटामिन D"
   },
   {
@@ -75,8 +145,18 @@
     "difficulty": "hard",
     "prompt": "मानव शरीर का सबसे बड़ा अंग कौन सा है?",
     "promptEn": "Which is the largest organ of the human body?",
-    "options": ["त्वचा (Skin)", "हृदय (Heart)", "मस्तिष्क (Brain)", "फेफड़े (Lungs)"],
-    "optionsEn": ["Skin", "Heart", "Brain", "Lungs"],
+    "options": [
+      "त्वचा (Skin)",
+      "हृदय (Heart)",
+      "मस्तिष्क (Brain)",
+      "फेफड़े (Lungs)"
+    ],
+    "optionsEn": [
+      "Skin",
+      "Heart",
+      "Brain",
+      "Lungs"
+    ],
     "answer": "त्वचा (Skin)"
   },
   {
@@ -85,8 +165,18 @@
     "difficulty": "hard",
     "prompt": "हम साँस छोड़ते समय कौन सी गैस बाहर निकालते हैं?",
     "promptEn": "Which gas do humans breathe out?",
-    "options": ["कार्बन डाइऑक्साइड (CO₂)", "ऑक्सीजन (O₂)", "हीलियम", "नाइट्रोजन"],
-    "optionsEn": ["Carbon Dioxide (CO₂)", "Oxygen (O₂)", "Helium", "Nitrogen"],
+    "options": [
+      "कार्बन डाइऑक्साइड (CO₂)",
+      "ऑक्सीजन (O₂)",
+      "हीलियम",
+      "नाइट्रोजन"
+    ],
+    "optionsEn": [
+      "Carbon Dioxide (CO₂)",
+      "Oxygen (O₂)",
+      "Helium",
+      "Nitrogen"
+    ],
     "answer": "कार्बन डाइऑक्साइड (CO₂)"
   },
   {
@@ -95,8 +185,18 @@
     "difficulty": "hard",
     "prompt": "पृथ्वी पर हर चीज़ नीचे की ओर किस बल से खिंचती है?",
     "promptEn": "Which force pulls everything downward toward the Earth?",
-    "options": ["गुरुत्वाकर्षण (Gravity)", "घर्षण (Friction)", "चुंबकत्व (Magnetism)", "विद्युत (Electricity)"],
-    "optionsEn": ["Gravity", "Friction", "Magnetism", "Electricity"],
+    "options": [
+      "गुरुत्वाकर्षण (Gravity)",
+      "घर्षण (Friction)",
+      "चुंबकत्व (Magnetism)",
+      "विद्युत (Electricity)"
+    ],
+    "optionsEn": [
+      "Gravity",
+      "Friction",
+      "Magnetism",
+      "Electricity"
+    ],
     "answer": "गुरुत्वाकर्षण (Gravity)"
   },
   {
@@ -105,8 +205,18 @@
     "difficulty": "hard",
     "prompt": "पृथ्वी के सबसे नज़दीक तारा कौन सा है?",
     "promptEn": "Which is the closest star to Earth?",
-    "options": ["सूर्य (Sun)", "ध्रुव तारा", "चाँद (Moon)", "मंगल (Mars)"],
-    "optionsEn": ["Sun", "Pole Star", "Moon", "Mars"],
+    "options": [
+      "सूर्य (Sun)",
+      "ध्रुव तारा",
+      "चाँद (Moon)",
+      "मंगल (Mars)"
+    ],
+    "optionsEn": [
+      "Sun",
+      "Pole Star",
+      "Moon",
+      "Mars"
+    ],
     "answer": "सूर्य (Sun)"
   },
   {
@@ -115,8 +225,18 @@
     "difficulty": "hard",
     "prompt": "हमारा दिल (Heart) पूरे शरीर में क्या पंप करता है?",
     "promptEn": "What does the human heart pump throughout the body?",
-    "options": ["खून (Blood)", "पानी (Water)", "हवा (Air)", "भोजन (Food)"],
-    "optionsEn": ["Blood", "Water", "Air", "Food"],
+    "options": [
+      "खून (Blood)",
+      "पानी (Water)",
+      "हवा (Air)",
+      "भोजन (Food)"
+    ],
+    "optionsEn": [
+      "Blood",
+      "Water",
+      "Air",
+      "Food"
+    ],
     "answer": "खून (Blood)"
   },
   {
@@ -125,8 +245,18 @@
     "difficulty": "hard",
     "prompt": "'Go' का Past Tense (भूतकाल) क्या है?",
     "promptEn": "What is the past tense of 'Go'?",
-    "options": ["Went", "Goed", "Going", "Goes"],
-    "optionsEn": ["Went", "Goed", "Going", "Goes"],
+    "options": [
+      "Went",
+      "Goed",
+      "Going",
+      "Goes"
+    ],
+    "optionsEn": [
+      "Went",
+      "Goed",
+      "Going",
+      "Goes"
+    ],
     "answer": "Went"
   },
   {
@@ -135,8 +265,18 @@
     "difficulty": "hard",
     "prompt": "'Child' का बहुवचन (Plural) क्या होता है?",
     "promptEn": "What is the plural form of 'Child'?",
-    "options": ["Children", "Childs", "Childes", "Childrens"],
-    "optionsEn": ["Children", "Childs", "Childes", "Childrens"],
+    "options": [
+      "Children",
+      "Childs",
+      "Childes",
+      "Childrens"
+    ],
+    "optionsEn": [
+      "Children",
+      "Childs",
+      "Childes",
+      "Childrens"
+    ],
     "answer": "Children"
   },
   {
@@ -145,8 +285,18 @@
     "difficulty": "hard",
     "prompt": "'Brave' का समानार्थी शब्द (Synonym) क्या है?",
     "promptEn": "Which word is a synonym of 'Brave'?",
-    "options": ["Courageous", "Scared", "Lazy", "Weak"],
-    "optionsEn": ["Courageous", "Scared", "Lazy", "Weak"],
+    "options": [
+      "Courageous",
+      "Scared",
+      "Lazy",
+      "Weak"
+    ],
+    "optionsEn": [
+      "Courageous",
+      "Scared",
+      "Lazy",
+      "Weak"
+    ],
     "answer": "Courageous"
   },
   {
@@ -155,8 +305,18 @@
     "difficulty": "hard",
     "prompt": "'Ancient' (प्राचीन) का विलोम (Antonym) क्या है?",
     "promptEn": "What is the antonym (opposite) of 'Ancient'?",
-    "options": ["Modern", "Old", "Past", "Historic"],
-    "optionsEn": ["Modern", "Old", "Past", "Historic"],
+    "options": [
+      "Modern",
+      "Old",
+      "Past",
+      "Historic"
+    ],
+    "optionsEn": [
+      "Modern",
+      "Old",
+      "Past",
+      "Historic"
+    ],
     "answer": "Modern"
   },
   {
@@ -165,8 +325,18 @@
     "difficulty": "hard",
     "prompt": "'Knife' शब्द में कौन सा अक्षर Silent (मौन) है?",
     "promptEn": "Which letter is silent in the word 'Knife'?",
-    "options": ["K", "N", "F", "E"],
-    "optionsEn": ["K", "N", "F", "E"],
+    "options": [
+      "K",
+      "N",
+      "F",
+      "E"
+    ],
+    "optionsEn": [
+      "K",
+      "N",
+      "F",
+      "E"
+    ],
     "answer": "K"
   },
   {
@@ -175,8 +345,18 @@
     "difficulty": "hard",
     "prompt": "शेरों के झुंड को इंग्लिश में क्या कहते हैं?",
     "promptEn": "What is a group of lions called?",
-    "options": ["Pride", "Flock", "Herd", "School"],
-    "optionsEn": ["Pride", "Flock", "Herd", "School"],
+    "options": [
+      "Pride",
+      "Flock",
+      "Herd",
+      "School"
+    ],
+    "optionsEn": [
+      "Pride",
+      "Flock",
+      "Herd",
+      "School"
+    ],
     "answer": "Pride"
   },
   {
@@ -185,8 +365,18 @@
     "difficulty": "hard",
     "prompt": "अंग्रेज़ी वर्णमाला में कुल कितने स्वर (Vowels) होते हैं?",
     "promptEn": "How many vowels are there in the English alphabet?",
-    "options": ["5 (A, E, I, O, U)", "4", "6", "7"],
-    "optionsEn": ["5 (A, E, I, O, U)", "4", "6", "7"],
+    "options": [
+      "5 (A, E, I, O, U)",
+      "4",
+      "6",
+      "7"
+    ],
+    "optionsEn": [
+      "5 (A, E, I, O, U)",
+      "4",
+      "6",
+      "7"
+    ],
     "answer": "5 (A, E, I, O, U)"
   },
   {
@@ -195,8 +385,18 @@
     "difficulty": "hard",
     "prompt": "'Good' की Comparative degree क्या है?",
     "promptEn": "What is the comparative form of 'Good'?",
-    "options": ["Better", "Gooder", "More good", "Best"],
-    "optionsEn": ["Better", "Gooder", "More good", "Best"],
+    "options": [
+      "Better",
+      "Gooder",
+      "More good",
+      "Best"
+    ],
+    "optionsEn": [
+      "Better",
+      "Gooder",
+      "More good",
+      "Best"
+    ],
     "answer": "Better"
   },
   {
@@ -205,8 +405,18 @@
     "difficulty": "hard",
     "prompt": "'Mouse' का बहुवचन (Plural) क्या होता है?",
     "promptEn": "What is the plural of 'Mouse'?",
-    "options": ["Mice", "Mouses", "Mices", "Mousies"],
-    "optionsEn": ["Mice", "Mouses", "Mices", "Mousies"],
+    "options": [
+      "Mice",
+      "Mouses",
+      "Mices",
+      "Mousies"
+    ],
+    "optionsEn": [
+      "Mice",
+      "Mouses",
+      "Mices",
+      "Mousies"
+    ],
     "answer": "Mice"
   },
   {
@@ -215,8 +425,18 @@
     "difficulty": "hard",
     "prompt": "'She ___ to school every day.' सही क्रिया चुनें:",
     "promptEn": "Choose the correct verb: 'She ___ to school every day.'",
-    "options": ["goes", "go", "going", "gone"],
-    "optionsEn": ["goes", "go", "going", "gone"],
+    "options": [
+      "goes",
+      "go",
+      "going",
+      "gone"
+    ],
+    "optionsEn": [
+      "goes",
+      "go",
+      "going",
+      "gone"
+    ],
     "answer": "goes"
   },
   {
@@ -225,8 +445,18 @@
     "difficulty": "hard",
     "prompt": "'आँखों का तारा' मुहावरे का सही अर्थ क्या है?",
     "promptEn": "What does the Hindi idiom 'Aankhon ka taara' mean?",
-    "options": ["बहुत प्यारा", "बहुत दूर", "गुस्सा होना", "नींद आना"],
-    "optionsEn": ["Very dear / beloved", "Very far", "Getting angry", "Feeling sleepy"],
+    "options": [
+      "बहुत प्यारा",
+      "बहुत दूर",
+      "गुस्सा होना",
+      "नींद आना"
+    ],
+    "optionsEn": [
+      "Very dear / beloved",
+      "Very far",
+      "Getting angry",
+      "Feeling sleepy"
+    ],
     "answer": "बहुत प्यारा"
   },
   {
@@ -235,8 +465,18 @@
     "difficulty": "hard",
     "prompt": "'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?",
     "promptEn": "What does the Hindi idiom 'Nau do gyarah hona' mean?",
-    "options": ["भाग जाना", "जोड़ करना", "सो जाना", "जीत जाना"],
-    "optionsEn": ["To run away", "To add numbers", "To sleep", "To win"],
+    "options": [
+      "भाग जाना",
+      "जोड़ करना",
+      "सो जाना",
+      "जीत जाना"
+    ],
+    "optionsEn": [
+      "To run away",
+      "To add numbers",
+      "To sleep",
+      "To win"
+    ],
     "answer": "भाग जाना"
   },
   {
@@ -245,8 +485,18 @@
     "difficulty": "hard",
     "prompt": "'सूर्य' का पर्यायवाची शब्द कौन सा है?",
     "promptEn": "Which is a Hindi synonym of 'Surya' (Sun)?",
-    "options": ["दिनकर", "शशि", "नीर", "पवन"],
-    "optionsEn": ["Dinkar (दिनकर)", "Shashi", "Neer", "Pawan"],
+    "options": [
+      "दिनकर",
+      "शशि",
+      "नीर",
+      "पवन"
+    ],
+    "optionsEn": [
+      "Dinkar (दिनकर)",
+      "Shashi",
+      "Neer",
+      "Pawan"
+    ],
     "answer": "दिनकर"
   },
   {
@@ -255,8 +505,18 @@
     "difficulty": "hard",
     "prompt": "'कमल' का पर्यायवाची शब्द कौन सा है?",
     "promptEn": "Which is a Hindi synonym of 'Kamal' (Lotus)?",
-    "options": ["पंकज", "गगन", "अग्नि", "पर्वत"],
-    "optionsEn": ["Pankaj (पंकज)", "Gagan", "Agni", "Parvat"],
+    "options": [
+      "पंकज",
+      "गगन",
+      "अग्नि",
+      "पर्वत"
+    ],
+    "optionsEn": [
+      "Pankaj (पंकज)",
+      "Gagan",
+      "Agni",
+      "Parvat"
+    ],
     "answer": "पंकज"
   },
   {
@@ -265,8 +525,18 @@
     "difficulty": "hard",
     "prompt": "भारत के राष्ट्रगान 'जन गण मन' के रचयिता कौन हैं?",
     "promptEn": "Who wrote India's National Anthem 'Jana Gana Mana'?",
-    "options": ["रबींद्रनाथ टैगोर", "महात्मा गांधी", "मुंशी प्रेमचंद", "सूरदास"],
-    "optionsEn": ["Rabindranath Tagore", "Mahatma Gandhi", "Munshi Premchand", "Surdas"],
+    "options": [
+      "रबींद्रनाथ टैगोर",
+      "महात्मा गांधी",
+      "मुंशी प्रेमचंद",
+      "सूरदास"
+    ],
+    "optionsEn": [
+      "Rabindranath Tagore",
+      "Mahatma Gandhi",
+      "Munshi Premchand",
+      "Surdas"
+    ],
     "answer": "रबींद्रनाथ टैगोर"
   },
   {
@@ -275,8 +545,18 @@
     "difficulty": "hard",
     "prompt": "दुनिया का सबसे ऊँचा पर्वत कौन सा है?",
     "promptEn": "Which is the highest mountain in the world?",
-    "options": ["माउंट एवरेस्ट", "अरावली", "विंध्याचल", "नीलगिरि"],
-    "optionsEn": ["Mount Everest", "Aravalli", "Vindhyachal", "Nilgiri"],
+    "options": [
+      "माउंट एवरेस्ट",
+      "अरावली",
+      "विंध्याचल",
+      "नीलगिरि"
+    ],
+    "optionsEn": [
+      "Mount Everest",
+      "Aravalli",
+      "Vindhyachal",
+      "Nilgiri"
+    ],
     "answer": "माउंट एवरेस्ट"
   },
   {
@@ -285,8 +565,18 @@
     "difficulty": "hard",
     "prompt": "भारत के प्रथम राष्ट्रपति कौन थे?",
     "promptEn": "Who was the first President of India?",
-    "options": ["डॉ. राजेंद्र प्रसाद", "जवाहरलाल नेहरू", "डॉ. एपीजे अब्दुल कलाम", "सरदार पटेल"],
-    "optionsEn": ["Dr. Rajendra Prasad", "Jawaharlal Nehru", "Dr. APJ Abdul Kalam", "Sardar Patel"],
+    "options": [
+      "डॉ. राजेंद्र प्रसाद",
+      "जवाहरलाल नेहरू",
+      "डॉ. एपीजे अब्दुल कलाम",
+      "सरदार पटेल"
+    ],
+    "optionsEn": [
+      "Dr. Rajendra Prasad",
+      "Jawaharlal Nehru",
+      "Dr. APJ Abdul Kalam",
+      "Sardar Patel"
+    ],
     "answer": "डॉ. राजेंद्र प्रसाद"
   },
   {
@@ -295,8 +585,18 @@
     "difficulty": "hard",
     "prompt": "'जल' का पर्यायवाची शब्द चुनें:",
     "promptEn": "Choose the Hindi synonym of 'Jal' (Water):",
-    "options": ["नीर", "अनल", "नभ", "धरा"],
-    "optionsEn": ["Neer (नीर)", "Anal", "Nabh", "Dhara"],
+    "options": [
+      "नीर",
+      "अनल",
+      "नभ",
+      "धरा"
+    ],
+    "optionsEn": [
+      "Neer (नीर)",
+      "Anal",
+      "Nabh",
+      "Dhara"
+    ],
     "answer": "नीर"
   },
   {
@@ -305,8 +605,18 @@
     "difficulty": "hard",
     "prompt": "लाल (Red) और नीला (Blue) मिलाने पर कौन सा रंग बनता है?",
     "promptEn": "Which color do you get when you mix Red and Blue?",
-    "options": ["बैंगनी (Purple)", "हरा (Green)", "नारंगी (Orange)", "पीला (Yellow)"],
-    "optionsEn": ["Purple", "Green", "Orange", "Yellow"],
+    "options": [
+      "बैंगनी (Purple)",
+      "हरा (Green)",
+      "नारंगी (Orange)",
+      "पीला (Yellow)"
+    ],
+    "optionsEn": [
+      "Purple",
+      "Green",
+      "Orange",
+      "Yellow"
+    ],
     "answer": "बैंगनी (Purple)"
   },
   {
@@ -315,8 +625,18 @@
     "difficulty": "hard",
     "prompt": "नीला (Blue) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?",
     "promptEn": "Which color do you get when you mix Blue and Yellow?",
-    "options": ["हरा (Green)", "बैंगनी (Purple)", "लाल (Red)", "गुलाबी (Pink)"],
-    "optionsEn": ["Green", "Purple", "Red", "Pink"],
+    "options": [
+      "हरा (Green)",
+      "बैंगनी (Purple)",
+      "लाल (Red)",
+      "गुलाबी (Pink)"
+    ],
+    "optionsEn": [
+      "Green",
+      "Purple",
+      "Red",
+      "Pink"
+    ],
     "answer": "हरा (Green)"
   },
   {
@@ -325,8 +645,18 @@
     "difficulty": "hard",
     "prompt": "लाल (Red) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?",
     "promptEn": "Which color do you get when you mix Red and Yellow?",
-    "options": ["नारंगी (Orange)", "हरा (Green)", "नीला (Blue)", "काला (Black)"],
-    "optionsEn": ["Orange", "Green", "Blue", "Black"],
+    "options": [
+      "नारंगी (Orange)",
+      "हरा (Green)",
+      "नीला (Blue)",
+      "काला (Black)"
+    ],
+    "optionsEn": [
+      "Orange",
+      "Green",
+      "Blue",
+      "Black"
+    ],
     "answer": "नारंगी (Orange)"
   },
   {
@@ -335,8 +665,18 @@
     "difficulty": "hard",
     "prompt": "प्राथमिक रंग (Primary Colors) कुल कितने होते हैं?",
     "promptEn": "How many Primary Colors are there?",
-    "options": ["3 (लाल, नीला, पीला)", "5", "7", "2"],
-    "optionsEn": ["3 (Red, Blue, Yellow)", "5", "7", "2"],
+    "options": [
+      "3 (लाल, नीला, पीला)",
+      "5",
+      "7",
+      "2"
+    ],
+    "optionsEn": [
+      "3 (Red, Blue, Yellow)",
+      "5",
+      "7",
+      "2"
+    ],
     "answer": "3 (लाल, नीला, पीला)"
   },
   {
@@ -345,8 +685,18 @@
     "difficulty": "hard",
     "prompt": "इंद्रधनुष (VIBGYOR) के ठीक बीच में कौन सा रंग होता है?",
     "promptEn": "Which color is right in the middle of a Rainbow (VIBGYOR)?",
-    "options": ["हरा (Green)", "लाल (Red)", "बैंगनी (Violet)", "पीला (Yellow)"],
-    "optionsEn": ["Green", "Red", "Violet", "Yellow"],
+    "options": [
+      "हरा (Green)",
+      "लाल (Red)",
+      "बैंगनी (Violet)",
+      "पीला (Yellow)"
+    ],
+    "optionsEn": [
+      "Green",
+      "Red",
+      "Violet",
+      "Yellow"
+    ],
     "answer": "हरा (Green)"
   },
   {
@@ -355,8 +705,438 @@
     "difficulty": "hard",
     "prompt": "लाल (Red) और सफ़ेद (White) मिलाने से कौन सा रंग बनता है?",
     "promptEn": "Which color is made by mixing Red and White?",
-    "options": ["गुलाबी (Pink)", "हरा (Green)", "भूरा (Brown)", "काला (Black)"],
-    "optionsEn": ["Pink", "Green", "Brown", "Black"],
+    "options": [
+      "गुलाबी (Pink)",
+      "हरा (Green)",
+      "भूरा (Brown)",
+      "काला (Black)"
+    ],
+    "optionsEn": [
+      "Pink",
+      "Green",
+      "Brown",
+      "Black"
+    ],
     "answer": "गुलाबी (Pink)"
+  },
+  {
+    "id": 8037,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "6 × 4 = ?",
+    "promptEn": "6 × 4 = ?",
+    "options": [
+      "24",
+      "20",
+      "28",
+      "18"
+    ],
+    "optionsEn": [
+      "24",
+      "20",
+      "28",
+      "18"
+    ],
+    "answer": "24"
+  },
+  {
+    "id": 8038,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "7 × 5 = ?",
+    "promptEn": "7 × 5 = ?",
+    "options": [
+      "35",
+      "30",
+      "40",
+      "25"
+    ],
+    "optionsEn": [
+      "35",
+      "30",
+      "40",
+      "25"
+    ],
+    "answer": "35"
+  },
+  {
+    "id": 8039,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "8 × 6 = ?",
+    "promptEn": "8 × 6 = ?",
+    "options": [
+      "48",
+      "42",
+      "54",
+      "36"
+    ],
+    "optionsEn": [
+      "48",
+      "42",
+      "54",
+      "36"
+    ],
+    "answer": "48"
+  },
+  {
+    "id": 8040,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "9 × 4 = ?",
+    "promptEn": "9 × 4 = ?",
+    "options": [
+      "36",
+      "32",
+      "40",
+      "27"
+    ],
+    "optionsEn": [
+      "36",
+      "32",
+      "40",
+      "27"
+    ],
+    "answer": "36"
+  },
+  {
+    "id": 8041,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "12 × 5 = ?",
+    "promptEn": "12 × 5 = ?",
+    "options": [
+      "60",
+      "55",
+      "65",
+      "50"
+    ],
+    "optionsEn": [
+      "60",
+      "55",
+      "65",
+      "50"
+    ],
+    "answer": "60"
+  },
+  {
+    "id": 8042,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "15 + 17 = ?",
+    "promptEn": "15 + 17 = ?",
+    "options": [
+      "32",
+      "30",
+      "34",
+      "29"
+    ],
+    "optionsEn": [
+      "32",
+      "30",
+      "34",
+      "29"
+    ],
+    "answer": "32"
+  },
+  {
+    "id": 8043,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "25 + 18 = ?",
+    "promptEn": "25 + 18 = ?",
+    "options": [
+      "43",
+      "41",
+      "45",
+      "39"
+    ],
+    "optionsEn": [
+      "43",
+      "41",
+      "45",
+      "39"
+    ],
+    "answer": "43"
+  },
+  {
+    "id": 8044,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "50 - 16 = ?",
+    "promptEn": "50 - 16 = ?",
+    "options": [
+      "34",
+      "36",
+      "32",
+      "24"
+    ],
+    "optionsEn": [
+      "34",
+      "36",
+      "32",
+      "24"
+    ],
+    "answer": "34"
+  },
+  {
+    "id": 8045,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "72 - 28 = ?",
+    "promptEn": "72 - 28 = ?",
+    "options": [
+      "44",
+      "46",
+      "42",
+      "54"
+    ],
+    "optionsEn": [
+      "44",
+      "46",
+      "42",
+      "54"
+    ],
+    "answer": "44"
+  },
+  {
+    "id": 8046,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "36 ÷ 6 = ?",
+    "promptEn": "36 ÷ 6 = ?",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "optionsEn": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "answer": "6"
+  },
+  {
+    "id": 8047,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "45 ÷ 5 = ?",
+    "promptEn": "45 ÷ 5 = ?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "10"
+    ],
+    "optionsEn": [
+      "9",
+      "8",
+      "7",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 8048,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "56 ÷ 8 = ?",
+    "promptEn": "56 ÷ 8 = ?",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "optionsEn": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "answer": "7"
+  },
+  {
+    "id": 8049,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "100 - 35 = ?",
+    "promptEn": "100 - 35 = ?",
+    "options": [
+      "65",
+      "75",
+      "55",
+      "60"
+    ],
+    "optionsEn": [
+      "65",
+      "75",
+      "55",
+      "60"
+    ],
+    "answer": "65"
+  },
+  {
+    "id": 8050,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "9 × 7 = ?",
+    "promptEn": "9 × 7 = ?",
+    "options": [
+      "63",
+      "56",
+      "72",
+      "54"
+    ],
+    "optionsEn": [
+      "63",
+      "56",
+      "72",
+      "54"
+    ],
+    "answer": "63"
+  },
+  {
+    "id": 8051,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "8 × 8 = ?",
+    "promptEn": "8 × 8 = ?",
+    "options": [
+      "64",
+      "56",
+      "72",
+      "48"
+    ],
+    "optionsEn": [
+      "64",
+      "56",
+      "72",
+      "48"
+    ],
+    "answer": "64"
+  },
+  {
+    "id": 8052,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "11 × 6 = ?",
+    "promptEn": "11 × 6 = ?",
+    "options": [
+      "66",
+      "60",
+      "72",
+      "55"
+    ],
+    "optionsEn": [
+      "66",
+      "60",
+      "72",
+      "55"
+    ],
+    "answer": "66"
+  },
+  {
+    "id": 8053,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "81 ÷ 9 = ?",
+    "promptEn": "81 ÷ 9 = ?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "11"
+    ],
+    "optionsEn": [
+      "9",
+      "8",
+      "7",
+      "11"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 8054,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "40 + 35 = ?",
+    "promptEn": "40 + 35 = ?",
+    "options": [
+      "75",
+      "65",
+      "85",
+      "70"
+    ],
+    "optionsEn": [
+      "75",
+      "65",
+      "85",
+      "70"
+    ],
+    "answer": "75"
+  },
+  {
+    "id": 8055,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "64 ÷ 8 = ?",
+    "promptEn": "64 ÷ 8 = ?",
+    "options": [
+      "8",
+      "6",
+      "7",
+      "9"
+    ],
+    "optionsEn": [
+      "8",
+      "6",
+      "7",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 8056,
+    "category": "math",
+    "difficulty": "hard",
+    "batchId": "batch_2026_12_27_01",
+    "prompt": "14 × 3 = ?",
+    "promptEn": "14 × 3 = ?",
+    "options": [
+      "42",
+      "39",
+      "45",
+      "36"
+    ],
+    "optionsEn": [
+      "42",
+      "39",
+      "45",
+      "36"
+    ],
+    "answer": "42"
   }
 ]

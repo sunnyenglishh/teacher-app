@@ -17,7 +17,7 @@ function parseCookies(req) {
 }
 
 export function isAdminAuthenticated(req) {
-  if (!ENV.ADMIN_PASS) return true;
+  if (!ENV.ADMIN_PASS) return false;
   const cookies = parseCookies(req);
   const sid = cookies[SESSION_COOKIE];
   return Boolean(sid && activeSessions.has(sid));

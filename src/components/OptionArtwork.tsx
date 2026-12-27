@@ -76,6 +76,30 @@ const COLOR_HEX_MAP: Array<[RegExp, string]> = [
 ];
 
 /**
+ * Semantic dynamic tile colors so "पानी (Water)" is always blue, "मंगल (Mars)" / "खून" is red,
+ * "पेड़ / हरा" is green, "सूर्य / ध्रुव तारा" is golden amber, etc.
+ */
+export function getSemanticOptionTileClass(optionText: string, fallbackClass: string): string {
+  const clean = stripOptionEmoji(optionText);
+  if (/पानी|नीर|water|बर्फ़|ice|वाष्पीकरण|बारिश|rain|समुद्र|मछली|fish|पृथ्वी|earth|आसमान|नभ|गगन|हवा|पवन|air|ऑक्सीजन|नीला|blue/i.test(clean)) {
+    return "bg-gradient-to-b from-sky-500 to-blue-600 [--toy-shadow:#1e40af] text-white";
+  }
+  if (/पेड़|पौधा|पत्ती|जंगल|tree|plant|leaf|प्रकाश संश्लेषण|इमली|अंगूर|grapes|हरा|green|पाचन|श्वसन/i.test(clean)) {
+    return "bg-gradient-to-b from-emerald-500 to-green-600 [--toy-shadow:#15803d] text-white";
+  }
+  if (/मंगल|mars|खून|blood|हृदय|heart|आग|अग्नि|अनल|fire|सेब|apple|टमाटर|tomato|अनार|लाल|red|100°C|200°C/i.test(clean)) {
+    return "bg-gradient-to-b from-rose-500 to-red-600 [--toy-shadow:#9f1239] text-white";
+  }
+  if (/सूर्य|सूरज|sun|ध्रुव तारा|तारा|star|आम|mango|केला|banana|संतरा|orange|चाँद|moon|पीला|yellow|दिनकर|विटामिन/i.test(clean)) {
+    return "bg-gradient-to-b from-amber-400 to-orange-500 [--toy-shadow:#b45309] text-slate-950";
+  }
+  if (/शनि|saturn|बृहस्पति|jupiter|बुध|mercury|शुक्र|venus|बैंगनी|purple|violet|रात|night|मस्तिष्क|brain|गुरुत्वाकर्षण|चुंबकत्व/i.test(clean)) {
+    return "bg-gradient-to-b from-violet-500 to-purple-600 [--toy-shadow:#5b21b6] text-white";
+  }
+  return fallbackClass;
+}
+
+/**
  * Crisp local inline SVG illustrations for kids' picture cards (ZERO OS-dependent emoji boxes!).
  */
 export function OptionArtwork({
@@ -269,7 +293,109 @@ export function OptionArtwork({
     );
   }
 
-  // 14. Color Swatch Circle
+  // 14. Star (ध्रुव तारा / तारे / Star)
+  if (clean.includes("तारा") || clean.includes("तारे") || lower.includes("star")) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,8 39,24 56,25 43,36 47,53 32,44 17,53 21,36 8,25 25,24" fill="#fde047" stroke="#ca8a04" strokeWidth="2.5" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  // 15. Planets (मंगल / पृथ्वी / शनि / बृहस्पति / शुक्र / बुध)
+  if (/मंगल|mars/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="20" fill="#ef4444" stroke="#991b1b" strokeWidth="2.5" />
+        <circle cx="24" cy="26" r="4" fill="#fca5a5" opacity="0.6" />
+        <circle cx="39" cy="37" r="5" fill="#b91c1c" opacity="0.55" />
+      </svg>
+    );
+  }
+  if (/पृथ्वी|earth|धरा/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="20" fill="#38bdf8" stroke="#0369a1" strokeWidth="2.5" />
+        <path d="M22 22c5 1 8 5 6 10-2 4-7 4-9 1-2-4-1-9 3-11ZM38 26c5-2 10 2 9 8-1 5-6 9-10 6-3-2-3-11 1-14Z" fill="#22c55e" />
+      </svg>
+    );
+  }
+  if (/शनि|saturn|बृहस्पति|jupiter|बुध|mercury|शुक्र|venus/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <ellipse cx="32" cy="34" rx="26" ry="8" stroke="#fde047" strokeWidth="4" fill="none" transform="rotate(-18 32 34)" />
+        <circle cx="32" cy="32" r="14" fill="#f59e0b" stroke="#b45309" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+
+  // 16. Water / Ice / Rain / Air / Clouds (पानी / बर्फ़ / बारिश / बादल / हवा)
+  if (/पानी|नीर|water|वाष्पीकरण|बारिश|rain|खून|blood/i.test(clean)) {
+    const isBlood = /खून|blood/i.test(clean);
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 10C32 10 15 29 15 41a17 17 0 0 0 34 0C49 29 32 10 32 10Z" fill={isBlood ? "#ef4444" : "#38bdf8"} stroke={isBlood ? "#991b1b" : "#0369a1"} strokeWidth="2.5" />
+        <path d="M24 39a8 8 0 0 0 6 8" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+      </svg>
+    );
+  }
+  if (/बादल|आसमान|गगन|नभ|हवा|पवन|air|cloud|ऑक्सीजन|कार्बन|नाइट्रोजन|हीलियम/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M18 46h28a10 10 0 0 0 2-19.8A14 14 0 0 0 21 23a11 11 0 0 0-3 23Z" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+
+  // 17. Tree / Leaf / Science Photosynthesis (पेड़ / प्रकाश संश्लेषण / इमली)
+  if (/पेड़|tree|प्रकाश संश्लेषण|जंगल|इमली|अंगूर|grapes/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="28" y="38" width="8" height="18" rx="2" fill="#92400e" />
+        <circle cx="32" cy="26" r="16" fill="#22c55e" stroke="#15803d" strokeWidth="2.5" />
+        <circle cx="22" cy="30" r="10" fill="#4ade80" />
+        <circle cx="42" cy="30" r="10" fill="#4ade80" />
+      </svg>
+    );
+  }
+
+  // 18. Heart / Fire / Mountain / Book / Rainbow
+  if (/हृदय|heart/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 52S12 39 12 24a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 28-20 28Z" fill="#f43f5e" stroke="#9f1239" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+  if (/आग|अग्नि|अनल|fire|°C/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M33 10c7 11 16 17 16 29a17 17 0 0 1-34 0c0-9 6-16 11-21 0 6 3 9 5 9 0-6 0-12 2-17Z" fill="#f97316" stroke="#c2410c" strokeWidth="2.5" />
+        <path d="M32 32c4 5 7 9 7 14a7 7 0 0 1-14 0c0-5 3-9 7-14Z" fill="#fde047" />
+      </svg>
+    );
+  }
+  if (/पर्वत|एवरेस्ट|अरावली|विंध्याचल|नीलगिरि|mountain/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="8,52 28,16 48,52" fill="#64748b" stroke="#334155" strokeWidth="2.5" />
+        <polygon points="28,52 44,24 58,52" fill="#94a3b8" stroke="#334155" strokeWidth="2.5" />
+        <polygon points="28,16 22,27 34,27" fill="#f8fafc" />
+      </svg>
+    );
+  }
+  if (/इंद्रधनुष|rainbow/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M10 46a22 22 0 0 1 44 0" stroke="#ef4444" strokeWidth="5" fill="none" />
+        <path d="M15 46a17 17 0 0 1 34 0" stroke="#facc15" strokeWidth="5" fill="none" />
+        <path d="M20 46a12 12 0 0 1 24 0" stroke="#22c55e" strokeWidth="5" fill="none" />
+        <path d="M25 46a7 7 0 0 1 14 0" stroke="#3b82f6" strokeWidth="5" fill="none" />
+      </svg>
+    );
+  }
+
+  // 19. Color Swatch Circle
   for (const [re, hex] of COLOR_HEX_MAP) {
     if (re.test(clean)) {
       return (
@@ -281,13 +407,14 @@ export function OptionArtwork({
     }
   }
 
-  // 15. Clean Lucide Sparkles badge (never renders a broken OS glyph!)
+  // 20. Clean Letter / Word Typographic Badge (replaces generic Sparkles for grammar/vocab options!)
+  const firstGlyph = Array.from(clean)[0] || "★";
   return (
     <span
-      style={{ width: size * 0.86, height: size * 0.86 }}
-      className="inline-flex items-center justify-center rounded-2xl bg-white/18"
+      style={{ width: size * 0.88, height: size * 0.88 }}
+      className="inline-flex items-center justify-center rounded-2xl border-2 border-white/35 bg-white/20 text-xl font-black tracking-tight shadow-inner"
     >
-      <Sparkles className="h-5 w-5 text-amber-200" aria-hidden="true" />
+      {firstGlyph}
     </span>
   );
 }

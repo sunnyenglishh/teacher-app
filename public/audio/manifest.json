@@ -24596,5 +24596,1805 @@
     "model": "maya2-native",
     "engine": "maya2",
     "lang": "en"
+  },
+  "meethi_intro": {
+    "file": "/audio/meethi_intro.mp3",
+    "text": "नमस्ते मेरे प्यारे बच्चों! मैं हूँ मीठी मैडम! चलो खेलते-खेलते सीखते हैं!",
+    "duration": 5.5,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "meethi_happy_1": {
+    "file": "/audio/meethi_happy_1.mp3",
+    "text": "अरे वाह, मेरे लड्डू! बिल्कुल सही जवाब!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_meethi_madam_intro": {
+    "file": "/audio/en_meethi_madam_intro.mp3",
+    "text": "Hello my little stars! I am Meethi Madam! Let us play and learn together!",
+    "duration": 4.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_meethi_madam_happy_1": {
+    "file": "/audio/en_meethi_madam_happy_1.mp3",
+    "text": "Wonderful job, my sweet star! That is completely right!",
+    "duration": 4.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_meethi_madam_wrong_1": {
+    "file": "/audio/en_meethi_madam_wrong_1.mp3",
+    "text": "Oh, nice try! Let us figure this out together!",
+    "duration": 3.1,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "farewell_good": {
+    "file": "/audio/farewell_good.mp3",
+    "text": "शाबाश छोटे वैज्ञानिक! आज तुमने कमाल कर दिया! कल फिर मिलेंगे!",
+    "duration": 4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_scientist_intro": {
+    "file": "/audio/en_scientist_intro.mp3",
+    "text": "Hello young explorer! I am Scientist Uncle! Welcome to my fun lab!",
+    "duration": 4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_scientist_happy_1": {
+    "file": "/audio/en_scientist_happy_1.mp3",
+    "text": "Boom! Your brain is super sharp! Awesome answer!",
+    "duration": 3.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_scientist_wrong_1": {
+    "file": "/audio/en_scientist_wrong_1.mp3",
+    "text": "Good try! Even great scientists test twice. Let us check together!",
+    "duration": 3.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_scientist_nose_hi": {
+    "file": "/audio/touch_scientist_nose_hi.mp3",
+    "text": "ज़ूम-बज़्ज़! नाक मत दबाओ, मेरी लैब में कोई रॉकेट लॉन्च हो जाएगा! पढ़ाई पर ध्यान दो बेटा।",
+    "duration": 4.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_scientist_head_hi": {
+    "file": "/audio/touch_scientist_head_hi.mp3",
+    "text": "यूरेका! मेरे सिर पर टैप किया और नया आइडिया आ गया! पर अभी सवाल हल करो।",
+    "duration": 5.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_scientist_body_hi": {
+    "file": "/audio/touch_scientist_body_hi.mp3",
+    "text": "अरे! मेरा एक्सपेरिमेंट हिल गया! शैतानी बंद करो और सुपर साइंटिस्ट बनो!",
+    "duration": 4.2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_scientist_nose_en": {
+    "file": "/audio/touch_scientist_nose_en.mp3",
+    "text": "Bzzt! Don't push my nose—you might launch a rocket in the lab! Back to science!",
+    "duration": 5,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_scientist_head_en": {
+    "file": "/audio/touch_scientist_head_en.mp3",
+    "text": "Eureka! You tapped my head and unlocked a new idea! Now solve this quiz!",
+    "duration": 4.3,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_scientist_body_en": {
+    "file": "/audio/touch_scientist_body_en.mp3",
+    "text": "Whoa! You shook my experiment! Stop playing around and be a super scientist!",
+    "duration": 4.5,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "arya_wrong_1": {
+    "file": "/audio/arya_wrong_1.mp3",
+    "text": "चिंता मत करो बालक! प्रयास से ही ज्ञान मिलता है। चलो साथ में समझते हैं!",
+    "duration": 5,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_aryabhata_intro": {
+    "file": "/audio/en_aryabhata_intro.mp3",
+    "text": "Namaste young scholar! I am Aryabhata Ji! Ready for wisdom and fun?",
+    "duration": 5.2,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_aryabhata_happy_1": {
+    "file": "/audio/en_aryabhata_happy_1.mp3",
+    "text": "Zero mistakes, full marks! Brilliant work, young scholar!",
+    "duration": 4.3,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_aryabhata_wrong_1": {
+    "file": "/audio/en_aryabhata_wrong_1.mp3",
+    "text": "Do not worry! Every mistake teaches us something new. Let us solve it together!",
+    "duration": 5,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_aryabhata_nose_hi": {
+    "file": "/audio/touch_aryabhata_nose_hi.mp3",
+    "text": "बेटा, ध्यान की मुद्रा में नाक को मत छेड़ो! ज्ञान पाने आए हो, चलो सवाल पर ध्यान दो।",
+    "duration": 6,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_aryabhata_head_hi": {
+    "file": "/audio/touch_aryabhata_head_hi.mp3",
+    "text": "आशीर्वाद है बेटा, पर मेरा सिर छूने से ज़्यादा ज़रूरी अपना दिमाग चलाना है!",
+    "duration": 4.4,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_aryabhata_body_hi": {
+    "file": "/audio/touch_aryabhata_body_hi.mp3",
+    "text": "अरेरे, यह तो आश्रम का नियम नहीं है! शांति से बैठो और सही उत्तर चुनें।",
+    "duration": 5.3,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_aryabhata_nose_en": {
+    "file": "/audio/touch_aryabhata_nose_en.mp3",
+    "text": "Dear child, please don't poke a meditating sage's nose! Focus your mind on learning!",
+    "duration": 5.5,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_aryabhata_head_en": {
+    "file": "/audio/touch_aryabhata_head_en.mp3",
+    "text": "Blessings, child—but using your own brain works better than tapping mine!",
+    "duration": 4.6,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_aryabhata_body_en": {
+    "file": "/audio/touch_aryabhata_body_en.mp3",
+    "text": "Oh my, that's not the Gurukul way! Sit calmly and pick the right answer!",
+    "duration": 5.2,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "intro_danda": {
+    "file": "/audio/intro_danda.mp3",
+    "text": "चुप-चाप बैठो... अरे नहीं, पहले मुस्कुराओ! मैं हूँ जादू सर!",
+    "duration": 6.1,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "danda_happy_1": {
+    "file": "/audio/danda_happy_1.mp3",
+    "text": "छू-मंतर, जवाब अंदर! वाह, मेरी जादुई छड़ी भी खुश हो गई!",
+    "duration": 5.3,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_danda_sir_intro": {
+    "file": "/audio/en_danda_sir_intro.mp3",
+    "text": "Sit straight... haha just kidding, smile first! I am Jadu Sir!",
+    "duration": 6,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_danda_sir_happy_1": {
+    "file": "/audio/en_danda_sir_happy_1.mp3",
+    "text": "Abracadabra, right answer! Even my magic wand is cheering!",
+    "duration": 5.3,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "en_danda_sir_wrong_1": {
+    "file": "/audio/en_danda_sir_wrong_1.mp3",
+    "text": "Whoops, the magic slipped a little! Let us count together!",
+    "duration": 4.9,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_danda_sir_nose_hi": {
+    "file": "/audio/touch_danda_sir_nose_hi.mp3",
+    "text": "अरेरे! मेरी नाक पर हाथ मत लगाओ बेटा, पढ़ाई करने आए हो या नाक दबाने?",
+    "duration": 6.7,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_danda_sir_head_hi": {
+    "file": "/audio/touch_danda_sir_head_hi.mp3",
+    "text": "ओए! सिर मत खुजाओ मेरा, दिमाग बहुत तेज़ चलता है! चलो सवाल का जवाब दो।",
+    "duration": 7.8,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_danda_sir_body_hi": {
+    "file": "/audio/touch_danda_sir_body_hi.mp3",
+    "text": "हटो-हटो, गुदगुदी हो रही है! तुम बहुत शैतान हो गए हो, अब जल्दी सही जवाब दो!",
+    "duration": 7.3,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "touch_danda_sir_nose_en": {
+    "file": "/audio/touch_danda_sir_nose_en.mp3",
+    "text": "Hey! Don't poke my nose! Did you come here to study or to press my nose button?",
+    "duration": 6.8,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_danda_sir_head_en": {
+    "file": "/audio/touch_danda_sir_head_en.mp3",
+    "text": "Whoa! Watch the head, my brain is already sharp! Now focus and answer the question!",
+    "duration": 7.1,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "touch_danda_sir_body_en": {
+    "file": "/audio/touch_danda_sir_body_en.mp3",
+    "text": "Hey, stop tickling me! You're being super naughty today—now give me the right answer!",
+    "duration": 5.9,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "opt_hm_1": {
+    "file": "/audio/opt_hm_1.mp3",
+    "text": "मंगल",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_2": {
+    "file": "/audio/opt_hm_2.mp3",
+    "text": "शुक्र",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_3": {
+    "file": "/audio/opt_hm_3.mp3",
+    "text": "शनि",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_4": {
+    "file": "/audio/opt_hm_4.mp3",
+    "text": "बुध",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_5": {
+    "file": "/audio/opt_hm_5.mp3",
+    "text": "बृहस्पति",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_6": {
+    "file": "/audio/opt_hm_6.mp3",
+    "text": "पृथ्वी",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_7": {
+    "file": "/audio/opt_hm_7.mp3",
+    "text": "206",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_8": {
+    "file": "/audio/opt_hm_8.mp3",
+    "text": "106",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_9": {
+    "file": "/audio/opt_hm_9.mp3",
+    "text": "306",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_10": {
+    "file": "/audio/opt_hm_10.mp3",
+    "text": "150",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_11": {
+    "file": "/audio/opt_hm_11.mp3",
+    "text": "प्रकाश संश्लेषण",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_12": {
+    "file": "/audio/opt_hm_12.mp3",
+    "text": "वाष्पीकरण",
+    "duration": 1.2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_13": {
+    "file": "/audio/opt_hm_13.mp3",
+    "text": "पाचन",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_14": {
+    "file": "/audio/opt_hm_14.mp3",
+    "text": "श्वसन",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_15": {
+    "file": "/audio/opt_hm_15.mp3",
+    "text": "100°C",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_16": {
+    "file": "/audio/opt_hm_16.mp3",
+    "text": "50°C",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_17": {
+    "file": "/audio/opt_hm_17.mp3",
+    "text": "0°C",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_18": {
+    "file": "/audio/opt_hm_18.mp3",
+    "text": "200°C",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_19": {
+    "file": "/audio/opt_hm_19.mp3",
+    "text": "10°C",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_20": {
+    "file": "/audio/opt_hm_20.mp3",
+    "text": "विटामिन D",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_21": {
+    "file": "/audio/opt_hm_21.mp3",
+    "text": "विटामिन C",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_22": {
+    "file": "/audio/opt_hm_22.mp3",
+    "text": "विटामिन B",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_23": {
+    "file": "/audio/opt_hm_23.mp3",
+    "text": "विटामिन K",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_24": {
+    "file": "/audio/opt_hm_24.mp3",
+    "text": "त्वचा",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_25": {
+    "file": "/audio/opt_hm_25.mp3",
+    "text": "हृदय",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_26": {
+    "file": "/audio/opt_hm_26.mp3",
+    "text": "मस्तिष्क",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_27": {
+    "file": "/audio/opt_hm_27.mp3",
+    "text": "फेफड़े",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_28": {
+    "file": "/audio/opt_hm_28.mp3",
+    "text": "कार्बन डाइऑक्साइड",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_29": {
+    "file": "/audio/opt_hm_29.mp3",
+    "text": "ऑक्सीजन",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_30": {
+    "file": "/audio/opt_hm_30.mp3",
+    "text": "हीलियम",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_31": {
+    "file": "/audio/opt_hm_31.mp3",
+    "text": "नाइट्रोजन",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_32": {
+    "file": "/audio/opt_hm_32.mp3",
+    "text": "गुरुत्वाकर्षण",
+    "duration": 1.2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_33": {
+    "file": "/audio/opt_hm_33.mp3",
+    "text": "घर्षण",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_34": {
+    "file": "/audio/opt_hm_34.mp3",
+    "text": "चुंबकत्व",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_35": {
+    "file": "/audio/opt_hm_35.mp3",
+    "text": "विद्युत",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_36": {
+    "file": "/audio/opt_hm_36.mp3",
+    "text": "सूर्य",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_37": {
+    "file": "/audio/opt_hm_37.mp3",
+    "text": "ध्रुव तारा",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_38": {
+    "file": "/audio/opt_hm_38.mp3",
+    "text": "चाँद",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_39": {
+    "file": "/audio/opt_hm_39.mp3",
+    "text": "खून",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_40": {
+    "file": "/audio/opt_hm_40.mp3",
+    "text": "पानी",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_41": {
+    "file": "/audio/opt_hm_41.mp3",
+    "text": "हवा",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_42": {
+    "file": "/audio/opt_hm_42.mp3",
+    "text": "भोजन",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_43": {
+    "file": "/audio/opt_hm_43.mp3",
+    "text": "Went",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_44": {
+    "file": "/audio/opt_hm_44.mp3",
+    "text": "Goed",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_45": {
+    "file": "/audio/opt_hm_45.mp3",
+    "text": "Going",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_46": {
+    "file": "/audio/opt_hm_46.mp3",
+    "text": "Goes",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_47": {
+    "file": "/audio/opt_hm_47.mp3",
+    "text": "Children",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_48": {
+    "file": "/audio/opt_hm_48.mp3",
+    "text": "Childs",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_49": {
+    "file": "/audio/opt_hm_49.mp3",
+    "text": "Childes",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_50": {
+    "file": "/audio/opt_hm_50.mp3",
+    "text": "Childrens",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_51": {
+    "file": "/audio/opt_hm_51.mp3",
+    "text": "Courageous",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_52": {
+    "file": "/audio/opt_hm_52.mp3",
+    "text": "Scared",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_53": {
+    "file": "/audio/opt_hm_53.mp3",
+    "text": "Lazy",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_54": {
+    "file": "/audio/opt_hm_54.mp3",
+    "text": "Weak",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_55": {
+    "file": "/audio/opt_hm_55.mp3",
+    "text": "Modern",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_56": {
+    "file": "/audio/opt_hm_56.mp3",
+    "text": "Old",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_57": {
+    "file": "/audio/opt_hm_57.mp3",
+    "text": "Past",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_58": {
+    "file": "/audio/opt_hm_58.mp3",
+    "text": "Historic",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_59": {
+    "file": "/audio/opt_hm_59.mp3",
+    "text": "Pride",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_60": {
+    "file": "/audio/opt_hm_60.mp3",
+    "text": "Flock",
+    "duration": 1.2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_61": {
+    "file": "/audio/opt_hm_61.mp3",
+    "text": "Herd",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_62": {
+    "file": "/audio/opt_hm_62.mp3",
+    "text": "School",
+    "duration": 1.3,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_63": {
+    "file": "/audio/opt_hm_63.mp3",
+    "text": "5",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_64": {
+    "file": "/audio/opt_hm_64.mp3",
+    "text": "Better",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_65": {
+    "file": "/audio/opt_hm_65.mp3",
+    "text": "Gooder",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_66": {
+    "file": "/audio/opt_hm_66.mp3",
+    "text": "More good",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_67": {
+    "file": "/audio/opt_hm_67.mp3",
+    "text": "Best",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_68": {
+    "file": "/audio/opt_hm_68.mp3",
+    "text": "Mice",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_69": {
+    "file": "/audio/opt_hm_69.mp3",
+    "text": "Mouses",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_70": {
+    "file": "/audio/opt_hm_70.mp3",
+    "text": "Mices",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_71": {
+    "file": "/audio/opt_hm_71.mp3",
+    "text": "Mousies",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_72": {
+    "file": "/audio/opt_hm_72.mp3",
+    "text": "goes",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_73": {
+    "file": "/audio/opt_hm_73.mp3",
+    "text": "go",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_74": {
+    "file": "/audio/opt_hm_74.mp3",
+    "text": "going",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_75": {
+    "file": "/audio/opt_hm_75.mp3",
+    "text": "gone",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_76": {
+    "file": "/audio/opt_hm_76.mp3",
+    "text": "बहुत प्यारा",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_77": {
+    "file": "/audio/opt_hm_77.mp3",
+    "text": "बहुत दूर",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_78": {
+    "file": "/audio/opt_hm_78.mp3",
+    "text": "गुस्सा होना",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_79": {
+    "file": "/audio/opt_hm_79.mp3",
+    "text": "नींद आना",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_80": {
+    "file": "/audio/opt_hm_80.mp3",
+    "text": "भाग जाना",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_81": {
+    "file": "/audio/opt_hm_81.mp3",
+    "text": "जोड़ करना",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_82": {
+    "file": "/audio/opt_hm_82.mp3",
+    "text": "सो जाना",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_83": {
+    "file": "/audio/opt_hm_83.mp3",
+    "text": "जीत जाना",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_84": {
+    "file": "/audio/opt_hm_84.mp3",
+    "text": "दिनकर",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_85": {
+    "file": "/audio/opt_hm_85.mp3",
+    "text": "शशि",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_86": {
+    "file": "/audio/opt_hm_86.mp3",
+    "text": "नीर",
+    "duration": 1.5,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_87": {
+    "file": "/audio/opt_hm_87.mp3",
+    "text": "पवन",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_88": {
+    "file": "/audio/opt_hm_88.mp3",
+    "text": "पंकज",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_89": {
+    "file": "/audio/opt_hm_89.mp3",
+    "text": "गगन",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_90": {
+    "file": "/audio/opt_hm_90.mp3",
+    "text": "अग्नि",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_91": {
+    "file": "/audio/opt_hm_91.mp3",
+    "text": "पर्वत",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_92": {
+    "file": "/audio/opt_hm_92.mp3",
+    "text": "रबींद्रनाथ टैगोर",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_93": {
+    "file": "/audio/opt_hm_93.mp3",
+    "text": "महात्मा गांधी",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_94": {
+    "file": "/audio/opt_hm_94.mp3",
+    "text": "मुंशी प्रेमचंद",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_95": {
+    "file": "/audio/opt_hm_95.mp3",
+    "text": "सूरदास",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_96": {
+    "file": "/audio/opt_hm_96.mp3",
+    "text": "माउंट एवरेस्ट",
+    "duration": 1.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_97": {
+    "file": "/audio/opt_hm_97.mp3",
+    "text": "अरावली",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_98": {
+    "file": "/audio/opt_hm_98.mp3",
+    "text": "विंध्याचल",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_99": {
+    "file": "/audio/opt_hm_99.mp3",
+    "text": "नीलगिरि",
+    "duration": 0.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_100": {
+    "file": "/audio/opt_hm_100.mp3",
+    "text": "डॉ. राजेंद्र प्रसाद",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_101": {
+    "file": "/audio/opt_hm_101.mp3",
+    "text": "जवाहरलाल नेहरू",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_102": {
+    "file": "/audio/opt_hm_102.mp3",
+    "text": "डॉ. एपीजे अब्दुल कलाम",
+    "duration": 1.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_103": {
+    "file": "/audio/opt_hm_103.mp3",
+    "text": "सरदार पटेल",
+    "duration": 1.4,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_104": {
+    "file": "/audio/opt_hm_104.mp3",
+    "text": "अनल",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_105": {
+    "file": "/audio/opt_hm_105.mp3",
+    "text": "नभ",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_106": {
+    "file": "/audio/opt_hm_106.mp3",
+    "text": "धरा",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_107": {
+    "file": "/audio/opt_hm_107.mp3",
+    "text": "3",
+    "duration": 0.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "opt_hm_108": {
+    "file": "/audio/opt_hm_108.mp3",
+    "text": "बैंगनी",
+    "duration": 1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_sunny_meethi_madam_hi": {
+    "file": "/audio/name_sunny_meethi_madam_hi.mp3",
+    "text": "शाबाश सनी! बिल्कुल सही जवाब!",
+    "duration": 3.2,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_sunny_meethi_madam_en": {
+    "file": "/audio/name_sunny_meethi_madam_en.mp3",
+    "text": "Great job, Sunny! That is completely right!",
+    "duration": 3.7,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "name_sunny_scientist_hi": {
+    "file": "/audio/name_sunny_scientist_hi.mp3",
+    "text": "धमाका सनी! तुम्हारा दिमाग सुपर तेज़ है!",
+    "duration": 2.5,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_sunny_scientist_en": {
+    "file": "/audio/name_sunny_scientist_en.mp3",
+    "text": "Boom Sunny! Your brain is super sharp!",
+    "duration": 2.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "name_sunny_aryabhata_hi": {
+    "file": "/audio/name_sunny_aryabhata_hi.mp3",
+    "text": "शून्य गलती, पूरे अंक सनी! बहुत बढ़िया!",
+    "duration": 3.6,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_sunny_aryabhata_en": {
+    "file": "/audio/name_sunny_aryabhata_en.mp3",
+    "text": "Zero mistakes, full marks Sunny! Brilliant!",
+    "duration": 3.3,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "name_sunny_danda_sir_hi": {
+    "file": "/audio/name_sunny_danda_sir_hi.mp3",
+    "text": "छू-मंतर सनी! कमाल कर दिया तुमने!",
+    "duration": 3.9,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_sunny_danda_sir_en": {
+    "file": "/audio/name_sunny_danda_sir_en.mp3",
+    "text": "Abracadabra Sunny! Amazing answer!",
+    "duration": 4.5,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8037": {
+    "file": "/audio/q_8037.mp3",
+    "text": "6 × 4 = ?",
+    "duration": 2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8037": {
+    "file": "/audio/en_q_8037.mp3",
+    "text": "6 × 4 = ?",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8038": {
+    "file": "/audio/q_8038.mp3",
+    "text": "7 × 5 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8038": {
+    "file": "/audio/en_q_8038.mp3",
+    "text": "7 × 5 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8039": {
+    "file": "/audio/q_8039.mp3",
+    "text": "8 × 6 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8039": {
+    "file": "/audio/en_q_8039.mp3",
+    "text": "8 × 6 = ?",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8040": {
+    "file": "/audio/q_8040.mp3",
+    "text": "9 × 4 = ?",
+    "duration": 1.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8040": {
+    "file": "/audio/en_q_8040.mp3",
+    "text": "9 × 4 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8041": {
+    "file": "/audio/q_8041.mp3",
+    "text": "12 × 5 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8041": {
+    "file": "/audio/en_q_8041.mp3",
+    "text": "12 × 5 = ?",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8042": {
+    "file": "/audio/q_8042.mp3",
+    "text": "15 + 17 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8042": {
+    "file": "/audio/en_q_8042.mp3",
+    "text": "15 + 17 = ?",
+    "duration": 1.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8043": {
+    "file": "/audio/q_8043.mp3",
+    "text": "25 + 18 = ?",
+    "duration": 2.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8043": {
+    "file": "/audio/en_q_8043.mp3",
+    "text": "25 + 18 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8044": {
+    "file": "/audio/q_8044.mp3",
+    "text": "50 - 16 = ?",
+    "duration": 2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8044": {
+    "file": "/audio/en_q_8044.mp3",
+    "text": "50 - 16 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8045": {
+    "file": "/audio/q_8045.mp3",
+    "text": "72 - 28 = ?",
+    "duration": 2.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8045": {
+    "file": "/audio/en_q_8045.mp3",
+    "text": "72 - 28 = ?",
+    "duration": 2.3,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8046": {
+    "file": "/audio/q_8046.mp3",
+    "text": "36 ÷ 6 = ?",
+    "duration": 2.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8046": {
+    "file": "/audio/en_q_8046.mp3",
+    "text": "36 ÷ 6 = ?",
+    "duration": 2.1,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8047": {
+    "file": "/audio/q_8047.mp3",
+    "text": "45 ÷ 5 = ?",
+    "duration": 2.2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8047": {
+    "file": "/audio/en_q_8047.mp3",
+    "text": "45 ÷ 5 = ?",
+    "duration": 2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8048": {
+    "file": "/audio/q_8048.mp3",
+    "text": "56 ÷ 8 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8048": {
+    "file": "/audio/en_q_8048.mp3",
+    "text": "56 ÷ 8 = ?",
+    "duration": 2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8049": {
+    "file": "/audio/q_8049.mp3",
+    "text": "100 - 35 = ?",
+    "duration": 2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8049": {
+    "file": "/audio/en_q_8049.mp3",
+    "text": "100 - 35 = ?",
+    "duration": 2.2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8050": {
+    "file": "/audio/q_8050.mp3",
+    "text": "9 × 7 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8050": {
+    "file": "/audio/en_q_8050.mp3",
+    "text": "9 × 7 = ?",
+    "duration": 1.6,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8051": {
+    "file": "/audio/q_8051.mp3",
+    "text": "8 × 8 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8051": {
+    "file": "/audio/en_q_8051.mp3",
+    "text": "8 × 8 = ?",
+    "duration": 1.5,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8052": {
+    "file": "/audio/q_8052.mp3",
+    "text": "11 × 6 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8052": {
+    "file": "/audio/en_q_8052.mp3",
+    "text": "11 × 6 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8053": {
+    "file": "/audio/q_8053.mp3",
+    "text": "81 ÷ 9 = ?",
+    "duration": 2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8053": {
+    "file": "/audio/en_q_8053.mp3",
+    "text": "81 ÷ 9 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8054": {
+    "file": "/audio/q_8054.mp3",
+    "text": "40 + 35 = ?",
+    "duration": 2.2,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8054": {
+    "file": "/audio/en_q_8054.mp3",
+    "text": "40 + 35 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8055": {
+    "file": "/audio/q_8055.mp3",
+    "text": "64 ÷ 8 = ?",
+    "duration": 1.8,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8055": {
+    "file": "/audio/en_q_8055.mp3",
+    "text": "64 ÷ 8 = ?",
+    "duration": 2.3,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "q_8056": {
+    "file": "/audio/q_8056.mp3",
+    "text": "14 × 3 = ?",
+    "duration": 1.9,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "en_q_8056": {
+    "file": "/audio/en_q_8056.mp3",
+    "text": "14 × 3 = ?",
+    "duration": 1.7,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "name_victor_meethi_madam_hi": {
+    "file": "/audio/name_victor_meethi_madam_hi.mp3",
+    "text": "शाबाश विक्टर! बिल्कुल सही जवाब!",
+    "duration": 3.3,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_victor_meethi_madam_en": {
+    "file": "/audio/name_victor_meethi_madam_en.mp3",
+    "text": "Great job, Victor! That is completely right!",
+    "duration": 3.9,
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "name_victor_scientist_hi": {
+    "file": "/audio/name_victor_scientist_hi.mp3",
+    "text": "धमाका विक्टर! तुम्हारा दिमाग सुपर तेज़ है!",
+    "duration": 3,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_victor_scientist_en": {
+    "file": "/audio/name_victor_scientist_en.mp3",
+    "text": "Boom Victor! Your brain is super sharp!",
+    "duration": 2.3,
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "name_victor_aryabhata_hi": {
+    "file": "/audio/name_victor_aryabhata_hi.mp3",
+    "text": "शून्य गलती, पूरे अंक विक्टर! बहुत बढ़िया!",
+    "duration": 3.9,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_victor_aryabhata_en": {
+    "file": "/audio/name_victor_aryabhata_en.mp3",
+    "text": "Zero mistakes, full marks Victor! Brilliant!",
+    "duration": 3.6,
+    "voice": "Siddhant",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
+  },
+  "name_victor_danda_sir_hi": {
+    "file": "/audio/name_victor_danda_sir_hi.mp3",
+    "text": "छू-मंतर विक्टर! कमाल कर दिया तुमने!",
+    "duration": 3.7,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "hi"
+  },
+  "name_victor_danda_sir_en": {
+    "file": "/audio/name_victor_danda_sir_en.mp3",
+    "text": "Abracadabra Victor! Amazing answer!",
+    "duration": 4.4,
+    "voice": "Abhay",
+    "model": "maya2-native",
+    "engine": "maya2",
+    "lang": "en"
   }
 }

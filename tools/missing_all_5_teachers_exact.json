@@ -1,0 +1,816 @@
+{
+  "generatedAt": "2026-12-27T10:21:23.948Z",
+  "uniqueMissingCount": 82,
+  "report": {
+    "meethi_madam": {
+      "hi": {
+        "present": 529,
+        "required": 569,
+        "missingCount": 40,
+        "missing": [
+          "mq_8037",
+          "mq_8038",
+          "mq_8039",
+          "mq_8040",
+          "mq_8041",
+          "mq_8042",
+          "mq_8043",
+          "mq_8044",
+          "mq_8045",
+          "mq_8046",
+          "mq_8047",
+          "mq_8048",
+          "mexp_8037",
+          "mexp_8038",
+          "mexp_8039",
+          "mexp_8040",
+          "mexp_8041",
+          "mexp_8042",
+          "mexp_8043",
+          "mexp_8044",
+          "mexp_8045",
+          "mexp_8046",
+          "mexp_8047",
+          "mexp_8048"
+        ]
+      },
+      "en": {
+        "present": 529,
+        "required": 569,
+        "missingCount": 40,
+        "missing": [
+          "en_mq_8037",
+          "en_mq_8038",
+          "en_mq_8039",
+          "en_mq_8040",
+          "en_mq_8041",
+          "en_mq_8042",
+          "en_mq_8043",
+          "en_mq_8044",
+          "en_mq_8045",
+          "en_mq_8046",
+          "en_mq_8047",
+          "en_mq_8048",
+          "en_mexp_8037",
+          "en_mexp_8038",
+          "en_mexp_8039",
+          "en_mexp_8040",
+          "en_mexp_8041",
+          "en_mexp_8042",
+          "en_mexp_8043",
+          "en_mexp_8044",
+          "en_mexp_8045",
+          "en_mexp_8046",
+          "en_mexp_8047",
+          "en_mexp_8048"
+        ]
+      }
+    },
+    "scientist": {
+      "hi": {
+        "present": 549,
+        "required": 569,
+        "missingCount": 20,
+        "missing": [
+          "exp_8037",
+          "exp_8038",
+          "exp_8039",
+          "exp_8040",
+          "exp_8041",
+          "exp_8042",
+          "exp_8043",
+          "exp_8044",
+          "exp_8045",
+          "exp_8046",
+          "exp_8047",
+          "exp_8048"
+        ]
+      },
+      "en": {
+        "present": 549,
+        "required": 569,
+        "missingCount": 20,
+        "missing": [
+          "en_exp_8037",
+          "en_exp_8038",
+          "en_exp_8039",
+          "en_exp_8040",
+          "en_exp_8041",
+          "en_exp_8042",
+          "en_exp_8043",
+          "en_exp_8044",
+          "en_exp_8045",
+          "en_exp_8046",
+          "en_exp_8047",
+          "en_exp_8048"
+        ]
+      }
+    },
+    "aryabhata": {
+      "hi": {
+        "present": 549,
+        "required": 569,
+        "missingCount": 20,
+        "missing": [
+          "exp_8037",
+          "exp_8038",
+          "exp_8039",
+          "exp_8040",
+          "exp_8041",
+          "exp_8042",
+          "exp_8043",
+          "exp_8044",
+          "exp_8045",
+          "exp_8046",
+          "exp_8047",
+          "exp_8048"
+        ]
+      },
+      "en": {
+        "present": 549,
+        "required": 569,
+        "missingCount": 20,
+        "missing": [
+          "en_exp_8037",
+          "en_exp_8038",
+          "en_exp_8039",
+          "en_exp_8040",
+          "en_exp_8041",
+          "en_exp_8042",
+          "en_exp_8043",
+          "en_exp_8044",
+          "en_exp_8045",
+          "en_exp_8046",
+          "en_exp_8047",
+          "en_exp_8048"
+        ]
+      }
+    },
+    "danda_sir": {
+      "hi": {
+        "present": 549,
+        "required": 569,
+        "missingCount": 20,
+        "missing": [
+          "exp_8037",
+          "exp_8038",
+          "exp_8039",
+          "exp_8040",
+          "exp_8041",
+          "exp_8042",
+          "exp_8043",
+          "exp_8044",
+          "exp_8045",
+          "exp_8046",
+          "exp_8047",
+          "exp_8048"
+        ]
+      },
+      "en": {
+        "present": 549,
+        "required": 569,
+        "missingCount": 20,
+        "missing": [
+          "en_exp_8037",
+          "en_exp_8038",
+          "en_exp_8039",
+          "en_exp_8040",
+          "en_exp_8041",
+          "en_exp_8042",
+          "en_exp_8043",
+          "en_exp_8044",
+          "en_exp_8045",
+          "en_exp_8046",
+          "en_exp_8047",
+          "en_exp_8048"
+        ]
+      }
+    },
+    "gappu_robot": {
+      "hi": {
+        "present": 546,
+        "required": 569,
+        "missingCount": 23,
+        "missing": [
+          "exp_8037",
+          "exp_8038",
+          "exp_8039",
+          "exp_8040",
+          "exp_8041",
+          "exp_8042",
+          "exp_8043",
+          "exp_8044",
+          "exp_8045",
+          "exp_8046",
+          "exp_8047",
+          "exp_8048",
+          "touch_gappu_robot_nose_hi",
+          "touch_gappu_robot_head_hi",
+          "touch_gappu_robot_body_hi"
+        ]
+      },
+      "en": {
+        "present": 542,
+        "required": 569,
+        "missingCount": 27,
+        "missing": [
+          "en_exp_8037",
+          "en_exp_8038",
+          "en_exp_8039",
+          "en_exp_8040",
+          "en_exp_8041",
+          "en_exp_8042",
+          "en_exp_8043",
+          "en_exp_8044",
+          "en_exp_8045",
+          "en_exp_8046",
+          "en_exp_8047",
+          "en_exp_8048",
+          "en_gappu_robot_intro",
+          "en_gappu_robot_happy_1",
+          "en_gappu_robot_wrong_1",
+          "en_gappu_robot_farewell",
+          "touch_gappu_robot_nose_en",
+          "touch_gappu_robot_head_en",
+          "touch_gappu_robot_body_en"
+        ]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "mq_8037",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 6 गुणा 4 कितना होता है?"
+    },
+    {
+      "id": "mq_8038",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 7 गुणा 5 कितना होता है?"
+    },
+    {
+      "id": "mq_8039",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 8 गुणा 6 कितना होता है?"
+    },
+    {
+      "id": "mq_8040",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 9 गुणा 4 कितना होता है?"
+    },
+    {
+      "id": "mq_8041",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 12 गुणा 5 कितना होता है?"
+    },
+    {
+      "id": "mq_8042",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 15 जोड़ 17 कितना होता है?"
+    },
+    {
+      "id": "mq_8043",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 25 जोड़ 18 कितना होता है?"
+    },
+    {
+      "id": "mq_8044",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 50 घटाओ 16 कितना होता है?"
+    },
+    {
+      "id": "mq_8045",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 72 घटाओ 28 कितना होता है?"
+    },
+    {
+      "id": "mq_8046",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 36 भाग 6 कितना होता है?"
+    },
+    {
+      "id": "mq_8047",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 45 भाग 5 कितना होता है?"
+    },
+    {
+      "id": "mq_8048",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "बताओ 56 भाग 8 कितना होता है?"
+    },
+    {
+      "id": "mexp_8037",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "6 गुणा 4 बराबर 24 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8038",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "7 गुणा 5 बराबर 35 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8039",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "8 गुणा 6 बराबर 48 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8040",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "9 गुणा 4 बराबर 36 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8041",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "12 गुणा 5 बराबर 60 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8042",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "15 जोड़ 17 बराबर 32 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8043",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "25 जोड़ 18 बराबर 43 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8044",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "50 घटाओ 16 बराबर 34 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8045",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "72 घटाओ 28 बराबर 44 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8046",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "36 भाग 6 बराबर 6 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8047",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "45 भाग 5 बराबर 9 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "mexp_8048",
+      "teacher": "meethi_madam",
+      "lang": "hi",
+      "voice": "Ahana",
+      "text": "56 भाग 8 बराबर 7 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "en_mq_8037",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 6 times 4?"
+    },
+    {
+      "id": "en_mq_8038",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 7 times 5?"
+    },
+    {
+      "id": "en_mq_8039",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 8 times 6?"
+    },
+    {
+      "id": "en_mq_8040",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 9 times 4?"
+    },
+    {
+      "id": "en_mq_8041",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 12 times 5?"
+    },
+    {
+      "id": "en_mq_8042",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 15 plus 17?"
+    },
+    {
+      "id": "en_mq_8043",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 25 plus 18?"
+    },
+    {
+      "id": "en_mq_8044",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 50 minus 16?"
+    },
+    {
+      "id": "en_mq_8045",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 72 minus 28?"
+    },
+    {
+      "id": "en_mq_8046",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 36 divided by 6?"
+    },
+    {
+      "id": "en_mq_8047",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 45 divided by 5?"
+    },
+    {
+      "id": "en_mq_8048",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "What is 56 divided by 8?"
+    },
+    {
+      "id": "en_mexp_8037",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "6 times 4 equals 24. Great job!"
+    },
+    {
+      "id": "en_mexp_8038",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "7 times 5 equals 35. Great job!"
+    },
+    {
+      "id": "en_mexp_8039",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "8 times 6 equals 48. Great job!"
+    },
+    {
+      "id": "en_mexp_8040",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "9 times 4 equals 36. Great job!"
+    },
+    {
+      "id": "en_mexp_8041",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "12 times 5 equals 60. Great job!"
+    },
+    {
+      "id": "en_mexp_8042",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "15 plus 17 equals 32. Great job!"
+    },
+    {
+      "id": "en_mexp_8043",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "25 plus 18 equals 43. Great job!"
+    },
+    {
+      "id": "en_mexp_8044",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "50 minus 16 equals 34. Great job!"
+    },
+    {
+      "id": "en_mexp_8045",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "72 minus 28 equals 44. Great job!"
+    },
+    {
+      "id": "en_mexp_8046",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "36 divided by 6 equals 6. Great job!"
+    },
+    {
+      "id": "en_mexp_8047",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "45 divided by 5 equals 9. Great job!"
+    },
+    {
+      "id": "en_mexp_8048",
+      "teacher": "meethi_madam",
+      "lang": "en",
+      "voice": "Ahana",
+      "text": "56 divided by 8 equals 7. Great job!"
+    },
+    {
+      "id": "exp_8037",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "6 गुणा 4 बराबर 24 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8038",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "7 गुणा 5 बराबर 35 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8039",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "8 गुणा 6 बराबर 48 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8040",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "9 गुणा 4 बराबर 36 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8041",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "12 गुणा 5 बराबर 60 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8042",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "15 जोड़ 17 बराबर 32 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8043",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "25 जोड़ 18 बराबर 43 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8044",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "50 घटाओ 16 बराबर 34 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8045",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "72 घटाओ 28 बराबर 44 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8046",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "36 भाग 6 बराबर 6 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8047",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "45 भाग 5 बराबर 9 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "exp_8048",
+      "teacher": "scientist",
+      "lang": "hi",
+      "voice": "Ritvik",
+      "text": "56 भाग 8 बराबर 7 होता है। बहुत अच्छे!"
+    },
+    {
+      "id": "en_exp_8037",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "6 times 4 equals 24. Great job!"
+    },
+    {
+      "id": "en_exp_8038",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "7 times 5 equals 35. Great job!"
+    },
+    {
+      "id": "en_exp_8039",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "8 times 6 equals 48. Great job!"
+    },
+    {
+      "id": "en_exp_8040",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "9 times 4 equals 36. Great job!"
+    },
+    {
+      "id": "en_exp_8041",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "12 times 5 equals 60. Great job!"
+    },
+    {
+      "id": "en_exp_8042",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "15 plus 17 equals 32. Great job!"
+    },
+    {
+      "id": "en_exp_8043",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "25 plus 18 equals 43. Great job!"
+    },
+    {
+      "id": "en_exp_8044",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "50 minus 16 equals 34. Great job!"
+    },
+    {
+      "id": "en_exp_8045",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "72 minus 28 equals 44. Great job!"
+    },
+    {
+      "id": "en_exp_8046",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "36 divided by 6 equals 6. Great job!"
+    },
+    {
+      "id": "en_exp_8047",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "45 divided by 5 equals 9. Great job!"
+    },
+    {
+      "id": "en_exp_8048",
+      "teacher": "scientist",
+      "lang": "en",
+      "voice": "Ritvik",
+      "text": "56 divided by 8 equals 7. Great job!"
+    },
+    {
+      "id": "touch_gappu_robot_nose_hi",
+      "teacher": "gappu_robot",
+      "lang": "hi",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_touch_gappu_robot_nose_hi"
+    },
+    {
+      "id": "touch_gappu_robot_head_hi",
+      "teacher": "gappu_robot",
+      "lang": "hi",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_touch_gappu_robot_head_hi"
+    },
+    {
+      "id": "touch_gappu_robot_body_hi",
+      "teacher": "gappu_robot",
+      "lang": "hi",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_touch_gappu_robot_body_hi"
+    },
+    {
+      "id": "en_gappu_robot_intro",
+      "teacher": "gappu_robot",
+      "lang": "en",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_en_gappu_robot_intro"
+    },
+    {
+      "id": "en_gappu_robot_happy_1",
+      "teacher": "gappu_robot",
+      "lang": "en",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_en_gappu_robot_happy_1"
+    },
+    {
+      "id": "en_gappu_robot_wrong_1",
+      "teacher": "gappu_robot",
+      "lang": "en",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_en_gappu_robot_wrong_1"
+    },
+    {
+      "id": "en_gappu_robot_farewell",
+      "teacher": "gappu_robot",
+      "lang": "en",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_en_gappu_robot_farewell"
+    },
+    {
+      "id": "touch_gappu_robot_nose_en",
+      "teacher": "gappu_robot",
+      "lang": "en",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_touch_gappu_robot_nose_en"
+    },
+    {
+      "id": "touch_gappu_robot_head_en",
+      "teacher": "gappu_robot",
+      "lang": "en",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_touch_gappu_robot_head_en"
+    },
+    {
+      "id": "touch_gappu_robot_body_en",
+      "teacher": "gappu_robot",
+      "lang": "en",
+      "voice": "Nakul",
+      "text": "MISSING_TEXT_FOR_touch_gappu_robot_body_en"
+    }
+  ]
+}

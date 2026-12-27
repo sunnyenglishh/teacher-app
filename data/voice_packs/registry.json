@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27T17:00:00+05:30",
+  "notes": "Single source of truth for Voice Packs. Rule: each teacher speaks with EXACTLY ONE voice & engine per language. A pack switches to active only when complete (0 missing, 1 voice, 1 engine, matching lip-sync).",
+  "packs": {
+    "meethi_madam": {
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "upgrading" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "upgrading" }
+    },
+    "scientist": {
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ritvik", "status": "planned" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ritvik", "status": "planned" }
+    },
+    "aryabhata": {
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Siddhant", "status": "planned" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Siddhant", "status": "planned" }
+    },
+    "danda_sir": {
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Abhay", "status": "planned" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Abhay", "status": "planned" }
+    },
+    "gappu_robot": {
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Nakul", "status": "planned" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Nakul", "status": "planned" }
+    }
+  }
+}

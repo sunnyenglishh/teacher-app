@@ -51,6 +51,7 @@ function Fallback2DTeacherStage({
     aryabhata: { bg: "from-amber-900 via-orange-900 to-slate-900", label: "आर्यभट्ट जी", emoji: "🧙‍♂️", accent: "border-amber-300/40" },
     danda_sir: { bg: "from-violet-900 via-amber-900 to-slate-900", label: "जादू सर", emoji: "🪄", accent: "border-violet-300/40" },
     meethi_madam: { bg: "from-pink-900 via-fuchsia-900 to-slate-900", label: "मीठी मैडम", emoji: "👩‍🏫", accent: "border-pink-300/40" },
+    gappu_robot: { bg: "from-sky-900 via-blue-900 to-slate-900", label: "गप्पू रोबोट", emoji: "🤖", accent: "border-sky-300/40" },
   };
   const info = palette[characterId] ?? palette.scientist;
   return (
@@ -111,6 +112,10 @@ function polishCharacterMaterials(
     mesh.receiveShadow = false;
 
     if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) {
+      // Zero all morph targets synchronously BEFORE first paint so frame-0 NEVER spikes or closes eyes!
+      for (let i = 0; i < mesh.morphTargetInfluences.length; i++) {
+        mesh.morphTargetInfluences[i] = 0;
+      }
       morphMeshes.push(mesh);
     }
 
@@ -244,10 +249,13 @@ function CharacterGLB({
         scene: syncHit.gltf.scene as unknown as THREE.Object3D,
         animations: syncHit.gltf.animations as unknown as THREE.AnimationClip[],
       });
-      setCharacterLoaded(true);
       onLoadProgress(100);
+      const settleTid = window.setTimeout(() => {
+        if (active) setCharacterLoaded(true);
+      }, 380);
       return () => {
         active = false;
+        window.clearTimeout(settleTid);
       };
     }
 
@@ -262,8 +270,10 @@ function CharacterGLB({
           scene: entry.gltf.scene as unknown as THREE.Object3D,
           animations: entry.gltf.animations as unknown as THREE.AnimationClip[],
         });
-        setCharacterLoaded(true);
         onLoadProgress(100);
+        window.setTimeout(() => {
+          if (active) setCharacterLoaded(true);
+        }, 380);
 
         // Skip preloading all other 3D rigs on low-RAM ₹10K Android phones to prevent GPU OOM
         if (preloadOthers && detectDeviceProfile().tier !== "low") {
@@ -272,6 +282,7 @@ function CharacterGLB({
             "/models/aryabhata.glb?v=5",
             "/models/danda_sir.glb?v=5",
             "/models/meethi_madam.glb?v=5",
+            "/models/gappu_robot.glb?v=2",
             "/models/lab.glb",
           ].filter((u) => u !== modelUrl);
           sharedAssetManager.preloadInBackground(others);
@@ -663,27 +674,25 @@ function CharacterGLB({
           const idx = dict[key];
           if (idx === undefined) continue;
           if (justStopped) {
-            inf[idx] = key === "X" ? 1 : 0;
+            inf[idx] = 0;
             continue;
           }
           const target =
             lip.isSpeaking && lip.cue === key && key !== "X"
               ? clampVisemeMorph(lip.weight)
-              : key === "X" && !lip.isSpeaking
-                ? 1
-                : 0;
+              : 0;
           const next = inf[idx] + (target - inf[idx]) * alpha;
           inf[idx] = next < 0.005 ? 0 : next;
         }
       }
 
-      // Real 3D Eyelid Blinking every ~1.6–3.1s
+      // Real 3D Eyelid Blinking every ~2.2–4.2s (snappy 110ms blink, never frozen closed)
       blinkTimerRef.current -= delta;
-      if (blinkTimerRef.current <= -0.18) {
-        blinkTimerRef.current = 1.6 + Math.random() * 1.5;
+      if (blinkTimerRef.current <= -0.11) {
+        blinkTimerRef.current = 2.2 + Math.random() * 2.0;
       }
       const isBlinking = blinkTimerRef.current < 0;
-      dampKey(["blink"], isBlinking ? 1.0 : 0.0, isBlinking ? 52 : 34);
+      dampKey(["blink"], isBlinking ? 0.85 : 0.0, isBlinking ? 58 : 42);
 
       // Natural Eye Saccades ("इधर-उधर देखना")
       gazeTimerRef.current -= delta;
@@ -713,10 +722,10 @@ function CharacterGLB({
       dampKey(["look_right"], gx > 0.1 ? gx : 0, 14);
       dampKey(["look_up"], gy > 0.1 ? gy : 0, 14);
 
-      // Vivid facial moods (negative expressions clamped strictly <= 0.50 via morphGuard!)
-      dampKey(["angry"], faceMood === "angry" ? (isBlinking ? 0.25 : 0.5) : 0, 11);
-      dampKey(["happy"], faceMood === "happy" ? 1.0 : 0, 11);
-      dampKey(["surprised"], faceMood === "surprised" ? 0.85 : 0, 11);
+      // Vivid facial moods (strictly capped so clay mouth/jaw vertices NEVER spike or clip!)
+      dampKey(["angry"], faceMood === "angry" ? (isBlinking ? 0.25 : 0.45) : 0, 11);
+      dampKey(["happy"], faceMood === "happy" ? (characterId === "scientist" ? 0.2 : 0.45) : 0, 11);
+      dampKey(["surprised"], faceMood === "surprised" ? 0.35 : 0, 11);
     }
 
     // Playful 220ms Squash & Stretch spring bounce on direct teacher touch!
@@ -1102,6 +1111,82 @@ function KindergartenClassroomProps({ shadowsEnabled }: { shadowsEnabled: boolea
   );
 }
 
+function RobotWorkshopProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
+  const gearLRef = useRef<THREE.Mesh>(null);
+  const gearRRef = useRef<THREE.Mesh>(null);
+  const rocketRef = useRef<THREE.Group>(null);
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime();
+    if (gearLRef.current) gearLRef.current.rotation.z = t * 0.55;
+    if (gearRRef.current) gearRRef.current.rotation.z = -t * 0.75;
+    if (rocketRef.current) rocketRef.current.position.y = 1.08 + Math.sin(t * 2.2) * 0.04;
+  });
+  return (
+    <group>
+      {/* Crisp Green Smart Teaching Board with Sky-Blue Frame */}
+      <group position={[0, 1.88, -1.52]}>
+        <mesh castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[3.5, 1.68, 0.08]} />
+          <meshStandardMaterial color="#0284c7" roughness={0.35} metalness={0.35} />
+        </mesh>
+        <mesh position={[0, 0, 0.045]}>
+          <planeGeometry args={[3.28, 1.46]} />
+          <meshStandardMaterial color="#065f46" roughness={0.82} />
+        </mesh>
+      </group>
+      {/* Rotating Decorative Workshop Gears on Wall */}
+      <mesh ref={gearLRef} position={[-2.22, 2.02, -1.48]}>
+        <torusGeometry args={[0.32, 0.075, 10, 8]} />
+        <meshStandardMaterial color="#facc15" roughness={0.32} metalness={0.55} />
+      </mesh>
+      <mesh ref={gearRRef} position={[-1.68, 1.62, -1.48]}>
+        <torusGeometry args={[0.20, 0.055, 10, 8]} />
+        <meshStandardMaterial color="#38bdf8" roughness={0.3} metalness={0.6} />
+      </mesh>
+      {/* Sleek Tech Desk with Glowing Bulb & Mini Toy Rocket */}
+      <group position={[1.48, 0, -0.45]}>
+        <mesh position={[0, 0.78, 0]} castShadow={shadowsEnabled}>
+          <boxGeometry args={[0.96, 0.08, 0.56]} />
+          <meshStandardMaterial color="#334155" roughness={0.4} metalness={0.45} />
+        </mesh>
+        <mesh position={[0, 0.39, 0]}>
+          <boxGeometry args={[0.84, 0.72, 0.46]} />
+          <meshStandardMaterial color="#0ea5e9" roughness={0.45} />
+        </mesh>
+        {/* Glowing Idea Bulb */}
+        <mesh position={[-0.22, 0.96, 0.06]}>
+          <sphereGeometry args={[0.10, 14, 12]} />
+          <meshStandardMaterial color="#fde047" emissive="#facc15" emissiveIntensity={1.1} roughness={0.2} />
+        </mesh>
+        <mesh position={[-0.22, 0.85, 0.06]}>
+          <cylinderGeometry args={[0.045, 0.05, 0.08, 12]} />
+          <meshStandardMaterial color="#94a3b8" metalness={0.7} roughness={0.3} />
+        </mesh>
+        {/* Floating Mini Toy Rocket */}
+        <group ref={rocketRef} position={[0.20, 1.08, 0]}>
+          <mesh>
+            <cylinderGeometry args={[0.065, 0.085, 0.28, 14]} />
+            <meshStandardMaterial color="#f8fafc" roughness={0.25} />
+          </mesh>
+          <mesh position={[0, 0.20, 0]}>
+            <coneGeometry args={[0.068, 0.14, 14]} />
+            <meshStandardMaterial color="#ef4444" roughness={0.28} />
+          </mesh>
+          <mesh position={[0, -0.17, 0]}>
+            <coneGeometry args={[0.055, 0.11, 10]} />
+            <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={1.4} />
+          </mesh>
+        </group>
+      </group>
+      {/* Wall LED Panel */}
+      <mesh position={[2.22, 1.98, -1.52]}>
+        <boxGeometry args={[0.76, 0.98, 0.04]} />
+        <meshStandardMaterial color="#bae6fd" roughness={0.35} />
+      </mesh>
+    </group>
+  );
+}
+
 const boardLabelTextureCache = new Map<string, THREE.CanvasTexture>();
 
 function getBoardLabelTexture(text: string, color: string, bg?: string): THREE.CanvasTexture {
@@ -1409,7 +1494,8 @@ export function LabScene3D() {
   const isAryabhata = characterId === "aryabhata";
   const isDandaSir = characterId === "danda_sir";
   const isMeethiMadam = characterId === "meethi_madam";
-  const isScientist = !isAryabhata && !isDandaSir && !isMeethiMadam;
+  const isGappuRobot = characterId === "gappu_robot";
+  const isScientist = !isAryabhata && !isDandaSir && !isMeethiMadam && !isGappuRobot;
 
   const profile = getCharacterProfile(characterId);
   // Low-end ₹10K phones get ultra-light 554-649KB Meshopt GLBs; mid/high get enhanced 711-817KB Meshopt GLBs!
@@ -1440,9 +1526,11 @@ export function LabScene3D() {
         ? "#fecdd3"
         : isMeethiMadam
           ? "#fce7f3"
-          : isDandaSir
-            ? "#fef9c3"
-            : "#fef3c7";
+          : isGappuRobot
+            ? "#dbeafe"
+            : isDandaSir
+              ? "#fef9c3"
+              : "#fef3c7";
   const floorColor = sceneEnvFx === "snow" ? "#e2e8f0" : isAryabhata ? "#4ade80" : "#92400e";
 
   return (
@@ -1590,6 +1678,8 @@ export function LabScene3D() {
               <ForestGurukulProps shadowsEnabled={shadowsEnabled} />
             ) : isMeethiMadam ? (
               <KindergartenClassroomProps shadowsEnabled={shadowsEnabled} />
+            ) : isGappuRobot ? (
+              <RobotWorkshopProps shadowsEnabled={shadowsEnabled} />
             ) : isDandaSir ? (
               <SchoolClassroomProps shadowsEnabled={shadowsEnabled} />
             ) : (
@@ -1616,10 +1706,13 @@ export function LabScene3D() {
         </ModelErrorBoundary>
       )}
 
-      {/* Clean Progress Indicator only while fetching on first load */}
-      {!characterLoaded && loadProgress < 100 && (
-        <div className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 rounded-full bg-slate-950/75 px-4 py-1.5 text-xs font-bold text-amber-300 backdrop-blur">
-          टीचर तैयार हो रहे हैं... {loadProgress}%
+      {/* Smooth full-stage Loading Veil until 3D model is 100% loaded & zeroed (eliminates frame-0 glitch!) */}
+      {!characterLoaded && hasWebGL && !webglLost && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-sky-100 via-amber-50 to-amber-100 px-6 text-center">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
+          <p className="text-base font-extrabold text-slate-800">
+            टीचर जी तैयार हो रहे हैं... {Math.max(10, loadProgress)}%
+          </p>
         </div>
       )}
     </div>

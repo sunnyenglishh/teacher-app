@@ -18,6 +18,12 @@ const ROOT = "D:/teacher-app";
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "public/audio/manifest.json"), "utf8"));
 const sb = JSON.parse(fs.readFileSync(path.join(ROOT, "data/smart_board_manifest.json"), "utf8"));
 const sbMap = new Map(sb.questions.map((q) => [q.question_id, q]));
+const OPT_MAPS = {
+  hi_male: JSON.parse(fs.readFileSync(path.join(ROOT, "data/option_audio_map.json"), "utf8")),
+  hi_female: JSON.parse(fs.readFileSync(path.join(ROOT, "data/option_audio_map_hi_female.json"), "utf8")),
+  en_female: JSON.parse(fs.readFileSync(path.join(ROOT, "data/option_audio_map_en.json"), "utf8")),
+  en_male: JSON.parse(fs.readFileSync(path.join(ROOT, "data/option_audio_map_en_male.json"), "utf8")),
+};
 
 const TEACHERS = [
   { id: "meethi_madam", name: "Meethi Madam", glb: "meethi_madam.glb", lockedVoice: "Ahana", isFemale: true },
@@ -53,6 +59,9 @@ function checkClip(clipId, teacher) {
     return { ok: false, reason: "old_name_danda_sir", clipId };
   }
   const isMaya = voiceStr.includes(teacher.lockedVoice.toLowerCase()) && String(entry.model || entry.engine || "").toLowerCase().includes("maya");
+  if (!isMaya) {
+    return { ok: false, reason: `voice_mismatch_expected_${teacher.lockedVoice}_got_${entry.voice || "untagged"}`, clipId };
+  }
   return { ok: true, isMaya, clipId };
 }
 
@@ -105,9 +114,18 @@ for (const teacher of TEACHERS) {
       }
     };
 
+    const optMapKey = `${lang}_${teacher.isFemale ? "female" : "male"}`;
+    const optMap = OPT_MAPS[optMapKey];
+
     for (const q of sb.questions) {
       record(checkClip(`${qPrefix}${q.question_id}`, teacher));
       record(checkClip(`${expPrefix}${q.question_id}`, teacher));
+      // Check ALL 4 options for this question so NO option is ever silent!
+      const opts = lang === "en" ? q.options_en : q.options_hi;
+      for (const opt of opts) {
+        const optCid = optMap[opt];
+        record(optCid ? checkClip(optCid, teacher) : { ok: false, reason: `missing_option_audio(${opt})`, clipId: `opt:${opt}` });
+      }
       // Smart Board check
       checks++;
       totalChecks++;

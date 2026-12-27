@@ -8,9 +8,10 @@ import optionAudioMapEnMale from "../../data/option_audio_map_en_male.json";
 import optionAudioMapHiFemale from "../../data/option_audio_map_hi_female.json";
 import dandaSirData from "../../data/teachers/danda_sir.json";
 import meethiMadamData from "../../data/teachers/meethi_madam.json";
+import gappuRobotData from "../../data/teachers/gappu_robot.json";
 import touchReactionsData from "../../data/touch_reactions.json";
 import { audioEngine } from "@/lib/audioEngine";
-import { syncChildProgressToBackend } from "@/lib/backendClient";
+import { getSavedChildName, syncChildProgressToBackend } from "@/lib/backendClient";
 
 export type TouchZone = "nose" | "head" | "body";
 interface TouchReactionSpec {
@@ -69,7 +70,7 @@ export interface MathQuestion {
   answer: string;
 }
 
-export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam";
+export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot";
 
 export type ScientistClip =
   | "idle"
@@ -426,20 +427,23 @@ function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
     const enIntro = `en_${charId}_welcome`;
     if (audioEngine.getEntry(enIntro)) return enIntro;
   }
-  return charId === "meethi_madam"
-    ? "meethi_welcome_1"
-    : charId === "danda_sir"
-      ? "danda_welcome_1"
-      : charId === "aryabhata"
-        ? "intro_aryabhata"
-        : "intro";
+  return charId === "gappu_robot"
+    ? "gappu_welcome_1"
+    : charId === "meethi_madam"
+      ? "meethi_welcome_1"
+      : charId === "danda_sir"
+        ? "danda_welcome_1"
+        : charId === "aryabhata"
+          ? "intro_aryabhata"
+          : "intro";
 }
 
 const EN_WELCOME: Record<CharacterId, string> = {
   scientist: "Hello kids! I'm Scientist Uncle! Let's play a super fun quiz in my lab!",
   aryabhata: "Namaste young scholar! I am Aryabhata! Let's explore wisdom together!",
-  danda_sir: "Attention class! I'm Danda Sir! Answer sharply or my stick starts tapping!",
+  danda_sir: "Attention class! I'm Jadu Sir! Answer sharply and earn golden stars!",
   meethi_madam: "Hello sweethearts! I'm Sweet Madam! Let's learn and play together!",
+  gappu_robot: "Beep-beep! I'm Gappu Robot! Will you be my teacher and play with me?",
 };
 
 const EN_CORRECT: Record<CharacterId, string[]> = {
@@ -454,14 +458,19 @@ const EN_CORRECT: Record<CharacterId, string[]> = {
     "Splendid answer! You make the Gurukul proud!",
   ],
   danda_sir: [
-    "Hmph! Not bad at all! You escaped my stick today — bravo!",
-    "Sharp mind! Even Danda Sir has to clap for that one!",
+    "Hmph! Not bad at all! Magic wand salute — bravo!",
+    "Sharp mind! Even Jadu Sir has to clap for that one!",
     "Excellent! Keep that discipline up, superstar!",
   ],
   meethi_madam: [
     "Yay! What a sweet, spot-on answer! Golden Star for you!",
     "Wonderful job, sweetheart! Madam is so proud of you!",
     "Amazing! Keep shining bright like a little star!",
+  ],
+  gappu_robot: [
+    "Beep-beep! You taught me and I learned it! Awesome!",
+    "Yay! My battery is smiling brightly now!",
+    "You are the very best teacher, friend!",
   ],
 };
 
@@ -477,14 +486,19 @@ const EN_WRONG_SATIRE: Record<CharacterId, string[]> = {
     "Not quite yet — every great thinker tries again!",
   ],
   danda_sir: [
-    "Aha! My wooden stick is already twitching — focus and try again!",
-    "Whoa there! That answer nearly bent my cane! Look carefully!",
-    "Wake up, champ! Danda Sir is watching — pick the right one!",
+    "Aha! My magic wand is twitching — focus and try again!",
+    "Whoa there! Almost spun my glasses — look carefully!",
+    "Wake up, champ! Jadu Sir is watching — pick the right one!",
   ],
   meethi_madam: [
     "Aww, no worries sweetheart! Take a deep breath and try again!",
     "So close, dear! Madam is right here — pick the right button!",
     "It's okay! Even superstars learn by trying once more!",
+  ],
+  gappu_robot: [
+    "Hmm, shall we count it together, friend?",
+    "My bolt wiggled a little — let's check once more!",
+    "So close! Let's find the right answer as a team!",
   ],
 };
 
@@ -598,16 +612,11 @@ function pickRoundQuestions(
   let pool: MathQuestion[] = [];
 
   if (difficulty === "hard") {
-    // STRICT 8-10 yrs Hard Pool — ZERO toddler 1+1 or क-ख-ग questions!
-    const hardMath =
-      category === "math" || category === "all"
-        ? generateHardMathQuestions(category === "math" ? 25 : 14)
-        : [];
-    const hardNonMath =
+    // STRICT 8-10 yrs Hard Pool — use ONLY verified hard_questions.json (ZERO silent random runtime questions!)
+    pool =
       category === "all"
         ? [...hardBank]
         : hardBank.filter((q) => q.category === category);
-    pool = [...hardMath, ...hardNonMath];
   } else if (difficulty === "medium") {
     // STRICT 6-8 yrs Medium Pool — NO toddler 1+1, NO A-for-Apple, NO क-से-कमल!
     const base = category === "all" ? all : all.filter((q) => q.category === category);
@@ -618,11 +627,42 @@ function pickRoundQuestions(
     pool = base.filter((q) => classifyBaseDifficulty(q) === "easy");
   }
 
+  // Prefer unseen questions for this student so questions don't repeat until pool is exhausted
+  if (typeof window !== "undefined" && pool.length > 5) {
+    try {
+      const seenKey = `teacher_app_seen_${category}_${difficulty}`;
+      const seen: number[] = JSON.parse(window.localStorage.getItem(seenKey) || "[]");
+      const seenSet = new Set(seen);
+      const unseen = pool.filter((q) => !seenSet.has(q.id));
+      if (unseen.length >= 5) {
+        pool = unseen;
+      } else {
+        window.localStorage.removeItem(seenKey);
+      }
+      const nextSeen = [...seen, ...pool.slice(0, 10).map((q) => q.id)].slice(-250);
+      window.localStorage.setItem(seenKey, JSON.stringify(nextSeen));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  return pool;
+  // Shuffle each question's 4 options (keeping options & optionsEn perfectly aligned!) so index 0 isn't always right!
+  return pool.map((q) => {
+    const idx = q.options.map((_, k) => k);
+    for (let i = idx.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [idx[i], idx[j]] = [idx[j], idx[i]];
+    }
+    return {
+      ...q,
+      options: idx.map((k) => q.options[k]),
+      optionsEn: q.optionsEn ? idx.map((k) => q.optionsEn![k]) : undefined,
+    };
+  });
 }
 
 function pickRandomDistinct(arr: string[], lastIdx: number): [string, number] {
@@ -836,13 +876,16 @@ export const useGameStore = create<GameState>((set, get) => ({
     const introEntry = audioEngine.getEntry(introId);
     const dandaWelcome = dandaSirData.states.welcome[0];
     const meethiWelcome = meethiMadamData.states.welcome[0];
+    const gappuWelcome = gappuRobotData.states.welcome[0];
     set({
       clip:
-        charId === "danda_sir"
-          ? (dandaWelcome.animation as ScientistClip)
-          : charId === "meethi_madam"
-            ? (meethiWelcome.animation as ScientistClip)
-            : "talking",
+        charId === "gappu_robot"
+          ? (gappuWelcome.animation as ScientistClip)
+          : charId === "danda_sir"
+            ? (dandaWelcome.animation as ScientistClip)
+            : charId === "meethi_madam"
+              ? (meethiWelcome.animation as ScientistClip)
+              : "talking",
       faceMood:
         charId === "danda_sir"
           ? "thinking"
@@ -850,14 +893,16 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle:
         get().lang === "en"
           ? EN_WELCOME[charId]
-          : charId === "meethi_madam"
-            ? meethiWelcome.text
-            : charId === "danda_sir"
-              ? dandaWelcome.text
-              : introEntry?.text ??
-                (charId === "aryabhata"
-                  ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
-                  : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
+          : charId === "gappu_robot"
+            ? gappuWelcome.text
+            : charId === "meethi_madam"
+              ? meethiWelcome.text
+              : charId === "danda_sir"
+                ? dandaWelcome.text
+                : introEntry?.text ??
+                  (charId === "aryabhata"
+                    ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
+                    : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
     });
     await audioEngine.playClip(introId);
     if (timelineToken !== myToken) return;
@@ -1279,8 +1324,15 @@ export const useGameStore = create<GameState>((set, get) => ({
       const enClipCandidate = isSuperStreak
         ? `en_${state.characterId}_streak`
         : `en_${state.characterId}_ok_${(nextIdx % 3) + 1}`;
-      const clipId =
-        state.lang === "en" && audioEngine.getEntry(enClipCandidate)
+      const savedSlug = getSavedChildName().toLowerCase().replace(/[^a-z0-9]/g, "");
+      const personalNameClip = savedSlug ? `name_${savedSlug}_${state.characterId}_${state.lang}` : "";
+      const usePersonalName =
+        Boolean(personalNameClip) &&
+        Boolean(audioEngine.getEntry(personalNameClip)) &&
+        (nextScore % 2 === 1 || isSuperStreak);
+      const clipId = usePersonalName
+        ? personalNameClip
+        : state.lang === "en" && audioEngine.getEntry(enClipCandidate)
           ? enClipCandidate
           : hiClipId;
       const entry = audioEngine.getEntry(clipId);
@@ -1543,7 +1595,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         const cid = resolveCountClip(state.characterId, i, state.lang);
         // Single synchronized event: reveal stick + glow + IK pointer target + clean "=" equation
         set((s) => ({
-          subtitle: state.lang === "en" ? `${q.a} + ${q.b} = ${i}` : `${q.a} + ${q.b} = ${i}`,
+          subtitle: state.lang === "en" ? `Count: ${i}` : `गिनती: ${i}`,
           tally: { ...s.tally, drawnA: i, activeStickIndex: i },
         }));
         // Hand & pointer arrive ~0.2s BEFORE audio starts
@@ -1569,7 +1621,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         const totalSoFar = q.a + j;
         const cid = resolveCountClip(state.characterId, totalSoFar, state.lang);
         set((s) => ({
-          subtitle: `${q.a} + ${q.b} = ${totalSoFar}`,
+          subtitle: state.lang === "en" ? `Count: ${totalSoFar}` : `गिनती: ${totalSoFar}`,
           tally: { ...s.tally, drawnB: j, activeStickIndex: totalSoFar },
         }));
         // Hand & pointer arrive ~0.2s BEFORE audio starts

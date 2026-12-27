@@ -1,0 +1,722 @@
+[
+  {
+    "id": "mq_8037",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 6 गुणा 4 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8037",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 6 times 4?"
+  },
+  {
+    "id": "exp_8037",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "6 गुणा 4 बराबर 24 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8037",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "6 गुणा 4 बराबर 24 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8037",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "6 times 4 equals 24. Great job!"
+  },
+  {
+    "id": "en_mexp_8037",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "6 times 4 equals 24, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8038",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 7 गुणा 5 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8038",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 7 times 5?"
+  },
+  {
+    "id": "exp_8038",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "7 गुणा 5 बराबर 35 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8038",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "7 गुणा 5 बराबर 35 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8038",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "7 times 5 equals 35. Great job!"
+  },
+  {
+    "id": "en_mexp_8038",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "7 times 5 equals 35, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8039",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 8 गुणा 6 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8039",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 8 times 6?"
+  },
+  {
+    "id": "exp_8039",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "8 गुणा 6 बराबर 48 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8039",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "8 गुणा 6 बराबर 48 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8039",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "8 times 6 equals 48. Great job!"
+  },
+  {
+    "id": "en_mexp_8039",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "8 times 6 equals 48, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8040",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 9 गुणा 4 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8040",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 9 times 4?"
+  },
+  {
+    "id": "exp_8040",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "9 गुणा 4 बराबर 36 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8040",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "9 गुणा 4 बराबर 36 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8040",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "9 times 4 equals 36. Great job!"
+  },
+  {
+    "id": "en_mexp_8040",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "9 times 4 equals 36, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8041",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 12 गुणा 5 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8041",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 12 times 5?"
+  },
+  {
+    "id": "exp_8041",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "12 गुणा 5 बराबर 60 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8041",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "12 गुणा 5 बराबर 60 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8041",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "12 times 5 equals 60. Great job!"
+  },
+  {
+    "id": "en_mexp_8041",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "12 times 5 equals 60, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8042",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 15 जोड़ 17 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8042",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 15 plus 17?"
+  },
+  {
+    "id": "exp_8042",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "15 जोड़ 17 बराबर 32 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8042",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "15 जोड़ 17 बराबर 32 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8042",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "15 plus 17 equals 32. Great job!"
+  },
+  {
+    "id": "en_mexp_8042",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "15 plus 17 equals 32, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8043",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 25 जोड़ 18 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8043",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 25 plus 18?"
+  },
+  {
+    "id": "exp_8043",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "25 जोड़ 18 बराबर 43 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8043",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "25 जोड़ 18 बराबर 43 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8043",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "25 plus 18 equals 43. Great job!"
+  },
+  {
+    "id": "en_mexp_8043",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "25 plus 18 equals 43, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8044",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 50 घटाओ 16 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8044",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 50 minus 16?"
+  },
+  {
+    "id": "exp_8044",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "50 घटाओ 16 बराबर 34 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8044",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "50 घटाओ 16 बराबर 34 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8044",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "50 minus 16 equals 34. Great job!"
+  },
+  {
+    "id": "en_mexp_8044",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "50 minus 16 equals 34, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8045",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 72 घटाओ 28 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8045",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 72 minus 28?"
+  },
+  {
+    "id": "exp_8045",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "72 घटाओ 28 बराबर 44 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8045",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "72 घटाओ 28 बराबर 44 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8045",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "72 minus 28 equals 44. Great job!"
+  },
+  {
+    "id": "en_mexp_8045",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "72 minus 28 equals 44, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8046",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 36 भाग 6 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8046",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 36 divided by 6?"
+  },
+  {
+    "id": "exp_8046",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "36 भाग 6 बराबर 6 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8046",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "36 भाग 6 बराबर 6 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8046",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "36 divided by 6 equals 6. Great job!"
+  },
+  {
+    "id": "en_mexp_8046",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "36 divided by 6 equals 6, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8047",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 45 भाग 5 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8047",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 45 divided by 5?"
+  },
+  {
+    "id": "exp_8047",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "45 भाग 5 बराबर 9 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8047",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "45 भाग 5 बराबर 9 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8047",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "45 divided by 5 equals 9. Great job!"
+  },
+  {
+    "id": "en_mexp_8047",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "45 divided by 5 equals 9, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8048",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 56 भाग 8 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8048",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 56 divided by 8?"
+  },
+  {
+    "id": "exp_8048",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "56 भाग 8 बराबर 7 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8048",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "56 भाग 8 बराबर 7 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8048",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "56 divided by 8 equals 7. Great job!"
+  },
+  {
+    "id": "en_mexp_8048",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "56 divided by 8 equals 7, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8049",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 100 घटाओ 35 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8049",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 100 minus 35?"
+  },
+  {
+    "id": "exp_8049",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "100 घटाओ 35 बराबर 65 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8049",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "100 घटाओ 35 बराबर 65 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8049",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "100 minus 35 equals 65. Great job!"
+  },
+  {
+    "id": "en_mexp_8049",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "100 minus 35 equals 65, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8050",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 9 गुणा 7 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8050",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 9 times 7?"
+  },
+  {
+    "id": "exp_8050",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "9 गुणा 7 बराबर 63 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8050",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "9 गुणा 7 बराबर 63 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8050",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "9 times 7 equals 63. Great job!"
+  },
+  {
+    "id": "en_mexp_8050",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "9 times 7 equals 63, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8051",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 8 गुणा 8 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8051",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 8 times 8?"
+  },
+  {
+    "id": "exp_8051",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "8 गुणा 8 बराबर 64 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8051",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "8 गुणा 8 बराबर 64 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8051",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "8 times 8 equals 64. Great job!"
+  },
+  {
+    "id": "en_mexp_8051",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "8 times 8 equals 64, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8052",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 11 गुणा 6 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8052",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 11 times 6?"
+  },
+  {
+    "id": "exp_8052",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "11 गुणा 6 बराबर 66 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8052",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "11 गुणा 6 बराबर 66 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8052",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "11 times 6 equals 66. Great job!"
+  },
+  {
+    "id": "en_mexp_8052",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "11 times 6 equals 66, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8053",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 81 भाग 9 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8053",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 81 divided by 9?"
+  },
+  {
+    "id": "exp_8053",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "81 भाग 9 बराबर 9 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8053",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "81 भाग 9 बराबर 9 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8053",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "81 divided by 9 equals 9. Great job!"
+  },
+  {
+    "id": "en_mexp_8053",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "81 divided by 9 equals 9, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8054",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 40 जोड़ 35 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8054",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 40 plus 35?"
+  },
+  {
+    "id": "exp_8054",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "40 जोड़ 35 बराबर 75 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8054",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "40 जोड़ 35 बराबर 75 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8054",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "40 plus 35 equals 75. Great job!"
+  },
+  {
+    "id": "en_mexp_8054",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "40 plus 35 equals 75, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8055",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 64 भाग 8 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8055",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 64 divided by 8?"
+  },
+  {
+    "id": "exp_8055",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "64 भाग 8 बराबर 8 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8055",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "64 भाग 8 बराबर 8 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8055",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "64 divided by 8 equals 8. Great job!"
+  },
+  {
+    "id": "en_mexp_8055",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "64 divided by 8 equals 8, sweetheart. Well done!"
+  },
+  {
+    "id": "mq_8056",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 14 गुणा 3 कितना होता है?"
+  },
+  {
+    "id": "en_mq_8056",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Sweetheart, what is 14 times 3?"
+  },
+  {
+    "id": "exp_8056",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "14 गुणा 3 बराबर 42 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "mexp_8056",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "14 गुणा 3 बराबर 42 होता है बेटा। शाबाश!"
+  },
+  {
+    "id": "en_exp_8056",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "14 times 3 equals 42. Great job!"
+  },
+  {
+    "id": "en_mexp_8056",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "14 times 3 equals 42, sweetheart. Well done!"
+  }
+]

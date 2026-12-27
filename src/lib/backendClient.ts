@@ -16,8 +16,39 @@ export function getBackendBaseUrl(): string | null {
   return null;
 }
 
+export function getSavedChildName(): string {
+  if (typeof window === "undefined") return "";
+  return window.localStorage.getItem("teacher_app_child_name") || "";
+}
+
+export function saveChildName(name: string): string {
+  const clean = name.trim().slice(0, 24);
+  if (typeof window !== "undefined") {
+    if (clean) window.localStorage.setItem("teacher_app_child_name", clean);
+    else window.localStorage.removeItem("teacher_app_child_name");
+  }
+  const base = getBackendBaseUrl();
+  if (base && clean) {
+    void fetch(`${base}/api/progress`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        childId: clean,
+        category: "profile",
+        correct: true,
+        streak: 0,
+        sticker: `name:${clean}`,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  }
+  return clean;
+}
+
 export function getAnonymousChildId(): string {
   if (typeof window === "undefined") return "anon_device";
+  const savedName = getSavedChildName();
+  if (savedName) return savedName;
   const key = "teacher_app_anon_child_id";
   let id = window.localStorage.getItem(key);
   if (!id) {

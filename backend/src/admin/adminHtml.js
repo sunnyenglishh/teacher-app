@@ -157,7 +157,7 @@ export function renderAdminHtml() {
               <table class="w-full text-left text-xs">
                 <thead class="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
-                    <th class="px-4 py-3">ID</th>
+                    <th class="px-4 py-3">S.No</th>
                     <th class="px-4 py-3">Category</th>
                     <th class="px-4 py-3">Prompt</th>
                     <th class="px-4 py-3">Options</th>
@@ -168,6 +168,13 @@ export function renderAdminHtml() {
                 <tbody id="qBody" class="divide-y divide-slate-800/70"></tbody>
               </table>
             </div>
+            <div class="flex items-center justify-between border-t border-slate-800 bg-slate-950/50 px-4 py-3 text-xs">
+              <span id="qPageInfo" class="text-slate-400">Page 1</span>
+              <div class="flex gap-2">
+                <button id="qPrevBtn" onclick="changeQPage(-1)" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 font-semibold text-slate-300 hover:bg-slate-800 disabled:opacity-40">&larr; Prev</button>
+                <button id="qNextBtn" onclick="changeQPage(1)" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 font-semibold text-slate-300 hover:bg-slate-800 disabled:opacity-40">Next &rarr;</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -176,7 +183,7 @@ export function renderAdminHtml() {
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-sm font-bold text-white">All Teachers — Hindi &amp; English Voice Readiness</h2>
-              <p class="text-xs text-slate-400">Live audit across all 4 3D teachers (zero dropdown switching needed).</p>
+              <p class="text-xs text-slate-400">Live audit across all 5 3D teachers (zero dropdown switching needed).</p>
             </div>
             <button onclick="loadAudit()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 transition">Refresh Audit</button>
           </div>
@@ -212,12 +219,12 @@ export function renderAdminHtml() {
             <table class="w-full text-left text-xs">
               <thead class="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
                 <tr>
-                  <th class="px-4 py-3">Child ID</th>
+                  <th class="px-4 py-3">Child Name / ID</th>
                   <th class="px-4 py-3">Answered</th>
                   <th class="px-4 py-3">Correct</th>
                   <th class="px-4 py-3">Best Streak</th>
                   <th class="px-4 py-3">Days Played</th>
-                  <th class="px-4 py-3">Last Updated</th>
+                  <th class="px-4 py-3 text-right">Name Audio Prompt</th>
                 </tr>
               </thead>
               <tbody id="pBody" class="divide-y divide-slate-800/70"></tbody>
@@ -266,6 +273,9 @@ export function renderAdminHtml() {
     const TITLES = { overview: 'Dashboard Overview', questions: 'Questions Bank', audio: 'Voice & Audio Audit', teachers: '3D Teachers & Voice Locks', progress: 'Child Progress Reports' };
     const VALID_TABS = ['overview', 'questions', 'audio', 'teachers', 'progress'];
     let cachedQuestions = [];
+    let qPage = 0;
+    const Q_PAGE_SIZE = 20;
+    let qTotal = 0;
 
     function tabFromPath() {
       const parts = window.location.pathname.split('/').filter(Boolean);
@@ -326,32 +336,44 @@ export function renderAdminHtml() {
         ['Total Questions', totalQ, '5 Categories • 3 Tiers', 'text-amber-400'],
         ['Audio Manifest', s.audioClips || 0, 'HI + EN Voice Entries', 'text-sky-400'],
         ['Lipsync Files', s.lipsyncFiles || 0, 'Zero 404 Indexed', 'text-emerald-400'],
-        ['3D Teachers', 4, 'Locked Maya 2 Profiles', 'text-fuchsia-400']
+        ['3D Teachers', 5, 'Locked Maya 2 Profiles', 'text-fuchsia-400']
       ].map(([l, v, sub, color]) =>
         '<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5"><div class="text-xs font-semibold uppercase tracking-wider text-slate-400">' + l + '</div><div class="mt-2 text-3xl font-black ' + color + '">' + v + '</div><div class="mt-1 text-xs text-slate-500">' + sub + '</div></div>'
       ).join('');
     }
 
-    async function loadQuestions() {
+    async function loadQuestions(resetPage = true) {
+      if (resetPage) qPage = 0;
       const cat = document.getElementById('qCat').value;
       const diff = document.getElementById('qDiff').value;
       const lang = document.getElementById('qLang').value;
-      const res = await fetch('/api/questions?category=' + cat + '&difficulty=' + diff + '&lang=' + lang + '&limit=50');
+      const offset = qPage * Q_PAGE_SIZE;
+      const res = await fetch('/api/questions?category=' + cat + '&difficulty=' + diff + '&lang=' + lang + '&limit=' + Q_PAGE_SIZE + '&offset=' + offset);
       const data = await res.json();
       cachedQuestions = data.questions || [];
-      document.getElementById('qMeta').textContent = 'Source: ' + (data.source || 'local') + ' • ' + cachedQuestions.length + ' / ' + (data.meta?.total || 0);
-      renderQuestions(cachedQuestions);
+      qTotal = data.meta?.total || cachedQuestions.length;
+      const totalPages = Math.max(1, Math.ceil(qTotal / Q_PAGE_SIZE));
+      document.getElementById('qMeta').textContent = 'Source: ' + (data.source || 'local') + ' • Total: ' + qTotal;
+      document.getElementById('qPageInfo').textContent = 'Page ' + (qPage + 1) + ' of ' + totalPages + ' (' + (qTotal === 0 ? 0 : offset + 1) + '-' + Math.min(offset + cachedQuestions.length, qTotal) + ' of ' + qTotal + ')';
+      document.getElementById('qPrevBtn').disabled = qPage <= 0;
+      document.getElementById('qNextBtn').disabled = qPage + 1 >= totalPages;
+      renderQuestions(cachedQuestions, offset);
+    }
+
+    function changeQPage(delta) {
+      qPage = Math.max(0, qPage + delta);
+      loadQuestions(false);
     }
 
     function filterTable() {
       const q = (document.getElementById('qSearch').value || '').toLowerCase();
-      renderQuestions(cachedQuestions.filter(item => String(item.prompt || '').toLowerCase().includes(q)));
+      renderQuestions(cachedQuestions.filter(item => String(item.prompt || '').toLowerCase().includes(q)), qPage * Q_PAGE_SIZE);
     }
 
-    function renderQuestions(list) {
-      document.getElementById('qBody').innerHTML = list.map(q =>
-        '<tr class="hover:bg-slate-800/40 transition"><td class="px-4 py-3 font-mono text-slate-400">#' + q.id + '</td><td class="px-4 py-3"><span class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">' + q.category + '</span></td><td class="px-4 py-3 font-medium text-white">' + q.prompt + '</td><td class="px-4 py-3 text-slate-400">' + (q.options || []).join(' • ') + '</td><td class="px-4 py-3 font-bold text-emerald-400">' + q.answer + '</td><td class="px-4 py-3 text-right"><button onclick="deleteQuestion(' + q.id + ')" class="rounded-md border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-300 hover:bg-rose-500/20">Delete</button></td></tr>'
-      ).join('');
+    function renderQuestions(list, offset = 0) {
+      document.getElementById('qBody').innerHTML = list.length ? list.map((q, idx) =>
+        '<tr class="hover:bg-slate-800/40 transition"><td class="px-4 py-3 font-mono font-bold text-amber-300">' + (offset + idx + 1) + ' <span class="text-[10px] font-normal text-slate-500">(#' + q.id + ')</span></td><td class="px-4 py-3"><span class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">' + q.category + '</span></td><td class="px-4 py-3 font-medium text-white">' + q.prompt + '</td><td class="px-4 py-3 text-slate-400">' + (q.options || []).join(' • ') + '</td><td class="px-4 py-3 font-bold text-emerald-400">' + q.answer + '</td><td class="px-4 py-3 text-right"><button onclick="deleteQuestion(' + q.id + ')" class="rounded-md border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-300 hover:bg-rose-500/20">Delete</button></td></tr>'
+      ).join('') : '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">No questions in this filter.</td></tr>';
     }
 
     async function addQuestion() {
@@ -397,6 +419,7 @@ export function renderAdminHtml() {
         { id: 'scientist', name: 'वैज्ञानिक अंकल (Scientist Uncle)', voice: 'Ritvik', accent: 'from-sky-500 to-cyan-400' },
         { id: 'aryabhata', name: 'आर्यभट्ट जी (Aryabhata Ji)', voice: 'Siddhant', accent: 'from-amber-500 to-yellow-400' },
         { id: 'danda_sir', name: 'जादू सर (Jadu Sir)', voice: 'Abhay', accent: 'from-violet-500 to-purple-400' },
+        { id: 'gappu_robot', name: 'गप्पू रोबोट (Gappu Robot)', voice: 'Nakul', accent: 'from-sky-400 to-blue-500' },
       ];
       const results = await Promise.all(
         teachers.map(async (t) => {
@@ -481,10 +504,29 @@ export function renderAdminHtml() {
     }
 
     let sampleAudio = null;
+    function showToast(msg, isErr = false) {
+      let el = document.getElementById('adminToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'adminToast';
+        el.className = 'fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl transition-opacity duration-300';
+        document.body.appendChild(el);
+      }
+      el.className = 'fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl transition-opacity duration-300 ' +
+        (isErr ? 'border-rose-500/40 bg-rose-950/95 text-rose-200' : 'border-emerald-500/40 bg-emerald-950/95 text-emerald-200');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.opacity = '0'; }, 3200);
+    }
+
     function playTeacherSample(teacherId) {
       if (sampleAudio) { sampleAudio.pause(); sampleAudio = null; }
-      sampleAudio = new Audio('/api/audio/sample/' + encodeURIComponent(teacherId) + '?t=' + Date.now());
-      sampleAudio.play().catch(() => alert('Sample audio could not play.'));
+      const sel = document.querySelector('select[data-tid="' + teacherId + '"]');
+      const voice = sel ? sel.value : '';
+      const url = '/api/audio/sample/' + encodeURIComponent(teacherId) + '?voice=' + encodeURIComponent(voice) + '&t=' + Date.now();
+      sampleAudio = new Audio(url);
+      sampleAudio.play().then(() => showToast('Playing preview: ' + teacherId + (voice ? ' (' + voice + ')' : ''))).catch(() => showToast('Sample audio could not play for ' + (voice || teacherId), true));
     }
 
     async function updateTeacherVoice(teacherId, mayaVoice) {
@@ -494,22 +536,47 @@ export function renderAdminHtml() {
         body: JSON.stringify({ mayaVoice }),
       });
       const data = await res.json();
-      if (data.ok) alert('Updated ' + teacherId + ' -> Maya 2 voice: ' + mayaVoice + ' (' + data.savedTo + ')');
+      if (data.ok) {
+        const btn = document.querySelector('button[data-tid="' + teacherId + '"][data-voice]');
+        if (btn) btn.dataset.voice = mayaVoice;
+        showToast('Saved ' + teacherId + ' → Maya 2 voice: ' + mayaVoice + ' (' + data.savedTo + ')');
+      } else {
+        showToast(data.error || 'Failed to update voice', true);
+      }
     }
 
     function copyColabCmd(teacherId, voice) {
       const url = window.location.origin + '/api/admin/colab-batch/' + encodeURIComponent(teacherId) + '?voice=' + encodeURIComponent(voice);
       const cmd = '!curl -sL "' + url + '" -o /content/batch.json && echo "Ready for Maya 2 (' + voice + ')"';
       navigator.clipboard?.writeText(cmd);
-      alert('Colab sync command copied for ' + teacherId + ' (' + voice + ')!');
+      showToast('Colab sync command copied for ' + teacherId + ' (' + voice + ')!');
     }
 
     async function loadProgress() {
       const res = await fetch('/api/admin/progress');
       const data = await res.json();
       document.getElementById('pBody').innerHTML = (data.children || []).length
-        ? data.children.map(c => '<tr class="hover:bg-slate-800/40"><td class="px-4 py-3 font-semibold text-white">' + c.childId + '</td><td class="px-4 py-3">' + c.totalAnswered + '</td><td class="px-4 py-3 text-emerald-400 font-bold">' + c.totalCorrect + '</td><td class="px-4 py-3 text-amber-400 font-bold">' + c.bestStreak + '</td><td class="px-4 py-3">' + (c.daysPlayed?.length || 0) + '</td><td class="px-4 py-3 text-slate-400">' + (c.updatedAt || '—') + '</td></tr>').join('')
-        : '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No child progress recorded yet.</td></tr>';
+        ? data.children.map(c =>
+            '<tr class="hover:bg-slate-800/40">' +
+              '<td class="px-4 py-3 font-bold text-white">' + c.childId + '</td>' +
+              '<td class="px-4 py-3">' + c.totalAnswered + '</td>' +
+              '<td class="px-4 py-3 text-emerald-400 font-bold">' + c.totalCorrect + '</td>' +
+              '<td class="px-4 py-3 text-amber-400 font-bold">' + c.bestStreak + '</td>' +
+              '<td class="px-4 py-3">' + (c.daysPlayed?.length || 0) + '</td>' +
+              '<td class="px-4 py-3 text-right"><button data-cname="' + c.childId + '" onclick="copyNameAudioPrompt(this.dataset.cname)" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">Copy Name Audio Prompt</button></td>' +
+            '</tr>'
+          ).join('')
+        : '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No child names or progress recorded yet.</td></tr>';
+    }
+
+    function copyNameAudioPrompt(name) {
+      const lines = [
+        'for tid, voice in [("meethi_madam","Ahana"),("scientist","Ritvik"),("aryabhata","Siddhant"),("danda_sir","Abhay"),("gappu_robot","Nakul")]:',
+        '    sf.write(f"/tmp/name_{tid}_hi.wav", tts.generate("शाबाश ' + name + '! बिल्कुल सही जवाब!", lang="hi", voice=voice, normalize=True), 24000)',
+        '    sf.write(f"/tmp/name_{tid}_en.wav", tts.generate("Great job, ' + name + '! That is right!", lang="en", voice=voice, normalize=True), 24000)'
+      ];
+      navigator.clipboard?.writeText(lines.join('\\n'));
+      showToast('Copied ALL-5-MODELS Name Audio command for "' + name + '"!');
     }
 
     async function logoutAdmin() {

@@ -27,11 +27,12 @@ import {
   X,
 } from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
-import { OptionArtwork, getAliveWrongReaction, stripOptionEmoji } from "@/components/OptionArtwork";
+import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { toggleReducedMotion, useReducedMotion } from "@/character/core/reducedMotionStore";
 import { audioEngine, type AudioStatusSnapshot } from "@/lib/audioEngine";
+import { getSavedChildName, saveChildName } from "@/lib/backendClient";
 import { useGameStore, type DifficultyLevel, type SubjectCategory } from "@/store/gameStore";
 
 const LabScene3D = dynamic(
@@ -169,6 +170,16 @@ const TEACHER_META = {
       "border-pink-300/80 bg-pink-400/15 text-pink-100 shadow-[0_12px_30px_rgba(236,72,153,0.20)]",
     badgeClass: "bg-pink-300 text-slate-950",
   },
+  gappu_robot: {
+    name: "गप्पू रोबोट",
+    nameEn: "Gappu Robot",
+    tagline: "बातूनी रोबोट दोस्त",
+    taglineEn: "Your Chatty Robot Friend",
+    modelUrl: "/models/gappu_robot.glb?v=4",
+    activeClass:
+      "border-sky-300/80 bg-sky-400/15 text-sky-100 shadow-[0_12px_30px_rgba(56,189,248,0.24)]",
+    badgeClass: "bg-sky-300 text-slate-950",
+  },
 } as const;
 
 export default function VaigyanikUnclePage() {
@@ -241,6 +252,11 @@ export default function VaigyanikUnclePage() {
     }
   };
 
+  const [childName, setChildName] = useState("");
+  useEffect(() => {
+    setChildName(getSavedChildName());
+  }, []);
+
   useEffect(() => {
     return audioEngine.subscribeStatus(setAudioStatus);
   }, []);
@@ -254,17 +270,25 @@ export default function VaigyanikUnclePage() {
   useEffect(() => {
     if (started) return;
     const activeUrl =
-      characterId === "danda_sir"
-        ? "/models/danda_sir.glb"
-        : characterId === "aryabhata"
-          ? "/models/aryabhata.glb"
-          : "/models/scientist.glb";
+      characterId === "gappu_robot"
+        ? "/models/gappu_robot.glb?v=4"
+        : characterId === "danda_sir"
+          ? "/models/danda_sir.glb"
+          : characterId === "aryabhata"
+            ? "/models/aryabhata.glb"
+            : characterId === "meethi_madam"
+              ? "/models/meethi_madam.glb"
+              : "/models/scientist.glb";
     const introId =
-      characterId === "danda_sir"
-        ? "danda_welcome_1"
-        : characterId === "aryabhata"
-          ? "intro_aryabhata"
-          : "intro";
+      characterId === "gappu_robot"
+        ? "gappu_welcome_1"
+        : characterId === "danda_sir"
+          ? "danda_welcome_1"
+          : characterId === "aryabhata"
+            ? "intro_aryabhata"
+            : characterId === "meethi_madam"
+              ? "meethi_welcome_1"
+              : "intro";
     const prof = detectDeviceProfile();
     const tid = window.setTimeout(() => {
       void sharedAssetManager.preloadAndParse(activeUrl);
@@ -280,6 +304,29 @@ export default function VaigyanikUnclePage() {
   }, [started, characterId]);
 
   const currentQ = roundQuestions[currentIdx];
+
+  // Auto-repeat question if child is inactive for 15s OR returns after switching apps/tabs
+  useEffect(() => {
+    if (!started || isFinished || phase !== "asking" || isBusy || !currentQ) return;
+    let repeatedOnce = false;
+    const inactivityTimer = window.setTimeout(() => {
+      if (!repeatedOnce) {
+        repeatedOnce = true;
+        void replayQuestion();
+      }
+    }, 15000);
+
+    const onReturn = () => {
+      if (document.visibilityState === "visible") {
+        void replayQuestion();
+      }
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => {
+      window.clearTimeout(inactivityTimer);
+      document.removeEventListener("visibilitychange", onReturn);
+    };
+  }, [started, isFinished, phase, isBusy, currentQ, replayQuestion]);
   const totalQuestions = Math.max(1, roundQuestions.length);
   const progressPct = Math.min(
     100,
@@ -300,6 +347,28 @@ export default function VaigyanikUnclePage() {
           className="start-card"
         >
           <div className="mx-auto max-w-[38ch]">
+            {/* Dynamic Child Name Input (e.g. Victor) — synced directly to Admin Panel */}
+            <div className="mb-3 flex items-center justify-center gap-2">
+              <input
+                type="text"
+                value={childName}
+                onChange={(e) => setChildName(e.target.value)}
+                onBlur={() => saveChildName(childName)}
+                maxLength={24}
+                placeholder={lang === "en" ? "Child's Name (e.g. Victor)" : "बच्चे का नाम लिखें (जैसे Victor)"}
+                className="w-56 rounded-full border border-amber-400/50 bg-slate-900/80 px-4 py-1.5 text-center text-xs font-bold text-amber-200 placeholder-slate-400 focus:border-amber-300 focus:outline-none"
+              />
+              {childName.trim() && (
+                <button
+                  type="button"
+                  onClick={() => saveChildName(childName)}
+                  className="rounded-full bg-amber-400 px-3 py-1.5 text-[11px] font-black text-slate-950 shadow hover:bg-amber-300 transition"
+                >
+                  {lang === "en" ? "Save" : "सेव"}
+                </button>
+              )}
+            </div>
+
             {/* Start-Screen Language Switcher (persisted in localStorage) */}
             <div className="mb-3 flex justify-center">
               <div
@@ -344,7 +413,7 @@ export default function VaigyanikUnclePage() {
 
           {/* Container-Query Responsive Character Cards */}
           <div className="teacher-grid">
-            {(["scientist", "aryabhata", "danda_sir", "meethi_madam"] as const).map((id) => {
+            {(["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot"] as const).map((id) => {
               const meta = TEACHER_META[id];
               const isSelected = characterId === id;
               return (
@@ -491,6 +560,32 @@ export default function VaigyanikUnclePage() {
                       <circle cx="58" cy="41" r="2.6" fill="#facc15" />
                       {/* Warm Smile */}
                       <path d="M34 45 Q40 50 46 45" fill="none" stroke="#be123c" strokeWidth="2.4" strokeLinecap="round" />
+                    </svg>
+                  )}
+
+                  {id === "gappu_robot" && (
+                    <svg viewBox="0 0 80 80" className="teacher-avatar" aria-label="गप्पू रोबोट">
+                      {/* Top antenna */}
+                      <line x1="40" y1="10" x2="40" y2="18" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+                      <circle cx="40" cy="8" r="4.5" fill="#ffd43b" />
+                      {/* Yellow round bolt ears */}
+                      <circle cx="17" cy="37" r="6" fill="#ffd43b" />
+                      <circle cx="63" cy="37" r="6" fill="#ffd43b" />
+                      {/* Sky-blue torso + yellow heart */}
+                      <path d="M22 76 C22 57 29 53 40 53 C51 53 58 57 58 76 Z" fill="#2196f3" />
+                      <path d="M40 69 C35 65 33 61 36 59 C38 57.5 40 59.5 40 59.5 C40 59.5 42 57.5 44 59 C47 61 45 65 40 69 Z" fill="#ffd43b" />
+                      {/* Round white head with sky-blue rim */}
+                      <circle cx="40" cy="36" r="19" fill="#f8fafc" stroke="#2196f3" strokeWidth="3.5" />
+                      {/* Big dark-blue sparkling eyes */}
+                      <circle cx="32.5" cy="34" r="5" fill="#0d3b66" />
+                      <circle cx="47.5" cy="34" r="5" fill="#0d3b66" />
+                      <circle cx="34" cy="32.5" r="1.8" fill="#ffffff" />
+                      <circle cx="49" cy="32.5" r="1.8" fill="#ffffff" />
+                      {/* Rosy pink cheeks */}
+                      <circle cx="25.5" cy="40" r="3.4" fill="#f783ac" opacity="0.85" />
+                      <circle cx="54.5" cy="40" r="3.4" fill="#f783ac" opacity="0.85" />
+                      {/* Happy smiling mouth */}
+                      <path d="M32 43 Q40 51 48 43 Z" fill="#6b1d2b" />
                     </svg>
                   )}
 
@@ -821,8 +916,8 @@ export default function VaigyanikUnclePage() {
 
           {/* Bottom 4 Large Picture Cards (2x2 on Portrait Phone, 4-across on Laptop, ZERO क ख ग घ labels, ZERO emojis!) */}
           {!isFinished && currentQ && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2">
-              <div className="pointer-events-auto mx-auto grid w-full max-w-4xl grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-2.5 sm:px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2">
+              <div className="pointer-events-auto mx-auto grid w-full max-w-[min(100%,56rem)] grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
                 {currentQ.options.map((opt, idx) => {
                   const isCorrectPicked = selectedOption === opt && opt === currentQ.answer;
                   const isWrongPicked = lastWrongOption === opt;
@@ -861,7 +956,7 @@ export default function VaigyanikUnclePage() {
                           (phase === "guide" && opt !== currentQ.answer)
                         }
                         onClick={() => selectOption(opt)}
-                        className={`toy-btn flex w-full min-h-[82px] sm:min-h-[92px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition ${
+                        className={`toy-btn flex w-full min-w-0 min-h-[80px] sm:min-h-[90px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition overflow-hidden ${
                           phase === "guide" && opt === currentQ.answer
                             ? "animate-pulse ring-4 ring-emerald-300 shadow-[0_0_28px_rgba(52,211,153,0.75)] "
                             : phase === "guide" && opt !== currentQ.answer
@@ -876,7 +971,7 @@ export default function VaigyanikUnclePage() {
                               ? "bg-gradient-to-b from-rose-500 to-rose-700 [--toy-shadow:#7f1d1d] text-white ring-2 ring-rose-300"
                               : trueColor
                                 ? trueColor.tileClass
-                                : OPTION_STYLES[idx % OPTION_STYLES.length]
+                                : getSemanticOptionTileClass(opt, OPTION_STYLES[idx % OPTION_STYLES.length])
                         }`}
                       >
                         <OptionArtwork label={displayRaw} size={42} />

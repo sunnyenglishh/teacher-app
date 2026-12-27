@@ -1,4 +1,4 @@
-export type SafeTintTeacher = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam";
+export type SafeTintTeacher = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot";
 export type SafeTintMood = "normal" | "wrong";
 
 export interface SafeFaceTint {

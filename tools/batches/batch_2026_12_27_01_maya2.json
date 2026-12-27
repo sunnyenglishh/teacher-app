@@ -1,0 +1,282 @@
+[
+  {
+    "id": "mq_8037",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "6 गुणा 4 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8037",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 6 times 4 ?"
+  },
+  {
+    "id": "mq_8038",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "7 गुणा 5 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8038",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 7 times 5 ?"
+  },
+  {
+    "id": "mq_8039",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "8 गुणा 6 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8039",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 8 times 6 ?"
+  },
+  {
+    "id": "mq_8040",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "9 गुणा 4 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8040",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 9 times 4 ?"
+  },
+  {
+    "id": "mq_8041",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "12 गुणा 5 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8041",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 12 times 5 ?"
+  },
+  {
+    "id": "mq_8042",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "15 + 17 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8042",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 15 + 17 ?"
+  },
+  {
+    "id": "mq_8043",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "25 + 18 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8043",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 25 + 18 ?"
+  },
+  {
+    "id": "mq_8044",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "50 - 16 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8044",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 50 - 16 ?"
+  },
+  {
+    "id": "mq_8045",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "72 - 28 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8045",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 72 - 28 ?"
+  },
+  {
+    "id": "mq_8046",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "36 भाग 6 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8046",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 36 divided by 6 ?"
+  },
+  {
+    "id": "mq_8047",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "45 भाग 5 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8047",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 45 divided by 5 ?"
+  },
+  {
+    "id": "mq_8048",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "56 भाग 8 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8048",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 56 divided by 8 ?"
+  },
+  {
+    "id": "mq_8049",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "100 - 35 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8049",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 100 - 35 ?"
+  },
+  {
+    "id": "mq_8050",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "9 गुणा 7 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8050",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 9 times 7 ?"
+  },
+  {
+    "id": "mq_8051",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "8 गुणा 8 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8051",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 8 times 8 ?"
+  },
+  {
+    "id": "mq_8052",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "11 गुणा 6 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8052",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 11 times 6 ?"
+  },
+  {
+    "id": "mq_8053",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "81 भाग 9 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8053",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 81 divided by 9 ?"
+  },
+  {
+    "id": "mq_8054",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "40 + 35 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8054",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 40 + 35 ?"
+  },
+  {
+    "id": "mq_8055",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "64 भाग 8 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8055",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 64 divided by 8 ?"
+  },
+  {
+    "id": "mq_8056",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "14 गुणा 3 कितना होता है ?"
+  },
+  {
+    "id": "en_mq_8056",
+    "batchId": "batch_2026_12_27_01",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is 14 times 3 ?"
+  }
+]

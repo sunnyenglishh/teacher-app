@@ -102,5 +102,31 @@
       "fx": "none",
       "emoji": "🪔"
     }
+  },
+  "gappu_robot": {
+    "nose": {
+      "hi": "बीप-बीप! मेरी चमकदार नाक दबाई! अब चलो प्यार से सवाल हल करें दोस्त!",
+      "en": "Beep-beep! You booped my shiny nose! Let's solve this quiz together, friend!",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "hop",
+      "emoji": "🤖"
+    },
+    "head": {
+      "hi": "डिंग-डोंग! मेरे एंटीना से आइडिया सिग्नल मिल गया! चलो जवाब ढूँढें!",
+      "en": "Ding-dong! My antenna just got a bright idea! Let's find the answer!",
+      "mood": "surprised",
+      "clip": "talking",
+      "fx": "confetti",
+      "emoji": "📡"
+    },
+    "body": {
+      "hi": "ही-ही! गुदगुदी मत करो, मेरे नट-बोल्ट हँस रहे हैं! अब सही बटन दबाओ!",
+      "en": "Hee-hee! Don't tickle me, my bolts are giggling! Now tap the right answer!",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "hearts",
+      "emoji": "💛"
+    }
   }
 }

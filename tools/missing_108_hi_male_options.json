@@ -1,0 +1,758 @@
+[
+  {
+    "id": "opt_hm_1",
+    "optionKey": "मंगल (Mars)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मंगल"
+  },
+  {
+    "id": "opt_hm_2",
+    "optionKey": "शुक्र (Venus)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शुक्र"
+  },
+  {
+    "id": "opt_hm_3",
+    "optionKey": "शनि (Saturn)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शनि"
+  },
+  {
+    "id": "opt_hm_4",
+    "optionKey": "बुध (Mercury)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बुध"
+  },
+  {
+    "id": "opt_hm_5",
+    "optionKey": "बृहस्पति (Jupiter)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बृहस्पति"
+  },
+  {
+    "id": "opt_hm_6",
+    "optionKey": "पृथ्वी (Earth)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पृथ्वी"
+  },
+  {
+    "id": "opt_hm_7",
+    "optionKey": "206",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "206"
+  },
+  {
+    "id": "opt_hm_8",
+    "optionKey": "106",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "106"
+  },
+  {
+    "id": "opt_hm_9",
+    "optionKey": "306",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "306"
+  },
+  {
+    "id": "opt_hm_10",
+    "optionKey": "150",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "150"
+  },
+  {
+    "id": "opt_hm_11",
+    "optionKey": "प्रकाश संश्लेषण (Photosynthesis)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प्रकाश संश्लेषण"
+  },
+  {
+    "id": "opt_hm_12",
+    "optionKey": "वाष्पीकरण (Evaporation)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "वाष्पीकरण"
+  },
+  {
+    "id": "opt_hm_13",
+    "optionKey": "पाचन (Digestion)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पाचन"
+  },
+  {
+    "id": "opt_hm_14",
+    "optionKey": "श्वसन (Respiration)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "श्वसन"
+  },
+  {
+    "id": "opt_hm_15",
+    "optionKey": "100°C",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "100°C"
+  },
+  {
+    "id": "opt_hm_16",
+    "optionKey": "50°C",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "50°C"
+  },
+  {
+    "id": "opt_hm_17",
+    "optionKey": "0°C",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "0°C"
+  },
+  {
+    "id": "opt_hm_18",
+    "optionKey": "200°C",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "200°C"
+  },
+  {
+    "id": "opt_hm_19",
+    "optionKey": "10°C",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "10°C"
+  },
+  {
+    "id": "opt_hm_20",
+    "optionKey": "विटामिन D",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "विटामिन D"
+  },
+  {
+    "id": "opt_hm_21",
+    "optionKey": "विटामिन C",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "विटामिन C"
+  },
+  {
+    "id": "opt_hm_22",
+    "optionKey": "विटामिन B",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "विटामिन B"
+  },
+  {
+    "id": "opt_hm_23",
+    "optionKey": "विटामिन K",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "विटामिन K"
+  },
+  {
+    "id": "opt_hm_24",
+    "optionKey": "त्वचा (Skin)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "त्वचा"
+  },
+  {
+    "id": "opt_hm_25",
+    "optionKey": "हृदय (Heart)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हृदय"
+  },
+  {
+    "id": "opt_hm_26",
+    "optionKey": "मस्तिष्क (Brain)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मस्तिष्क"
+  },
+  {
+    "id": "opt_hm_27",
+    "optionKey": "फेफड़े (Lungs)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "फेफड़े"
+  },
+  {
+    "id": "opt_hm_28",
+    "optionKey": "कार्बन डाइऑक्साइड (CO₂)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कार्बन डाइऑक्साइड"
+  },
+  {
+    "id": "opt_hm_29",
+    "optionKey": "ऑक्सीजन (O₂)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऑक्सीजन"
+  },
+  {
+    "id": "opt_hm_30",
+    "optionKey": "हीलियम",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हीलियम"
+  },
+  {
+    "id": "opt_hm_31",
+    "optionKey": "नाइट्रोजन",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नाइट्रोजन"
+  },
+  {
+    "id": "opt_hm_32",
+    "optionKey": "गुरुत्वाकर्षण (Gravity)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गुरुत्वाकर्षण"
+  },
+  {
+    "id": "opt_hm_33",
+    "optionKey": "घर्षण (Friction)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "घर्षण"
+  },
+  {
+    "id": "opt_hm_34",
+    "optionKey": "चुंबकत्व (Magnetism)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चुंबकत्व"
+  },
+  {
+    "id": "opt_hm_35",
+    "optionKey": "विद्युत (Electricity)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "विद्युत"
+  },
+  {
+    "id": "opt_hm_36",
+    "optionKey": "सूर्य (Sun)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सूर्य"
+  },
+  {
+    "id": "opt_hm_37",
+    "optionKey": "ध्रुव तारा",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ध्रुव तारा"
+  },
+  {
+    "id": "opt_hm_38",
+    "optionKey": "चाँद (Moon)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चाँद"
+  },
+  {
+    "id": "opt_hm_39",
+    "optionKey": "खून (Blood)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "खून"
+  },
+  {
+    "id": "opt_hm_40",
+    "optionKey": "पानी (Water)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पानी"
+  },
+  {
+    "id": "opt_hm_41",
+    "optionKey": "हवा (Air)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हवा"
+  },
+  {
+    "id": "opt_hm_42",
+    "optionKey": "भोजन (Food)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भोजन"
+  },
+  {
+    "id": "opt_hm_43",
+    "optionKey": "Went",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Went"
+  },
+  {
+    "id": "opt_hm_44",
+    "optionKey": "Goed",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Goed"
+  },
+  {
+    "id": "opt_hm_45",
+    "optionKey": "Going",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Going"
+  },
+  {
+    "id": "opt_hm_46",
+    "optionKey": "Goes",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Goes"
+  },
+  {
+    "id": "opt_hm_47",
+    "optionKey": "Children",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Children"
+  },
+  {
+    "id": "opt_hm_48",
+    "optionKey": "Childs",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Childs"
+  },
+  {
+    "id": "opt_hm_49",
+    "optionKey": "Childes",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Childes"
+  },
+  {
+    "id": "opt_hm_50",
+    "optionKey": "Childrens",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Childrens"
+  },
+  {
+    "id": "opt_hm_51",
+    "optionKey": "Courageous",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Courageous"
+  },
+  {
+    "id": "opt_hm_52",
+    "optionKey": "Scared",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Scared"
+  },
+  {
+    "id": "opt_hm_53",
+    "optionKey": "Lazy",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Lazy"
+  },
+  {
+    "id": "opt_hm_54",
+    "optionKey": "Weak",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Weak"
+  },
+  {
+    "id": "opt_hm_55",
+    "optionKey": "Modern",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Modern"
+  },
+  {
+    "id": "opt_hm_56",
+    "optionKey": "Old",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Old"
+  },
+  {
+    "id": "opt_hm_57",
+    "optionKey": "Past",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Past"
+  },
+  {
+    "id": "opt_hm_58",
+    "optionKey": "Historic",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Historic"
+  },
+  {
+    "id": "opt_hm_59",
+    "optionKey": "Pride",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Pride"
+  },
+  {
+    "id": "opt_hm_60",
+    "optionKey": "Flock",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Flock"
+  },
+  {
+    "id": "opt_hm_61",
+    "optionKey": "Herd",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Herd"
+  },
+  {
+    "id": "opt_hm_62",
+    "optionKey": "School",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "School"
+  },
+  {
+    "id": "opt_hm_63",
+    "optionKey": "5 (A, E, I, O, U)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "5"
+  },
+  {
+    "id": "opt_hm_64",
+    "optionKey": "Better",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Better"
+  },
+  {
+    "id": "opt_hm_65",
+    "optionKey": "Gooder",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Gooder"
+  },
+  {
+    "id": "opt_hm_66",
+    "optionKey": "More good",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "More good"
+  },
+  {
+    "id": "opt_hm_67",
+    "optionKey": "Best",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Best"
+  },
+  {
+    "id": "opt_hm_68",
+    "optionKey": "Mice",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Mice"
+  },
+  {
+    "id": "opt_hm_69",
+    "optionKey": "Mouses",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Mouses"
+  },
+  {
+    "id": "opt_hm_70",
+    "optionKey": "Mices",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Mices"
+  },
+  {
+    "id": "opt_hm_71",
+    "optionKey": "Mousies",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "Mousies"
+  },
+  {
+    "id": "opt_hm_72",
+    "optionKey": "goes",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "goes"
+  },
+  {
+    "id": "opt_hm_73",
+    "optionKey": "go",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "go"
+  },
+  {
+    "id": "opt_hm_74",
+    "optionKey": "going",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "going"
+  },
+  {
+    "id": "opt_hm_75",
+    "optionKey": "gone",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "gone"
+  },
+  {
+    "id": "opt_hm_76",
+    "optionKey": "बहुत प्यारा",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बहुत प्यारा"
+  },
+  {
+    "id": "opt_hm_77",
+    "optionKey": "बहुत दूर",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बहुत दूर"
+  },
+  {
+    "id": "opt_hm_78",
+    "optionKey": "गुस्सा होना",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गुस्सा होना"
+  },
+  {
+    "id": "opt_hm_79",
+    "optionKey": "नींद आना",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नींद आना"
+  },
+  {
+    "id": "opt_hm_80",
+    "optionKey": "भाग जाना",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भाग जाना"
+  },
+  {
+    "id": "opt_hm_81",
+    "optionKey": "जोड़ करना",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जोड़ करना"
+  },
+  {
+    "id": "opt_hm_82",
+    "optionKey": "सो जाना",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सो जाना"
+  },
+  {
+    "id": "opt_hm_83",
+    "optionKey": "जीत जाना",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जीत जाना"
+  },
+  {
+    "id": "opt_hm_84",
+    "optionKey": "दिनकर",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दिनकर"
+  },
+  {
+    "id": "opt_hm_85",
+    "optionKey": "शशि",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शशि"
+  },
+  {
+    "id": "opt_hm_86",
+    "optionKey": "नीर",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नीर"
+  },
+  {
+    "id": "opt_hm_87",
+    "optionKey": "पवन",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पवन"
+  },
+  {
+    "id": "opt_hm_88",
+    "optionKey": "पंकज",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पंकज"
+  },
+  {
+    "id": "opt_hm_89",
+    "optionKey": "गगन",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गगन"
+  },
+  {
+    "id": "opt_hm_90",
+    "optionKey": "अग्नि",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अग्नि"
+  },
+  {
+    "id": "opt_hm_91",
+    "optionKey": "पर्वत",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पर्वत"
+  },
+  {
+    "id": "opt_hm_92",
+    "optionKey": "रबींद्रनाथ टैगोर",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "रबींद्रनाथ टैगोर"
+  },
+  {
+    "id": "opt_hm_93",
+    "optionKey": "महात्मा गांधी",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "महात्मा गांधी"
+  },
+  {
+    "id": "opt_hm_94",
+    "optionKey": "मुंशी प्रेमचंद",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मुंशी प्रेमचंद"
+  },
+  {
+    "id": "opt_hm_95",
+    "optionKey": "सूरदास",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सूरदास"
+  },
+  {
+    "id": "opt_hm_96",
+    "optionKey": "माउंट एवरेस्ट",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "माउंट एवरेस्ट"
+  },
+  {
+    "id": "opt_hm_97",
+    "optionKey": "अरावली",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अरावली"
+  },
+  {
+    "id": "opt_hm_98",
+    "optionKey": "विंध्याचल",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "विंध्याचल"
+  },
+  {
+    "id": "opt_hm_99",
+    "optionKey": "नीलगिरि",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नीलगिरि"
+  },
+  {
+    "id": "opt_hm_100",
+    "optionKey": "डॉ. राजेंद्र प्रसाद",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डॉ. राजेंद्र प्रसाद"
+  },
+  {
+    "id": "opt_hm_101",
+    "optionKey": "जवाहरलाल नेहरू",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जवाहरलाल नेहरू"
+  },
+  {
+    "id": "opt_hm_102",
+    "optionKey": "डॉ. एपीजे अब्दुल कलाम",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डॉ. एपीजे अब्दुल कलाम"
+  },
+  {
+    "id": "opt_hm_103",
+    "optionKey": "सरदार पटेल",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सरदार पटेल"
+  },
+  {
+    "id": "opt_hm_104",
+    "optionKey": "अनल",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अनल"
+  },
+  {
+    "id": "opt_hm_105",
+    "optionKey": "नभ",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नभ"
+  },
+  {
+    "id": "opt_hm_106",
+    "optionKey": "धरा",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "धरा"
+  },
+  {
+    "id": "opt_hm_107",
+    "optionKey": "3 (लाल, नीला, पीला)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "3"
+  },
+  {
+    "id": "opt_hm_108",
+    "optionKey": "बैंगनी (Violet)",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बैंगनी"
+  }
+]

@@ -162,23 +162,51 @@ export async function handleRequest(req, res) {
 
     if (req.method === "GET" && p.startsWith("/api/audio/sample/")) {
       const teacherId = decodeURIComponent(p.slice("/api/audio/sample/".length));
-      const sampleMap = {
-        meethi_madam: "mexp_1.mp3",
-        scientist: "intro.mp3",
-        aryabhata: "intro_aryabhata.mp3",
-        danda_sir: "danda_wrong_1.mp3",
-        gappu_robot: "intro.mp3",
-      };
-      const file = sampleMap[teacherId] || "intro.mp3";
-      const abs = path.join(ENV.PUBLIC_DIR, "audio", file);
-      if (!fs.existsSync(abs)) {
-        return sendJson(res, 404, { ok: false, error: `Sample MP3 not found: ${file}` });
+      const voiceParam = (url.searchParams.get("voice") || "").trim().toLowerCase();
+      const auditionDir = path.resolve(ENV.PUBLIC_DIR, "..", "maya2_audition_48", "mp3");
+      const auditionCandidates = voiceParam
+        ? [
+            `aud_${teacherId}_${voiceParam}_welcome.mp3`,
+            `aud_meethi_madam_${voiceParam}_welcome.mp3`,
+            `aud_scientist_${voiceParam}_welcome.mp3`,
+            `aud_aryabhata_${voiceParam}_welcome.mp3`,
+            `aud_jadu_sir_${voiceParam}_welcome.mp3`,
+            `aud_gappu_robot_${voiceParam}_welcome.mp3`,
+          ]
+        : [];
+      let abs = null;
+      if (fs.existsSync(auditionDir)) {
+        for (const name of auditionCandidates) {
+          const cand = path.join(auditionDir, name);
+          if (fs.existsSync(cand)) { abs = cand; break; }
+        }
+        if (!abs && voiceParam) {
+          const allAud = fs.readdirSync(auditionDir);
+          const fuzzy = allAud.find((f) => f.toLowerCase().includes(`_${voiceParam}_welcome.mp3`))
+            || allAud.find((f) => f.toLowerCase().includes(`_${voiceParam}_`));
+          if (fuzzy) abs = path.join(auditionDir, fuzzy);
+        }
+      }
+      if (!abs) {
+        const sampleMap = {
+          meethi_madam: "mexp_1.mp3",
+          scientist: "intro.mp3",
+          aryabhata: "intro_aryabhata.mp3",
+          danda_sir: "danda_wrong_1.mp3",
+          gappu_robot: "intro.mp3",
+        };
+        const file = sampleMap[teacherId] || "intro.mp3";
+        abs = path.join(ENV.PUBLIC_DIR, "audio", file);
+      }
+      if (!abs || !fs.existsSync(abs)) {
+        return sendJson(res, 404, { ok: false, error: `Sample MP3 not found for ${teacherId} (${voiceParam || "default"})` });
       }
       const buf = fs.readFileSync(abs);
       res.writeHead(200, {
         "Content-Type": "audio/mpeg",
         "Content-Length": buf.length,
         "Access-Control-Allow-Origin": ENV.CORS_ORIGIN,
+        "X-Sample-File": path.basename(abs),
         "Cache-Control": "no-store",
       });
       res.end(buf);

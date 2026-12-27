@@ -148,6 +148,31 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
     cameraBaseY: 1.56,
     cameraBaseZ: 3.38,
   },
+  gappu_robot: {
+    id: "gappu_robot",
+    displayName: "गप्पू रोबोट",
+    originalModelUrl: "/models/gappu_robot.glb?v=4",
+    enhancedModelUrl: undefined,
+    baseSkinRgb: [0.97, 0.98, 0.99],
+    angrySkinRgb: [0.99, 0.85, 0.88],
+    boneMap: SHARED_BONE_MAP,
+    morphMap: SHARED_MORPH_MAP,
+    personality: {
+      warmth: 0.98,
+      energy: 0.95,
+      strictness: 0.05,
+      humor: 0.95,
+      breathRateHz: 0.28,
+      blinkIntervalSec: [2.3, 4.4],
+      saccadeIntervalSec: [1.4, 2.5],
+      gestureAmplitude: 1.12,
+      headNodAmplitude: 1.15,
+      idleVariationSec: [2.5, 4.8],
+    },
+    noseHitboxOffset: [0, 1.48, 0.48],
+    cameraBaseY: 1.70,
+    cameraBaseZ: 4.18,
+  },
 };
 
 export function getCharacterProfile(id: CharacterProfile["id"]): CharacterProfile {
