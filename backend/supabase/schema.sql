@@ -1,0 +1,60 @@
+-- 3D Teacher Kids Learning App — Supabase (PostgreSQL) Schema
+-- Run once in Supabase SQL Editor (Dashboard -> SQL Editor -> New Query -> Run)
+
+create table if not exists public.teachers (
+  id text primary key,
+  name text not null,
+  name_en text not null,
+  subtitle text default '',
+  pointer text,
+  catchphrase text,
+  maya_voice text not null,
+  alternate_voice text,
+  has_3d_model boolean default true,
+  states jsonb default '{}'::jsonb,
+  updated_at timestamptz default now()
+);
+
+create table if not exists public.questions (
+  id integer primary key,
+  category text not null check (category in ('math', 'english', 'hindi', 'science', 'colors')),
+  difficulty text not null check (difficulty in ('easy', 'medium', 'hard')),
+  prompt text not null,
+  prompt_en text default '',
+  options jsonb not null,
+  options_en jsonb default '[]'::jsonb,
+  answer text not null,
+  color_swatch text,
+  a integer,
+  b integer,
+  updated_at timestamptz default now()
+);
+
+create index if not exists idx_questions_cat_diff on public.questions (category, difficulty);
+
+create table if not exists public.audio_clips (
+  id text primary key,
+  file text not null,
+  opus text,
+  text text default '',
+  voice text,
+  lang text default 'hi',
+  model text,
+  teacher text,
+  duration real,
+  has_rhubarb boolean default false,
+  updated_at timestamptz default now()
+);
+
+create index if not exists idx_audio_teacher_lang on public.audio_clips (teacher, lang);
+
+create table if not exists public.child_progress (
+  child_id text primary key,
+  total_answered integer default 0,
+  total_correct integer default 0,
+  best_streak integer default 0,
+  days_played jsonb default '[]'::jsonb,
+  by_category jsonb default '{}'::jsonb,
+  stickers jsonb default '[]'::jsonb,
+  updated_at timestamptz default now()
+);

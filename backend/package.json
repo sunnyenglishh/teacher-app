@@ -1,0 +1,22 @@
+{
+  "name": "teacher-app-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js backend for 3D Teacher Kids Learning App (chunked questions, sliced audio manifests, teachers roster, child progress & parent reports)",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/scripts/seedPg.js",
+    "backup": "node src/scripts/backupPg.js",
+    "check": "node --check src/server.js src/app.js src/config/env.js src/config/supabase.js src/services/dataLoader.js src/storage/progressStore.js src/scripts/seedSupabase.js src/admin/adminHtml.js src/routes/questions.routes.js src/routes/audio.routes.js src/routes/teachers.routes.js src/routes/progress.routes.js src/routes/admin.routes.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
+}

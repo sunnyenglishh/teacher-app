@@ -10,6 +10,7 @@ import dandaSirData from "../../data/teachers/danda_sir.json";
 import meethiMadamData from "../../data/teachers/meethi_madam.json";
 import touchReactionsData from "../../data/touch_reactions.json";
 import { audioEngine } from "@/lib/audioEngine";
+import { syncChildProgressToBackend } from "@/lib/backendClient";
 
 export type TouchZone = "nose" | "head" | "body";
 interface TouchReactionSpec {
@@ -1253,6 +1254,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       const nextScore = firstTry ? state.score + 1 : state.score;
       const nextStreak = firstTry ? state.streak + 1 : 0;
       const isSuperStreak = nextStreak >= 3 && nextStreak % 3 === 0;
+      syncChildProgressToBackend({
+        category: q.category,
+        correct: true,
+        streak: nextStreak,
+        sticker: isSuperStreak ? `streak_${nextStreak}` : null,
+      });
 
       const isDanda = state.characterId === "danda_sir";
       const isArya = state.characterId === "aryabhata";

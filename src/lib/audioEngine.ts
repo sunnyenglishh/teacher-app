@@ -1,3 +1,5 @@
+import { fetchBackendAudioManifest } from "./backendClient";
+
 export interface AudioManifestEntry {
   file: string;
   text: string;
@@ -299,11 +301,19 @@ class LabAudioEngine {
 
     this.manifestPromise = (async () => {
       try {
+        // Try live backend sliced manifest first (eliminates missing lipsync 404s); fall back to static manifest.json
+        const backendClips = await fetchBackendAudioManifest("meethi_madam", "hi");
         const res = await fetch(`/audio/manifest.json?v=${LabAudioEngine.ASSET_VERSION}`, {
           cache: "no-cache",
         });
         if (res.ok) {
-          this.manifest = (await res.json()) as AudioManifest;
+          const staticManifest = (await res.json()) as AudioManifest;
+          this.manifest = backendClips
+            ? { ...staticManifest, ...(backendClips as unknown as AudioManifest) }
+            : staticManifest;
+          this.manifestLoaded = true;
+        } else if (backendClips) {
+          this.manifest = backendClips as unknown as AudioManifest;
           this.manifestLoaded = true;
         }
       } catch {
