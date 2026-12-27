@@ -19,6 +19,7 @@ import {
   type CharacterId,
 } from "@/character";
 import { SceneProps3D } from "./SceneProps3D";
+import { SmartLEDBoard3D } from "./SmartLEDBoard3D";
 
 // Check WebGL support safely before mounting R3F <Canvas> so non-WebGL / weak devices never crash!
 function isWebGLAvailable(): boolean {
@@ -1596,6 +1597,7 @@ export function LabScene3D() {
             )}
             <DynamicSceneEffects />
             <CountingBoard3D />
+            <SmartLEDBoard3D />
             <SceneProps3D />
             <CharacterGLB
               key={modelUrl}

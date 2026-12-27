@@ -1,0 +1,6302 @@
+[
+  {
+    "id": "sq_1",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ 2 और 2 मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_1",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, 2 और 2 जोड़ने पर 4 आता है! अब 4 दबाओ!"
+  },
+  {
+    "id": "en_sq_1",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 2?"
+  },
+  {
+    "id": "en_sexp_1",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "sq_2",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सोचकर बताओ, 3 में 1 जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_2",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "3 के बाद 1 और गिनो तो 4 बन जाता है! सही जवाब 4 है!"
+  },
+  {
+    "id": "en_sq_2",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 1?"
+  },
+  {
+    "id": "en_sexp_2",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "sq_3",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी गिनो, 4 और 2 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_3",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "4 और 2 मिलकर 6 होते हैं! चलो 6 चुनो!"
+  },
+  {
+    "id": "en_sq_3",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 2?"
+  },
+  {
+    "id": "en_sexp_3",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "sq_4",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो हिसाब लगाओ, 5 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_4",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "5 और 3 गिनने पर 8 आता है! सही बटन 8 है!"
+  },
+  {
+    "id": "en_sq_4",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 5 plus 3?"
+  },
+  {
+    "id": "en_sexp_4",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_5",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अपने दोनों हाथ गिनो, 5 और 5 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_5",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दोनों हाथों की 5 और 5 उंगलियाँ मिलकर 10 होती हैं!"
+  },
+  {
+    "id": "en_sq_5",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 5 plus 5?"
+  },
+  {
+    "id": "en_sexp_5",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_6",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सबसे आसान सवाल! 1 और 1 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_6",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "1 और 1 जोड़कर 2 बनता है! बहुत आसान है!"
+  },
+  {
+    "id": "en_sq_6",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 1?"
+  },
+  {
+    "id": "en_sexp_6",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "sq_7",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, 1 और 2 को जोड़ोगे तो क्या आएगा?"
+  },
+  {
+    "id": "sexp_7",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "1 में 2 मिलाने पर 3 हो जाता है! अब 3 दबाओ!"
+  },
+  {
+    "id": "en_sq_7",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 2?"
+  },
+  {
+    "id": "en_sexp_7",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "sq_8",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, 2 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_8",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "2 और 3 गिनो तो 5 आता है! सही जवाब 5 है!"
+  },
+  {
+    "id": "en_sq_8",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 3?"
+  },
+  {
+    "id": "en_sexp_8",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "sq_9",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बताओ छोटे दोस्त, 3 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_9",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "3 और 3 को साथ रखोगे तो 6 बनेगा!"
+  },
+  {
+    "id": "en_sq_9",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 3?"
+  },
+  {
+    "id": "en_sexp_9",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "sq_10",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ध्यान से गिनो, 4 और 3 मिलकर कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_10",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "4 और 3 जोड़ने पर 7 मिलता है! अब 7 चुनो!"
+  },
+  {
+    "id": "en_sq_10",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 3?"
+  },
+  {
+    "id": "en_sexp_10",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_11",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, 5 और 2 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_11",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "5 के आगे 2 गिनो, छह और सात! यानी 5 और 2 हुए 7!"
+  },
+  {
+    "id": "en_sq_11",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 5 plus 2?"
+  },
+  {
+    "id": "en_sexp_11",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_12",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सोचो तो ज़रा, 4 और 4 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_12",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "4 और 4 मिलकर पूरे 8 होते हैं! चलो 8 दबाओ!"
+  },
+  {
+    "id": "en_sq_12",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 4?"
+  },
+  {
+    "id": "en_sexp_12",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_13",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो बताओ, 6 में 2 जोड़ें तो कितना होगा?"
+  },
+  {
+    "id": "sexp_13",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "6 में 2 जोड़ने पर 8 आता है! सही उत्तर 8 है!"
+  },
+  {
+    "id": "en_sq_13",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 6 plus 2?"
+  },
+  {
+    "id": "en_sexp_13",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_14",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, 5 और 4 मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_14",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "5 और 4 गिनने पर 9 बनता है! अब 9 पर टैप करो!"
+  },
+  {
+    "id": "en_sq_14",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 5 plus 4?"
+  },
+  {
+    "id": "en_sexp_14",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_15",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ 6 और 4 कितने होते हैं?"
+  },
+  {
+    "id": "sexp_15",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "6 और 4 मिलकर पूरे 10 बनते हैं! सही जवाब 10 है!"
+  },
+  {
+    "id": "en_sq_15",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 6 plus 4?"
+  },
+  {
+    "id": "en_sexp_15",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_16",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ए, बी, सी के बाद अंग्रेज़ी में कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_16",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ए, बी, सी के तुरंत बाद डी आता है! अब डी चुनो!"
+  },
+  {
+    "id": "en_sq_16",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What comes after A, B, C?"
+  },
+  {
+    "id": "en_sexp_16",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is D!"
+  },
+  {
+    "id": "sq_17",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, ए फॉर क्या होता है जो लाल और मीठा होता है?"
+  },
+  {
+    "id": "sexp_17",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ए फॉर एप्पल होता है, जो लाल और मीठा सेब है!"
+  },
+  {
+    "id": "en_sq_17",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, A is for what?"
+  },
+  {
+    "id": "en_sexp_17",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Apple!"
+  },
+  {
+    "id": "sq_18",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बताओ, बी फॉर क्या होता है जिससे हम खेलते हैं?"
+  },
+  {
+    "id": "sexp_18",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बी फॉर बॉल होता है जिससे हम क्रिकेट और फुटबॉल खेलते हैं!"
+  },
+  {
+    "id": "en_sq_18",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, B is for what?"
+  },
+  {
+    "id": "en_sexp_18",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ball!"
+  },
+  {
+    "id": "sq_19",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ई, एफ़, जी के बाद कौन सा अक्षर आएगा?"
+  },
+  {
+    "id": "sexp_19",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ई, एफ़, जी के बाद एच आता है! एच फॉर हाउस!"
+  },
+  {
+    "id": "en_sq_19",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What comes after E, F, G?"
+  },
+  {
+    "id": "en_sexp_19",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is H!"
+  },
+  {
+    "id": "sq_20",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सी फॉर क्या होता है जो म्याऊँ बोलती है?"
+  },
+  {
+    "id": "sexp_20",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सी फॉर कैट यानी प्यारी बिल्ली होती है!"
+  },
+  {
+    "id": "en_sq_20",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, C is for what?"
+  },
+  {
+    "id": "en_sexp_20",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Cat!"
+  },
+  {
+    "id": "sq_21",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डी फॉर क्या होता है जो भौंकता है?"
+  },
+  {
+    "id": "sexp_21",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डी फॉर डॉग होता है जो हमारा वफ़ादार दोस्त है!"
+  },
+  {
+    "id": "en_sq_21",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, D is for what?"
+  },
+  {
+    "id": "en_sexp_21",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Dog!"
+  },
+  {
+    "id": "sq_22",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ई फॉर कौन सा बड़ा जानवर होता है जिसकी लंबी सूँड है?"
+  },
+  {
+    "id": "sexp_22",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ई फॉर एलीफ़ेंट यानी बड़ा हाथी होता है!"
+  },
+  {
+    "id": "en_sq_22",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, E is for what?"
+  },
+  {
+    "id": "en_sexp_22",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Elephant!"
+  },
+  {
+    "id": "sq_23",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एफ़ फॉर क्या होता है जो पानी में तैरती है?"
+  },
+  {
+    "id": "sexp_23",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एफ़ फॉर फ़िश यानी मछली होती है!"
+  },
+  {
+    "id": "en_sq_23",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, F is for what?"
+  },
+  {
+    "id": "en_sexp_23",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Fish!"
+  },
+  {
+    "id": "sq_24",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जी फॉर कौन सा खट्टा-मीठा फल होता है?"
+  },
+  {
+    "id": "sexp_24",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जी फॉर ग्रेप्स यानी खट्टे-मीठे अंगूर होते हैं!"
+  },
+  {
+    "id": "en_sq_24",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, G is for what?"
+  },
+  {
+    "id": "en_sexp_24",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Grapes!"
+  },
+  {
+    "id": "sq_25",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एच फॉर क्या होता है जहाँ हम सब रहते हैं?"
+  },
+  {
+    "id": "sexp_25",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एच फॉर हाउस यानी हमारा सुंदर घर होता है!"
+  },
+  {
+    "id": "en_sq_25",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, H is for what?"
+  },
+  {
+    "id": "en_sexp_25",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is House!"
+  },
+  {
+    "id": "sq_26",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आई, जे, के के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_26",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आई, जे, के के बाद एल आता है! अब एल दबाओ!"
+  },
+  {
+    "id": "en_sq_26",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What comes after I, J, K?"
+  },
+  {
+    "id": "en_sexp_26",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is L!"
+  },
+  {
+    "id": "sq_27",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एल फॉर कौन सा जंगल का राजा होता है?"
+  },
+  {
+    "id": "sexp_27",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एल फॉर लायन यानी जंगल का राजा शेर होता है!"
+  },
+  {
+    "id": "en_sq_27",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, L is for what?"
+  },
+  {
+    "id": "en_sexp_27",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Lion!"
+  },
+  {
+    "id": "sq_28",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एम फॉर कौन सा फलों का राजा होता है?"
+  },
+  {
+    "id": "sexp_28",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एम फॉर मैंगो यानी मीठा आम होता है!"
+  },
+  {
+    "id": "en_sq_28",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, M is for what?"
+  },
+  {
+    "id": "en_sexp_28",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Mango!"
+  },
+  {
+    "id": "sq_29",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एस फॉर क्या होता है जो दिन में चमकता है?"
+  },
+  {
+    "id": "sexp_29",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एस फॉर सन यानी चमकता सूरज होता है!"
+  },
+  {
+    "id": "en_sq_29",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, S is for what?"
+  },
+  {
+    "id": "en_sexp_29",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "sq_30",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक्स और वाई के बाद एबीसीडी का आख़िरी अक्षर कौन सा है?"
+  },
+  {
+    "id": "sexp_30",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक्स और वाई के बाद आख़िरी अक्षर ज़ेड आता है!"
+  },
+  {
+    "id": "en_sq_30",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the last letter after X, Y?"
+  },
+  {
+    "id": "en_sexp_30",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Z!"
+  },
+  {
+    "id": "sq_31",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हिंदी स्वर में अ, आ, इ के बाद क्या आता है?"
+  },
+  {
+    "id": "sexp_31",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अ, आ, इ के बाद बड़ी ई आती है! अब ई दबाओ!"
+  },
+  {
+    "id": "en_sq_31",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which vowel comes after Aa, Aaa, Ee?"
+  },
+  {
+    "id": "en_sexp_31",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ee!"
+  },
+  {
+    "id": "sq_32",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, क से कौन सा सुंदर फूल होता है?"
+  },
+  {
+    "id": "sexp_32",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "क से कमल होता है जो तालाब में खिलता है!"
+  },
+  {
+    "id": "en_sq_32",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ka?"
+  },
+  {
+    "id": "en_sexp_32",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Kamal, Lotus!"
+  },
+  {
+    "id": "sq_33",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बताओ, पके हुए मीठे आम का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_33",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पका हुआ मीठा आम हमेशा पीले रंग का होता है!"
+  },
+  {
+    "id": "en_sq_33",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What color is a ripe mango?"
+  },
+  {
+    "id": "en_sexp_33",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "sq_34",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "क और ख के बाद कौन सा व्यंजन आता है?"
+  },
+  {
+    "id": "sexp_34",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "क और ख के बाद ग आता है! ग से गमला!"
+  },
+  {
+    "id": "en_sq_34",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which letter comes after Ka, Kha?"
+  },
+  {
+    "id": "en_sexp_34",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ga!"
+  },
+  {
+    "id": "sq_35",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "म से कौन सी जल की रानी होती है?"
+  },
+  {
+    "id": "sexp_35",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "म से मछली होती है जो पानी में तैरती है!"
+  },
+  {
+    "id": "en_sq_35",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ma?"
+  },
+  {
+    "id": "en_sexp_35",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Machhli, Fish!"
+  },
+  {
+    "id": "sq_36",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अ से कौन सा लाल दानों वाला फल होता है?"
+  },
+  {
+    "id": "sexp_36",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अ से अनार होता है जिसके दाने लाल और मीठे होते हैं!"
+  },
+  {
+    "id": "en_sq_36",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter A?"
+  },
+  {
+    "id": "en_sexp_36",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Anaar, Pomegranate!"
+  },
+  {
+    "id": "sq_37",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आ से कौन सा गर्मियों का मीठा फल होता है?"
+  },
+  {
+    "id": "sexp_37",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आ से आम होता है जो सबको बहुत पसंद है!"
+  },
+  {
+    "id": "en_sq_37",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Aa?"
+  },
+  {
+    "id": "en_sexp_37",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Aam, Mango!"
+  },
+  {
+    "id": "sq_38",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ग से क्या होता है जिसमें हम पौधा लगाते हैं?"
+  },
+  {
+    "id": "sexp_38",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ग से गमला होता है जिसमें सुंदर फूल उगते हैं!"
+  },
+  {
+    "id": "en_sq_38",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ga?"
+  },
+  {
+    "id": "en_sexp_38",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Gamla, Pot!"
+  },
+  {
+    "id": "sq_39",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "घ से क्या होता है जहाँ हमारा परिवार रहता है?"
+  },
+  {
+    "id": "sexp_39",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "घ से घर होता है जहाँ हम प्यार से रहते हैं!"
+  },
+  {
+    "id": "en_sq_39",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Gha?"
+  },
+  {
+    "id": "en_sexp_39",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ghar, House!"
+  },
+  {
+    "id": "sq_40",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "च से क्या होता है जिससे हम खाना खाते हैं?"
+  },
+  {
+    "id": "sexp_40",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "च से चम्मच होता है जिससे हम खीर खाते हैं!"
+  },
+  {
+    "id": "en_sq_40",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Cha?"
+  },
+  {
+    "id": "en_sexp_40",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Chammach, Spoon!"
+  },
+  {
+    "id": "sq_41",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "छ से क्या होता है जो हमें बारिश से बचाता है?"
+  },
+  {
+    "id": "sexp_41",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "छ से छाता होता है जो धूप और बारिश से बचाता है!"
+  },
+  {
+    "id": "en_sq_41",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Chha?"
+  },
+  {
+    "id": "en_sexp_41",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Chhata, Umbrella!"
+  },
+  {
+    "id": "sq_42",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ज से क्या होता है जो समुद्र के पानी पर चलता है?"
+  },
+  {
+    "id": "sexp_42",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ज से जहाज़ होता है जो पानी की लहरों पर चलता है!"
+  },
+  {
+    "id": "en_sq_42",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ja?"
+  },
+  {
+    "id": "en_sexp_42",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Jahaaz, Ship!"
+  },
+  {
+    "id": "sq_43",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ट से कौन सी लाल गोल सब्ज़ी होती है?"
+  },
+  {
+    "id": "sexp_43",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ट से टमाटर होता है जो एकदम लाल और गोल है!"
+  },
+  {
+    "id": "en_sq_43",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ta?"
+  },
+  {
+    "id": "en_sexp_43",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Tamatar, Tomato!"
+  },
+  {
+    "id": "sq_44",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प से क्या होता है जो आसमान में उड़ती है?"
+  },
+  {
+    "id": "sexp_44",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प से पतंग होती है जो हवा में ऊँची उड़ती है!"
+  },
+  {
+    "id": "en_sq_44",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Pa?"
+  },
+  {
+    "id": "en_sexp_44",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Patang, Kite!"
+  },
+  {
+    "id": "sq_45",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "फ से क्या होता है जिसे खाकर हम ताक़तवर बनते हैं?"
+  },
+  {
+    "id": "sexp_45",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "फ से फल होते हैं जो हमारी सेहत के लिए अच्छे हैं!"
+  },
+  {
+    "id": "en_sq_45",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Pha?"
+  },
+  {
+    "id": "en_sexp_45",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Phal, Fruit!"
+  },
+  {
+    "id": "sq_46",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऊपर देखो! दिन में साफ़ आसमान का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_46",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दिन में साफ़ आसमान नीले रंग का दिखाई देता है!"
+  },
+  {
+    "id": "en_sq_46",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What color is the sky during the day?"
+  },
+  {
+    "id": "en_sexp_46",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "sq_47",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अपना एक हाथ उठाओ और बताओ उसमें कितनी उंगलियाँ हैं?"
+  },
+  {
+    "id": "sexp_47",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक हाथ में पूरी 5 उंगलियाँ होती हैं! गिनकर देखो!"
+  },
+  {
+    "id": "en_sq_47",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many fingers are on one hand?"
+  },
+  {
+    "id": "en_sexp_47",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "sq_48",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सुबह-सुबह हमें दिन में रोशनी कौन देता है?"
+  },
+  {
+    "id": "sexp_48",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सूर्य यानी सूरज हमें दिन में रोशनी और गर्मी देता है!"
+  },
+  {
+    "id": "en_sq_48",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Who gives us light during the day?"
+  },
+  {
+    "id": "en_sexp_48",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "sq_49",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हरे-भरे पौधे हमें साँस लेने के लिए क्या देते हैं?"
+  },
+  {
+    "id": "sexp_49",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पौधे हमें साँस लेने के लिए ताज़ी ऑक्सीजन देते हैं!"
+  },
+  {
+    "id": "en_sq_49",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What do plants give us to breathe?"
+  },
+  {
+    "id": "en_sexp_49",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Oxygen!"
+  },
+  {
+    "id": "sq_50",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बारिश के बाद दिखने वाले इंद्रधनुष में कितने रंग होते हैं?"
+  },
+  {
+    "id": "sexp_50",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "इंद्रधनुष में पूरे 7 सुंदर रंग होते हैं!"
+  },
+  {
+    "id": "en_sq_50",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many colors are in a Rainbow?"
+  },
+  {
+    "id": "en_sexp_50",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_51",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जब रात हो जाती है तो आसमान में क्या चमकता है?"
+  },
+  {
+    "id": "sexp_51",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "रात के आसमान में चाँद और टिमटिमाते तारे चमकते हैं!"
+  },
+  {
+    "id": "en_sq_51",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What shines in the sky at night?"
+  },
+  {
+    "id": "en_sexp_51",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Moon & Stars!"
+  },
+  {
+    "id": "sq_52",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प्यारी सी मछली कहाँ रहती है?"
+  },
+  {
+    "id": "sexp_52",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मछली हमेशा पानी में रहती है, बाहर नहीं रह सकती!"
+  },
+  {
+    "id": "en_sq_52",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Where does a fish live?"
+  },
+  {
+    "id": "en_sexp_52",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is In water!"
+  },
+  {
+    "id": "sq_53",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?"
+  },
+  {
+    "id": "sexp_53",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पेड़ के पत्ते ज़्यादातर हरे रंग के होते हैं!"
+  },
+  {
+    "id": "en_sq_53",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What color are most tree leaves?"
+  },
+  {
+    "id": "en_sexp_53",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "sq_54",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बच्चों को रोज़ पीने के लिए मीठा दूध कौन देता है?"
+  },
+  {
+    "id": "sexp_54",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गाय हमें सेहतमंद और मीठा दूध देती है!"
+  },
+  {
+    "id": "en_sq_54",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which animal gives us milk?"
+  },
+  {
+    "id": "en_sexp_54",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Cow!"
+  },
+  {
+    "id": "sq_55",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बर्फ़ को हाथ से छूने पर वह कैसी लगती है?"
+  },
+  {
+    "id": "sexp_55",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बर्फ़ जमे हुए पानी से बनती है इसलिए बहुत ठंडी होती है!"
+  },
+  {
+    "id": "en_sq_55",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How does ice feel when you touch it?"
+  },
+  {
+    "id": "en_sexp_55",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "sq_56",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "रिमझिम बारिश आसमान में किससे आती है?"
+  },
+  {
+    "id": "sexp_56",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बारिश आसमान के काले-घने बादलों से आती है!"
+  },
+  {
+    "id": "en_sq_56",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Where does rain come from?"
+  },
+  {
+    "id": "en_sexp_56",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is From clouds!"
+  },
+  {
+    "id": "sq_57",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम अपने आसपास की दुनिया किस अंग से देखते हैं?"
+  },
+  {
+    "id": "sexp_57",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम अपनी आँखों से रंग-बिरंगी दुनिया देखते हैं!"
+  },
+  {
+    "id": "en_sq_57",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which body part do we use to see?"
+  },
+  {
+    "id": "en_sexp_57",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Eyes!"
+  },
+  {
+    "id": "sq_58",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम गाना और कहानी किस अंग से सुनते हैं?"
+  },
+  {
+    "id": "sexp_58",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम अपने कानों से मधुर संगीत और आवाज़ें सुनते हैं!"
+  },
+  {
+    "id": "en_sq_58",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which body part do we use to hear?"
+  },
+  {
+    "id": "en_sexp_58",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ears!"
+  },
+  {
+    "id": "sq_59",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जंगल का राजा किस बहादुर जानवर को कहते हैं?"
+  },
+  {
+    "id": "sexp_59",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शेर को उसकी ताक़त के कारण जंगल का राजा कहते हैं!"
+  },
+  {
+    "id": "en_sq_59",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which animal is called the King of the Jungle?"
+  },
+  {
+    "id": "en_sexp_59",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Lion!"
+  },
+  {
+    "id": "sq_60",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आग के पास जाने पर वह कैसी लगती है?"
+  },
+  {
+    "id": "sexp_60",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आग बहुत गरम होती है, इसलिए उससे दूर रहना चाहिए!"
+  },
+  {
+    "id": "en_sq_60",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How does fire feel if you touch it?"
+  },
+  {
+    "id": "en_sexp_60",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Hot!"
+  },
+  {
+    "id": "sq_61",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ एक, वन और तीन, थ्री मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_61",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, एक, वन और तीन, थ्री मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!"
+  },
+  {
+    "id": "en_sq_61",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 3?"
+  },
+  {
+    "id": "en_sexp_61",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "sq_62",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो गिनो, एक, वन में चार, फोर जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_62",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, एक, वन और चार, फोर मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "en_sq_62",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 4?"
+  },
+  {
+    "id": "en_sexp_62",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "sq_63",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, एक, वन और पाँच, फ़ाइव कितने होते हैं?"
+  },
+  {
+    "id": "sexp_63",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, एक, वन और पाँच, फ़ाइव मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_sq_63",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 5?"
+  },
+  {
+    "id": "en_sexp_63",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "sq_64",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी बताओ छोटे चैंपियन, एक, वन और छह, सिक्स कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_64",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, एक, वन और छह, सिक्स मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_sq_64",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 6?"
+  },
+  {
+    "id": "en_sexp_64",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_65",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ एक, वन और सात, सेवन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "sexp_65",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, एक, वन और सात, सेवन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_sq_65",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 7?"
+  },
+  {
+    "id": "en_sexp_65",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_66",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ एक, वन और आठ, एट मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_66",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, एक, वन और आठ, एट मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_sq_66",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 8?"
+  },
+  {
+    "id": "en_sexp_66",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_67",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो गिनो, एक, वन में नौ, नाइन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_67",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, एक, वन और नौ, नाइन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_67",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 1 plus 9?"
+  },
+  {
+    "id": "en_sexp_67",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_68",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, दो, टू और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "sexp_68",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, दो, टू और एक, वन मिलकर तीन, थ्री होते हैं! सही जवाब तीन, थ्री है!"
+  },
+  {
+    "id": "en_sq_68",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 1?"
+  },
+  {
+    "id": "en_sexp_68",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "sq_69",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी बताओ छोटे चैंपियन, दो, टू और चार, फोर कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_69",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, दो, टू और चार, फोर मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_sq_69",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 4?"
+  },
+  {
+    "id": "en_sexp_69",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "sq_70",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ दो, टू और पाँच, फ़ाइव मिलकर कितने होंगे?"
+  },
+  {
+    "id": "sexp_70",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, दो, टू और पाँच, फ़ाइव मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_sq_70",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 5?"
+  },
+  {
+    "id": "en_sexp_70",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_71",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ दो, टू और छह, सिक्स मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_71",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, दो, टू और छह, सिक्स मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_sq_71",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 6?"
+  },
+  {
+    "id": "en_sexp_71",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_72",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो गिनो, दो, टू में सात, सेवन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_72",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, दो, टू और सात, सेवन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_sq_72",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 7?"
+  },
+  {
+    "id": "en_sexp_72",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_73",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, दो, टू और आठ, एट कितने होते हैं?"
+  },
+  {
+    "id": "sexp_73",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, दो, टू और आठ, एट मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_73",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 8?"
+  },
+  {
+    "id": "en_sexp_73",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_74",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी बताओ छोटे चैंपियन, तीन, थ्री और दो, टू कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_74",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, तीन, थ्री और दो, टू मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "en_sq_74",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 2?"
+  },
+  {
+    "id": "en_sexp_74",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "sq_75",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ तीन, थ्री और चार, फोर मिलकर कितने होंगे?"
+  },
+  {
+    "id": "sexp_75",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, तीन, थ्री और चार, फोर मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_sq_75",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 4?"
+  },
+  {
+    "id": "en_sexp_75",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_76",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ तीन, थ्री और पाँच, फ़ाइव मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_76",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, तीन, थ्री और पाँच, फ़ाइव मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_sq_76",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 5?"
+  },
+  {
+    "id": "en_sexp_76",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_77",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो गिनो, तीन, थ्री में छह, सिक्स जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_77",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, तीन, थ्री और छह, सिक्स मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_sq_77",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 6?"
+  },
+  {
+    "id": "en_sexp_77",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_78",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, तीन, थ्री और सात, सेवन कितने होते हैं?"
+  },
+  {
+    "id": "sexp_78",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, तीन, थ्री और सात, सेवन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_78",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 7?"
+  },
+  {
+    "id": "en_sexp_78",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_79",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी बताओ छोटे चैंपियन, चार, फोर और एक, वन कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_79",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, चार, फोर और एक, वन मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "en_sq_79",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 1?"
+  },
+  {
+    "id": "en_sexp_79",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "sq_80",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और पाँच, फ़ाइव मिलकर कितने होंगे?"
+  },
+  {
+    "id": "sexp_80",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, चार, फोर और पाँच, फ़ाइव मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_sq_80",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 5?"
+  },
+  {
+    "id": "en_sexp_80",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_81",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ चार, फोर और छह, सिक्स मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_81",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, चार, फोर और छह, सिक्स मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_81",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 6?"
+  },
+  {
+    "id": "en_sexp_81",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_82",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो गिनो, पाँच, फ़ाइव में एक, वन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_82",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, पाँच, फ़ाइव और एक, वन मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_sq_82",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 5 plus 1?"
+  },
+  {
+    "id": "en_sexp_82",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "sq_83",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, छह, सिक्स और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "sexp_83",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, छह, सिक्स और एक, वन मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_sq_83",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 6 plus 1?"
+  },
+  {
+    "id": "en_sexp_83",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_84",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी बताओ छोटे चैंपियन, छह, सिक्स और तीन, थ्री कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_84",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, छह, सिक्स और तीन, थ्री मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_sq_84",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 6 plus 3?"
+  },
+  {
+    "id": "en_sexp_84",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_85",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ सात, सेवन और एक, वन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "sexp_85",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, सात, सेवन और एक, वन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_sq_85",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 7 plus 1?"
+  },
+  {
+    "id": "en_sexp_85",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_86",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ सात, सेवन और दो, टू मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_86",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, सात, सेवन और दो, टू मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_sq_86",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 7 plus 2?"
+  },
+  {
+    "id": "en_sexp_86",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_87",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो गिनो, सात, सेवन में तीन, थ्री जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_87",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, सात, सेवन और तीन, थ्री मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_87",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 7 plus 3?"
+  },
+  {
+    "id": "en_sexp_87",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_88",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, आठ, एट और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "sexp_88",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, आठ, एट और एक, वन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_sq_88",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 8 plus 1?"
+  },
+  {
+    "id": "en_sexp_88",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "sq_89",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी बताओ छोटे चैंपियन, आठ, एट और दो, टू कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_89",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, आठ, एट और दो, टू मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_89",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 8 plus 2?"
+  },
+  {
+    "id": "en_sexp_89",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_90",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ नौ, नाइन और एक, वन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "sexp_90",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, नौ, नाइन और एक, वन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_90",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 9 plus 1?"
+  },
+  {
+    "id": "en_sexp_90",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_91",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, बताओ दो, टू और दो, टू मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_91",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, दो, टू और दो, टू मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!"
+  },
+  {
+    "id": "en_sq_91",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 2 plus 2?"
+  },
+  {
+    "id": "en_sexp_91",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "sq_92",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चलो गिनो, तीन, थ्री में तीन, थ्री जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "sexp_92",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, तीन, थ्री और तीन, थ्री मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_sq_92",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 3 plus 3?"
+  },
+  {
+    "id": "en_sexp_92",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "sq_93",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उंगलियों पर गिनो, चार, फोर और चार, फोर कितने होते हैं?"
+  },
+  {
+    "id": "sexp_93",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, चार, फोर और चार, फोर मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_sq_93",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 4?"
+  },
+  {
+    "id": "en_sexp_93",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "sq_94",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जल्दी बताओ छोटे चैंपियन, पाँच, फ़ाइव और पाँच, फ़ाइव कितने बनते हैं?"
+  },
+  {
+    "id": "sexp_94",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, पाँच, फ़ाइव और पाँच, फ़ाइव मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_sq_94",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 5 plus 5?"
+  },
+  {
+    "id": "en_sexp_94",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "sq_95",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और तीन, थ्री मिलकर कितने होंगे?"
+  },
+  {
+    "id": "sexp_95",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "देखो बेटा, चार, फोर और तीन, थ्री मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_sq_95",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, what is 4 plus 3?"
+  },
+  {
+    "id": "en_sexp_95",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_96",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आई फॉर क्या होता है जो ठंडा और मीठा होता है?"
+  },
+  {
+    "id": "sexp_96",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आई फॉर आइसक्रीम होती है!"
+  },
+  {
+    "id": "en_sq_96",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, I is for what?"
+  },
+  {
+    "id": "en_sexp_96",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ice Cream!"
+  },
+  {
+    "id": "sq_97",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जे फॉर क्या होता है जिसमें हम पानी भरते हैं?"
+  },
+  {
+    "id": "sexp_97",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जे फॉर जग होता है!"
+  },
+  {
+    "id": "en_sq_97",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, J is for what?"
+  },
+  {
+    "id": "en_sexp_97",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Jug!"
+  },
+  {
+    "id": "sq_98",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "के फॉर क्या होता है जो आसमान में उड़ती है?"
+  },
+  {
+    "id": "sexp_98",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "के फॉर काइट यानी पतंग होती है!"
+  },
+  {
+    "id": "en_sq_98",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, K is for what?"
+  },
+  {
+    "id": "en_sexp_98",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Kite!"
+  },
+  {
+    "id": "sq_99",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एन फॉर क्या होता है जिसमें चिड़िया रहती है?"
+  },
+  {
+    "id": "sexp_99",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एन फॉर नेस्ट यानी घोंसला होता है!"
+  },
+  {
+    "id": "en_sq_99",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, N is for what?"
+  },
+  {
+    "id": "en_sexp_99",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Nest!"
+  },
+  {
+    "id": "sq_100",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ओ फॉर कौन सा खट्टा-मीठा नारंगी फल है?"
+  },
+  {
+    "id": "sexp_100",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ओ फॉर ऑरेंज यानी संतरा होता है!"
+  },
+  {
+    "id": "en_sq_100",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, O is for what?"
+  },
+  {
+    "id": "en_sexp_100",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "sq_101",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पी फॉर कौन सा हरा पक्षी मिट्ठू बोलता है?"
+  },
+  {
+    "id": "sexp_101",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पी फॉर पैरेट यानी तोता होता है!"
+  },
+  {
+    "id": "en_sq_101",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, P is for what?"
+  },
+  {
+    "id": "en_sexp_101",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Parrot!"
+  },
+  {
+    "id": "sq_102",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "क्यू फॉर कौन होती हैं जो मुकुट पहनती हैं?"
+  },
+  {
+    "id": "sexp_102",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "क्यू फॉर क्वीन यानी रानी होती हैं!"
+  },
+  {
+    "id": "en_sq_102",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, Q is for what?"
+  },
+  {
+    "id": "en_sexp_102",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Queen!"
+  },
+  {
+    "id": "sq_103",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आर फॉर कौन सा प्यारा सफ़ेद जानवर गाजर खाता है?"
+  },
+  {
+    "id": "sexp_103",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आर फॉर रैबिट यानी खरगोश होता है!"
+  },
+  {
+    "id": "en_sq_103",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, R is for what?"
+  },
+  {
+    "id": "en_sexp_103",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Rabbit!"
+  },
+  {
+    "id": "sq_104",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "टी फॉर कौन सा धारियों वाला बहादुर जानवर है?"
+  },
+  {
+    "id": "sexp_104",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "टी फॉर टाइगर यानी बाघ होता है!"
+  },
+  {
+    "id": "en_sq_104",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, T is for what?"
+  },
+  {
+    "id": "en_sexp_104",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Tiger!"
+  },
+  {
+    "id": "sq_105",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यू फॉर क्या होता है जो बारिश में काम आता है?"
+  },
+  {
+    "id": "sexp_105",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यू फॉर अम्ब्रेला यानी छाता होता है!"
+  },
+  {
+    "id": "en_sq_105",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, U is for what?"
+  },
+  {
+    "id": "en_sexp_105",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Umbrella!"
+  },
+  {
+    "id": "sq_106",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "वी फॉर कौन सी गाड़ी बच्चों को स्कूल ले जाती है?"
+  },
+  {
+    "id": "sexp_106",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "वी फॉर वैन होती है!"
+  },
+  {
+    "id": "en_sq_106",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, V is for what?"
+  },
+  {
+    "id": "en_sexp_106",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Van!"
+  },
+  {
+    "id": "sq_107",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डब्ल्यू फॉर क्या होता है जो हमें समय बताता है?"
+  },
+  {
+    "id": "sexp_107",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डब्ल्यू फॉर वॉच यानी घड़ी होती है!"
+  },
+  {
+    "id": "en_sq_107",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, W is for what?"
+  },
+  {
+    "id": "en_sexp_107",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Watch!"
+  },
+  {
+    "id": "sq_108",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ज़ेड फॉर कौन से जानवर पर काली-सफ़ेद धारियाँ होती हैं?"
+  },
+  {
+    "id": "sexp_108",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ज़ेड फॉर ज़ेब्रा होता है!"
+  },
+  {
+    "id": "en_sq_108",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, Z is for what?"
+  },
+  {
+    "id": "en_sexp_108",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Zebra!"
+  },
+  {
+    "id": "sq_109",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ए, बी, सी, डी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_109",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डी के बाद ई आता है!"
+  },
+  {
+    "id": "en_sq_109",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What letter comes next after A, B, C, D?"
+  },
+  {
+    "id": "en_sexp_109",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is E!"
+  },
+  {
+    "id": "sq_110",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एम, एन, ओ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_110",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ओ के बाद पी आता है!"
+  },
+  {
+    "id": "en_sq_110",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What letter comes next after M, N, O?"
+  },
+  {
+    "id": "en_sexp_110",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is P!"
+  },
+  {
+    "id": "sq_111",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पी, क्यू, आर के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_111",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आर के बाद एस आता है!"
+  },
+  {
+    "id": "en_sq_111",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What letter comes next after P, Q, R?"
+  },
+  {
+    "id": "en_sexp_111",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is S!"
+  },
+  {
+    "id": "sq_112",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "टी, यू, वी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_112",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "वी के बाद डब्ल्यू आता है!"
+  },
+  {
+    "id": "en_sq_112",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What letter comes next after T, U, V?"
+  },
+  {
+    "id": "en_sexp_112",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is W!"
+  },
+  {
+    "id": "sq_113",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बिग यानी बड़े का उल्टा क्या होता है?"
+  },
+  {
+    "id": "sexp_113",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बिग का उल्टा स्मॉल यानी छोटा होता है!"
+  },
+  {
+    "id": "en_sq_113",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Big?"
+  },
+  {
+    "id": "en_sexp_113",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Small!"
+  },
+  {
+    "id": "sq_114",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हॉट यानी गरम का उल्टा क्या होता है?"
+  },
+  {
+    "id": "sexp_114",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हॉट का उल्टा कोल्ड यानी ठंडा होता है!"
+  },
+  {
+    "id": "en_sq_114",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Hot?"
+  },
+  {
+    "id": "en_sexp_114",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "sq_115",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डे यानी दिन का उल्टा क्या होता है?"
+  },
+  {
+    "id": "sexp_115",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डे का उल्टा नाइट यानी रात होता है!"
+  },
+  {
+    "id": "en_sq_115",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Day?"
+  },
+  {
+    "id": "en_sexp_115",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Night!"
+  },
+  {
+    "id": "sq_116",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हैप्पी यानी ख़ुश का उल्टा क्या होता है?"
+  },
+  {
+    "id": "sexp_116",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हैप्पी का उल्टा सैड यानी उदास होता है!"
+  },
+  {
+    "id": "en_sq_116",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Happy?"
+  },
+  {
+    "id": "en_sexp_116",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Sad!"
+  },
+  {
+    "id": "sq_117",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अप यानी ऊपर का उल्टा क्या होता है?"
+  },
+  {
+    "id": "sexp_117",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अप का उल्टा डाउन यानी नीचे होता है!"
+  },
+  {
+    "id": "en_sq_117",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Up?"
+  },
+  {
+    "id": "en_sexp_117",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Down!"
+  },
+  {
+    "id": "sq_118",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पके हुए बनाना यानी केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_118",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बनाना का रंग येलो यानी पीला होता है!"
+  },
+  {
+    "id": "en_sq_118",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the color of a banana?"
+  },
+  {
+    "id": "en_sexp_118",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "sq_119",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मिल्क यानी दूध का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_119",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दूध का रंग व्हाइट यानी सफ़ेद होता है!"
+  },
+  {
+    "id": "en_sq_119",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the color of milk?"
+  },
+  {
+    "id": "en_sexp_119",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "sq_120",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ग्रास यानी घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_120",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "घास का रंग ग्रीन यानी हरा होता है!"
+  },
+  {
+    "id": "en_sq_120",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the color of grass?"
+  },
+  {
+    "id": "en_sexp_120",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "sq_121",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कैट यानी बिल्ली के छोटे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "sexp_121",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बिल्ली के बच्चे को किटन कहते हैं!"
+  },
+  {
+    "id": "en_sq_121",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is a baby cat called?"
+  },
+  {
+    "id": "en_sexp_121",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Kitten!"
+  },
+  {
+    "id": "sq_122",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डॉग के छोटे प्यारे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "sexp_122",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "डॉग के बच्चे को पप्पी कहते हैं!"
+  },
+  {
+    "id": "en_sq_122",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is a baby dog called?"
+  },
+  {
+    "id": "en_sexp_122",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Puppy!"
+  },
+  {
+    "id": "sq_123",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "काउ यानी गाय के बछड़े को इंग्लिश में क्या कहते हैं?"
+  },
+  {
+    "id": "sexp_123",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गाय के बच्चे को काफ़ कहते हैं!"
+  },
+  {
+    "id": "en_sq_123",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is a baby cow called?"
+  },
+  {
+    "id": "en_sexp_123",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Calf!"
+  },
+  {
+    "id": "sq_124",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "इनमें से आसमान में कौन उड़ता है?"
+  },
+  {
+    "id": "sexp_124",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बर्ड यानी चिड़िया आसमान में उड़ती है!"
+  },
+  {
+    "id": "en_sq_124",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which bird flies?"
+  },
+  {
+    "id": "en_sexp_124",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Bird!"
+  },
+  {
+    "id": "sq_125",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम स्कूल में क्या पढ़ते हैं?"
+  },
+  {
+    "id": "sexp_125",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम बुक यानी किताब पढ़ते हैं!"
+  },
+  {
+    "id": "en_sq_125",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What do we read?"
+  },
+  {
+    "id": "en_sexp_125",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Book!"
+  },
+  {
+    "id": "sq_126",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प्यास लगने पर हम क्या पीते हैं?"
+  },
+  {
+    "id": "sexp_126",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प्यास लगने पर हम वॉटर यानी पानी पीते हैं!"
+  },
+  {
+    "id": "en_sq_126",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What do we drink?"
+  },
+  {
+    "id": "en_sexp_126",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Water!"
+  },
+  {
+    "id": "sq_127",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक हफ़्ते में कितने दिन होते हैं? गिनकर बताओ!"
+  },
+  {
+    "id": "sexp_127",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक हफ़्ते में सात, सेवन दिन होते हैं!"
+  },
+  {
+    "id": "en_sq_127",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many days are there in a week?"
+  },
+  {
+    "id": "en_sexp_127",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "sq_128",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक साल में कुल कितने महीने होते हैं?"
+  },
+  {
+    "id": "sexp_128",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक साल में बारह, ट्वेल्व महीने होते हैं!"
+  },
+  {
+    "id": "en_sq_128",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many months are there in a year?"
+  },
+  {
+    "id": "en_sexp_128",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 12!"
+  },
+  {
+    "id": "sq_129",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारे चेहरे पर कितनी आँखें होती हैं?"
+  },
+  {
+    "id": "sexp_129",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारी दो, टू आँखें होती हैं!"
+  },
+  {
+    "id": "en_sq_129",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many eyes do we have?"
+  },
+  {
+    "id": "en_sexp_129",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "sq_130",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गाय के कितने पैर होते हैं?"
+  },
+  {
+    "id": "sexp_130",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गाय के चार, फोर पैर होते हैं!"
+  },
+  {
+    "id": "en_sq_130",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many legs does a cow have?"
+  },
+  {
+    "id": "en_sexp_130",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "sq_131",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उ से रात में जागने वाला कौन सा पक्षी होता है?"
+  },
+  {
+    "id": "sexp_131",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "उ से उल्लू होता है!"
+  },
+  {
+    "id": "en_sq_131",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter U?"
+  },
+  {
+    "id": "en_sexp_131",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ullu, Owl!"
+  },
+  {
+    "id": "sq_132",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऊ से क्या होता है जिससे स्वेटर बनता है?"
+  },
+  {
+    "id": "sexp_132",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऊ से ऊन होता है!"
+  },
+  {
+    "id": "en_sq_132",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Oo?"
+  },
+  {
+    "id": "en_sexp_132",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Oon, Wool!"
+  },
+  {
+    "id": "sq_133",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ए से हमारे पैर का कौन सा हिस्सा होता है?"
+  },
+  {
+    "id": "sexp_133",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ए से एड़ी होती है!"
+  },
+  {
+    "id": "en_sq_133",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter E?"
+  },
+  {
+    "id": "en_sexp_133",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Edi, Heel!"
+  },
+  {
+    "id": "sq_134",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऐ से क्या होता है जिसे हम आँखों पर पहनते हैं?"
+  },
+  {
+    "id": "sexp_134",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऐ से ऐनक यानी चश्मा होता है!"
+  },
+  {
+    "id": "en_sq_134",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ai?"
+  },
+  {
+    "id": "en_sexp_134",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ainak, Glasses!"
+  },
+  {
+    "id": "sq_135",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ओ से क्या होता है जिसमें मसाला कूटते हैं?"
+  },
+  {
+    "id": "sexp_135",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ओ से ओखली होती है!"
+  },
+  {
+    "id": "en_sq_135",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter O?"
+  },
+  {
+    "id": "en_sexp_135",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Okhli, Mortar!"
+  },
+  {
+    "id": "sq_136",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अं से कौन सा हरे दानों वाला मीठा फल है?"
+  },
+  {
+    "id": "sexp_136",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अं से अंगूर होता है!"
+  },
+  {
+    "id": "en_sq_136",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter An?"
+  },
+  {
+    "id": "en_sexp_136",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Angoor, Grapes!"
+  },
+  {
+    "id": "sq_137",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ख से कौन सा तेज़ दौड़ने वाला प्यारा जानवर है?"
+  },
+  {
+    "id": "sexp_137",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ख से खरगोश होता है!"
+  },
+  {
+    "id": "en_sq_137",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Kha?"
+  },
+  {
+    "id": "en_sexp_137",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Khargosh, Rabbit!"
+  },
+  {
+    "id": "sq_138",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हिंदी में च और छ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_138",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "च और छ के बाद ज आता है!"
+  },
+  {
+    "id": "en_sq_138",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which letter comes after Cha, Chha?"
+  },
+  {
+    "id": "en_sexp_138",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Ja!"
+  },
+  {
+    "id": "sq_139",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "त से कौन सा बाहर से हरा और अंदर से लाल फल है?"
+  },
+  {
+    "id": "sexp_139",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "त से तरबूज़ होता है!"
+  },
+  {
+    "id": "en_sq_139",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ta?"
+  },
+  {
+    "id": "en_sexp_139",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Tarbooz, Watermelon!"
+  },
+  {
+    "id": "sq_140",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "थ से क्या होता है जिसमें पानी गरम या ठंडा रहता है?"
+  },
+  {
+    "id": "sexp_140",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "थ से थर्मस होता है!"
+  },
+  {
+    "id": "en_sq_140",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Tha?"
+  },
+  {
+    "id": "en_sexp_140",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Thermos!"
+  },
+  {
+    "id": "sq_141",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "द से क्या होता है जिसमें स्याही रखी जाती है?"
+  },
+  {
+    "id": "sexp_141",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "द से दवात होती है!"
+  },
+  {
+    "id": "en_sq_141",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Da?"
+  },
+  {
+    "id": "en_sexp_141",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Dawaat, Inkpot!"
+  },
+  {
+    "id": "sq_142",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ध से क्या होता है जिससे बाण चलाते हैं?"
+  },
+  {
+    "id": "sexp_142",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ध से धनुष होता है!"
+  },
+  {
+    "id": "en_sq_142",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Dha?"
+  },
+  {
+    "id": "en_sexp_142",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Dhanush, Bow!"
+  },
+  {
+    "id": "sq_143",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "न से क्या होता है जिससे साफ़ पानी आता है?"
+  },
+  {
+    "id": "sexp_143",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "न से नल होता है!"
+  },
+  {
+    "id": "en_sq_143",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Na?"
+  },
+  {
+    "id": "en_sexp_143",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Nal, Tap!"
+  },
+  {
+    "id": "sq_144",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ब से कौन सा पक्षी पानी में तैरता है?"
+  },
+  {
+    "id": "sexp_144",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ब से बतख होती है!"
+  },
+  {
+    "id": "en_sq_144",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ba?"
+  },
+  {
+    "id": "en_sexp_144",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Batakh, Duck!"
+  },
+  {
+    "id": "sq_145",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भ से कौन सा शहद खाने वाला जानवर है?"
+  },
+  {
+    "id": "sexp_145",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भ से भालू होता है!"
+  },
+  {
+    "id": "en_sq_145",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Bha?"
+  },
+  {
+    "id": "en_sexp_145",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Bhaalu, Bear!"
+  },
+  {
+    "id": "sq_146",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "र से कौन सी पुरानी शाही सवारी होती है?"
+  },
+  {
+    "id": "sexp_146",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "र से रथ होता है!"
+  },
+  {
+    "id": "en_sq_146",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ra?"
+  },
+  {
+    "id": "en_sexp_146",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Rath, Chariot!"
+  },
+  {
+    "id": "sq_147",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ल से कौन सा खिलौना गोल-गोल घूमता है?"
+  },
+  {
+    "id": "sexp_147",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ल से लट्टू होता है!"
+  },
+  {
+    "id": "en_sq_147",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter La?"
+  },
+  {
+    "id": "en_sexp_147",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Lattu, Spinning Top!"
+  },
+  {
+    "id": "sq_148",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "व से क्या होता है जहाँ बहुत सारे पेड़ होते हैं?"
+  },
+  {
+    "id": "sexp_148",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "व से वन यानी जंगल होता है!"
+  },
+  {
+    "id": "en_sq_148",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Va?"
+  },
+  {
+    "id": "en_sexp_148",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Van, Forest!"
+  },
+  {
+    "id": "sq_149",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "स से बीन बजाने वाले को क्या कहते हैं?"
+  },
+  {
+    "id": "sexp_149",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "स से सपेरा होता है!"
+  },
+  {
+    "id": "en_sq_149",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Sa?"
+  },
+  {
+    "id": "en_sexp_149",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Sapera, Snake Charmer!"
+  },
+  {
+    "id": "sq_150",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ह से लंबी सूँड वाला बड़ा जानवर कौन है?"
+  },
+  {
+    "id": "sexp_150",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ह से हाथी होता है!"
+  },
+  {
+    "id": "en_sq_150",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Tell me, which Hindi word starts with the letter Ha?"
+  },
+  {
+    "id": "en_sexp_150",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Haathi, Elephant!"
+  },
+  {
+    "id": "sq_151",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दिन का उल्टा यानी विलोम शब्द क्या होता है?"
+  },
+  {
+    "id": "sexp_151",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दिन का विलोम रात होता है!"
+  },
+  {
+    "id": "en_sq_151",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Day?"
+  },
+  {
+    "id": "en_sexp_151",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Night!"
+  },
+  {
+    "id": "sq_152",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बड़ा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "sexp_152",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बड़ा का उल्टा छोटा होता है!"
+  },
+  {
+    "id": "en_sq_152",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Big?"
+  },
+  {
+    "id": "en_sexp_152",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Small!"
+  },
+  {
+    "id": "sq_153",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऊपर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "sexp_153",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऊपर का उल्टा नीचे होता है!"
+  },
+  {
+    "id": "en_sq_153",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Up?"
+  },
+  {
+    "id": "en_sexp_153",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Down!"
+  },
+  {
+    "id": "sq_154",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अंदर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "sexp_154",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अंदर का उल्टा बाहर होता है!"
+  },
+  {
+    "id": "en_sq_154",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Inside?"
+  },
+  {
+    "id": "en_sexp_154",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Outside!"
+  },
+  {
+    "id": "sq_155",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गर्म का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "sexp_155",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गर्म का उल्टा ठंडा होता है!"
+  },
+  {
+    "id": "en_sq_155",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Hot?"
+  },
+  {
+    "id": "en_sexp_155",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "sq_156",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मीठा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "sexp_156",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मीठा का उल्टा कड़वा होता है!"
+  },
+  {
+    "id": "en_sq_156",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Sweet?"
+  },
+  {
+    "id": "en_sexp_156",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Bitter!"
+  },
+  {
+    "id": "sq_157",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "काला का उल्टा रंग कौन सा होता है?"
+  },
+  {
+    "id": "sexp_157",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "काला का उल्टा सफ़ेद होता है!"
+  },
+  {
+    "id": "en_sq_157",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Black?"
+  },
+  {
+    "id": "en_sexp_157",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "sq_158",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हँसना का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "sexp_158",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हँसना का उल्टा रोना होता है!"
+  },
+  {
+    "id": "en_sq_158",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the opposite of Laugh?"
+  },
+  {
+    "id": "en_sexp_158",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Cry!"
+  },
+  {
+    "id": "sq_159",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारे प्यारे देश का नाम क्या है?"
+  },
+  {
+    "id": "sexp_159",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारे देश का नाम भारत है!"
+  },
+  {
+    "id": "en_sq_159",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the name of our country?"
+  },
+  {
+    "id": "en_sexp_159",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is India!"
+  },
+  {
+    "id": "sq_160",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बारिश में पंख फैलाकर नाचने वाला राष्ट्रीय पक्षी कौन है?"
+  },
+  {
+    "id": "sexp_160",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारा राष्ट्रीय पक्षी मोर है!"
+  },
+  {
+    "id": "en_sq_160",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is our National Bird?"
+  },
+  {
+    "id": "en_sexp_160",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Peacock!"
+  },
+  {
+    "id": "sq_161",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भारत का राष्ट्रीय फूल कौन सा है?"
+  },
+  {
+    "id": "sexp_161",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भारत का राष्ट्रीय फूल कमल है!"
+  },
+  {
+    "id": "en_sq_161",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is our National Flower?"
+  },
+  {
+    "id": "en_sexp_161",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Lotus!"
+  },
+  {
+    "id": "sq_162",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भारत का राष्ट्रीय पशु कौन है?"
+  },
+  {
+    "id": "sexp_162",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भारत का राष्ट्रीय पशु बाघ है!"
+  },
+  {
+    "id": "en_sq_162",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is our National Animal?"
+  },
+  {
+    "id": "en_sexp_162",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Tiger!"
+  },
+  {
+    "id": "sq_163",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सप्ताह में स्कूल खुलने वाला पहला दिन कौन सा है?"
+  },
+  {
+    "id": "sexp_163",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पहला दिन सोमवार होता है!"
+  },
+  {
+    "id": "en_sq_163",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the first day of the week?"
+  },
+  {
+    "id": "en_sexp_163",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Monday!"
+  },
+  {
+    "id": "sq_164",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारे राष्ट्रीय ध्वज तिरंगे में कितने रंग होते हैं?"
+  },
+  {
+    "id": "sexp_164",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "तिरंगे में तीन, थ्री मुख्य रंग होते हैं!"
+  },
+  {
+    "id": "en_sq_164",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many colors are in the Indian Tricolor?"
+  },
+  {
+    "id": "en_sexp_164",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "sq_165",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प, फ, ब के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "sexp_165",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ब के बाद भ आता है!"
+  },
+  {
+    "id": "en_sq_165",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which letter comes after Pa, Pha, Ba?"
+  },
+  {
+    "id": "en_sexp_165",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Bha!"
+  },
+  {
+    "id": "sq_166",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "फूल की ख़ुशबू हम किस अंग से सूँघते हैं?"
+  },
+  {
+    "id": "sexp_166",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम अपनी नाक से सूँघते हैं!"
+  },
+  {
+    "id": "en_sq_166",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which body part do we use to smell?"
+  },
+  {
+    "id": "en_sexp_166",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Nose!"
+  },
+  {
+    "id": "sq_167",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मीठा या खट्टा स्वाद हमें किस अंग से पता चलता है?"
+  },
+  {
+    "id": "sexp_167",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमें अपनी जीभ से स्वाद पता चलता है!"
+  },
+  {
+    "id": "en_sq_167",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which body part helps us taste food?"
+  },
+  {
+    "id": "en_sexp_167",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Tongue!"
+  },
+  {
+    "id": "sq_168",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम दौड़ते और चलते किस अंग की मदद से हैं?"
+  },
+  {
+    "id": "sexp_168",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम अपने पैरों से चलते हैं!"
+  },
+  {
+    "id": "en_sq_168",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What do we use to walk?"
+  },
+  {
+    "id": "en_sexp_168",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Legs, Feet!"
+  },
+  {
+    "id": "sq_169",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "साफ़-सुथरे दाँतों का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_169",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "साफ़ दाँतों का रंग सफ़ेद होता है!"
+  },
+  {
+    "id": "en_sq_169",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What color are healthy teeth?"
+  },
+  {
+    "id": "en_sexp_169",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "sq_170",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कार के कितने पहिये होते हैं?"
+  },
+  {
+    "id": "sexp_170",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कार के चार, फोर पहिये होते हैं!"
+  },
+  {
+    "id": "en_sq_170",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many wheels does a car have?"
+  },
+  {
+    "id": "en_sexp_170",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "sq_171",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बच्चों की साइकिल में कितने पहिये होते हैं?"
+  },
+  {
+    "id": "sexp_171",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "साइकिल में दो, टू पहिये होते हैं!"
+  },
+  {
+    "id": "en_sq_171",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many wheels does a bicycle have?"
+  },
+  {
+    "id": "en_sexp_171",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "sq_172",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नन्हे पौधे को बड़ा होने के लिए क्या चाहिए?"
+  },
+  {
+    "id": "sexp_172",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पौधे को पानी और धूप चाहिए!"
+  },
+  {
+    "id": "en_sq_172",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What does a plant need to grow?"
+  },
+  {
+    "id": "en_sexp_172",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Water & Sunlight!"
+  },
+  {
+    "id": "sq_173",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मीठा-मीठा शहद कौन सा कीट बनाता है?"
+  },
+  {
+    "id": "sexp_173",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मीठा शहद मधुमक्खी बनाती है!"
+  },
+  {
+    "id": "en_sq_173",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Who makes honey?"
+  },
+  {
+    "id": "en_sexp_173",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Honeybee!"
+  },
+  {
+    "id": "sq_174",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "इनमें से अंडे कौन देती है?"
+  },
+  {
+    "id": "sexp_174",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मुर्गी अंडे देती है!"
+  },
+  {
+    "id": "en_sq_174",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Who lays eggs?"
+  },
+  {
+    "id": "en_sexp_174",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Hen!"
+  },
+  {
+    "id": "sq_175",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सर्दियों के स्वेटर के लिए ऊन किस जानवर से मिलती है?"
+  },
+  {
+    "id": "sexp_175",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऊन हमें भेड़ से मिलती है!"
+  },
+  {
+    "id": "en_sq_175",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which animal gives us wool?"
+  },
+  {
+    "id": "en_sexp_175",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Sheep!"
+  },
+  {
+    "id": "sq_176",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जंगल में सबसे तेज़ कौन दौड़ता है?"
+  },
+  {
+    "id": "sexp_176",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चीता सबसे तेज़ दौड़ता है!"
+  },
+  {
+    "id": "en_sq_176",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is the fastest running land animal?"
+  },
+  {
+    "id": "en_sexp_176",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Cheetah!"
+  },
+  {
+    "id": "sq_177",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "लंबी गर्दन वाला सबसे ऊँचा जानवर कौन है?"
+  },
+  {
+    "id": "sexp_177",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "जिराफ़ सबसे लंबा जानवर है!"
+  },
+  {
+    "id": "en_sq_177",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is the tallest animal?"
+  },
+  {
+    "id": "en_sexp_177",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Giraffe!"
+  },
+  {
+    "id": "sq_178",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "रेत पर आसानी से चलने वाला रेगिस्तान का जहाज़ कौन है?"
+  },
+  {
+    "id": "sexp_178",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ऊँट को रेगिस्तान का जहाज़ कहते हैं!"
+  },
+  {
+    "id": "en_sq_178",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which animal is called the Ship of the Desert?"
+  },
+  {
+    "id": "en_sexp_178",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Camel!"
+  },
+  {
+    "id": "sq_179",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पेड़ों से हमें क्या-क्या मिलता है?"
+  },
+  {
+    "id": "sexp_179",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पेड़ों से हमें मीठे फल और ठंडी छाया मिलती है!"
+  },
+  {
+    "id": "en_sq_179",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What do trees give us?"
+  },
+  {
+    "id": "en_sexp_179",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Fruits & Shade!"
+  },
+  {
+    "id": "sq_180",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "साफ़ पीने के पानी का कोई रंग होता है क्या?"
+  },
+  {
+    "id": "sexp_180",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "साफ़ पानी रंगहीन यानी बिना रंग का होता है!"
+  },
+  {
+    "id": "en_sq_180",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What color is pure water?"
+  },
+  {
+    "id": "en_sexp_180",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Colorless!"
+  },
+  {
+    "id": "sq_181",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सुबह-सुबह सूरज किस दिशा से उगता है?"
+  },
+  {
+    "id": "sexp_181",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सूरज हमेशा पूर्व दिशा से निकलता है!"
+  },
+  {
+    "id": "en_sq_181",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "In which direction does the Sun rise?"
+  },
+  {
+    "id": "en_sexp_181",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is East!"
+  },
+  {
+    "id": "sq_182",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शाम को सूरज किस दिशा में डूबता है?"
+  },
+  {
+    "id": "sexp_182",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सूरज पश्चिम दिशा में डूबता है!"
+  },
+  {
+    "id": "en_sq_182",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "In which direction does the Sun set?"
+  },
+  {
+    "id": "en_sexp_182",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is West!"
+  },
+  {
+    "id": "sq_183",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम सब किस सुंदर नीले ग्रह पर रहते हैं?"
+  },
+  {
+    "id": "sexp_183",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम पृथ्वी ग्रह पर रहते हैं!"
+  },
+  {
+    "id": "en_sq_183",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which planet do we live on?"
+  },
+  {
+    "id": "en_sexp_183",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Earth!"
+  },
+  {
+    "id": "sq_184",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हवाई जहाज़ कहाँ उड़ता है?"
+  },
+  {
+    "id": "sexp_184",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हवाई जहाज़ ऊँचे आसमान में उड़ता है!"
+  },
+  {
+    "id": "en_sq_184",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Where does an airplane fly?"
+  },
+  {
+    "id": "en_sexp_184",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is In the sky!"
+  },
+  {
+    "id": "sq_185",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नाव कहाँ चलती है?"
+  },
+  {
+    "id": "sexp_185",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नाव पानी में चलती है!"
+  },
+  {
+    "id": "en_sq_185",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Where does a boat sail?"
+  },
+  {
+    "id": "en_sexp_185",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is In water!"
+  },
+  {
+    "id": "sq_186",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर रुकते हैं?"
+  },
+  {
+    "id": "sexp_186",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "लाल बत्ती देखकर रुकना चाहिए!"
+  },
+  {
+    "id": "en_sq_186",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which traffic light color means STOP?"
+  },
+  {
+    "id": "en_sexp_186",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "sq_187",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर आगे चलते हैं?"
+  },
+  {
+    "id": "sexp_187",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हरी बत्ती होने पर आगे चलते हैं!"
+  },
+  {
+    "id": "en_sq_187",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which traffic light color means GO?"
+  },
+  {
+    "id": "en_sexp_187",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "sq_188",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गर्मी के मौसम में हमें कैसे कपड़े पहनने चाहिए?"
+  },
+  {
+    "id": "sexp_188",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गर्मियों में हल्के सूती कपड़े पहनते हैं!"
+  },
+  {
+    "id": "en_sq_188",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What kind of clothes do we wear in summer?"
+  },
+  {
+    "id": "en_sexp_188",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Light cotton clothes!"
+  },
+  {
+    "id": "sq_189",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ठंड लगने पर सर्दियों में हम क्या पहनते हैं?"
+  },
+  {
+    "id": "sexp_189",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सर्दियों में हम गरम स्वेटर पहनते हैं!"
+  },
+  {
+    "id": "en_sq_189",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What do we wear in winter to stay warm?"
+  },
+  {
+    "id": "en_sexp_189",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Sweater!"
+  },
+  {
+    "id": "sq_190",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बारिश से बचने के लिए हम क्या लेकर निकलते हैं?"
+  },
+  {
+    "id": "sexp_190",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बारिश में छाता हमें भीगने से बचाता है!"
+  },
+  {
+    "id": "en_sq_190",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What protects us from getting wet in the rain?"
+  },
+  {
+    "id": "en_sexp_190",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Umbrella!"
+  },
+  {
+    "id": "sq_191",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आँखों के लिए अच्छी गाजर किस रंग की होती है?"
+  },
+  {
+    "id": "sexp_191",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गाजर लाल-नारंगी रंग की होती है!"
+  },
+  {
+    "id": "en_sq_191",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What color is a carrot?"
+  },
+  {
+    "id": "en_sexp_191",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Red-Orange!"
+  },
+  {
+    "id": "sq_192",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आलू पौधे के ऊपर उगता है या मिट्टी के नीचे?"
+  },
+  {
+    "id": "sexp_192",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आलू मिट्टी के नीचे उगता है!"
+  },
+  {
+    "id": "en_sq_192",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Where do potatoes grow?"
+  },
+  {
+    "id": "en_sexp_192",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Underground!"
+  },
+  {
+    "id": "sq_193",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चिड़िया आसमान में किसकी मदद से उड़ती है?"
+  },
+  {
+    "id": "sexp_193",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चिड़िया अपने पंखों से उड़ती है!"
+  },
+  {
+    "id": "en_sq_193",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What do birds use to fly?"
+  },
+  {
+    "id": "en_sexp_193",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Wings!"
+  },
+  {
+    "id": "sq_194",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शरारती बंदर को कौन सा पीला फल सबसे ज़्यादा पसंद है?"
+  },
+  {
+    "id": "sexp_194",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बंदर को केला बहुत पसंद है!"
+  },
+  {
+    "id": "en_sq_194",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which fruit does a monkey love the most?"
+  },
+  {
+    "id": "en_sexp_194",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Banana!"
+  },
+  {
+    "id": "sq_195",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "टर्र-टर्र बोलने वाला मेंढक कहाँ रहता है?"
+  },
+  {
+    "id": "sexp_195",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मेंढक पानी और ज़मीन दोनों जगह रहता है!"
+  },
+  {
+    "id": "en_sq_195",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Where does a frog live?"
+  },
+  {
+    "id": "en_sexp_195",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Both water & land!"
+  },
+  {
+    "id": "sq_196",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अच्छे बच्चे खाना खाने से पहले क्या करते हैं?"
+  },
+  {
+    "id": "sexp_196",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "खाना खाने से पहले साबुन से हाथ धोते हैं!"
+  },
+  {
+    "id": "en_sq_196",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What should we do before eating food?"
+  },
+  {
+    "id": "en_sexp_196",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Wash our hands!"
+  },
+  {
+    "id": "sq_197",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दाँत चमकाने के लिए दिन में कितनी बार ब्रश करना चाहिए?"
+  },
+  {
+    "id": "sexp_197",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सुबह और रात, दो, टू बार ब्रश करना चाहिए!"
+  },
+  {
+    "id": "en_sq_197",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many times a day should we brush our teeth?"
+  },
+  {
+    "id": "en_sexp_197",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 2 times!"
+  },
+  {
+    "id": "sq_198",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमेशा कचरा कहाँ फेंकना चाहिए?"
+  },
+  {
+    "id": "sexp_198",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कचरा हमेशा कूड़ेदान में डालना चाहिए!"
+  },
+  {
+    "id": "en_sq_198",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Where should we throw trash?"
+  },
+  {
+    "id": "en_sexp_198",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is In a dustbin!"
+  },
+  {
+    "id": "sq_199",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारी आँखों को तेज़ बनाने के लिए क्या खाना चाहिए?"
+  },
+  {
+    "id": "sexp_199",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हरी सब्ज़ियाँ और गाजर खाने से आँखें तेज़ होती हैं!"
+  },
+  {
+    "id": "en_sq_199",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is good for healthy eyesight?"
+  },
+  {
+    "id": "en_sexp_199",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green vegetables!"
+  },
+  {
+    "id": "sq_200",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भारत में मुख्य रूप से कितने मौसम होते हैं? गर्मी, सर्दी और बारिश!"
+  },
+  {
+    "id": "sexp_200",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "तीन, थ्री मुख्य मौसम होते हैं: गर्मी, सर्दी और बारिश!"
+  },
+  {
+    "id": "en_sq_200",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many main seasons are in a year in India?"
+  },
+  {
+    "id": "en_sexp_200",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "sq_201",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बेटा, इस चमकते गोले को देखो! यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_201",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह लाल यानी रेड रंग है — बिल्कुल मीठे सेब जैसा!"
+  },
+  {
+    "id": "en_sq_201",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_201",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "sq_202",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ध्यान से देखो! यह साफ़ आसमान जैसा कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_202",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह नीला यानी ब्लू रंग है!"
+  },
+  {
+    "id": "en_sq_202",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_202",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "sq_203",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पेड़ के पत्तों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_203",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह हरा यानी ग्रीन रंग है!"
+  },
+  {
+    "id": "en_sq_203",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_203",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "sq_204",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सूरज और पके आम जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_204",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह पीला यानी येलो रंग है!"
+  },
+  {
+    "id": "en_sq_204",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_204",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "sq_205",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मीठे संतरे जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_205",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह नारंगी यानी ऑरेंज रंग है!"
+  },
+  {
+    "id": "en_sq_205",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_205",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "sq_206",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कमल के फूल जैसा यह प्यारा सा कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_206",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह गुलाबी यानी पिंक रंग है!"
+  },
+  {
+    "id": "en_sq_206",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_206",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "sq_207",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अंगूर और बैंगन जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_207",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह बैंगनी यानी पर्पल रंग है!"
+  },
+  {
+    "id": "en_sq_207",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_207",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "sq_208",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दूध और बर्फ़ जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_208",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह सफ़ेद यानी व्हाइट रंग है!"
+  },
+  {
+    "id": "en_sq_208",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_208",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "sq_209",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "रात और हमारे बालों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_209",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह काला यानी ब्लैक रंग है!"
+  },
+  {
+    "id": "en_sq_209",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_209",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Black!"
+  },
+  {
+    "id": "sq_210",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चॉकलेट और पेड़ के तने जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "sexp_210",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यह भूरा यानी ब्राउन रंग है!"
+  },
+  {
+    "id": "en_sq_210",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_sexp_210",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Brown!"
+  },
+  {
+    "id": "sq_211",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बताओ, पके हुए टमाटर का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_211",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "टमाटर का रंग लाल यानी रेड होता है!"
+  },
+  {
+    "id": "en_sq_211",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of a red tomato!"
+  },
+  {
+    "id": "en_sexp_211",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "sq_212",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बताओ, मीठे पके केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_212",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पके केले का रंग पीला यानी येलो होता है!"
+  },
+  {
+    "id": "en_sq_212",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of a ripe banana!"
+  },
+  {
+    "id": "en_sexp_212",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "sq_213",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बगीचे की घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_213",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "घास का रंग हरा यानी ग्रीन होता है!"
+  },
+  {
+    "id": "en_sq_213",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of green grass!"
+  },
+  {
+    "id": "en_sexp_213",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "sq_214",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "गहरे समुद्र और आसमान का रंग कैसा दिखता है?"
+  },
+  {
+    "id": "sexp_214",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "समुद्र का रंग नीला यानी ब्लू दिखता है!"
+  },
+  {
+    "id": "en_sq_214",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of ocean water!"
+  },
+  {
+    "id": "en_sexp_214",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "sq_215",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प्यारे सफ़ेद खरगोश का रंग कौन सा है?"
+  },
+  {
+    "id": "sexp_215",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "खरगोश का रंग सफ़ेद यानी व्हाइट होता है!"
+  },
+  {
+    "id": "en_sq_215",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of a white rabbit!"
+  },
+  {
+    "id": "en_sexp_215",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "sq_216",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बताओ, संतरे का रंग कौन सा होता है?"
+  },
+  {
+    "id": "sexp_216",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "संतरे का रंग नारंगी यानी ऑरेंज होता है!"
+  },
+  {
+    "id": "en_sq_216",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of an orange!"
+  },
+  {
+    "id": "en_sexp_216",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "sq_217",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सुंदर कमल के फूल का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_217",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कमल का रंग गुलाबी यानी पिंक होता है!"
+  },
+  {
+    "id": "en_sq_217",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of a lotus flower!"
+  },
+  {
+    "id": "en_sexp_217",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "sq_218",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बताओ, बैंगन का रंग कौन सा होता है?"
+  },
+  {
+    "id": "sexp_218",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "बैंगन का रंग बैंगनी यानी पर्पल होता है!"
+  },
+  {
+    "id": "en_sq_218",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of an eggplant (brinjal)!"
+  },
+  {
+    "id": "en_sexp_218",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "sq_219",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यम्मी चॉकलेट का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_219",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चॉकलेट का रंग भूरा यानी ब्राउन होता है!"
+  },
+  {
+    "id": "en_sq_219",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of chocolate!"
+  },
+  {
+    "id": "en_sexp_219",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Brown!"
+  },
+  {
+    "id": "sq_220",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "काँव-काँव करने वाले कौए का रंग कैसा होता है?"
+  },
+  {
+    "id": "sexp_220",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "कौए का रंग काला यानी ब्लैक होता है!"
+  },
+  {
+    "id": "en_sq_220",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Pick the color of a crow!"
+  },
+  {
+    "id": "en_sexp_220",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Black!"
+  },
+  {
+    "id": "sq_8001",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "किस ग्रह को 'लाल ग्रह' कहते हैं?"
+  },
+  {
+    "id": "sexp_8001",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है मंगल!"
+  },
+  {
+    "id": "en_sq_8001",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which planet is known as the 'Red Planet'?"
+  },
+  {
+    "id": "en_sexp_8001",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Mars!"
+  },
+  {
+    "id": "sq_8002",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?"
+  },
+  {
+    "id": "sexp_8002",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है बृहस्पति!"
+  },
+  {
+    "id": "en_sq_8002",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is the largest planet in our Solar System?"
+  },
+  {
+    "id": "en_sexp_8002",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Jupiter!"
+  },
+  {
+    "id": "sq_8003",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?"
+  },
+  {
+    "id": "sexp_8003",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है 206!"
+  },
+  {
+    "id": "en_sq_8003",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many bones are in an adult human body?"
+  },
+  {
+    "id": "en_sexp_8003",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 206!"
+  },
+  {
+    "id": "sq_8004",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पौधे धूप से अपना भोजन बनाने की प्रक्रिया को क्या कहते हैं?"
+  },
+  {
+    "id": "sexp_8004",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है प्रकाश संश्लेषण!"
+  },
+  {
+    "id": "en_sq_8004",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the process by which plants make food using sunlight?"
+  },
+  {
+    "id": "en_sexp_8004",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Photosynthesis!"
+  },
+  {
+    "id": "sq_8005",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पानी कितने डिग्री सेल्सियस पर उबलता है?"
+  },
+  {
+    "id": "sexp_8005",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है 100°C!"
+  },
+  {
+    "id": "en_sq_8005",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "At what temperature in Celsius does water boil?"
+  },
+  {
+    "id": "en_sexp_8005",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 100 C!"
+  },
+  {
+    "id": "sq_8006",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पानी कितने डिग्री सेल्सियस पर बर्फ़ बनकर जमता है?"
+  },
+  {
+    "id": "sexp_8006",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है 0°C!"
+  },
+  {
+    "id": "en_sq_8006",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "At what temperature in Celsius does water freeze into ice?"
+  },
+  {
+    "id": "en_sexp_8006",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 0 C!"
+  },
+  {
+    "id": "sq_8007",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सुबह की धूप से हमें कौन सा विटामिन मिलता है?"
+  },
+  {
+    "id": "sexp_8007",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है विटामिन D!"
+  },
+  {
+    "id": "en_sq_8007",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which vitamin do we get from morning sunlight?"
+  },
+  {
+    "id": "en_sexp_8007",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Vitamin D!"
+  },
+  {
+    "id": "sq_8008",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "मानव शरीर का सबसे बड़ा अंग कौन सा है?"
+  },
+  {
+    "id": "sexp_8008",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है त्वचा!"
+  },
+  {
+    "id": "en_sq_8008",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is the largest organ of the human body?"
+  },
+  {
+    "id": "en_sexp_8008",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Skin!"
+  },
+  {
+    "id": "sq_8009",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हम साँस छोड़ते समय कौन सी गैस बाहर निकालते हैं?"
+  },
+  {
+    "id": "sexp_8009",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है कार्बन डाइऑक्साइड!"
+  },
+  {
+    "id": "en_sq_8009",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which gas do humans breathe out?"
+  },
+  {
+    "id": "en_sexp_8009",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Carbon Dioxide (CO2)!"
+  },
+  {
+    "id": "sq_8010",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पृथ्वी पर हर चीज़ नीचे की ओर किस बल से खिंचती है?"
+  },
+  {
+    "id": "sexp_8010",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है गुरुत्वाकर्षण!"
+  },
+  {
+    "id": "en_sq_8010",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which force pulls everything downward toward the Earth?"
+  },
+  {
+    "id": "en_sexp_8010",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Gravity!"
+  },
+  {
+    "id": "sq_8011",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पृथ्वी के सबसे नज़दीक तारा कौन सा है?"
+  },
+  {
+    "id": "sexp_8011",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है सूर्य!"
+  },
+  {
+    "id": "en_sq_8011",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is the closest star to Earth?"
+  },
+  {
+    "id": "en_sexp_8011",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "sq_8012",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "हमारा दिल पूरे शरीर में क्या पंप करता है?"
+  },
+  {
+    "id": "sexp_8012",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है खून!"
+  },
+  {
+    "id": "en_sq_8012",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What does the human heart pump throughout the body?"
+  },
+  {
+    "id": "en_sexp_8012",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Blood!"
+  },
+  {
+    "id": "sq_8013",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'Go' का Past Tense क्या है?"
+  },
+  {
+    "id": "sexp_8013",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है Went!"
+  },
+  {
+    "id": "en_sq_8013",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the past tense of 'Go'?"
+  },
+  {
+    "id": "en_sexp_8013",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Went!"
+  },
+  {
+    "id": "sq_8014",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'Child' का बहुवचन क्या होता है?"
+  },
+  {
+    "id": "sexp_8014",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है Children!"
+  },
+  {
+    "id": "en_sq_8014",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the plural form of 'Child'?"
+  },
+  {
+    "id": "en_sexp_8014",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Children!"
+  },
+  {
+    "id": "sq_8015",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'Brave' का समानार्थी शब्द क्या है?"
+  },
+  {
+    "id": "sexp_8015",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है Courageous!"
+  },
+  {
+    "id": "en_sq_8015",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which word is a synonym of 'Brave'?"
+  },
+  {
+    "id": "en_sexp_8015",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Courageous!"
+  },
+  {
+    "id": "sq_8016",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'Ancient' का विलोम क्या है?"
+  },
+  {
+    "id": "sexp_8016",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है Modern!"
+  },
+  {
+    "id": "en_sq_8016",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the antonym (opposite) of 'Ancient'?"
+  },
+  {
+    "id": "en_sexp_8016",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Modern!"
+  },
+  {
+    "id": "sq_8017",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'Knife' शब्द में कौन सा अक्षर Silent है?"
+  },
+  {
+    "id": "sexp_8017",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है K!"
+  },
+  {
+    "id": "en_sq_8017",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which letter is silent in the word 'Knife'?"
+  },
+  {
+    "id": "en_sexp_8017",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is K!"
+  },
+  {
+    "id": "sq_8018",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शेरों के झुंड को इंग्लिश में क्या कहते हैं?"
+  },
+  {
+    "id": "sexp_8018",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है Pride!"
+  },
+  {
+    "id": "en_sq_8018",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is a group of lions called?"
+  },
+  {
+    "id": "en_sexp_8018",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Pride!"
+  },
+  {
+    "id": "sq_8019",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अंग्रेज़ी वर्णमाला में कुल कितने स्वर होते हैं?"
+  },
+  {
+    "id": "sexp_8019",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है 5!"
+  },
+  {
+    "id": "en_sq_8019",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many vowels are there in the English alphabet?"
+  },
+  {
+    "id": "en_sexp_8019",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 5 (A, E, I, O, U)!"
+  },
+  {
+    "id": "sq_8020",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'Good' की Comparative degree क्या है?"
+  },
+  {
+    "id": "sexp_8020",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है Better!"
+  },
+  {
+    "id": "en_sq_8020",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the comparative form of 'Good'?"
+  },
+  {
+    "id": "en_sexp_8020",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Better!"
+  },
+  {
+    "id": "sq_8021",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'Mouse' का बहुवचन क्या होता है?"
+  },
+  {
+    "id": "sexp_8021",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है Mice!"
+  },
+  {
+    "id": "en_sq_8021",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What is the plural of 'Mouse'?"
+  },
+  {
+    "id": "en_sexp_8021",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Mice!"
+  },
+  {
+    "id": "sq_8022",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'She ___ to school every day.' सही क्रिया चुनें:"
+  },
+  {
+    "id": "sexp_8022",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है goes!"
+  },
+  {
+    "id": "en_sq_8022",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Choose the correct verb: 'She ___ to school every day.'"
+  },
+  {
+    "id": "en_sexp_8022",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is goes!"
+  },
+  {
+    "id": "sq_8023",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'आँखों का तारा' मुहावरे का सही अर्थ क्या है?"
+  },
+  {
+    "id": "sexp_8023",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है बहुत प्यारा!"
+  },
+  {
+    "id": "en_sq_8023",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What does the Hindi idiom 'Aankhon ka taara' mean?"
+  },
+  {
+    "id": "en_sexp_8023",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Very dear, beloved!"
+  },
+  {
+    "id": "sq_8024",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?"
+  },
+  {
+    "id": "sexp_8024",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है भाग जाना!"
+  },
+  {
+    "id": "en_sq_8024",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "What does the Hindi idiom 'Nau do gyarah hona' mean?"
+  },
+  {
+    "id": "en_sexp_8024",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is To run away!"
+  },
+  {
+    "id": "sq_8025",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'सूर्य' का पर्यायवाची शब्द कौन सा है?"
+  },
+  {
+    "id": "sexp_8025",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है दिनकर!"
+  },
+  {
+    "id": "en_sq_8025",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is a Hindi synonym of 'Surya' (Sun)?"
+  },
+  {
+    "id": "en_sexp_8025",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Dinkar!"
+  },
+  {
+    "id": "sq_8026",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'कमल' का पर्यायवाची शब्द कौन सा है?"
+  },
+  {
+    "id": "sexp_8026",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है पंकज!"
+  },
+  {
+    "id": "en_sq_8026",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is a Hindi synonym of 'Kamal' (Lotus)?"
+  },
+  {
+    "id": "en_sexp_8026",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Pankaj!"
+  },
+  {
+    "id": "sq_8027",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भारत के राष्ट्रगान 'जन गण मन' के रचयिता कौन हैं?"
+  },
+  {
+    "id": "sexp_8027",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है रबींद्रनाथ टैगोर!"
+  },
+  {
+    "id": "en_sq_8027",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Who wrote India's National Anthem 'Jana Gana Mana'?"
+  },
+  {
+    "id": "en_sexp_8027",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Rabindranath Tagore!"
+  },
+  {
+    "id": "sq_8028",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दुनिया का सबसे ऊँचा पर्वत कौन सा है?"
+  },
+  {
+    "id": "sexp_8028",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है माउंट एवरेस्ट!"
+  },
+  {
+    "id": "en_sq_8028",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which is the highest mountain in the world?"
+  },
+  {
+    "id": "en_sexp_8028",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Mount Everest!"
+  },
+  {
+    "id": "sq_8029",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "भारत के प्रथम राष्ट्रपति कौन थे?"
+  },
+  {
+    "id": "sexp_8029",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है डॉ. राजेंद्र प्रसाद!"
+  },
+  {
+    "id": "en_sq_8029",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Who was the first President of India?"
+  },
+  {
+    "id": "en_sexp_8029",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Dr. Rajendra Prasad!"
+  },
+  {
+    "id": "sq_8030",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "'जल' का पर्यायवाची शब्द चुनें:"
+  },
+  {
+    "id": "sexp_8030",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है नीर!"
+  },
+  {
+    "id": "en_sq_8030",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Choose the Hindi synonym of 'Jal' (Water):"
+  },
+  {
+    "id": "en_sexp_8030",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Neer!"
+  },
+  {
+    "id": "sq_8031",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "लाल और नीला मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "sexp_8031",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है बैंगनी!"
+  },
+  {
+    "id": "en_sq_8031",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color do you get when you mix Red and Blue?"
+  },
+  {
+    "id": "en_sexp_8031",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "sq_8032",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नीला और पीला मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "sexp_8032",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है हरा!"
+  },
+  {
+    "id": "en_sq_8032",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color do you get when you mix Blue and Yellow?"
+  },
+  {
+    "id": "en_sexp_8032",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "sq_8033",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "लाल और पीला मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "sexp_8033",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है नारंगी!"
+  },
+  {
+    "id": "en_sq_8033",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color do you get when you mix Red and Yellow?"
+  },
+  {
+    "id": "en_sexp_8033",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "sq_8034",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "प्राथमिक रंग कुल कितने होते हैं?"
+  },
+  {
+    "id": "sexp_8034",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है 3!"
+  },
+  {
+    "id": "en_sq_8034",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "How many Primary Colors are there?"
+  },
+  {
+    "id": "en_sexp_8034",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is 3 (Red, Blue, Yellow)!"
+  },
+  {
+    "id": "sq_8035",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "इंद्रधनुष के ठीक बीच में कौन सा रंग होता है?"
+  },
+  {
+    "id": "sexp_8035",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है हरा!"
+  },
+  {
+    "id": "en_sq_8035",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is right in the middle of a Rainbow (VIBGYOR)?"
+  },
+  {
+    "id": "en_sexp_8035",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "sq_8036",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "लाल और सफ़ेद मिलाने से कौन सा रंग बनता है?"
+  },
+  {
+    "id": "sexp_8036",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सही जवाब है गुलाबी!"
+  },
+  {
+    "id": "en_sq_8036",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Which color is made by mixing Red and White?"
+  },
+  {
+    "id": "en_sexp_8036",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "scount_1",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "एक"
+  },
+  {
+    "id": "en_scount_1",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "One"
+  },
+  {
+    "id": "scount_2",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दो"
+  },
+  {
+    "id": "en_scount_2",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Two"
+  },
+  {
+    "id": "scount_3",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "तीन"
+  },
+  {
+    "id": "en_scount_3",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Three"
+  },
+  {
+    "id": "scount_4",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "चार"
+  },
+  {
+    "id": "en_scount_4",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Four"
+  },
+  {
+    "id": "scount_5",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "पाँच"
+  },
+  {
+    "id": "en_scount_5",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Five"
+  },
+  {
+    "id": "scount_6",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "छह"
+  },
+  {
+    "id": "en_scount_6",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Six"
+  },
+  {
+    "id": "scount_7",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "सात"
+  },
+  {
+    "id": "en_scount_7",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Seven"
+  },
+  {
+    "id": "scount_8",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "आठ"
+  },
+  {
+    "id": "en_scount_8",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Eight"
+  },
+  {
+    "id": "scount_9",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "नौ"
+  },
+  {
+    "id": "en_scount_9",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Nine"
+  },
+  {
+    "id": "scount_10",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "दस"
+  },
+  {
+    "id": "en_scount_10",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Ten"
+  },
+  {
+    "id": "touch_scientist_nose_hi",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ज़ूम-बज़्ज़! नाक मत दबाओ, मेरी लैब में कोई रॉकेट लॉन्च हो जाएगा! पढ़ाई पर ध्यान दो बेटा।"
+  },
+  {
+    "id": "touch_scientist_nose_en",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Bzzt! Don't push my nose—you might launch a rocket in the lab! Back to science!"
+  },
+  {
+    "id": "touch_scientist_head_hi",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यूरेका! मेरे सिर पर टैप किया और नया आइडिया आ गया! पर अभी सवाल हल करो।"
+  },
+  {
+    "id": "touch_scientist_head_en",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Eureka! You tapped my head and unlocked a new idea! Now solve this quiz!"
+  },
+  {
+    "id": "touch_scientist_body_hi",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अरे! मेरा एक्सपेरिमेंट हिल गया! शैतानी बंद करो और सुपर साइंटिस्ट बनो!"
+  },
+  {
+    "id": "touch_scientist_body_en",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Whoa! You shook my experiment! Stop playing around and be a super scientist!"
+  }
+]

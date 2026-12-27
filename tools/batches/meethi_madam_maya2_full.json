@@ -1,0 +1,6302 @@
+[
+  {
+    "id": "mq_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ 2 और 2 मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, 2 और 2 जोड़ने पर 4 आता है! अब 4 दबाओ!"
+  },
+  {
+    "id": "en_mq_1",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 2?"
+  },
+  {
+    "id": "en_mexp_1",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "mq_2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सोचकर बताओ, 3 में 1 जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "3 के बाद 1 और गिनो तो 4 बन जाता है! सही जवाब 4 है!"
+  },
+  {
+    "id": "en_mq_2",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 1?"
+  },
+  {
+    "id": "en_mexp_2",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "mq_3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी गिनो, 4 और 2 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "4 और 2 मिलकर 6 होते हैं! चलो 6 चुनो!"
+  },
+  {
+    "id": "en_mq_3",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 2?"
+  },
+  {
+    "id": "en_mexp_3",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "mq_4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो हिसाब लगाओ, 5 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "5 और 3 गिनने पर 8 आता है! सही बटन 8 है!"
+  },
+  {
+    "id": "en_mq_4",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 5 plus 3?"
+  },
+  {
+    "id": "en_mexp_4",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अपने दोनों हाथ गिनो, 5 और 5 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दोनों हाथों की 5 और 5 उंगलियाँ मिलकर 10 होती हैं!"
+  },
+  {
+    "id": "en_mq_5",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 5 plus 5?"
+  },
+  {
+    "id": "en_mexp_5",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सबसे आसान सवाल! 1 और 1 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "1 और 1 जोड़कर 2 बनता है! बहुत आसान है!"
+  },
+  {
+    "id": "en_mq_6",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 1?"
+  },
+  {
+    "id": "en_mexp_6",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "mq_7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, 1 और 2 को जोड़ोगे तो क्या आएगा?"
+  },
+  {
+    "id": "mexp_7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "1 में 2 मिलाने पर 3 हो जाता है! अब 3 दबाओ!"
+  },
+  {
+    "id": "en_mq_7",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 2?"
+  },
+  {
+    "id": "en_mexp_7",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "mq_8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, 2 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "2 और 3 गिनो तो 5 आता है! सही जवाब 5 है!"
+  },
+  {
+    "id": "en_mq_8",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 3?"
+  },
+  {
+    "id": "en_mexp_8",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "mq_9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बताओ छोटे दोस्त, 3 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "3 और 3 को साथ रखोगे तो 6 बनेगा!"
+  },
+  {
+    "id": "en_mq_9",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 3?"
+  },
+  {
+    "id": "en_mexp_9",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "mq_10",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ध्यान से गिनो, 4 और 3 मिलकर कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_10",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "4 और 3 जोड़ने पर 7 मिलता है! अब 7 चुनो!"
+  },
+  {
+    "id": "en_mq_10",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 3?"
+  },
+  {
+    "id": "en_mexp_10",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_11",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, 5 और 2 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_11",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "5 के आगे 2 गिनो, छह और सात! यानी 5 और 2 हुए 7!"
+  },
+  {
+    "id": "en_mq_11",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 5 plus 2?"
+  },
+  {
+    "id": "en_mexp_11",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_12",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सोचो तो ज़रा, 4 और 4 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_12",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "4 और 4 मिलकर पूरे 8 होते हैं! चलो 8 दबाओ!"
+  },
+  {
+    "id": "en_mq_12",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 4?"
+  },
+  {
+    "id": "en_mexp_12",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_13",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो बताओ, 6 में 2 जोड़ें तो कितना होगा?"
+  },
+  {
+    "id": "mexp_13",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "6 में 2 जोड़ने पर 8 आता है! सही उत्तर 8 है!"
+  },
+  {
+    "id": "en_mq_13",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 6 plus 2?"
+  },
+  {
+    "id": "en_mexp_13",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_14",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, 5 और 4 मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_14",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "5 और 4 गिनने पर 9 बनता है! अब 9 पर टैप करो!"
+  },
+  {
+    "id": "en_mq_14",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 5 plus 4?"
+  },
+  {
+    "id": "en_mexp_14",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_15",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ 6 और 4 कितने होते हैं?"
+  },
+  {
+    "id": "mexp_15",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "6 और 4 मिलकर पूरे 10 बनते हैं! सही जवाब 10 है!"
+  },
+  {
+    "id": "en_mq_15",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 6 plus 4?"
+  },
+  {
+    "id": "en_mexp_15",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_16",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ए, बी, सी के बाद अंग्रेज़ी में कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_16",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ए, बी, सी के तुरंत बाद डी आता है! अब डी चुनो!"
+  },
+  {
+    "id": "en_mq_16",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What comes after A, B, C?"
+  },
+  {
+    "id": "en_mexp_16",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is D!"
+  },
+  {
+    "id": "mq_17",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, ए फॉर क्या होता है जो लाल और मीठा होता है?"
+  },
+  {
+    "id": "mexp_17",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ए फॉर एप्पल होता है, जो लाल और मीठा सेब है!"
+  },
+  {
+    "id": "en_mq_17",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, A is for what?"
+  },
+  {
+    "id": "en_mexp_17",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Apple!"
+  },
+  {
+    "id": "mq_18",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बताओ, बी फॉर क्या होता है जिससे हम खेलते हैं?"
+  },
+  {
+    "id": "mexp_18",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बी फॉर बॉल होता है जिससे हम क्रिकेट और फुटबॉल खेलते हैं!"
+  },
+  {
+    "id": "en_mq_18",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, B is for what?"
+  },
+  {
+    "id": "en_mexp_18",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ball!"
+  },
+  {
+    "id": "mq_19",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ई, एफ़, जी के बाद कौन सा अक्षर आएगा?"
+  },
+  {
+    "id": "mexp_19",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ई, एफ़, जी के बाद एच आता है! एच फॉर हाउस!"
+  },
+  {
+    "id": "en_mq_19",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What comes after E, F, G?"
+  },
+  {
+    "id": "en_mexp_19",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is H!"
+  },
+  {
+    "id": "mq_20",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सी फॉर क्या होता है जो म्याऊँ बोलती है?"
+  },
+  {
+    "id": "mexp_20",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सी फॉर कैट यानी प्यारी बिल्ली होती है!"
+  },
+  {
+    "id": "en_mq_20",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, C is for what?"
+  },
+  {
+    "id": "en_mexp_20",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Cat!"
+  },
+  {
+    "id": "mq_21",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डी फॉर क्या होता है जो भौंकता है?"
+  },
+  {
+    "id": "mexp_21",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डी फॉर डॉग होता है जो हमारा वफ़ादार दोस्त है!"
+  },
+  {
+    "id": "en_mq_21",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, D is for what?"
+  },
+  {
+    "id": "en_mexp_21",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Dog!"
+  },
+  {
+    "id": "mq_22",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ई फॉर कौन सा बड़ा जानवर होता है जिसकी लंबी सूँड है?"
+  },
+  {
+    "id": "mexp_22",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ई फॉर एलीफ़ेंट यानी बड़ा हाथी होता है!"
+  },
+  {
+    "id": "en_mq_22",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, E is for what?"
+  },
+  {
+    "id": "en_mexp_22",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Elephant!"
+  },
+  {
+    "id": "mq_23",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एफ़ फॉर क्या होता है जो पानी में तैरती है?"
+  },
+  {
+    "id": "mexp_23",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एफ़ फॉर फ़िश यानी मछली होती है!"
+  },
+  {
+    "id": "en_mq_23",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, F is for what?"
+  },
+  {
+    "id": "en_mexp_23",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Fish!"
+  },
+  {
+    "id": "mq_24",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जी फॉर कौन सा खट्टा-मीठा फल होता है?"
+  },
+  {
+    "id": "mexp_24",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जी फॉर ग्रेप्स यानी खट्टे-मीठे अंगूर होते हैं!"
+  },
+  {
+    "id": "en_mq_24",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, G is for what?"
+  },
+  {
+    "id": "en_mexp_24",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Grapes!"
+  },
+  {
+    "id": "mq_25",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एच फॉर क्या होता है जहाँ हम सब रहते हैं?"
+  },
+  {
+    "id": "mexp_25",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एच फॉर हाउस यानी हमारा सुंदर घर होता है!"
+  },
+  {
+    "id": "en_mq_25",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, H is for what?"
+  },
+  {
+    "id": "en_mexp_25",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is House!"
+  },
+  {
+    "id": "mq_26",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आई, जे, के के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_26",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आई, जे, के के बाद एल आता है! अब एल दबाओ!"
+  },
+  {
+    "id": "en_mq_26",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What comes after I, J, K?"
+  },
+  {
+    "id": "en_mexp_26",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is L!"
+  },
+  {
+    "id": "mq_27",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एल फॉर कौन सा जंगल का राजा होता है?"
+  },
+  {
+    "id": "mexp_27",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एल फॉर लायन यानी जंगल का राजा शेर होता है!"
+  },
+  {
+    "id": "en_mq_27",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, L is for what?"
+  },
+  {
+    "id": "en_mexp_27",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Lion!"
+  },
+  {
+    "id": "mq_28",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एम फॉर कौन सा फलों का राजा होता है?"
+  },
+  {
+    "id": "mexp_28",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एम फॉर मैंगो यानी मीठा आम होता है!"
+  },
+  {
+    "id": "en_mq_28",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, M is for what?"
+  },
+  {
+    "id": "en_mexp_28",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Mango!"
+  },
+  {
+    "id": "mq_29",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एस फॉर क्या होता है जो दिन में चमकता है?"
+  },
+  {
+    "id": "mexp_29",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एस फॉर सन यानी चमकता सूरज होता है!"
+  },
+  {
+    "id": "en_mq_29",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, S is for what?"
+  },
+  {
+    "id": "en_mexp_29",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "mq_30",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक्स और वाई के बाद एबीसीडी का आख़िरी अक्षर कौन सा है?"
+  },
+  {
+    "id": "mexp_30",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक्स और वाई के बाद आख़िरी अक्षर ज़ेड आता है!"
+  },
+  {
+    "id": "en_mq_30",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the last letter after X, Y?"
+  },
+  {
+    "id": "en_mexp_30",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Z!"
+  },
+  {
+    "id": "mq_31",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हिंदी स्वर में अ, आ, इ के बाद क्या आता है?"
+  },
+  {
+    "id": "mexp_31",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अ, आ, इ के बाद बड़ी ई आती है! अब ई दबाओ!"
+  },
+  {
+    "id": "en_mq_31",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which vowel comes after Aa, Aaa, Ee?"
+  },
+  {
+    "id": "en_mexp_31",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ee!"
+  },
+  {
+    "id": "mq_32",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, क से कौन सा सुंदर फूल होता है?"
+  },
+  {
+    "id": "mexp_32",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "क से कमल होता है जो तालाब में खिलता है!"
+  },
+  {
+    "id": "en_mq_32",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ka?"
+  },
+  {
+    "id": "en_mexp_32",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Kamal, Lotus!"
+  },
+  {
+    "id": "mq_33",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बताओ, पके हुए मीठे आम का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_33",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पका हुआ मीठा आम हमेशा पीले रंग का होता है!"
+  },
+  {
+    "id": "en_mq_33",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What color is a ripe mango?"
+  },
+  {
+    "id": "en_mexp_33",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "mq_34",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "क और ख के बाद कौन सा व्यंजन आता है?"
+  },
+  {
+    "id": "mexp_34",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "क और ख के बाद ग आता है! ग से गमला!"
+  },
+  {
+    "id": "en_mq_34",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which letter comes after Ka, Kha?"
+  },
+  {
+    "id": "en_mexp_34",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ga!"
+  },
+  {
+    "id": "mq_35",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "म से कौन सी जल की रानी होती है?"
+  },
+  {
+    "id": "mexp_35",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "म से मछली होती है जो पानी में तैरती है!"
+  },
+  {
+    "id": "en_mq_35",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ma?"
+  },
+  {
+    "id": "en_mexp_35",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Machhli, Fish!"
+  },
+  {
+    "id": "mq_36",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अ से कौन सा लाल दानों वाला फल होता है?"
+  },
+  {
+    "id": "mexp_36",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अ से अनार होता है जिसके दाने लाल और मीठे होते हैं!"
+  },
+  {
+    "id": "en_mq_36",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter A?"
+  },
+  {
+    "id": "en_mexp_36",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Anaar, Pomegranate!"
+  },
+  {
+    "id": "mq_37",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आ से कौन सा गर्मियों का मीठा फल होता है?"
+  },
+  {
+    "id": "mexp_37",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आ से आम होता है जो सबको बहुत पसंद है!"
+  },
+  {
+    "id": "en_mq_37",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Aa?"
+  },
+  {
+    "id": "en_mexp_37",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Aam, Mango!"
+  },
+  {
+    "id": "mq_38",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ग से क्या होता है जिसमें हम पौधा लगाते हैं?"
+  },
+  {
+    "id": "mexp_38",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ग से गमला होता है जिसमें सुंदर फूल उगते हैं!"
+  },
+  {
+    "id": "en_mq_38",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ga?"
+  },
+  {
+    "id": "en_mexp_38",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Gamla, Pot!"
+  },
+  {
+    "id": "mq_39",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घ से क्या होता है जहाँ हमारा परिवार रहता है?"
+  },
+  {
+    "id": "mexp_39",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घ से घर होता है जहाँ हम प्यार से रहते हैं!"
+  },
+  {
+    "id": "en_mq_39",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Gha?"
+  },
+  {
+    "id": "en_mexp_39",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ghar, House!"
+  },
+  {
+    "id": "mq_40",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "च से क्या होता है जिससे हम खाना खाते हैं?"
+  },
+  {
+    "id": "mexp_40",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "च से चम्मच होता है जिससे हम खीर खाते हैं!"
+  },
+  {
+    "id": "en_mq_40",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Cha?"
+  },
+  {
+    "id": "en_mexp_40",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Chammach, Spoon!"
+  },
+  {
+    "id": "mq_41",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "छ से क्या होता है जो हमें बारिश से बचाता है?"
+  },
+  {
+    "id": "mexp_41",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "छ से छाता होता है जो धूप और बारिश से बचाता है!"
+  },
+  {
+    "id": "en_mq_41",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Chha?"
+  },
+  {
+    "id": "en_mexp_41",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Chhata, Umbrella!"
+  },
+  {
+    "id": "mq_42",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ज से क्या होता है जो समुद्र के पानी पर चलता है?"
+  },
+  {
+    "id": "mexp_42",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ज से जहाज़ होता है जो पानी की लहरों पर चलता है!"
+  },
+  {
+    "id": "en_mq_42",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ja?"
+  },
+  {
+    "id": "en_mexp_42",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Jahaaz, Ship!"
+  },
+  {
+    "id": "mq_43",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ट से कौन सी लाल गोल सब्ज़ी होती है?"
+  },
+  {
+    "id": "mexp_43",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ट से टमाटर होता है जो एकदम लाल और गोल है!"
+  },
+  {
+    "id": "en_mq_43",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ta?"
+  },
+  {
+    "id": "en_mexp_43",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Tamatar, Tomato!"
+  },
+  {
+    "id": "mq_44",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प से क्या होता है जो आसमान में उड़ती है?"
+  },
+  {
+    "id": "mexp_44",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प से पतंग होती है जो हवा में ऊँची उड़ती है!"
+  },
+  {
+    "id": "en_mq_44",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Pa?"
+  },
+  {
+    "id": "en_mexp_44",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Patang, Kite!"
+  },
+  {
+    "id": "mq_45",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "फ से क्या होता है जिसे खाकर हम ताक़तवर बनते हैं?"
+  },
+  {
+    "id": "mexp_45",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "फ से फल होते हैं जो हमारी सेहत के लिए अच्छे हैं!"
+  },
+  {
+    "id": "en_mq_45",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Pha?"
+  },
+  {
+    "id": "en_mexp_45",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Phal, Fruit!"
+  },
+  {
+    "id": "mq_46",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊपर देखो! दिन में साफ़ आसमान का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_46",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दिन में साफ़ आसमान नीले रंग का दिखाई देता है!"
+  },
+  {
+    "id": "en_mq_46",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What color is the sky during the day?"
+  },
+  {
+    "id": "en_mexp_46",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "mq_47",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अपना एक हाथ उठाओ और बताओ उसमें कितनी उंगलियाँ हैं?"
+  },
+  {
+    "id": "mexp_47",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक हाथ में पूरी 5 उंगलियाँ होती हैं! गिनकर देखो!"
+  },
+  {
+    "id": "en_mq_47",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many fingers are on one hand?"
+  },
+  {
+    "id": "en_mexp_47",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "mq_48",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सुबह-सुबह हमें दिन में रोशनी कौन देता है?"
+  },
+  {
+    "id": "mexp_48",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूर्य यानी सूरज हमें दिन में रोशनी और गर्मी देता है!"
+  },
+  {
+    "id": "en_mq_48",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Who gives us light during the day?"
+  },
+  {
+    "id": "en_mexp_48",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "mq_49",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हरे-भरे पौधे हमें साँस लेने के लिए क्या देते हैं?"
+  },
+  {
+    "id": "mexp_49",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पौधे हमें साँस लेने के लिए ताज़ी ऑक्सीजन देते हैं!"
+  },
+  {
+    "id": "en_mq_49",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What do plants give us to breathe?"
+  },
+  {
+    "id": "en_mexp_49",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Oxygen!"
+  },
+  {
+    "id": "mq_50",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बारिश के बाद दिखने वाले इंद्रधनुष में कितने रंग होते हैं?"
+  },
+  {
+    "id": "mexp_50",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "इंद्रधनुष में पूरे 7 सुंदर रंग होते हैं!"
+  },
+  {
+    "id": "en_mq_50",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many colors are in a Rainbow?"
+  },
+  {
+    "id": "en_mexp_50",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_51",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जब रात हो जाती है तो आसमान में क्या चमकता है?"
+  },
+  {
+    "id": "mexp_51",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रात के आसमान में चाँद और टिमटिमाते तारे चमकते हैं!"
+  },
+  {
+    "id": "en_mq_51",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What shines in the sky at night?"
+  },
+  {
+    "id": "en_mexp_51",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Moon & Stars!"
+  },
+  {
+    "id": "mq_52",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्यारी सी मछली कहाँ रहती है?"
+  },
+  {
+    "id": "mexp_52",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मछली हमेशा पानी में रहती है, बाहर नहीं रह सकती!"
+  },
+  {
+    "id": "en_mq_52",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Where does a fish live?"
+  },
+  {
+    "id": "en_mexp_52",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is In water!"
+  },
+  {
+    "id": "mq_53",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?"
+  },
+  {
+    "id": "mexp_53",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ के पत्ते ज़्यादातर हरे रंग के होते हैं!"
+  },
+  {
+    "id": "en_mq_53",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What color are most tree leaves?"
+  },
+  {
+    "id": "en_mexp_53",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "mq_54",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बच्चों को रोज़ पीने के लिए मीठा दूध कौन देता है?"
+  },
+  {
+    "id": "mexp_54",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गाय हमें सेहतमंद और मीठा दूध देती है!"
+  },
+  {
+    "id": "en_mq_54",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which animal gives us milk?"
+  },
+  {
+    "id": "en_mexp_54",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Cow!"
+  },
+  {
+    "id": "mq_55",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बर्फ़ को हाथ से छूने पर वह कैसी लगती है?"
+  },
+  {
+    "id": "mexp_55",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बर्फ़ जमे हुए पानी से बनती है इसलिए बहुत ठंडी होती है!"
+  },
+  {
+    "id": "en_mq_55",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How does ice feel when you touch it?"
+  },
+  {
+    "id": "en_mexp_55",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "mq_56",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रिमझिम बारिश आसमान में किससे आती है?"
+  },
+  {
+    "id": "mexp_56",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बारिश आसमान के काले-घने बादलों से आती है!"
+  },
+  {
+    "id": "en_mq_56",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Where does rain come from?"
+  },
+  {
+    "id": "en_mexp_56",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is From clouds!"
+  },
+  {
+    "id": "mq_57",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम अपने आसपास की दुनिया किस अंग से देखते हैं?"
+  },
+  {
+    "id": "mexp_57",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम अपनी आँखों से रंग-बिरंगी दुनिया देखते हैं!"
+  },
+  {
+    "id": "en_mq_57",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which body part do we use to see?"
+  },
+  {
+    "id": "en_mexp_57",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Eyes!"
+  },
+  {
+    "id": "mq_58",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम गाना और कहानी किस अंग से सुनते हैं?"
+  },
+  {
+    "id": "mexp_58",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम अपने कानों से मधुर संगीत और आवाज़ें सुनते हैं!"
+  },
+  {
+    "id": "en_mq_58",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which body part do we use to hear?"
+  },
+  {
+    "id": "en_mexp_58",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ears!"
+  },
+  {
+    "id": "mq_59",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जंगल का राजा किस बहादुर जानवर को कहते हैं?"
+  },
+  {
+    "id": "mexp_59",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शेर को उसकी ताक़त के कारण जंगल का राजा कहते हैं!"
+  },
+  {
+    "id": "en_mq_59",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which animal is called the King of the Jungle?"
+  },
+  {
+    "id": "en_mexp_59",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Lion!"
+  },
+  {
+    "id": "mq_60",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आग के पास जाने पर वह कैसी लगती है?"
+  },
+  {
+    "id": "mexp_60",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आग बहुत गरम होती है, इसलिए उससे दूर रहना चाहिए!"
+  },
+  {
+    "id": "en_mq_60",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How does fire feel if you touch it?"
+  },
+  {
+    "id": "en_mexp_60",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Hot!"
+  },
+  {
+    "id": "mq_61",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ एक, वन और तीन, थ्री मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_61",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, एक, वन और तीन, थ्री मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!"
+  },
+  {
+    "id": "en_mq_61",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 3?"
+  },
+  {
+    "id": "en_mexp_61",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "mq_62",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो गिनो, एक, वन में चार, फोर जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_62",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, एक, वन और चार, फोर मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "en_mq_62",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 4?"
+  },
+  {
+    "id": "en_mexp_62",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "mq_63",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, एक, वन और पाँच, फ़ाइव कितने होते हैं?"
+  },
+  {
+    "id": "mexp_63",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, एक, वन और पाँच, फ़ाइव मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_mq_63",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 5?"
+  },
+  {
+    "id": "en_mexp_63",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "mq_64",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी बताओ छोटे चैंपियन, एक, वन और छह, सिक्स कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_64",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, एक, वन और छह, सिक्स मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_mq_64",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 6?"
+  },
+  {
+    "id": "en_mexp_64",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_65",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ एक, वन और सात, सेवन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "mexp_65",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, एक, वन और सात, सेवन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_mq_65",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 7?"
+  },
+  {
+    "id": "en_mexp_65",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_66",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ एक, वन और आठ, एट मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_66",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, एक, वन और आठ, एट मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_mq_66",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 8?"
+  },
+  {
+    "id": "en_mexp_66",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_67",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो गिनो, एक, वन में नौ, नाइन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_67",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, एक, वन और नौ, नाइन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_67",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 1 plus 9?"
+  },
+  {
+    "id": "en_mexp_67",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_68",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, दो, टू और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "mexp_68",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, दो, टू और एक, वन मिलकर तीन, थ्री होते हैं! सही जवाब तीन, थ्री है!"
+  },
+  {
+    "id": "en_mq_68",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 1?"
+  },
+  {
+    "id": "en_mexp_68",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "mq_69",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी बताओ छोटे चैंपियन, दो, टू और चार, फोर कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_69",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, दो, टू और चार, फोर मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_mq_69",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 4?"
+  },
+  {
+    "id": "en_mexp_69",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "mq_70",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ दो, टू और पाँच, फ़ाइव मिलकर कितने होंगे?"
+  },
+  {
+    "id": "mexp_70",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, दो, टू और पाँच, फ़ाइव मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_mq_70",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 5?"
+  },
+  {
+    "id": "en_mexp_70",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_71",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ दो, टू और छह, सिक्स मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_71",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, दो, टू और छह, सिक्स मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_mq_71",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 6?"
+  },
+  {
+    "id": "en_mexp_71",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_72",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो गिनो, दो, टू में सात, सेवन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_72",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, दो, टू और सात, सेवन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_mq_72",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 7?"
+  },
+  {
+    "id": "en_mexp_72",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_73",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, दो, टू और आठ, एट कितने होते हैं?"
+  },
+  {
+    "id": "mexp_73",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, दो, टू और आठ, एट मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_73",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 8?"
+  },
+  {
+    "id": "en_mexp_73",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_74",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी बताओ छोटे चैंपियन, तीन, थ्री और दो, टू कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_74",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, तीन, थ्री और दो, टू मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "en_mq_74",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 2?"
+  },
+  {
+    "id": "en_mexp_74",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "mq_75",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ तीन, थ्री और चार, फोर मिलकर कितने होंगे?"
+  },
+  {
+    "id": "mexp_75",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, तीन, थ्री और चार, फोर मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_mq_75",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 4?"
+  },
+  {
+    "id": "en_mexp_75",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_76",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ तीन, थ्री और पाँच, फ़ाइव मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_76",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, तीन, थ्री और पाँच, फ़ाइव मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_mq_76",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 5?"
+  },
+  {
+    "id": "en_mexp_76",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_77",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो गिनो, तीन, थ्री में छह, सिक्स जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_77",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, तीन, थ्री और छह, सिक्स मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_mq_77",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 6?"
+  },
+  {
+    "id": "en_mexp_77",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_78",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, तीन, थ्री और सात, सेवन कितने होते हैं?"
+  },
+  {
+    "id": "mexp_78",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, तीन, थ्री और सात, सेवन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_78",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 7?"
+  },
+  {
+    "id": "en_mexp_78",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_79",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी बताओ छोटे चैंपियन, चार, फोर और एक, वन कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_79",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, चार, फोर और एक, वन मिलकर पाँच, फ़ाइव होते हैं! सही जवाब पाँच, फ़ाइव है!"
+  },
+  {
+    "id": "en_mq_79",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 1?"
+  },
+  {
+    "id": "en_mexp_79",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "mq_80",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और पाँच, फ़ाइव मिलकर कितने होंगे?"
+  },
+  {
+    "id": "mexp_80",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, चार, फोर और पाँच, फ़ाइव मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_mq_80",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 5?"
+  },
+  {
+    "id": "en_mexp_80",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_81",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ चार, फोर और छह, सिक्स मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_81",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, चार, फोर और छह, सिक्स मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_81",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 6?"
+  },
+  {
+    "id": "en_mexp_81",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_82",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो गिनो, पाँच, फ़ाइव में एक, वन जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_82",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, पाँच, फ़ाइव और एक, वन मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_mq_82",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 5 plus 1?"
+  },
+  {
+    "id": "en_mexp_82",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "mq_83",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, छह, सिक्स और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "mexp_83",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, छह, सिक्स और एक, वन मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_mq_83",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 6 plus 1?"
+  },
+  {
+    "id": "en_mexp_83",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_84",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी बताओ छोटे चैंपियन, छह, सिक्स और तीन, थ्री कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_84",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, छह, सिक्स और तीन, थ्री मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_mq_84",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 6 plus 3?"
+  },
+  {
+    "id": "en_mexp_84",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_85",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ सात, सेवन और एक, वन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "mexp_85",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, सात, सेवन और एक, वन मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_mq_85",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 7 plus 1?"
+  },
+  {
+    "id": "en_mexp_85",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_86",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ सात, सेवन और दो, टू मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_86",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, सात, सेवन और दो, टू मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_mq_86",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 7 plus 2?"
+  },
+  {
+    "id": "en_mexp_86",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_87",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो गिनो, सात, सेवन में तीन, थ्री जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_87",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, सात, सेवन और तीन, थ्री मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_87",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 7 plus 3?"
+  },
+  {
+    "id": "en_mexp_87",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_88",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, आठ, एट और एक, वन कितने होते हैं?"
+  },
+  {
+    "id": "mexp_88",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, आठ, एट और एक, वन मिलकर नौ, नाइन होते हैं! सही जवाब नौ, नाइन है!"
+  },
+  {
+    "id": "en_mq_88",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 8 plus 1?"
+  },
+  {
+    "id": "en_mexp_88",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "mq_89",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी बताओ छोटे चैंपियन, आठ, एट और दो, टू कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_89",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, आठ, एट और दो, टू मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_89",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 8 plus 2?"
+  },
+  {
+    "id": "en_mexp_89",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_90",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ नौ, नाइन और एक, वन मिलकर कितने होंगे?"
+  },
+  {
+    "id": "mexp_90",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, नौ, नाइन और एक, वन मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_90",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 9 plus 1?"
+  },
+  {
+    "id": "en_mexp_90",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_91",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, बताओ दो, टू और दो, टू मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_91",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, दो, टू और दो, टू मिलकर चार, फोर होते हैं! सही जवाब चार, फोर है!"
+  },
+  {
+    "id": "en_mq_91",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 2 plus 2?"
+  },
+  {
+    "id": "en_mexp_91",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "mq_92",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चलो गिनो, तीन, थ्री में तीन, थ्री जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "mexp_92",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, तीन, थ्री और तीन, थ्री मिलकर छह, सिक्स होते हैं! सही जवाब छह, सिक्स है!"
+  },
+  {
+    "id": "en_mq_92",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 3 plus 3?"
+  },
+  {
+    "id": "en_mexp_92",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "mq_93",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उंगलियों पर गिनो, चार, फोर और चार, फोर कितने होते हैं?"
+  },
+  {
+    "id": "mexp_93",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, चार, फोर और चार, फोर मिलकर आठ, एट होते हैं! सही जवाब आठ, एट है!"
+  },
+  {
+    "id": "en_mq_93",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 4?"
+  },
+  {
+    "id": "en_mexp_93",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "mq_94",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जल्दी बताओ छोटे चैंपियन, पाँच, फ़ाइव और पाँच, फ़ाइव कितने बनते हैं?"
+  },
+  {
+    "id": "mexp_94",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, पाँच, फ़ाइव और पाँच, फ़ाइव मिलकर दस, टेन होते हैं! सही जवाब दस, टेन है!"
+  },
+  {
+    "id": "en_mq_94",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 5 plus 5?"
+  },
+  {
+    "id": "en_mexp_94",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "mq_95",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मज़ेदार जोड़! बताओ चार, फोर और तीन, थ्री मिलकर कितने होंगे?"
+  },
+  {
+    "id": "mexp_95",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "देखो बेटा, चार, फोर और तीन, थ्री मिलकर सात, सेवन होते हैं! सही जवाब सात, सेवन है!"
+  },
+  {
+    "id": "en_mq_95",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, what is 4 plus 3?"
+  },
+  {
+    "id": "en_mexp_95",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_96",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आई फॉर क्या होता है जो ठंडा और मीठा होता है?"
+  },
+  {
+    "id": "mexp_96",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आई फॉर आइसक्रीम होती है!"
+  },
+  {
+    "id": "en_mq_96",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, I is for what?"
+  },
+  {
+    "id": "en_mexp_96",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ice Cream!"
+  },
+  {
+    "id": "mq_97",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जे फॉर क्या होता है जिसमें हम पानी भरते हैं?"
+  },
+  {
+    "id": "mexp_97",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जे फॉर जग होता है!"
+  },
+  {
+    "id": "en_mq_97",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, J is for what?"
+  },
+  {
+    "id": "en_mexp_97",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Jug!"
+  },
+  {
+    "id": "mq_98",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "के फॉर क्या होता है जो आसमान में उड़ती है?"
+  },
+  {
+    "id": "mexp_98",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "के फॉर काइट यानी पतंग होती है!"
+  },
+  {
+    "id": "en_mq_98",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, K is for what?"
+  },
+  {
+    "id": "en_mexp_98",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Kite!"
+  },
+  {
+    "id": "mq_99",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एन फॉर क्या होता है जिसमें चिड़िया रहती है?"
+  },
+  {
+    "id": "mexp_99",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एन फॉर नेस्ट यानी घोंसला होता है!"
+  },
+  {
+    "id": "en_mq_99",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, N is for what?"
+  },
+  {
+    "id": "en_mexp_99",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Nest!"
+  },
+  {
+    "id": "mq_100",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ओ फॉर कौन सा खट्टा-मीठा नारंगी फल है?"
+  },
+  {
+    "id": "mexp_100",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ओ फॉर ऑरेंज यानी संतरा होता है!"
+  },
+  {
+    "id": "en_mq_100",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, O is for what?"
+  },
+  {
+    "id": "en_mexp_100",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "mq_101",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पी फॉर कौन सा हरा पक्षी मिट्ठू बोलता है?"
+  },
+  {
+    "id": "mexp_101",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पी फॉर पैरेट यानी तोता होता है!"
+  },
+  {
+    "id": "en_mq_101",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, P is for what?"
+  },
+  {
+    "id": "en_mexp_101",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Parrot!"
+  },
+  {
+    "id": "mq_102",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "क्यू फॉर कौन होती हैं जो मुकुट पहनती हैं?"
+  },
+  {
+    "id": "mexp_102",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "क्यू फॉर क्वीन यानी रानी होती हैं!"
+  },
+  {
+    "id": "en_mq_102",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, Q is for what?"
+  },
+  {
+    "id": "en_mexp_102",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Queen!"
+  },
+  {
+    "id": "mq_103",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आर फॉर कौन सा प्यारा सफ़ेद जानवर गाजर खाता है?"
+  },
+  {
+    "id": "mexp_103",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आर फॉर रैबिट यानी खरगोश होता है!"
+  },
+  {
+    "id": "en_mq_103",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, R is for what?"
+  },
+  {
+    "id": "en_mexp_103",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Rabbit!"
+  },
+  {
+    "id": "mq_104",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टी फॉर कौन सा धारियों वाला बहादुर जानवर है?"
+  },
+  {
+    "id": "mexp_104",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टी फॉर टाइगर यानी बाघ होता है!"
+  },
+  {
+    "id": "en_mq_104",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, T is for what?"
+  },
+  {
+    "id": "en_mexp_104",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Tiger!"
+  },
+  {
+    "id": "mq_105",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यू फॉर क्या होता है जो बारिश में काम आता है?"
+  },
+  {
+    "id": "mexp_105",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यू फॉर अम्ब्रेला यानी छाता होता है!"
+  },
+  {
+    "id": "en_mq_105",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, U is for what?"
+  },
+  {
+    "id": "en_mexp_105",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Umbrella!"
+  },
+  {
+    "id": "mq_106",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वी फॉर कौन सी गाड़ी बच्चों को स्कूल ले जाती है?"
+  },
+  {
+    "id": "mexp_106",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वी फॉर वैन होती है!"
+  },
+  {
+    "id": "en_mq_106",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, V is for what?"
+  },
+  {
+    "id": "en_mexp_106",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Van!"
+  },
+  {
+    "id": "mq_107",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डब्ल्यू फॉर क्या होता है जो हमें समय बताता है?"
+  },
+  {
+    "id": "mexp_107",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डब्ल्यू फॉर वॉच यानी घड़ी होती है!"
+  },
+  {
+    "id": "en_mq_107",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, W is for what?"
+  },
+  {
+    "id": "en_mexp_107",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Watch!"
+  },
+  {
+    "id": "mq_108",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ज़ेड फॉर कौन से जानवर पर काली-सफ़ेद धारियाँ होती हैं?"
+  },
+  {
+    "id": "mexp_108",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ज़ेड फॉर ज़ेब्रा होता है!"
+  },
+  {
+    "id": "en_mq_108",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, Z is for what?"
+  },
+  {
+    "id": "en_mexp_108",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Zebra!"
+  },
+  {
+    "id": "mq_109",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ए, बी, सी, डी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_109",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डी के बाद ई आता है!"
+  },
+  {
+    "id": "en_mq_109",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What letter comes next after A, B, C, D?"
+  },
+  {
+    "id": "en_mexp_109",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is E!"
+  },
+  {
+    "id": "mq_110",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एम, एन, ओ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_110",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ओ के बाद पी आता है!"
+  },
+  {
+    "id": "en_mq_110",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What letter comes next after M, N, O?"
+  },
+  {
+    "id": "en_mexp_110",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is P!"
+  },
+  {
+    "id": "mq_111",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पी, क्यू, आर के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_111",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आर के बाद एस आता है!"
+  },
+  {
+    "id": "en_mq_111",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What letter comes next after P, Q, R?"
+  },
+  {
+    "id": "en_mexp_111",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is S!"
+  },
+  {
+    "id": "mq_112",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टी, यू, वी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_112",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वी के बाद डब्ल्यू आता है!"
+  },
+  {
+    "id": "en_mq_112",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What letter comes next after T, U, V?"
+  },
+  {
+    "id": "en_mexp_112",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is W!"
+  },
+  {
+    "id": "mq_113",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बिग यानी बड़े का उल्टा क्या होता है?"
+  },
+  {
+    "id": "mexp_113",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बिग का उल्टा स्मॉल यानी छोटा होता है!"
+  },
+  {
+    "id": "en_mq_113",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Big?"
+  },
+  {
+    "id": "en_mexp_113",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Small!"
+  },
+  {
+    "id": "mq_114",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हॉट यानी गरम का उल्टा क्या होता है?"
+  },
+  {
+    "id": "mexp_114",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हॉट का उल्टा कोल्ड यानी ठंडा होता है!"
+  },
+  {
+    "id": "en_mq_114",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Hot?"
+  },
+  {
+    "id": "en_mexp_114",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "mq_115",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डे यानी दिन का उल्टा क्या होता है?"
+  },
+  {
+    "id": "mexp_115",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डे का उल्टा नाइट यानी रात होता है!"
+  },
+  {
+    "id": "en_mq_115",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Day?"
+  },
+  {
+    "id": "en_mexp_115",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Night!"
+  },
+  {
+    "id": "mq_116",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हैप्पी यानी ख़ुश का उल्टा क्या होता है?"
+  },
+  {
+    "id": "mexp_116",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हैप्पी का उल्टा सैड यानी उदास होता है!"
+  },
+  {
+    "id": "en_mq_116",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Happy?"
+  },
+  {
+    "id": "en_mexp_116",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Sad!"
+  },
+  {
+    "id": "mq_117",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अप यानी ऊपर का उल्टा क्या होता है?"
+  },
+  {
+    "id": "mexp_117",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अप का उल्टा डाउन यानी नीचे होता है!"
+  },
+  {
+    "id": "en_mq_117",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Up?"
+  },
+  {
+    "id": "en_mexp_117",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Down!"
+  },
+  {
+    "id": "mq_118",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पके हुए बनाना यानी केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_118",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बनाना का रंग येलो यानी पीला होता है!"
+  },
+  {
+    "id": "en_mq_118",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the color of a banana?"
+  },
+  {
+    "id": "en_mexp_118",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "mq_119",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मिल्क यानी दूध का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_119",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दूध का रंग व्हाइट यानी सफ़ेद होता है!"
+  },
+  {
+    "id": "en_mq_119",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the color of milk?"
+  },
+  {
+    "id": "en_mexp_119",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "mq_120",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ग्रास यानी घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_120",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घास का रंग ग्रीन यानी हरा होता है!"
+  },
+  {
+    "id": "en_mq_120",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the color of grass?"
+  },
+  {
+    "id": "en_mexp_120",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "mq_121",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कैट यानी बिल्ली के छोटे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "mexp_121",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बिल्ली के बच्चे को किटन कहते हैं!"
+  },
+  {
+    "id": "en_mq_121",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is a baby cat called?"
+  },
+  {
+    "id": "en_mexp_121",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Kitten!"
+  },
+  {
+    "id": "mq_122",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डॉग के छोटे प्यारे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "mexp_122",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "डॉग के बच्चे को पप्पी कहते हैं!"
+  },
+  {
+    "id": "en_mq_122",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is a baby dog called?"
+  },
+  {
+    "id": "en_mexp_122",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Puppy!"
+  },
+  {
+    "id": "mq_123",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "काउ यानी गाय के बछड़े को इंग्लिश में क्या कहते हैं?"
+  },
+  {
+    "id": "mexp_123",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गाय के बच्चे को काफ़ कहते हैं!"
+  },
+  {
+    "id": "en_mq_123",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is a baby cow called?"
+  },
+  {
+    "id": "en_mexp_123",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Calf!"
+  },
+  {
+    "id": "mq_124",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "इनमें से आसमान में कौन उड़ता है?"
+  },
+  {
+    "id": "mexp_124",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बर्ड यानी चिड़िया आसमान में उड़ती है!"
+  },
+  {
+    "id": "en_mq_124",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which bird flies?"
+  },
+  {
+    "id": "en_mexp_124",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Bird!"
+  },
+  {
+    "id": "mq_125",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम स्कूल में क्या पढ़ते हैं?"
+  },
+  {
+    "id": "mexp_125",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम बुक यानी किताब पढ़ते हैं!"
+  },
+  {
+    "id": "en_mq_125",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What do we read?"
+  },
+  {
+    "id": "en_mexp_125",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Book!"
+  },
+  {
+    "id": "mq_126",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्यास लगने पर हम क्या पीते हैं?"
+  },
+  {
+    "id": "mexp_126",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्यास लगने पर हम वॉटर यानी पानी पीते हैं!"
+  },
+  {
+    "id": "en_mq_126",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What do we drink?"
+  },
+  {
+    "id": "en_mexp_126",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Water!"
+  },
+  {
+    "id": "mq_127",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक हफ़्ते में कितने दिन होते हैं? गिनकर बताओ!"
+  },
+  {
+    "id": "mexp_127",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक हफ़्ते में सात, सेवन दिन होते हैं!"
+  },
+  {
+    "id": "en_mq_127",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many days are there in a week?"
+  },
+  {
+    "id": "en_mexp_127",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "mq_128",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक साल में कुल कितने महीने होते हैं?"
+  },
+  {
+    "id": "mexp_128",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक साल में बारह, ट्वेल्व महीने होते हैं!"
+  },
+  {
+    "id": "en_mq_128",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many months are there in a year?"
+  },
+  {
+    "id": "en_mexp_128",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 12!"
+  },
+  {
+    "id": "mq_129",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारे चेहरे पर कितनी आँखें होती हैं?"
+  },
+  {
+    "id": "mexp_129",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारी दो, टू आँखें होती हैं!"
+  },
+  {
+    "id": "en_mq_129",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many eyes do we have?"
+  },
+  {
+    "id": "en_mexp_129",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "mq_130",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गाय के कितने पैर होते हैं?"
+  },
+  {
+    "id": "mexp_130",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गाय के चार, फोर पैर होते हैं!"
+  },
+  {
+    "id": "en_mq_130",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many legs does a cow have?"
+  },
+  {
+    "id": "en_mexp_130",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "mq_131",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उ से रात में जागने वाला कौन सा पक्षी होता है?"
+  },
+  {
+    "id": "mexp_131",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "उ से उल्लू होता है!"
+  },
+  {
+    "id": "en_mq_131",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter U?"
+  },
+  {
+    "id": "en_mexp_131",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ullu, Owl!"
+  },
+  {
+    "id": "mq_132",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊ से क्या होता है जिससे स्वेटर बनता है?"
+  },
+  {
+    "id": "mexp_132",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊ से ऊन होता है!"
+  },
+  {
+    "id": "en_mq_132",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Oo?"
+  },
+  {
+    "id": "en_mexp_132",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Oon, Wool!"
+  },
+  {
+    "id": "mq_133",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ए से हमारे पैर का कौन सा हिस्सा होता है?"
+  },
+  {
+    "id": "mexp_133",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ए से एड़ी होती है!"
+  },
+  {
+    "id": "en_mq_133",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter E?"
+  },
+  {
+    "id": "en_mexp_133",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Edi, Heel!"
+  },
+  {
+    "id": "mq_134",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऐ से क्या होता है जिसे हम आँखों पर पहनते हैं?"
+  },
+  {
+    "id": "mexp_134",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऐ से ऐनक यानी चश्मा होता है!"
+  },
+  {
+    "id": "en_mq_134",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ai?"
+  },
+  {
+    "id": "en_mexp_134",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ainak, Glasses!"
+  },
+  {
+    "id": "mq_135",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ओ से क्या होता है जिसमें मसाला कूटते हैं?"
+  },
+  {
+    "id": "mexp_135",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ओ से ओखली होती है!"
+  },
+  {
+    "id": "en_mq_135",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter O?"
+  },
+  {
+    "id": "en_mexp_135",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Okhli, Mortar!"
+  },
+  {
+    "id": "mq_136",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अं से कौन सा हरे दानों वाला मीठा फल है?"
+  },
+  {
+    "id": "mexp_136",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अं से अंगूर होता है!"
+  },
+  {
+    "id": "en_mq_136",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter An?"
+  },
+  {
+    "id": "en_mexp_136",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Angoor, Grapes!"
+  },
+  {
+    "id": "mq_137",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ख से कौन सा तेज़ दौड़ने वाला प्यारा जानवर है?"
+  },
+  {
+    "id": "mexp_137",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ख से खरगोश होता है!"
+  },
+  {
+    "id": "en_mq_137",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Kha?"
+  },
+  {
+    "id": "en_mexp_137",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Khargosh, Rabbit!"
+  },
+  {
+    "id": "mq_138",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हिंदी में च और छ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_138",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "च और छ के बाद ज आता है!"
+  },
+  {
+    "id": "en_mq_138",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which letter comes after Cha, Chha?"
+  },
+  {
+    "id": "en_mexp_138",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Ja!"
+  },
+  {
+    "id": "mq_139",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "त से कौन सा बाहर से हरा और अंदर से लाल फल है?"
+  },
+  {
+    "id": "mexp_139",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "त से तरबूज़ होता है!"
+  },
+  {
+    "id": "en_mq_139",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ta?"
+  },
+  {
+    "id": "en_mexp_139",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Tarbooz, Watermelon!"
+  },
+  {
+    "id": "mq_140",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "थ से क्या होता है जिसमें पानी गरम या ठंडा रहता है?"
+  },
+  {
+    "id": "mexp_140",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "थ से थर्मस होता है!"
+  },
+  {
+    "id": "en_mq_140",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Tha?"
+  },
+  {
+    "id": "en_mexp_140",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Thermos!"
+  },
+  {
+    "id": "mq_141",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "द से क्या होता है जिसमें स्याही रखी जाती है?"
+  },
+  {
+    "id": "mexp_141",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "द से दवात होती है!"
+  },
+  {
+    "id": "en_mq_141",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Da?"
+  },
+  {
+    "id": "en_mexp_141",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Dawaat, Inkpot!"
+  },
+  {
+    "id": "mq_142",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ध से क्या होता है जिससे बाण चलाते हैं?"
+  },
+  {
+    "id": "mexp_142",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ध से धनुष होता है!"
+  },
+  {
+    "id": "en_mq_142",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Dha?"
+  },
+  {
+    "id": "en_mexp_142",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Dhanush, Bow!"
+  },
+  {
+    "id": "mq_143",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "न से क्या होता है जिससे साफ़ पानी आता है?"
+  },
+  {
+    "id": "mexp_143",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "न से नल होता है!"
+  },
+  {
+    "id": "en_mq_143",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Na?"
+  },
+  {
+    "id": "en_mexp_143",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Nal, Tap!"
+  },
+  {
+    "id": "mq_144",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ब से कौन सा पक्षी पानी में तैरता है?"
+  },
+  {
+    "id": "mexp_144",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ब से बतख होती है!"
+  },
+  {
+    "id": "en_mq_144",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ba?"
+  },
+  {
+    "id": "en_mexp_144",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Batakh, Duck!"
+  },
+  {
+    "id": "mq_145",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भ से कौन सा शहद खाने वाला जानवर है?"
+  },
+  {
+    "id": "mexp_145",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भ से भालू होता है!"
+  },
+  {
+    "id": "en_mq_145",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Bha?"
+  },
+  {
+    "id": "en_mexp_145",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Bhaalu, Bear!"
+  },
+  {
+    "id": "mq_146",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "र से कौन सी पुरानी शाही सवारी होती है?"
+  },
+  {
+    "id": "mexp_146",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "र से रथ होता है!"
+  },
+  {
+    "id": "en_mq_146",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ra?"
+  },
+  {
+    "id": "en_mexp_146",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Rath, Chariot!"
+  },
+  {
+    "id": "mq_147",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ल से कौन सा खिलौना गोल-गोल घूमता है?"
+  },
+  {
+    "id": "mexp_147",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ल से लट्टू होता है!"
+  },
+  {
+    "id": "en_mq_147",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter La?"
+  },
+  {
+    "id": "en_mexp_147",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Lattu, Spinning Top!"
+  },
+  {
+    "id": "mq_148",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "व से क्या होता है जहाँ बहुत सारे पेड़ होते हैं?"
+  },
+  {
+    "id": "mexp_148",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "व से वन यानी जंगल होता है!"
+  },
+  {
+    "id": "en_mq_148",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Va?"
+  },
+  {
+    "id": "en_mexp_148",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Van, Forest!"
+  },
+  {
+    "id": "mq_149",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "स से बीन बजाने वाले को क्या कहते हैं?"
+  },
+  {
+    "id": "mexp_149",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "स से सपेरा होता है!"
+  },
+  {
+    "id": "en_mq_149",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Sa?"
+  },
+  {
+    "id": "en_mexp_149",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Sapera, Snake Charmer!"
+  },
+  {
+    "id": "mq_150",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ह से लंबी सूँड वाला बड़ा जानवर कौन है?"
+  },
+  {
+    "id": "mexp_150",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ह से हाथी होता है!"
+  },
+  {
+    "id": "en_mq_150",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Tell me, which Hindi word starts with the letter Ha?"
+  },
+  {
+    "id": "en_mexp_150",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Haathi, Elephant!"
+  },
+  {
+    "id": "mq_151",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दिन का उल्टा यानी विलोम शब्द क्या होता है?"
+  },
+  {
+    "id": "mexp_151",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दिन का विलोम रात होता है!"
+  },
+  {
+    "id": "en_mq_151",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Day?"
+  },
+  {
+    "id": "en_mexp_151",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Night!"
+  },
+  {
+    "id": "mq_152",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बड़ा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "mexp_152",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बड़ा का उल्टा छोटा होता है!"
+  },
+  {
+    "id": "en_mq_152",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Big?"
+  },
+  {
+    "id": "en_mexp_152",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Small!"
+  },
+  {
+    "id": "mq_153",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊपर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "mexp_153",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊपर का उल्टा नीचे होता है!"
+  },
+  {
+    "id": "en_mq_153",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Up?"
+  },
+  {
+    "id": "en_mexp_153",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Down!"
+  },
+  {
+    "id": "mq_154",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अंदर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "mexp_154",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अंदर का उल्टा बाहर होता है!"
+  },
+  {
+    "id": "en_mq_154",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Inside?"
+  },
+  {
+    "id": "en_mexp_154",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Outside!"
+  },
+  {
+    "id": "mq_155",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गर्म का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "mexp_155",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गर्म का उल्टा ठंडा होता है!"
+  },
+  {
+    "id": "en_mq_155",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Hot?"
+  },
+  {
+    "id": "en_mexp_155",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "mq_156",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "mexp_156",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठा का उल्टा कड़वा होता है!"
+  },
+  {
+    "id": "en_mq_156",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Sweet?"
+  },
+  {
+    "id": "en_mexp_156",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Bitter!"
+  },
+  {
+    "id": "mq_157",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "काला का उल्टा रंग कौन सा होता है?"
+  },
+  {
+    "id": "mexp_157",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "काला का उल्टा सफ़ेद होता है!"
+  },
+  {
+    "id": "en_mq_157",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Black?"
+  },
+  {
+    "id": "en_mexp_157",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "mq_158",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हँसना का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "mexp_158",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हँसना का उल्टा रोना होता है!"
+  },
+  {
+    "id": "en_mq_158",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the opposite of Laugh?"
+  },
+  {
+    "id": "en_mexp_158",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Cry!"
+  },
+  {
+    "id": "mq_159",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारे प्यारे देश का नाम क्या है?"
+  },
+  {
+    "id": "mexp_159",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारे देश का नाम भारत है!"
+  },
+  {
+    "id": "en_mq_159",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the name of our country?"
+  },
+  {
+    "id": "en_mexp_159",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is India!"
+  },
+  {
+    "id": "mq_160",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बारिश में पंख फैलाकर नाचने वाला राष्ट्रीय पक्षी कौन है?"
+  },
+  {
+    "id": "mexp_160",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारा राष्ट्रीय पक्षी मोर है!"
+  },
+  {
+    "id": "en_mq_160",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is our National Bird?"
+  },
+  {
+    "id": "en_mexp_160",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Peacock!"
+  },
+  {
+    "id": "mq_161",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत का राष्ट्रीय फूल कौन सा है?"
+  },
+  {
+    "id": "mexp_161",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत का राष्ट्रीय फूल कमल है!"
+  },
+  {
+    "id": "en_mq_161",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is our National Flower?"
+  },
+  {
+    "id": "en_mexp_161",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Lotus!"
+  },
+  {
+    "id": "mq_162",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत का राष्ट्रीय पशु कौन है?"
+  },
+  {
+    "id": "mexp_162",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत का राष्ट्रीय पशु बाघ है!"
+  },
+  {
+    "id": "en_mq_162",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is our National Animal?"
+  },
+  {
+    "id": "en_mexp_162",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Tiger!"
+  },
+  {
+    "id": "mq_163",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सप्ताह में स्कूल खुलने वाला पहला दिन कौन सा है?"
+  },
+  {
+    "id": "mexp_163",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पहला दिन सोमवार होता है!"
+  },
+  {
+    "id": "en_mq_163",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the first day of the week?"
+  },
+  {
+    "id": "en_mexp_163",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Monday!"
+  },
+  {
+    "id": "mq_164",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारे राष्ट्रीय ध्वज तिरंगे में कितने रंग होते हैं?"
+  },
+  {
+    "id": "mexp_164",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तिरंगे में तीन, थ्री मुख्य रंग होते हैं!"
+  },
+  {
+    "id": "en_mq_164",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many colors are in the Indian Tricolor?"
+  },
+  {
+    "id": "en_mexp_164",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "mq_165",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प, फ, ब के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "mexp_165",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ब के बाद भ आता है!"
+  },
+  {
+    "id": "en_mq_165",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which letter comes after Pa, Pha, Ba?"
+  },
+  {
+    "id": "en_mexp_165",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Bha!"
+  },
+  {
+    "id": "mq_166",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "फूल की ख़ुशबू हम किस अंग से सूँघते हैं?"
+  },
+  {
+    "id": "mexp_166",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम अपनी नाक से सूँघते हैं!"
+  },
+  {
+    "id": "en_mq_166",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which body part do we use to smell?"
+  },
+  {
+    "id": "en_mexp_166",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Nose!"
+  },
+  {
+    "id": "mq_167",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठा या खट्टा स्वाद हमें किस अंग से पता चलता है?"
+  },
+  {
+    "id": "mexp_167",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमें अपनी जीभ से स्वाद पता चलता है!"
+  },
+  {
+    "id": "en_mq_167",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which body part helps us taste food?"
+  },
+  {
+    "id": "en_mexp_167",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Tongue!"
+  },
+  {
+    "id": "mq_168",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम दौड़ते और चलते किस अंग की मदद से हैं?"
+  },
+  {
+    "id": "mexp_168",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम अपने पैरों से चलते हैं!"
+  },
+  {
+    "id": "en_mq_168",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What do we use to walk?"
+  },
+  {
+    "id": "en_mexp_168",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Legs, Feet!"
+  },
+  {
+    "id": "mq_169",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "साफ़-सुथरे दाँतों का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_169",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "साफ़ दाँतों का रंग सफ़ेद होता है!"
+  },
+  {
+    "id": "en_mq_169",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What color are healthy teeth?"
+  },
+  {
+    "id": "en_mexp_169",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "mq_170",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कार के कितने पहिये होते हैं?"
+  },
+  {
+    "id": "mexp_170",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कार के चार, फोर पहिये होते हैं!"
+  },
+  {
+    "id": "en_mq_170",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many wheels does a car have?"
+  },
+  {
+    "id": "en_mexp_170",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "mq_171",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बच्चों की साइकिल में कितने पहिये होते हैं?"
+  },
+  {
+    "id": "mexp_171",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "साइकिल में दो, टू पहिये होते हैं!"
+  },
+  {
+    "id": "en_mq_171",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many wheels does a bicycle have?"
+  },
+  {
+    "id": "en_mexp_171",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "mq_172",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नन्हे पौधे को बड़ा होने के लिए क्या चाहिए?"
+  },
+  {
+    "id": "mexp_172",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पौधे को पानी और धूप चाहिए!"
+  },
+  {
+    "id": "en_mq_172",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What does a plant need to grow?"
+  },
+  {
+    "id": "en_mexp_172",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Water & Sunlight!"
+  },
+  {
+    "id": "mq_173",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठा-मीठा शहद कौन सा कीट बनाता है?"
+  },
+  {
+    "id": "mexp_173",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठा शहद मधुमक्खी बनाती है!"
+  },
+  {
+    "id": "en_mq_173",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Who makes honey?"
+  },
+  {
+    "id": "en_mexp_173",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Honeybee!"
+  },
+  {
+    "id": "mq_174",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "इनमें से अंडे कौन देती है?"
+  },
+  {
+    "id": "mexp_174",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मुर्गी अंडे देती है!"
+  },
+  {
+    "id": "en_mq_174",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Who lays eggs?"
+  },
+  {
+    "id": "en_mexp_174",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Hen!"
+  },
+  {
+    "id": "mq_175",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सर्दियों के स्वेटर के लिए ऊन किस जानवर से मिलती है?"
+  },
+  {
+    "id": "mexp_175",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊन हमें भेड़ से मिलती है!"
+  },
+  {
+    "id": "en_mq_175",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which animal gives us wool?"
+  },
+  {
+    "id": "en_mexp_175",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Sheep!"
+  },
+  {
+    "id": "mq_176",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जंगल में सबसे तेज़ कौन दौड़ता है?"
+  },
+  {
+    "id": "mexp_176",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चीता सबसे तेज़ दौड़ता है!"
+  },
+  {
+    "id": "en_mq_176",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is the fastest running land animal?"
+  },
+  {
+    "id": "en_mexp_176",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Cheetah!"
+  },
+  {
+    "id": "mq_177",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लंबी गर्दन वाला सबसे ऊँचा जानवर कौन है?"
+  },
+  {
+    "id": "mexp_177",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "जिराफ़ सबसे लंबा जानवर है!"
+  },
+  {
+    "id": "en_mq_177",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is the tallest animal?"
+  },
+  {
+    "id": "en_mexp_177",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Giraffe!"
+  },
+  {
+    "id": "mq_178",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रेत पर आसानी से चलने वाला रेगिस्तान का जहाज़ कौन है?"
+  },
+  {
+    "id": "mexp_178",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ऊँट को रेगिस्तान का जहाज़ कहते हैं!"
+  },
+  {
+    "id": "en_mq_178",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which animal is called the Ship of the Desert?"
+  },
+  {
+    "id": "en_mexp_178",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Camel!"
+  },
+  {
+    "id": "mq_179",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ों से हमें क्या-क्या मिलता है?"
+  },
+  {
+    "id": "mexp_179",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ों से हमें मीठे फल और ठंडी छाया मिलती है!"
+  },
+  {
+    "id": "en_mq_179",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What do trees give us?"
+  },
+  {
+    "id": "en_mexp_179",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Fruits & Shade!"
+  },
+  {
+    "id": "mq_180",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "साफ़ पीने के पानी का कोई रंग होता है क्या?"
+  },
+  {
+    "id": "mexp_180",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "साफ़ पानी रंगहीन यानी बिना रंग का होता है!"
+  },
+  {
+    "id": "en_mq_180",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What color is pure water?"
+  },
+  {
+    "id": "en_mexp_180",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Colorless!"
+  },
+  {
+    "id": "mq_181",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सुबह-सुबह सूरज किस दिशा से उगता है?"
+  },
+  {
+    "id": "mexp_181",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूरज हमेशा पूर्व दिशा से निकलता है!"
+  },
+  {
+    "id": "en_mq_181",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "In which direction does the Sun rise?"
+  },
+  {
+    "id": "en_mexp_181",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is East!"
+  },
+  {
+    "id": "mq_182",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शाम को सूरज किस दिशा में डूबता है?"
+  },
+  {
+    "id": "mexp_182",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूरज पश्चिम दिशा में डूबता है!"
+  },
+  {
+    "id": "en_mq_182",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "In which direction does the Sun set?"
+  },
+  {
+    "id": "en_mexp_182",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is West!"
+  },
+  {
+    "id": "mq_183",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम सब किस सुंदर नीले ग्रह पर रहते हैं?"
+  },
+  {
+    "id": "mexp_183",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम पृथ्वी ग्रह पर रहते हैं!"
+  },
+  {
+    "id": "en_mq_183",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which planet do we live on?"
+  },
+  {
+    "id": "en_mexp_183",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Earth!"
+  },
+  {
+    "id": "mq_184",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हवाई जहाज़ कहाँ उड़ता है?"
+  },
+  {
+    "id": "mexp_184",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हवाई जहाज़ ऊँचे आसमान में उड़ता है!"
+  },
+  {
+    "id": "en_mq_184",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Where does an airplane fly?"
+  },
+  {
+    "id": "en_mexp_184",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is In the sky!"
+  },
+  {
+    "id": "mq_185",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नाव कहाँ चलती है?"
+  },
+  {
+    "id": "mexp_185",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नाव पानी में चलती है!"
+  },
+  {
+    "id": "en_mq_185",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Where does a boat sail?"
+  },
+  {
+    "id": "en_mexp_185",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is In water!"
+  },
+  {
+    "id": "mq_186",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर रुकते हैं?"
+  },
+  {
+    "id": "mexp_186",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लाल बत्ती देखकर रुकना चाहिए!"
+  },
+  {
+    "id": "en_mq_186",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which traffic light color means STOP?"
+  },
+  {
+    "id": "en_mexp_186",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "mq_187",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर आगे चलते हैं?"
+  },
+  {
+    "id": "mexp_187",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हरी बत्ती होने पर आगे चलते हैं!"
+  },
+  {
+    "id": "en_mq_187",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which traffic light color means GO?"
+  },
+  {
+    "id": "en_mexp_187",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "mq_188",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गर्मी के मौसम में हमें कैसे कपड़े पहनने चाहिए?"
+  },
+  {
+    "id": "mexp_188",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गर्मियों में हल्के सूती कपड़े पहनते हैं!"
+  },
+  {
+    "id": "en_mq_188",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What kind of clothes do we wear in summer?"
+  },
+  {
+    "id": "en_mexp_188",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Light cotton clothes!"
+  },
+  {
+    "id": "mq_189",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ठंड लगने पर सर्दियों में हम क्या पहनते हैं?"
+  },
+  {
+    "id": "mexp_189",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सर्दियों में हम गरम स्वेटर पहनते हैं!"
+  },
+  {
+    "id": "en_mq_189",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What do we wear in winter to stay warm?"
+  },
+  {
+    "id": "en_mexp_189",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Sweater!"
+  },
+  {
+    "id": "mq_190",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बारिश से बचने के लिए हम क्या लेकर निकलते हैं?"
+  },
+  {
+    "id": "mexp_190",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बारिश में छाता हमें भीगने से बचाता है!"
+  },
+  {
+    "id": "en_mq_190",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What protects us from getting wet in the rain?"
+  },
+  {
+    "id": "en_mexp_190",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Umbrella!"
+  },
+  {
+    "id": "mq_191",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आँखों के लिए अच्छी गाजर किस रंग की होती है?"
+  },
+  {
+    "id": "mexp_191",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गाजर लाल-नारंगी रंग की होती है!"
+  },
+  {
+    "id": "en_mq_191",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What color is a carrot?"
+  },
+  {
+    "id": "en_mexp_191",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Red-Orange!"
+  },
+  {
+    "id": "mq_192",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आलू पौधे के ऊपर उगता है या मिट्टी के नीचे?"
+  },
+  {
+    "id": "mexp_192",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आलू मिट्टी के नीचे उगता है!"
+  },
+  {
+    "id": "en_mq_192",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Where do potatoes grow?"
+  },
+  {
+    "id": "en_mexp_192",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Underground!"
+  },
+  {
+    "id": "mq_193",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चिड़िया आसमान में किसकी मदद से उड़ती है?"
+  },
+  {
+    "id": "mexp_193",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चिड़िया अपने पंखों से उड़ती है!"
+  },
+  {
+    "id": "en_mq_193",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What do birds use to fly?"
+  },
+  {
+    "id": "en_mexp_193",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Wings!"
+  },
+  {
+    "id": "mq_194",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शरारती बंदर को कौन सा पीला फल सबसे ज़्यादा पसंद है?"
+  },
+  {
+    "id": "mexp_194",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बंदर को केला बहुत पसंद है!"
+  },
+  {
+    "id": "en_mq_194",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which fruit does a monkey love the most?"
+  },
+  {
+    "id": "en_mexp_194",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Banana!"
+  },
+  {
+    "id": "mq_195",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टर्र-टर्र बोलने वाला मेंढक कहाँ रहता है?"
+  },
+  {
+    "id": "mexp_195",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मेंढक पानी और ज़मीन दोनों जगह रहता है!"
+  },
+  {
+    "id": "en_mq_195",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Where does a frog live?"
+  },
+  {
+    "id": "en_mexp_195",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Both water & land!"
+  },
+  {
+    "id": "mq_196",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अच्छे बच्चे खाना खाने से पहले क्या करते हैं?"
+  },
+  {
+    "id": "mexp_196",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खाना खाने से पहले साबुन से हाथ धोते हैं!"
+  },
+  {
+    "id": "en_mq_196",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What should we do before eating food?"
+  },
+  {
+    "id": "en_mexp_196",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Wash our hands!"
+  },
+  {
+    "id": "mq_197",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दाँत चमकाने के लिए दिन में कितनी बार ब्रश करना चाहिए?"
+  },
+  {
+    "id": "mexp_197",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सुबह और रात, दो, टू बार ब्रश करना चाहिए!"
+  },
+  {
+    "id": "en_mq_197",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many times a day should we brush our teeth?"
+  },
+  {
+    "id": "en_mexp_197",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 2 times!"
+  },
+  {
+    "id": "mq_198",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमेशा कचरा कहाँ फेंकना चाहिए?"
+  },
+  {
+    "id": "mexp_198",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कचरा हमेशा कूड़ेदान में डालना चाहिए!"
+  },
+  {
+    "id": "en_mq_198",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Where should we throw trash?"
+  },
+  {
+    "id": "en_mexp_198",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is In a dustbin!"
+  },
+  {
+    "id": "mq_199",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारी आँखों को तेज़ बनाने के लिए क्या खाना चाहिए?"
+  },
+  {
+    "id": "mexp_199",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हरी सब्ज़ियाँ और गाजर खाने से आँखें तेज़ होती हैं!"
+  },
+  {
+    "id": "en_mq_199",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is good for healthy eyesight?"
+  },
+  {
+    "id": "en_mexp_199",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green vegetables!"
+  },
+  {
+    "id": "mq_200",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत में मुख्य रूप से कितने मौसम होते हैं? गर्मी, सर्दी और बारिश!"
+  },
+  {
+    "id": "mexp_200",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तीन, थ्री मुख्य मौसम होते हैं: गर्मी, सर्दी और बारिश!"
+  },
+  {
+    "id": "en_mq_200",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many main seasons are in a year in India?"
+  },
+  {
+    "id": "en_mexp_200",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "mq_201",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बेटा, इस चमकते गोले को देखो! यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_201",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह लाल यानी रेड रंग है — बिल्कुल मीठे सेब जैसा!"
+  },
+  {
+    "id": "en_mq_201",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_201",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "mq_202",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ध्यान से देखो! यह साफ़ आसमान जैसा कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_202",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह नीला यानी ब्लू रंग है!"
+  },
+  {
+    "id": "en_mq_202",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_202",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "mq_203",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पेड़ के पत्तों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_203",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह हरा यानी ग्रीन रंग है!"
+  },
+  {
+    "id": "en_mq_203",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_203",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "mq_204",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सूरज और पके आम जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_204",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह पीला यानी येलो रंग है!"
+  },
+  {
+    "id": "en_mq_204",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_204",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "mq_205",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मीठे संतरे जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_205",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह नारंगी यानी ऑरेंज रंग है!"
+  },
+  {
+    "id": "en_mq_205",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_205",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "mq_206",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कमल के फूल जैसा यह प्यारा सा कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_206",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह गुलाबी यानी पिंक रंग है!"
+  },
+  {
+    "id": "en_mq_206",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_206",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "mq_207",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अंगूर और बैंगन जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_207",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह बैंगनी यानी पर्पल रंग है!"
+  },
+  {
+    "id": "en_mq_207",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_207",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "mq_208",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दूध और बर्फ़ जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_208",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह सफ़ेद यानी व्हाइट रंग है!"
+  },
+  {
+    "id": "en_mq_208",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_208",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "mq_209",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "रात और हमारे बालों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_209",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह काला यानी ब्लैक रंग है!"
+  },
+  {
+    "id": "en_mq_209",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_209",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Black!"
+  },
+  {
+    "id": "mq_210",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चॉकलेट और पेड़ के तने जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "mexp_210",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यह भूरा यानी ब्राउन रंग है!"
+  },
+  {
+    "id": "en_mq_210",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_210",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Brown!"
+  },
+  {
+    "id": "mq_211",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बताओ, पके हुए टमाटर का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_211",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "टमाटर का रंग लाल यानी रेड होता है!"
+  },
+  {
+    "id": "en_mq_211",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of a red tomato!"
+  },
+  {
+    "id": "en_mexp_211",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "mq_212",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बताओ, मीठे पके केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_212",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पके केले का रंग पीला यानी येलो होता है!"
+  },
+  {
+    "id": "en_mq_212",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of a ripe banana!"
+  },
+  {
+    "id": "en_mexp_212",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "mq_213",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बगीचे की घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_213",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "घास का रंग हरा यानी ग्रीन होता है!"
+  },
+  {
+    "id": "en_mq_213",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of green grass!"
+  },
+  {
+    "id": "en_mexp_213",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "mq_214",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "गहरे समुद्र और आसमान का रंग कैसा दिखता है?"
+  },
+  {
+    "id": "mexp_214",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "समुद्र का रंग नीला यानी ब्लू दिखता है!"
+  },
+  {
+    "id": "en_mq_214",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of ocean water!"
+  },
+  {
+    "id": "en_mexp_214",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "mq_215",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्यारे सफ़ेद खरगोश का रंग कौन सा है?"
+  },
+  {
+    "id": "mexp_215",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "खरगोश का रंग सफ़ेद यानी व्हाइट होता है!"
+  },
+  {
+    "id": "en_mq_215",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of a white rabbit!"
+  },
+  {
+    "id": "en_mexp_215",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "mq_216",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बताओ, संतरे का रंग कौन सा होता है?"
+  },
+  {
+    "id": "mexp_216",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "संतरे का रंग नारंगी यानी ऑरेंज होता है!"
+  },
+  {
+    "id": "en_mq_216",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of an orange!"
+  },
+  {
+    "id": "en_mexp_216",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "mq_217",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सुंदर कमल के फूल का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_217",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कमल का रंग गुलाबी यानी पिंक होता है!"
+  },
+  {
+    "id": "en_mq_217",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of a lotus flower!"
+  },
+  {
+    "id": "en_mexp_217",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "mq_218",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बताओ, बैंगन का रंग कौन सा होता है?"
+  },
+  {
+    "id": "mexp_218",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "बैंगन का रंग बैंगनी यानी पर्पल होता है!"
+  },
+  {
+    "id": "en_mq_218",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of an eggplant (brinjal)!"
+  },
+  {
+    "id": "en_mexp_218",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "mq_219",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "यम्मी चॉकलेट का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_219",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चॉकलेट का रंग भूरा यानी ब्राउन होता है!"
+  },
+  {
+    "id": "en_mq_219",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of chocolate!"
+  },
+  {
+    "id": "en_mexp_219",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Brown!"
+  },
+  {
+    "id": "mq_220",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "काँव-काँव करने वाले कौए का रंग कैसा होता है?"
+  },
+  {
+    "id": "mexp_220",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "कौए का रंग काला यानी ब्लैक होता है!"
+  },
+  {
+    "id": "en_mq_220",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Pick the color of a crow!"
+  },
+  {
+    "id": "en_mexp_220",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Black!"
+  },
+  {
+    "id": "mq_8001",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "किस ग्रह को 'लाल ग्रह' कहते हैं?"
+  },
+  {
+    "id": "mexp_8001",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है मंगल!"
+  },
+  {
+    "id": "en_mq_8001",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which planet is known as the 'Red Planet'?"
+  },
+  {
+    "id": "en_mexp_8001",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Mars!"
+  },
+  {
+    "id": "mq_8002",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?"
+  },
+  {
+    "id": "mexp_8002",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है बृहस्पति!"
+  },
+  {
+    "id": "en_mq_8002",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is the largest planet in our Solar System?"
+  },
+  {
+    "id": "en_mexp_8002",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Jupiter!"
+  },
+  {
+    "id": "mq_8003",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?"
+  },
+  {
+    "id": "mexp_8003",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है 206!"
+  },
+  {
+    "id": "en_mq_8003",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many bones are in an adult human body?"
+  },
+  {
+    "id": "en_mexp_8003",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 206!"
+  },
+  {
+    "id": "mq_8004",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पौधे धूप से अपना भोजन बनाने की प्रक्रिया को क्या कहते हैं?"
+  },
+  {
+    "id": "mexp_8004",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है प्रकाश संश्लेषण!"
+  },
+  {
+    "id": "en_mq_8004",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the process by which plants make food using sunlight?"
+  },
+  {
+    "id": "en_mexp_8004",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Photosynthesis!"
+  },
+  {
+    "id": "mq_8005",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पानी कितने डिग्री सेल्सियस पर उबलता है?"
+  },
+  {
+    "id": "mexp_8005",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है 100°C!"
+  },
+  {
+    "id": "en_mq_8005",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "At what temperature in Celsius does water boil?"
+  },
+  {
+    "id": "en_mexp_8005",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 100 C!"
+  },
+  {
+    "id": "mq_8006",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पानी कितने डिग्री सेल्सियस पर बर्फ़ बनकर जमता है?"
+  },
+  {
+    "id": "mexp_8006",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है 0°C!"
+  },
+  {
+    "id": "en_mq_8006",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "At what temperature in Celsius does water freeze into ice?"
+  },
+  {
+    "id": "en_mexp_8006",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 0 C!"
+  },
+  {
+    "id": "mq_8007",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सुबह की धूप से हमें कौन सा विटामिन मिलता है?"
+  },
+  {
+    "id": "mexp_8007",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है विटामिन D!"
+  },
+  {
+    "id": "en_mq_8007",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which vitamin do we get from morning sunlight?"
+  },
+  {
+    "id": "en_mexp_8007",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Vitamin D!"
+  },
+  {
+    "id": "mq_8008",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "मानव शरीर का सबसे बड़ा अंग कौन सा है?"
+  },
+  {
+    "id": "mexp_8008",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है त्वचा!"
+  },
+  {
+    "id": "en_mq_8008",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is the largest organ of the human body?"
+  },
+  {
+    "id": "en_mexp_8008",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Skin!"
+  },
+  {
+    "id": "mq_8009",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हम साँस छोड़ते समय कौन सी गैस बाहर निकालते हैं?"
+  },
+  {
+    "id": "mexp_8009",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है कार्बन डाइऑक्साइड!"
+  },
+  {
+    "id": "en_mq_8009",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which gas do humans breathe out?"
+  },
+  {
+    "id": "en_mexp_8009",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Carbon Dioxide (CO2)!"
+  },
+  {
+    "id": "mq_8010",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पृथ्वी पर हर चीज़ नीचे की ओर किस बल से खिंचती है?"
+  },
+  {
+    "id": "mexp_8010",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है गुरुत्वाकर्षण!"
+  },
+  {
+    "id": "en_mq_8010",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which force pulls everything downward toward the Earth?"
+  },
+  {
+    "id": "en_mexp_8010",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Gravity!"
+  },
+  {
+    "id": "mq_8011",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पृथ्वी के सबसे नज़दीक तारा कौन सा है?"
+  },
+  {
+    "id": "mexp_8011",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है सूर्य!"
+  },
+  {
+    "id": "en_mq_8011",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is the closest star to Earth?"
+  },
+  {
+    "id": "en_mexp_8011",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "mq_8012",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हमारा दिल पूरे शरीर में क्या पंप करता है?"
+  },
+  {
+    "id": "mexp_8012",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है खून!"
+  },
+  {
+    "id": "en_mq_8012",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What does the human heart pump throughout the body?"
+  },
+  {
+    "id": "en_mexp_8012",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Blood!"
+  },
+  {
+    "id": "mq_8013",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'Go' का Past Tense क्या है?"
+  },
+  {
+    "id": "mexp_8013",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है Went!"
+  },
+  {
+    "id": "en_mq_8013",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the past tense of 'Go'?"
+  },
+  {
+    "id": "en_mexp_8013",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Went!"
+  },
+  {
+    "id": "mq_8014",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'Child' का बहुवचन क्या होता है?"
+  },
+  {
+    "id": "mexp_8014",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है Children!"
+  },
+  {
+    "id": "en_mq_8014",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the plural form of 'Child'?"
+  },
+  {
+    "id": "en_mexp_8014",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Children!"
+  },
+  {
+    "id": "mq_8015",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'Brave' का समानार्थी शब्द क्या है?"
+  },
+  {
+    "id": "mexp_8015",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है Courageous!"
+  },
+  {
+    "id": "en_mq_8015",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which word is a synonym of 'Brave'?"
+  },
+  {
+    "id": "en_mexp_8015",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Courageous!"
+  },
+  {
+    "id": "mq_8016",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'Ancient' का विलोम क्या है?"
+  },
+  {
+    "id": "mexp_8016",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है Modern!"
+  },
+  {
+    "id": "en_mq_8016",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the antonym (opposite) of 'Ancient'?"
+  },
+  {
+    "id": "en_mexp_8016",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Modern!"
+  },
+  {
+    "id": "mq_8017",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'Knife' शब्द में कौन सा अक्षर Silent है?"
+  },
+  {
+    "id": "mexp_8017",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है K!"
+  },
+  {
+    "id": "en_mq_8017",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which letter is silent in the word 'Knife'?"
+  },
+  {
+    "id": "en_mexp_8017",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is K!"
+  },
+  {
+    "id": "mq_8018",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "शेरों के झुंड को इंग्लिश में क्या कहते हैं?"
+  },
+  {
+    "id": "mexp_8018",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है Pride!"
+  },
+  {
+    "id": "en_mq_8018",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is a group of lions called?"
+  },
+  {
+    "id": "en_mexp_8018",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Pride!"
+  },
+  {
+    "id": "mq_8019",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अंग्रेज़ी वर्णमाला में कुल कितने स्वर होते हैं?"
+  },
+  {
+    "id": "mexp_8019",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है 5!"
+  },
+  {
+    "id": "en_mq_8019",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many vowels are there in the English alphabet?"
+  },
+  {
+    "id": "en_mexp_8019",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 5 (A, E, I, O, U)!"
+  },
+  {
+    "id": "mq_8020",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'Good' की Comparative degree क्या है?"
+  },
+  {
+    "id": "mexp_8020",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है Better!"
+  },
+  {
+    "id": "en_mq_8020",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the comparative form of 'Good'?"
+  },
+  {
+    "id": "en_mexp_8020",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Better!"
+  },
+  {
+    "id": "mq_8021",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'Mouse' का बहुवचन क्या होता है?"
+  },
+  {
+    "id": "mexp_8021",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है Mice!"
+  },
+  {
+    "id": "en_mq_8021",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What is the plural of 'Mouse'?"
+  },
+  {
+    "id": "en_mexp_8021",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Mice!"
+  },
+  {
+    "id": "mq_8022",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'She ___ to school every day.' सही क्रिया चुनें:"
+  },
+  {
+    "id": "mexp_8022",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है goes!"
+  },
+  {
+    "id": "en_mq_8022",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Choose the correct verb: 'She ___ to school every day.'"
+  },
+  {
+    "id": "en_mexp_8022",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is goes!"
+  },
+  {
+    "id": "mq_8023",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'आँखों का तारा' मुहावरे का सही अर्थ क्या है?"
+  },
+  {
+    "id": "mexp_8023",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है बहुत प्यारा!"
+  },
+  {
+    "id": "en_mq_8023",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What does the Hindi idiom 'Aankhon ka taara' mean?"
+  },
+  {
+    "id": "en_mexp_8023",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Very dear, beloved!"
+  },
+  {
+    "id": "mq_8024",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?"
+  },
+  {
+    "id": "mexp_8024",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है भाग जाना!"
+  },
+  {
+    "id": "en_mq_8024",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "What does the Hindi idiom 'Nau do gyarah hona' mean?"
+  },
+  {
+    "id": "en_mexp_8024",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is To run away!"
+  },
+  {
+    "id": "mq_8025",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'सूर्य' का पर्यायवाची शब्द कौन सा है?"
+  },
+  {
+    "id": "mexp_8025",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है दिनकर!"
+  },
+  {
+    "id": "en_mq_8025",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is a Hindi synonym of 'Surya' (Sun)?"
+  },
+  {
+    "id": "en_mexp_8025",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Dinkar!"
+  },
+  {
+    "id": "mq_8026",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'कमल' का पर्यायवाची शब्द कौन सा है?"
+  },
+  {
+    "id": "mexp_8026",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है पंकज!"
+  },
+  {
+    "id": "en_mq_8026",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is a Hindi synonym of 'Kamal' (Lotus)?"
+  },
+  {
+    "id": "en_mexp_8026",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Pankaj!"
+  },
+  {
+    "id": "mq_8027",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत के राष्ट्रगान 'जन गण मन' के रचयिता कौन हैं?"
+  },
+  {
+    "id": "mexp_8027",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है रबींद्रनाथ टैगोर!"
+  },
+  {
+    "id": "en_mq_8027",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Who wrote India's National Anthem 'Jana Gana Mana'?"
+  },
+  {
+    "id": "en_mexp_8027",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Rabindranath Tagore!"
+  },
+  {
+    "id": "mq_8028",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दुनिया का सबसे ऊँचा पर्वत कौन सा है?"
+  },
+  {
+    "id": "mexp_8028",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है माउंट एवरेस्ट!"
+  },
+  {
+    "id": "en_mq_8028",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which is the highest mountain in the world?"
+  },
+  {
+    "id": "en_mexp_8028",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Mount Everest!"
+  },
+  {
+    "id": "mq_8029",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "भारत के प्रथम राष्ट्रपति कौन थे?"
+  },
+  {
+    "id": "mexp_8029",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है डॉ. राजेंद्र प्रसाद!"
+  },
+  {
+    "id": "en_mq_8029",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Who was the first President of India?"
+  },
+  {
+    "id": "en_mexp_8029",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Dr. Rajendra Prasad!"
+  },
+  {
+    "id": "mq_8030",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "'जल' का पर्यायवाची शब्द चुनें:"
+  },
+  {
+    "id": "mexp_8030",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है नीर!"
+  },
+  {
+    "id": "en_mq_8030",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Choose the Hindi synonym of 'Jal' (Water):"
+  },
+  {
+    "id": "en_mexp_8030",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Neer!"
+  },
+  {
+    "id": "mq_8031",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लाल और नीला मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "mexp_8031",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है बैंगनी!"
+  },
+  {
+    "id": "en_mq_8031",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color do you get when you mix Red and Blue?"
+  },
+  {
+    "id": "en_mexp_8031",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "mq_8032",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नीला और पीला मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "mexp_8032",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है हरा!"
+  },
+  {
+    "id": "en_mq_8032",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color do you get when you mix Blue and Yellow?"
+  },
+  {
+    "id": "en_mexp_8032",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "mq_8033",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लाल और पीला मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "mexp_8033",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है नारंगी!"
+  },
+  {
+    "id": "en_mq_8033",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color do you get when you mix Red and Yellow?"
+  },
+  {
+    "id": "en_mexp_8033",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "mq_8034",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "प्राथमिक रंग कुल कितने होते हैं?"
+  },
+  {
+    "id": "mexp_8034",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है 3!"
+  },
+  {
+    "id": "en_mq_8034",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "How many Primary Colors are there?"
+  },
+  {
+    "id": "en_mexp_8034",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is 3 (Red, Blue, Yellow)!"
+  },
+  {
+    "id": "mq_8035",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "इंद्रधनुष के ठीक बीच में कौन सा रंग होता है?"
+  },
+  {
+    "id": "mexp_8035",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है हरा!"
+  },
+  {
+    "id": "en_mq_8035",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is right in the middle of a Rainbow (VIBGYOR)?"
+  },
+  {
+    "id": "en_mexp_8035",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "mq_8036",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "लाल और सफ़ेद मिलाने से कौन सा रंग बनता है?"
+  },
+  {
+    "id": "mexp_8036",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सही जवाब है गुलाबी!"
+  },
+  {
+    "id": "en_mq_8036",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Which color is made by mixing Red and White?"
+  },
+  {
+    "id": "en_mexp_8036",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "mcount_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "एक"
+  },
+  {
+    "id": "en_mcount_1",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "One"
+  },
+  {
+    "id": "mcount_2",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दो"
+  },
+  {
+    "id": "en_mcount_2",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Two"
+  },
+  {
+    "id": "mcount_3",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "तीन"
+  },
+  {
+    "id": "en_mcount_3",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Three"
+  },
+  {
+    "id": "mcount_4",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "चार"
+  },
+  {
+    "id": "en_mcount_4",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Four"
+  },
+  {
+    "id": "mcount_5",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "पाँच"
+  },
+  {
+    "id": "en_mcount_5",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Five"
+  },
+  {
+    "id": "mcount_6",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "छह"
+  },
+  {
+    "id": "en_mcount_6",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Six"
+  },
+  {
+    "id": "mcount_7",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "सात"
+  },
+  {
+    "id": "en_mcount_7",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Seven"
+  },
+  {
+    "id": "mcount_8",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "आठ"
+  },
+  {
+    "id": "en_mcount_8",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Eight"
+  },
+  {
+    "id": "mcount_9",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नौ"
+  },
+  {
+    "id": "en_mcount_9",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Nine"
+  },
+  {
+    "id": "mcount_10",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "दस"
+  },
+  {
+    "id": "en_mcount_10",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Ten"
+  },
+  {
+    "id": "touch_meethi_madam_nose_hi",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "हाय! बीप-बीप! मेरी नाक कोई घंटी है क्या? चलो प्यार से पढ़ाई करते हैं बेटा।"
+  },
+  {
+    "id": "touch_meethi_madam_nose_en",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Beep-beep! Oh my, is my nose a doorbell? Let's be sweet and learn together!"
+  },
+  {
+    "id": "touch_meethi_madam_head_hi",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अरे, मेरे गजरे का ध्यान रखो नन्हे दोस्त! चलो अगला प्यारा सवाल देखें।"
+  },
+  {
+    "id": "touch_meethi_madam_head_en",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Careful with my hair flowers, little friend! Let's try the next fun question!"
+  },
+  {
+    "id": "touch_meethi_madam_body_hi",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "ही-ही! मुझे गुदगुदी मत करो, वरना मैं भी तुम्हें गुदगुदी कर दूँगी! चलो गेम खेलें।"
+  },
+  {
+    "id": "touch_meethi_madam_body_en",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Hee-hee! Don't tickle me, or I'll tickle you back! Ready for the question?"
+  }
+]
