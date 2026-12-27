@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp_wsw73u2.wav",
+    "duration": 5.15
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.08, "value": "F" },
+    { "start": 0.08, "end": 0.15, "value": "B" },
+    { "start": 0.15, "end": 0.23, "value": "A" },
+    { "start": 0.23, "end": 0.30, "value": "C" },
+    { "start": 0.30, "end": 0.37, "value": "D" },
+    { "start": 0.37, "end": 0.51, "value": "A" },
+    { "start": 0.51, "end": 0.73, "value": "B" },
+    { "start": 0.73, "end": 0.80, "value": "C" },
+    { "start": 0.80, "end": 0.87, "value": "E" },
+    { "start": 0.87, "end": 0.94, "value": "F" },
+    { "start": 0.94, "end": 1.01, "value": "B" },
+    { "start": 1.01, "end": 1.47, "value": "X" },
+    { "start": 1.47, "end": 1.53, "value": "B" },
+    { "start": 1.53, "end": 1.86, "value": "E" },
+    { "start": 1.86, "end": 1.93, "value": "B" },
+    { "start": 1.93, "end": 2.29, "value": "X" },
+    { "start": 2.29, "end": 2.34, "value": "B" },
+    { "start": 2.34, "end": 2.52, "value": "F" },
+    { "start": 2.52, "end": 2.73, "value": "E" },
+    { "start": 2.73, "end": 2.80, "value": "B" },
+    { "start": 2.80, "end": 3.15, "value": "C" },
+    { "start": 3.15, "end": 3.29, "value": "B" },
+    { "start": 3.29, "end": 3.68, "value": "X" },
+    { "start": 3.68, "end": 4.19, "value": "B" },
+    { "start": 4.19, "end": 4.33, "value": "F" },
+    { "start": 4.33, "end": 4.47, "value": "C" },
+    { "start": 4.47, "end": 4.54, "value": "B" },
+    { "start": 4.54, "end": 4.61, "value": "C" },
+    { "start": 4.61, "end": 4.75, "value": "B" },
+    { "start": 4.75, "end": 5.15, "value": "X" }
+  ]
+}

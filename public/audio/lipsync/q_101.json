@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpdcpj_ge3.wav",
+    "duration": 3.87
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.18, "value": "B" },
+    { "start": 0.18, "end": 0.32, "value": "G" },
+    { "start": 0.32, "end": 0.67, "value": "E" },
+    { "start": 0.67, "end": 0.96, "value": "C" },
+    { "start": 0.96, "end": 1.02, "value": "B" },
+    { "start": 1.02, "end": 1.15, "value": "D" },
+    { "start": 1.15, "end": 1.22, "value": "B" },
+    { "start": 1.22, "end": 1.57, "value": "C" },
+    { "start": 1.57, "end": 1.66, "value": "A" },
+    { "start": 1.66, "end": 1.78, "value": "F" },
+    { "start": 1.78, "end": 2.20, "value": "B" },
+    { "start": 2.20, "end": 2.37, "value": "X" },
+    { "start": 2.37, "end": 2.45, "value": "B" },
+    { "start": 2.45, "end": 2.54, "value": "A" },
+    { "start": 2.54, "end": 2.62, "value": "B" },
+    { "start": 2.62, "end": 2.76, "value": "F" },
+    { "start": 2.76, "end": 2.84, "value": "A" },
+    { "start": 2.84, "end": 2.99, "value": "E" },
+    { "start": 2.99, "end": 3.06, "value": "F" },
+    { "start": 3.06, "end": 3.34, "value": "C" },
+    { "start": 3.34, "end": 3.48, "value": "B" },
+    { "start": 3.48, "end": 3.87, "value": "X" }
+  ]
+}

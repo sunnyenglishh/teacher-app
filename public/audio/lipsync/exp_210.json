@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp74xvu4n7.wav",
+    "duration": 3.80
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.20, "value": "B" },
+    { "start": 0.20, "end": 0.34, "value": "C" },
+    { "start": 0.34, "end": 0.48, "value": "B" },
+    { "start": 0.48, "end": 0.89, "value": "X" },
+    { "start": 0.89, "end": 1.14, "value": "F" },
+    { "start": 1.14, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.35, "value": "C" },
+    { "start": 1.35, "end": 1.42, "value": "E" },
+    { "start": 1.42, "end": 1.70, "value": "B" },
+    { "start": 1.70, "end": 1.97, "value": "X" },
+    { "start": 1.97, "end": 2.18, "value": "B" },
+    { "start": 2.18, "end": 2.26, "value": "A" },
+    { "start": 2.26, "end": 2.52, "value": "C" },
+    { "start": 2.52, "end": 2.66, "value": "E" },
+    { "start": 2.66, "end": 2.74, "value": "A" },
+    { "start": 2.74, "end": 2.81, "value": "B" },
+    { "start": 2.81, "end": 3.22, "value": "C" },
+    { "start": 3.22, "end": 3.36, "value": "B" },
+    { "start": 3.36, "end": 3.80, "value": "X" }
+  ]
+}

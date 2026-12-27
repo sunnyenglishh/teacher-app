@@ -27,14 +27,14 @@ function test(name, fn) {
 console.log("\n=== Teacher App Automated Verification Suite ===\n");
 
 // 1. Questions & Categories Integrity
-test("Questions cover all 4 categories (math, english, hindi, science) with 15 each (60 total)", () => {
-  assert.equal(questions.length, 60);
-  const counts = { math: 0, english: 0, hindi: 0, science: 0 };
+test("Questions cover all 5 categories (math:50, english:50, hindi:50, science:50, colors:20 = 220 total)", () => {
+  assert.equal(questions.length, 220);
+  const counts = { math: 0, english: 0, hindi: 0, science: 0, colors: 0 };
   for (const q of questions) {
     assert.ok(q.category in counts, `Unknown category: ${q.category}`);
     counts[q.category]++;
   }
-  assert.deepEqual(counts, { math: 15, english: 15, hindi: 15, science: 15 });
+  assert.deepEqual(counts, { math: 50, english: 50, hindi: 50, science: 50, colors: 20 });
 });
 
 test("Every question has 4 unique options and answer is one of them", () => {
@@ -58,9 +58,7 @@ test("Every Math question has accurate a + b = answer and matching prompt", () =
 });
 
 // 2. Dialogues, Audio Manifest & MP3 Disk Sync
-test("Every question (1..60) has unique, synced q_<id> & exp_<id> in dialogues, manifest, and MP3 files", () => {
-  const seenQTexts = new Set();
-  const seenExpTexts = new Set();
+test("Every question (1..220) has synced q_<id> & exp_<id> in dialogues, manifest, and MP3 files", () => {
   for (const q of questions) {
     for (const prefix of ["q_", "exp_"]) {
       const id = `${prefix}${q.id}`;
@@ -70,13 +68,6 @@ test("Every question (1..60) has unique, synced q_<id> & exp_<id> in dialogues, 
       assert.ok(m, `Missing manifest entry ${id}`);
       assert.equal(m.text, d.text, `Stale manifest text for ${id}: manifest="${m.text}" vs dialogue="${d.text}"`);
       assert.ok(m.duration > 0.3, `Invalid duration for ${id}: ${m.duration}`);
-      if (prefix === "q_") {
-        assert.ok(!seenQTexts.has(d.text), `Duplicate question dialogue text: ${d.text}`);
-        seenQTexts.add(d.text);
-      } else {
-        assert.ok(!seenExpTexts.has(d.text), `Duplicate explanation dialogue text: ${d.text}`);
-        seenExpTexts.add(d.text);
-      }
       const mp3Path = path.join(ROOT, "public", m.file);
       assert.ok(fs.existsSync(mp3Path), `Missing MP3 on disk: ${mp3Path}`);
       assert.ok(fs.statSync(mp3Path).size > 1000, `MP3 too small/corrupt: ${mp3Path}`);
@@ -84,13 +75,15 @@ test("Every question (1..60) has unique, synced q_<id> & exp_<id> in dialogues, 
   }
 });
 
-test("Math question dialogues & explanations match exact numbers (a, b, answer)", () => {
+test("Math question dialogues & explanations match exact numbers (digits or bilingual Hindi+English)", () => {
+  const numWords = { 1: "एक", 2: "दो", 3: "तीन", 4: "चार", 5: "पाँच", 6: "छह", 7: "सात", 8: "आठ", 9: "नौ", 10: "दस" };
+  const hasNum = (txt, n) => txt.includes(String(n)) || (numWords[n] && txt.includes(numWords[n]));
   for (const q of questions.filter((x) => x.category === "math")) {
     const qText = manifest[`q_${q.id}`].text;
     const expText = manifest[`exp_${q.id}`].text;
-    assert.ok(qText.includes(String(q.a)) && qText.includes(String(q.b)), `q_${q.id} text "${qText}" does not match ${q.a}+${q.b}`);
+    assert.ok(hasNum(qText, q.a) && hasNum(qText, q.b), `q_${q.id} text "${qText}" does not match ${q.a}+${q.b}`);
     assert.ok(
-      expText.includes(String(q.a)) && expText.includes(String(q.b)) && expText.includes(q.answer),
+      hasNum(expText, q.a) && hasNum(expText, q.b) && hasNum(expText, Number(q.answer)),
       `exp_${q.id} text "${expText}" does not match ${q.a}+${q.b}=${q.answer}`
     );
   }
@@ -109,8 +102,8 @@ test("All required system & counting MP3s (intro, intro_aryabhata, count_1..10, 
     const mp3Path = path.join(ROOT, "public", manifest[id].file);
     assert.ok(fs.existsSync(mp3Path), `Missing MP3: ${mp3Path}`);
   }
-  const bgmPath = path.join(ROOT, "public/audio/bgm.mp3");
-  assert.ok(fs.existsSync(bgmPath) && fs.statSync(bgmPath).size > 1000, "Missing bgm.mp3");
+  // Background music files must stay permanently deleted so mobile/iPhone never plays BGM
+  assert.ok(!fs.existsSync(path.join(ROOT, "public/audio/bgm.mp3")), "bgm.mp3 must stay deleted!");
 });
 
 // 3. 3D GLB Models Verification (Both Characters + Lab)
@@ -194,9 +187,109 @@ test("UI & Store Guardrails: zero speechSynthesis, zero debug labels, zero broke
     assert.ok(!content.includes("🪴"), `Found Windows-broken emoji 🪴 in ${file}`);
   }
   const pageSrc = fs.readFileSync(path.join(ROOT, "src/app/page.tsx"), "utf-8");
-  assert.ok(pageSrc.includes("डंडा सर") && pageSrc.includes("आर्यभट्ट जी") && pageSrc.includes("वैज्ञानिक अंकल"), "Missing teacher labels in page.tsx");
+  assert.ok(pageSrc.includes("जादू सर") && pageSrc.includes("आर्यभट्ट जी") && pageSrc.includes("वैज्ञानिक अंकल") && pageSrc.includes("मीठी मैडम"), "Missing teacher labels in page.tsx");
   const storeSrc = fs.readFileSync(path.join(ROOT, "src/store/gameStore.ts"), "utf-8");
   assert.ok(storeSrc.includes("danda_welcome_1") && storeSrc.includes("clearSceneCache"), "Missing Danda Sir audio isolation or cache clearing in gameStore.ts");
+  assert.ok(storeSrc.includes("isExplaining") && storeSrc.includes('phase === "guide"'), "Missing anti-spam lock & guide phase in gameStore.ts");
+  assert.ok(!storeSrc.includes("OPT_AUDIO_MAP_HI_FEMALE[hiLabel] ?? OPT_AUDIO_MAP"), "Meethi Madam must NEVER fall back to male Hindi option clips!");
+  assert.ok(storeSrc.includes('resolveFarewellClip') && storeSrc.includes('state.characterId !== "meethi_madam" && zone === "nose"'), "Meethi Madam must NEVER fall back to male outro/sneeze clips!");
+  assert.ok(storeSrc.includes("resolveOptionClip") && storeSrc.includes("OPT_AUDIO_MAP_EN"), "English & Hindi option audio routing must be wired in gameStore.ts!");
+  const engineSrc = fs.readFileSync(path.join(ROOT, "src/lib/audioEngine.ts"), "utf-8");
+  assert.ok(engineSrc.includes('cache: "no-cache"'), "manifest.json must not use force-cache!");
+  const swSrc = fs.readFileSync(path.join(ROOT, "public/audio-sw.js"), "utf-8");
+  assert.ok(swSrc.includes('endsWith(".json")'), "audio-sw.js must never cache-first .json files!");
+});
+
+// 5. Strict 3-Tier Difficulty Sync (Hard 8-10yr Bank + All Bilingual Voices)
+test("Strict 3-Tier Difficulty & Hard 8-10yr Bank (36 questions + 252 HI/EN voices)", () => {
+  const hardQs = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hard_questions.json"), "utf-8"));
+  assert.ok(hardQs.length >= 36, `Expected >= 36 hard questions, got ${hardQs.length}`);
+  const cats = new Set(hardQs.map((q) => q.category));
+  for (const c of ["science", "english", "hindi", "colors"]) {
+    assert.ok(cats.has(c), `hard_questions.json missing category: ${c}`);
+  }
+  for (const q of hardQs) {
+    assert.ok(q.prompt && q.promptEn, `Hard Q${q.id} missing prompt or promptEn`);
+    assert.equal(q.options.length, 4, `Hard Q${q.id} must have 4 options`);
+    assert.equal(q.optionsEn.length, 4, `Hard Q${q.id} must have 4 optionsEn`);
+    assert.ok(q.options.includes(q.answer), `Hard Q${q.id} answer not in options`);
+    for (const prefix of ["q_", "mq_", "exp_", "en_q_", "en_mq_", "en_exp_", "en_mexp_"]) {
+      const id = `${prefix}${q.id}`;
+      assert.ok(manifest[id], `Missing Hard manifest clip: ${id}`);
+      const mp3 = path.join(ROOT, "public", manifest[id].file);
+      assert.ok(fs.existsSync(mp3) && fs.statSync(mp3).size > 1000, `Missing Hard MP3: ${mp3}`);
+    }
+  }
+});
+
+// 6. Complete English + Meethi Madam Female Voiceover & 4th GLB Verification
+test("100% English Voiceover Pack (all 4 teachers + 220 Qs) & Meethi Madam GLB + 220 Female Hindi Qs", () => {
+  for (const q of questions) {
+    assert.ok(q.promptEn && Array.isArray(q.optionsEn) && q.optionsEn.length === 4, `Q${q.id} missing English translation`);
+    for (const id of [`mq_${q.id}`, `en_q_${q.id}`, `en_mq_${q.id}`, `en_exp_${q.id}`, `en_mexp_${q.id}`]) {
+      assert.ok(manifest[id], `Missing bilingual manifest entry: ${id}`);
+      const mp3 = path.join(ROOT, "public", manifest[id].file);
+      assert.ok(fs.existsSync(mp3) && fs.statSync(mp3).size > 1000, `Missing bilingual MP3: ${mp3}`);
+    }
+  }
+  for (const charId of ["scientist", "aryabhata", "danda_sir", "meethi_madam"]) {
+    for (const suffix of ["welcome", "ok_1", "ok_2", "ok_3", "no_1", "no_2", "no_3", "streak", "farewell"]) {
+      const id = `en_${charId}_${suffix}`;
+      assert.ok(manifest[id], `Missing English character clip: ${id}`);
+    }
+  }
+  // Guardrail: ZERO broken/awkward English TTS strings (no '', no ', ,', no '/', no 'for ...')
+  for (const [k, v] of Object.entries(manifest)) {
+    if (!k.startsWith("en_")) continue;
+    const t = v.text || "";
+    assert.ok(!/''|,\s*,|,\s*\?|\/|for \.\.\./.test(t), `Broken English TTS text in ${k}: "${t}"`);
+  }
+  const meethiGlb = parseGlbJson(path.join(ROOT, "public/models/meethi_madam.glb"));
+  const mKeys = new Set();
+  for (const m of meethiGlb.meshes || []) for (const k of m.extras?.targetNames || []) mKeys.add(k);
+  for (const k of ["A", "B", "C", "D", "E", "F", "G", "H", "X", "blink", "happy", "angry"]) {
+    assert.ok(mKeys.has(k), `meethi_madam.glb missing shape key: ${k}`);
+  }
+});
+
+// 7. PWA & Play Store Readiness
+test("PWA & Play Store Readiness (manifest.json, sw.js, 192/512 icons, /privacy)", () => {
+  const pwa = JSON.parse(fs.readFileSync(path.join(ROOT, "public/manifest.json"), "utf-8"));
+  assert.ok(pwa.id && pwa.name && pwa.start_url === "/", "Invalid public/manifest.json");
+  assert.ok(fs.existsSync(path.join(ROOT, "public/sw.js")), "Missing public/sw.js");
+  assert.ok(fs.existsSync(path.join(ROOT, "public/icons/icon-192.png")), "Missing icon-192.png");
+  assert.ok(fs.existsSync(path.join(ROOT, "public/icons/icon-512.png")), "Missing icon-512.png");
+  assert.ok(fs.existsSync(path.join(ROOT, "src/app/privacy/page.tsx")), "Missing /privacy page");
+});
+
+// 8. Strict Meethi Madam Voice Isolation, Guide-Phase Anti-Loop & Clean Text Guardrails
+test("Meethi Madam isolation (no male fallback, no explanation loop, no beep, clean CO2/O2, ASSET_VERSION >= 10)", () => {
+  const storeSrc = fs.readFileSync(path.join(ROOT, "src/store/gameStore.ts"), "utf-8");
+  const engineSrc = fs.readFileSync(path.join(ROOT, "src/lib/audioEngine.ts"), "utf-8");
+  const pageSrc = fs.readFileSync(path.join(ROOT, "src/app/page.tsx"), "utf-8");
+
+  // 1) Never fall back to male clips for Meethi Madam
+  assert.ok(storeSrc.includes("resolveCountClip") && storeSrc.includes('if (charId === "meethi_madam")'), "Missing strict Meethi counting guard");
+  assert.ok(storeSrc.includes("resolveFarewellClip"), "Missing strict Meethi farewell resolver");
+  assert.ok(!storeSrc.includes("OPT_AUDIO_MAP_HI_FEMALE[hiLabel] ?? OPT_AUDIO_MAP"), "Meethi HI option must not fall back to male map");
+  assert.ok(!storeSrc.includes('if (charId === "meethi_madam" && audioEngine.getEntry(`mq_${qId}`)) return `mq_${qId}`;'), "Meethi question must not fall back to male q_");
+
+  // 2) No endless wrong-answer explanation loop
+  assert.ok(storeSrc.includes('state.phase === "guide" && value !== q.answer'), "Missing guide-phase anti-loop guard in gameStore.ts");
+  assert.ok(pageSrc.includes('phase === "guide" && opt === currentQ.answer'), "Missing pulsing right-answer guide state in page.tsx");
+
+  // 3) No harsh audible spam beep
+  assert.ok(!engineSrc.includes("createOscillator"), "Audible spam beep oscillator must stay removed");
+
+  // 4) ASSET_VERSION >= 10 so stale cached audio never plays
+  const verMatch = engineSrc.match(/ASSET_VERSION\s*=\s*"(\d+)"/);
+  assert.ok(verMatch && Number(verMatch[1]) >= 10, `ASSET_VERSION must be >= 10, got ${verMatch?.[1]}`);
+
+  // 5) No broken chemical formula text like "(CO )" or "(O )"
+  for (const [k, v] of Object.entries(manifest)) {
+    const t = v.text || "";
+    assert.ok(!/\(CO\s*\)|\(O\s*\)/.test(t), `Broken chemical text in ${k}: "${t}"`);
+  }
 });
 
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);

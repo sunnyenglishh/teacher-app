@@ -141,6 +141,29 @@ const TEACHER_LOOKS: Record<CharacterId, TeacherLookConfig> = {
     glassRoughness: 0.18,
     metalLuster: 0.88, // polished brass buttons
   },
+  meethi_madam: {
+    skinHex: "#e6ae88",
+    skinRimHex: "#f472b6",
+    skinRimStrength: 0.12,
+    skinRoughness: 0.52,
+    cheekHex: "#e58989",
+    cheekRimHex: "#ec4899",
+    cheekRimStrength: 0.14,
+    eyeSparkleHex: "#fff1f2",
+    eyeSparkleStrength: 0.18,
+    irisHex: "#472c1a",
+    irisRimHex: "#9b6b3b",
+    fabricWeaveKind: "twill",
+    fabricRimStrength: 0.10,
+    fabricRimTintHex: "#fbcfe8",
+    hairHex: "#141014",
+    hairRimHex: "#4b3845",
+    hairRimStrength: 0.13,
+    glassHex: "#eab308",
+    glassMetalness: 0.85,
+    glassRoughness: 0.20,
+    metalLuster: 0.92,
+  },
 };
 
 function makeGrayscaleCanvas(

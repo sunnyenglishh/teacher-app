@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp0qvy33jo.wav",
+    "duration": 3.09
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.18, "value": "C" },
+    { "start": 0.18, "end": 0.28, "value": "A" },
+    { "start": 0.28, "end": 0.37, "value": "B" },
+    { "start": 0.37, "end": 0.44, "value": "C" },
+    { "start": 0.44, "end": 0.65, "value": "E" },
+    { "start": 0.65, "end": 0.93, "value": "B" },
+    { "start": 0.93, "end": 1.14, "value": "C" },
+    { "start": 1.14, "end": 1.21, "value": "E" },
+    { "start": 1.21, "end": 1.48, "value": "B" },
+    { "start": 1.48, "end": 1.56, "value": "A" },
+    { "start": 1.56, "end": 1.77, "value": "D" },
+    { "start": 1.77, "end": 1.85, "value": "C" },
+    { "start": 1.85, "end": 2.01, "value": "A" },
+    { "start": 2.01, "end": 2.18, "value": "B" },
+    { "start": 2.18, "end": 2.25, "value": "C" },
+    { "start": 2.25, "end": 2.32, "value": "B" },
+    { "start": 2.32, "end": 2.46, "value": "C" },
+    { "start": 2.46, "end": 2.60, "value": "B" },
+    { "start": 2.60, "end": 3.09, "value": "X" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpxf4klick.wav",
+    "duration": 5.39
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "B" },
+    { "start": 0.10, "end": 0.17, "value": "C" },
+    { "start": 0.17, "end": 0.31, "value": "E" },
+    { "start": 0.31, "end": 0.45, "value": "B" },
+    { "start": 0.45, "end": 0.52, "value": "C" },
+    { "start": 0.52, "end": 0.59, "value": "E" },
+    { "start": 0.59, "end": 0.66, "value": "F" },
+    { "start": 0.66, "end": 0.73, "value": "B" },
+    { "start": 0.73, "end": 1.15, "value": "X" },
+    { "start": 1.15, "end": 1.21, "value": "B" },
+    { "start": 1.21, "end": 1.39, "value": "D" },
+    { "start": 1.39, "end": 1.44, "value": "C" },
+    { "start": 1.44, "end": 1.69, "value": "B" },
+    { "start": 1.69, "end": 1.99, "value": "X" },
+    { "start": 1.99, "end": 2.04, "value": "B" },
+    { "start": 2.04, "end": 2.16, "value": "G" },
+    { "start": 2.16, "end": 2.23, "value": "C" },
+    { "start": 2.23, "end": 2.37, "value": "B" },
+    { "start": 2.37, "end": 2.52, "value": "A" },
+    { "start": 2.52, "end": 2.94, "value": "C" },
+    { "start": 2.94, "end": 3.08, "value": "B" },
+    { "start": 3.08, "end": 3.51, "value": "X" },
+    { "start": 3.51, "end": 3.58, "value": "B" },
+    { "start": 3.58, "end": 3.65, "value": "H" },
+    { "start": 3.65, "end": 3.86, "value": "B" },
+    { "start": 3.86, "end": 3.93, "value": "E" },
+    { "start": 3.93, "end": 4.07, "value": "B" },
+    { "start": 4.07, "end": 4.21, "value": "A" },
+    { "start": 4.21, "end": 4.27, "value": "B" },
+    { "start": 4.27, "end": 4.47, "value": "C" },
+    { "start": 4.47, "end": 4.55, "value": "A" },
+    { "start": 4.55, "end": 4.75, "value": "C" },
+    { "start": 4.75, "end": 4.96, "value": "B" },
+    { "start": 4.96, "end": 5.39, "value": "X" }
+  ]
+}

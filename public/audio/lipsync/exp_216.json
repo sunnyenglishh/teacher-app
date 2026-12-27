@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpovb9q540.wav",
+    "duration": 4.99
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.12, "value": "B" },
+    { "start": 0.12, "end": 0.33, "value": "C" },
+    { "start": 0.33, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.61, "value": "C" },
+    { "start": 0.61, "end": 0.80, "value": "D" },
+    { "start": 0.80, "end": 0.85, "value": "C" },
+    { "start": 0.85, "end": 1.31, "value": "B" },
+    { "start": 1.31, "end": 1.70, "value": "X" },
+    { "start": 1.70, "end": 1.76, "value": "B" },
+    { "start": 1.76, "end": 1.81, "value": "C" },
+    { "start": 1.81, "end": 1.88, "value": "D" },
+    { "start": 1.88, "end": 1.95, "value": "B" },
+    { "start": 1.95, "end": 2.09, "value": "C" },
+    { "start": 2.09, "end": 2.58, "value": "B" },
+    { "start": 2.58, "end": 3.00, "value": "X" },
+    { "start": 3.00, "end": 3.20, "value": "C" },
+    { "start": 3.20, "end": 3.41, "value": "B" },
+    { "start": 3.41, "end": 3.62, "value": "E" },
+    { "start": 3.62, "end": 3.76, "value": "B" },
+    { "start": 3.76, "end": 3.97, "value": "F" },
+    { "start": 3.97, "end": 4.05, "value": "A" },
+    { "start": 4.05, "end": 4.41, "value": "C" },
+    { "start": 4.41, "end": 4.55, "value": "B" },
+    { "start": 4.55, "end": 4.99, "value": "X" }
+  ]
+}

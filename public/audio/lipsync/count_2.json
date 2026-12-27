@@ -1,13 +1,18 @@
 {
   "metadata": {
-    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp15d9bfq8.wav",
-    "duration": 1.04
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp482unr9r.wav",
+    "duration": 1.65
   },
   "mouthCues": [
-    { "start": 0.00, "end": 0.02, "value": "X" },
-    { "start": 0.02, "end": 0.14, "value": "B" },
-    { "start": 0.14, "end": 0.35, "value": "E" },
-    { "start": 0.35, "end": 0.42, "value": "F" },
-    { "start": 0.42, "end": 1.04, "value": "X" }
+    { "start": 0.00, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.32, "value": "E" },
+    { "start": 0.32, "end": 0.46, "value": "F" },
+    { "start": 0.46, "end": 0.53, "value": "B" },
+    { "start": 0.53, "end": 1.02, "value": "X" },
+    { "start": 1.02, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.43, "value": "H" },
+    { "start": 1.43, "end": 1.57, "value": "B" },
+    { "start": 1.57, "end": 1.64, "value": "G" },
+    { "start": 1.64, "end": 1.65, "value": "X" }
   ]
 }

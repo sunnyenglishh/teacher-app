@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpz7v3grjw.wav",
+    "duration": 4.83
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.32, "value": "F" },
+    { "start": 0.32, "end": 0.39, "value": "B" },
+    { "start": 0.39, "end": 0.46, "value": "C" },
+    { "start": 0.46, "end": 0.81, "value": "B" },
+    { "start": 0.81, "end": 1.08, "value": "X" },
+    { "start": 1.08, "end": 1.16, "value": "B" },
+    { "start": 1.16, "end": 1.24, "value": "A" },
+    { "start": 1.24, "end": 1.42, "value": "F" },
+    { "start": 1.42, "end": 1.84, "value": "B" },
+    { "start": 1.84, "end": 2.03, "value": "D" },
+    { "start": 2.03, "end": 2.08, "value": "C" },
+    { "start": 2.08, "end": 2.75, "value": "B" },
+    { "start": 2.75, "end": 3.25, "value": "X" },
+    { "start": 3.25, "end": 3.42, "value": "B" },
+    { "start": 3.42, "end": 3.70, "value": "E" },
+    { "start": 3.70, "end": 3.77, "value": "C" },
+    { "start": 3.77, "end": 4.05, "value": "B" },
+    { "start": 4.05, "end": 4.26, "value": "C" },
+    { "start": 4.26, "end": 4.40, "value": "B" },
+    { "start": 4.40, "end": 4.83, "value": "X" }
+  ]
+}

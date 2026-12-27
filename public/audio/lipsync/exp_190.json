@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmplattgune.wav",
+    "duration": 4.04
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.25, "value": "C" },
+    { "start": 0.25, "end": 0.60, "value": "B" },
+    { "start": 0.60, "end": 0.70, "value": "A" },
+    { "start": 0.70, "end": 0.78, "value": "C" },
+    { "start": 0.78, "end": 0.85, "value": "B" },
+    { "start": 0.85, "end": 0.92, "value": "C" },
+    { "start": 0.92, "end": 1.37, "value": "X" },
+    { "start": 1.37, "end": 1.45, "value": "B" },
+    { "start": 1.45, "end": 1.64, "value": "D" },
+    { "start": 1.64, "end": 1.69, "value": "C" },
+    { "start": 1.69, "end": 1.87, "value": "B" },
+    { "start": 1.87, "end": 2.01, "value": "D" },
+    { "start": 2.01, "end": 2.08, "value": "C" },
+    { "start": 2.08, "end": 2.10, "value": "A" },
+    { "start": 2.10, "end": 2.16, "value": "C" },
+    { "start": 2.16, "end": 2.22, "value": "A" },
+    { "start": 2.22, "end": 2.74, "value": "B" },
+    { "start": 2.74, "end": 2.82, "value": "A" },
+    { "start": 2.82, "end": 3.31, "value": "B" },
+    { "start": 3.31, "end": 3.52, "value": "C" },
+    { "start": 3.52, "end": 3.59, "value": "B" },
+    { "start": 3.59, "end": 4.04, "value": "X" }
+  ]
+}

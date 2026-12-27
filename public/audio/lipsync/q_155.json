@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpcqve5gjk.wav",
+    "duration": 3.01
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.25, "value": "C" },
+    { "start": 0.25, "end": 0.33, "value": "A" },
+    { "start": 0.33, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.54, "value": "D" },
+    { "start": 0.54, "end": 0.61, "value": "C" },
+    { "start": 0.61, "end": 0.68, "value": "G" },
+    { "start": 0.68, "end": 1.18, "value": "X" },
+    { "start": 1.18, "end": 1.37, "value": "B" },
+    { "start": 1.37, "end": 1.51, "value": "C" },
+    { "start": 1.51, "end": 1.65, "value": "B" },
+    { "start": 1.65, "end": 1.73, "value": "A" },
+    { "start": 1.73, "end": 1.81, "value": "B" },
+    { "start": 1.81, "end": 2.02, "value": "C" },
+    { "start": 2.02, "end": 2.09, "value": "E" },
+    { "start": 2.09, "end": 2.16, "value": "F" },
+    { "start": 2.16, "end": 2.28, "value": "A" },
+    { "start": 2.28, "end": 2.41, "value": "B" },
+    { "start": 2.41, "end": 2.48, "value": "C" },
+    { "start": 2.48, "end": 2.62, "value": "B" },
+    { "start": 2.62, "end": 3.01, "value": "X" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpik_zx561.wav",
+    "duration": 2.92
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.17, "value": "D" },
+    { "start": 0.17, "end": 0.23, "value": "C" },
+    { "start": 0.23, "end": 0.34, "value": "A" },
+    { "start": 0.34, "end": 0.38, "value": "B" },
+    { "start": 0.38, "end": 0.46, "value": "A" },
+    { "start": 0.46, "end": 0.71, "value": "C" },
+    { "start": 0.71, "end": 0.85, "value": "B" },
+    { "start": 0.85, "end": 1.11, "value": "X" },
+    { "start": 1.11, "end": 1.17, "value": "B" },
+    { "start": 1.17, "end": 1.22, "value": "C" },
+    { "start": 1.22, "end": 1.36, "value": "D" },
+    { "start": 1.36, "end": 1.43, "value": "C" },
+    { "start": 1.43, "end": 1.78, "value": "B" },
+    { "start": 1.78, "end": 1.85, "value": "E" },
+    { "start": 1.85, "end": 1.92, "value": "B" },
+    { "start": 1.92, "end": 2.00, "value": "A" },
+    { "start": 2.00, "end": 2.09, "value": "C" },
+    { "start": 2.09, "end": 2.44, "value": "B" },
+    { "start": 2.44, "end": 2.92, "value": "X" }
+  ]
+}

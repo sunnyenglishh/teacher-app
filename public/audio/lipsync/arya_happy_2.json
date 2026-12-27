@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp4jtrdsy6.wav",
+    "duration": 5.50
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.15, "value": "B" },
+    { "start": 0.15, "end": 0.22, "value": "D" },
+    { "start": 0.22, "end": 0.57, "value": "F" },
+    { "start": 0.57, "end": 0.64, "value": "D" },
+    { "start": 0.64, "end": 0.92, "value": "B" },
+    { "start": 0.92, "end": 1.39, "value": "X" },
+    { "start": 1.39, "end": 1.52, "value": "B" },
+    { "start": 1.52, "end": 1.54, "value": "A" },
+    { "start": 1.54, "end": 1.60, "value": "B" },
+    { "start": 1.60, "end": 1.66, "value": "A" },
+    { "start": 1.66, "end": 1.88, "value": "B" },
+    { "start": 1.88, "end": 2.09, "value": "F" },
+    { "start": 2.09, "end": 2.51, "value": "B" },
+    { "start": 2.51, "end": 2.65, "value": "F" },
+    { "start": 2.65, "end": 2.73, "value": "A" },
+    { "start": 2.73, "end": 2.90, "value": "C" },
+    { "start": 2.90, "end": 3.39, "value": "B" },
+    { "start": 3.39, "end": 3.75, "value": "X" },
+    { "start": 3.75, "end": 3.80, "value": "B" },
+    { "start": 3.80, "end": 4.05, "value": "E" },
+    { "start": 4.05, "end": 4.12, "value": "B" },
+    { "start": 4.12, "end": 4.26, "value": "C" },
+    { "start": 4.26, "end": 4.40, "value": "B" },
+    { "start": 4.40, "end": 4.47, "value": "D" },
+    { "start": 4.47, "end": 4.68, "value": "B" },
+    { "start": 4.68, "end": 4.77, "value": "A" },
+    { "start": 4.77, "end": 4.83, "value": "D" },
+    { "start": 4.83, "end": 5.10, "value": "B" },
+    { "start": 5.10, "end": 5.50, "value": "X" }
+  ]
+}

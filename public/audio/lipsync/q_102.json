@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpetpomrul.wav",
+    "duration": 3.64
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.07, "value": "B" },
+    { "start": 0.07, "end": 0.20, "value": "F" },
+    { "start": 0.20, "end": 0.34, "value": "G" },
+    { "start": 0.34, "end": 0.62, "value": "E" },
+    { "start": 0.62, "end": 0.69, "value": "C" },
+    { "start": 0.69, "end": 0.83, "value": "F" },
+    { "start": 0.83, "end": 1.04, "value": "B" },
+    { "start": 1.04, "end": 1.25, "value": "C" },
+    { "start": 1.25, "end": 1.39, "value": "E" },
+    { "start": 1.39, "end": 1.84, "value": "X" },
+    { "start": 1.84, "end": 1.99, "value": "B" },
+    { "start": 1.99, "end": 2.06, "value": "E" },
+    { "start": 2.06, "end": 2.14, "value": "A" },
+    { "start": 2.14, "end": 2.28, "value": "F" },
+    { "start": 2.28, "end": 2.36, "value": "A" },
+    { "start": 2.36, "end": 2.64, "value": "C" },
+    { "start": 2.64, "end": 2.85, "value": "B" },
+    { "start": 2.85, "end": 3.06, "value": "C" },
+    { "start": 3.06, "end": 3.20, "value": "B" },
+    { "start": 3.20, "end": 3.64, "value": "X" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpg6arb836.wav",
+    "duration": 3.80
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.13, "value": "B" },
+    { "start": 0.13, "end": 0.27, "value": "C" },
+    { "start": 0.27, "end": 0.34, "value": "B" },
+    { "start": 0.34, "end": 0.62, "value": "C" },
+    { "start": 0.62, "end": 0.76, "value": "B" },
+    { "start": 0.76, "end": 0.93, "value": "X" },
+    { "start": 0.93, "end": 0.98, "value": "B" },
+    { "start": 0.98, "end": 1.03, "value": "C" },
+    { "start": 1.03, "end": 1.13, "value": "A" },
+    { "start": 1.13, "end": 1.33, "value": "B" },
+    { "start": 1.33, "end": 1.43, "value": "A" },
+    { "start": 1.43, "end": 1.71, "value": "C" },
+    { "start": 1.71, "end": 1.85, "value": "B" },
+    { "start": 1.85, "end": 1.92, "value": "F" },
+    { "start": 1.92, "end": 1.99, "value": "B" },
+    { "start": 1.99, "end": 2.27, "value": "E" },
+    { "start": 2.27, "end": 2.34, "value": "C" },
+    { "start": 2.34, "end": 2.41, "value": "B" },
+    { "start": 2.41, "end": 2.48, "value": "C" },
+    { "start": 2.48, "end": 2.76, "value": "B" },
+    { "start": 2.76, "end": 2.83, "value": "C" },
+    { "start": 2.83, "end": 2.90, "value": "F" },
+    { "start": 2.90, "end": 2.98, "value": "A" },
+    { "start": 2.98, "end": 3.31, "value": "C" },
+    { "start": 3.31, "end": 3.38, "value": "B" },
+    { "start": 3.38, "end": 3.80, "value": "X" }
+  ]
+}

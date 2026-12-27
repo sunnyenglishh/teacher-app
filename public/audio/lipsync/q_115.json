@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpslx47vkz.wav",
+    "duration": 3.48
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.36, "value": "B" },
+    { "start": 0.36, "end": 0.50, "value": "C" },
+    { "start": 0.50, "end": 0.57, "value": "B" },
+    { "start": 0.57, "end": 0.96, "value": "X" },
+    { "start": 0.96, "end": 1.24, "value": "C" },
+    { "start": 1.24, "end": 1.38, "value": "B" },
+    { "start": 1.38, "end": 1.49, "value": "A" },
+    { "start": 1.49, "end": 1.96, "value": "C" },
+    { "start": 1.96, "end": 2.03, "value": "E" },
+    { "start": 2.03, "end": 2.10, "value": "B" },
+    { "start": 2.10, "end": 2.18, "value": "A" },
+    { "start": 2.18, "end": 2.56, "value": "C" },
+    { "start": 2.56, "end": 2.63, "value": "H" },
+    { "start": 2.63, "end": 3.05, "value": "C" },
+    { "start": 3.05, "end": 3.48, "value": "X" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmprk_5l4mk.wav",
+    "duration": 4.12
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.24, "value": "C" },
+    { "start": 0.24, "end": 0.31, "value": "E" },
+    { "start": 0.31, "end": 0.38, "value": "B" },
+    { "start": 0.38, "end": 0.45, "value": "C" },
+    { "start": 0.45, "end": 0.66, "value": "B" },
+    { "start": 0.66, "end": 1.05, "value": "X" },
+    { "start": 1.05, "end": 1.10, "value": "B" },
+    { "start": 1.10, "end": 1.21, "value": "C" },
+    { "start": 1.21, "end": 1.42, "value": "B" },
+    { "start": 1.42, "end": 1.77, "value": "D" },
+    { "start": 1.77, "end": 1.84, "value": "B" },
+    { "start": 1.84, "end": 1.98, "value": "C" },
+    { "start": 1.98, "end": 2.05, "value": "B" },
+    { "start": 2.05, "end": 2.19, "value": "C" },
+    { "start": 2.19, "end": 2.40, "value": "B" },
+    { "start": 2.40, "end": 2.77, "value": "X" },
+    { "start": 2.77, "end": 2.96, "value": "C" },
+    { "start": 2.96, "end": 3.03, "value": "B" },
+    { "start": 3.03, "end": 3.10, "value": "E" },
+    { "start": 3.10, "end": 3.17, "value": "F" },
+    { "start": 3.17, "end": 3.25, "value": "A" },
+    { "start": 3.25, "end": 3.53, "value": "C" },
+    { "start": 3.53, "end": 3.67, "value": "B" },
+    { "start": 3.67, "end": 4.12, "value": "X" }
+  ]
+}

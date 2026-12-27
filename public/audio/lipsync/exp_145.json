@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpxoko878h.wav",
+    "duration": 2.69
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.28, "value": "D" },
+    { "start": 0.28, "end": 0.35, "value": "C" },
+    { "start": 0.35, "end": 0.42, "value": "B" },
+    { "start": 0.42, "end": 0.63, "value": "C" },
+    { "start": 0.63, "end": 0.70, "value": "B" },
+    { "start": 0.70, "end": 1.09, "value": "X" },
+    { "start": 1.09, "end": 1.23, "value": "A" },
+    { "start": 1.23, "end": 1.38, "value": "C" },
+    { "start": 1.38, "end": 1.66, "value": "F" },
+    { "start": 1.66, "end": 1.74, "value": "A" },
+    { "start": 1.74, "end": 2.11, "value": "C" },
+    { "start": 2.11, "end": 2.18, "value": "B" },
+    { "start": 2.18, "end": 2.69, "value": "X" }
+  ]
+}

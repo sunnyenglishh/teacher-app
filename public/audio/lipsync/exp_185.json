@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpeug8be89.wav",
+    "duration": 2.61
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.32, "value": "C" },
+    { "start": 0.32, "end": 0.53, "value": "E" },
+    { "start": 0.53, "end": 0.60, "value": "F" },
+    { "start": 0.60, "end": 1.03, "value": "X" },
+    { "start": 1.03, "end": 1.07, "value": "B" },
+    { "start": 1.07, "end": 1.18, "value": "D" },
+    { "start": 1.18, "end": 1.32, "value": "B" },
+    { "start": 1.32, "end": 1.40, "value": "A" },
+    { "start": 1.40, "end": 1.55, "value": "B" },
+    { "start": 1.55, "end": 1.62, "value": "C" },
+    { "start": 1.62, "end": 1.69, "value": "G" },
+    { "start": 1.69, "end": 1.97, "value": "B" },
+    { "start": 1.97, "end": 2.04, "value": "C" },
+    { "start": 2.04, "end": 2.11, "value": "B" },
+    { "start": 2.11, "end": 2.61, "value": "X" }
+  ]
+}

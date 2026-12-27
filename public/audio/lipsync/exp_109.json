@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp1__2wvwg.wav",
+    "duration": 2.61
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.48, "value": "B" },
+    { "start": 0.48, "end": 0.56, "value": "A" },
+    { "start": 0.56, "end": 0.72, "value": "D" },
+    { "start": 0.72, "end": 0.76, "value": "C" },
+    { "start": 0.76, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.37, "value": "X" },
+    { "start": 1.37, "end": 1.64, "value": "B" },
+    { "start": 1.64, "end": 1.78, "value": "A" },
+    { "start": 1.78, "end": 1.85, "value": "B" },
+    { "start": 1.85, "end": 1.99, "value": "C" },
+    { "start": 1.99, "end": 2.13, "value": "B" },
+    { "start": 2.13, "end": 2.61, "value": "X" }
+  ]
+}

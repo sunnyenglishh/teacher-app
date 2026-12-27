@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmptmkjhmmx.wav",
+    "duration": 1.90
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.20, "value": "B" },
+    { "start": 0.20, "end": 0.34, "value": "C" },
+    { "start": 0.34, "end": 0.41, "value": "G" },
+    { "start": 0.41, "end": 0.48, "value": "D" },
+    { "start": 0.48, "end": 0.69, "value": "B" },
+    { "start": 0.69, "end": 0.76, "value": "E" },
+    { "start": 0.76, "end": 0.97, "value": "F" },
+    { "start": 0.97, "end": 1.11, "value": "C" },
+    { "start": 1.11, "end": 1.25, "value": "D" },
+    { "start": 1.25, "end": 1.39, "value": "B" },
+    { "start": 1.39, "end": 1.90, "value": "X" }
+  ]
+}

@@ -22,9 +22,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "वैज्ञानिक अंकल — मज़ेदार जोड़ का खेल",
+  title: "3D टीचर — बच्चों का स्मार्ट लर्निंग खेल",
   description:
-    "5-8 साल के बच्चों के लिए 3D वैज्ञानिक अंकल की लैब में मज़ेदार जोड़ सीखने का खेल।",
+    "3D एनिमेटेड हिंदी और इंग्लिश टीचर्स के साथ बच्चों के लिए मज़ेदार गणित, हिंदी, इंग्लिश, विज्ञान और रंग सीखने का सुरक्षित खेल।",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,7 +38,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="hi"
       className={`${plusJakarta.variable} ${notoDevanagari.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});});}",
+          }}
+        />
+      </body>
     </html>
   );
 }

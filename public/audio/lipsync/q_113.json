@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp0_ba9lm0.wav",
+    "duration": 3.80
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.29, "value": "C" },
+    { "start": 0.29, "end": 0.50, "value": "B" },
+    { "start": 0.50, "end": 0.96, "value": "X" },
+    { "start": 0.96, "end": 1.02, "value": "B" },
+    { "start": 1.02, "end": 1.15, "value": "C" },
+    { "start": 1.15, "end": 1.23, "value": "A" },
+    { "start": 1.23, "end": 1.42, "value": "F" },
+    { "start": 1.42, "end": 1.49, "value": "B" },
+    { "start": 1.49, "end": 1.56, "value": "C" },
+    { "start": 1.56, "end": 1.77, "value": "E" },
+    { "start": 1.77, "end": 1.84, "value": "F" },
+    { "start": 1.84, "end": 2.12, "value": "D" },
+    { "start": 2.12, "end": 2.19, "value": "B" },
+    { "start": 2.19, "end": 2.66, "value": "X" },
+    { "start": 2.66, "end": 2.80, "value": "C" },
+    { "start": 2.80, "end": 2.87, "value": "E" },
+    { "start": 2.87, "end": 3.01, "value": "F" },
+    { "start": 3.01, "end": 3.15, "value": "B" },
+    { "start": 3.15, "end": 3.29, "value": "C" },
+    { "start": 3.29, "end": 3.43, "value": "B" },
+    { "start": 3.43, "end": 3.80, "value": "X" }
+  ]
+}

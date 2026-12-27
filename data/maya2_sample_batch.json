@@ -1,0 +1,57 @@
+[
+  { "id": "aud_meethi_ahana_catchphrase", "teacher": "meethi_madam", "voice": "Ahana", "lang": "hi", "slot": "catchphrase", "text": "अरे वाह, मेरे लड्डू!" },
+  { "id": "aud_meethi_ahana_welcome",     "teacher": "meethi_madam", "voice": "Ahana", "lang": "hi", "slot": "welcome",     "text": "आओ बेटा, आज मज़े से सीखें।" },
+  { "id": "aud_meethi_ahana_correct",     "teacher": "meethi_madam", "voice": "Ahana", "lang": "hi", "slot": "correct",     "text": "तुमने ध्यान से सोचा!" },
+  { "id": "aud_meethi_ahana_wrong",       "teacher": "meethi_madam", "voice": "Ahana", "lang": "hi", "slot": "wrong",       "text": "कोई बात नहीं, साथ में गिनते हैं।" },
+  { "id": "aud_meethi_ahana_wait",        "teacher": "meethi_madam", "voice": "Ahana", "lang": "hi", "slot": "wait",        "text": "आराम से, मैं यहीं हूँ।" },
+  { "id": "aud_meethi_ahana_three",       "teacher": "meethi_madam", "voice": "Ahana", "lang": "hi", "slot": "count_3",     "text": "तीन।" },
+
+  { "id": "aud_meethi_vaidehi_catchphrase", "teacher": "meethi_madam", "voice": "Vaidehi", "lang": "hi", "slot": "catchphrase", "text": "अरे वाह, मेरे लड्डू!" },
+  { "id": "aud_meethi_vaidehi_welcome",     "teacher": "meethi_madam", "voice": "Vaidehi", "lang": "hi", "slot": "welcome",     "text": "आओ बेटा, आज मज़े से सीखें।" },
+  { "id": "aud_meethi_vaidehi_correct",     "teacher": "meethi_madam", "voice": "Vaidehi", "lang": "hi", "slot": "correct",     "text": "तुमने ध्यान से सोचा!" },
+  { "id": "aud_meethi_vaidehi_wrong",       "teacher": "meethi_madam", "voice": "Vaidehi", "lang": "hi", "slot": "wrong",       "text": "कोई बात नहीं, साथ में गिनते हैं।" },
+  { "id": "aud_meethi_vaidehi_wait",        "teacher": "meethi_madam", "voice": "Vaidehi", "lang": "hi", "slot": "wait",        "text": "आराम से, मैं यहीं हूँ।" },
+  { "id": "aud_meethi_vaidehi_three",       "teacher": "meethi_madam", "voice": "Vaidehi", "lang": "hi", "slot": "count_3",     "text": "तीन।" },
+
+  { "id": "aud_sci_akshat_catchphrase", "teacher": "scientist", "voice": "Akshat", "lang": "hi", "slot": "catchphrase", "text": "धमाका! दिमाग चल गया!" },
+  { "id": "aud_sci_akshat_welcome",     "teacher": "scientist", "voice": "Akshat", "lang": "hi", "slot": "welcome",     "text": "आज एक नया प्रयोग करें?" },
+  { "id": "aud_sci_akshat_correct",     "teacher": "scientist", "voice": "Akshat", "lang": "hi", "slot": "correct",     "text": "वाह! तुम्हारी कोशिश रंग लाई!" },
+  { "id": "aud_sci_akshat_wrong",       "teacher": "scientist", "voice": "Akshat", "lang": "hi", "slot": "wrong",       "text": "प्रयोग में दोबारा कोशिश होती है।" },
+  { "id": "aud_sci_akshat_wait",        "teacher": "scientist", "voice": "Akshat", "lang": "hi", "slot": "wait",        "text": "हम्म, सोचो... क्या होगा?" },
+  { "id": "aud_sci_akshat_three",       "teacher": "scientist", "voice": "Akshat", "lang": "hi", "slot": "count_3",     "text": "तीन।" },
+
+  { "id": "aud_sci_ritvik_catchphrase", "teacher": "scientist", "voice": "Ritvik", "lang": "hi", "slot": "catchphrase", "text": "धमाका! दिमाग चल गया!" },
+  { "id": "aud_sci_ritvik_welcome",     "teacher": "scientist", "voice": "Ritvik", "lang": "hi", "slot": "welcome",     "text": "आज एक नया प्रयोग करें?" },
+  { "id": "aud_sci_ritvik_correct",     "teacher": "scientist", "voice": "Ritvik", "lang": "hi", "slot": "correct",     "text": "वाह! तुम्हारी कोशिश रंग लाई!" },
+  { "id": "aud_sci_ritvik_wrong",       "teacher": "scientist", "voice": "Ritvik", "lang": "hi", "slot": "wrong",       "text": "प्रयोग में दोबारा कोशिश होती है।" },
+  { "id": "aud_sci_ritvik_wait",        "teacher": "scientist", "voice": "Ritvik", "lang": "hi", "slot": "wait",        "text": "हम्म, सोचो... क्या होगा?" },
+  { "id": "aud_sci_ritvik_three",       "teacher": "scientist", "voice": "Ritvik", "lang": "hi", "slot": "count_3",     "text": "तीन।" },
+
+  { "id": "aud_arya_satvik_catchphrase", "teacher": "aryabhata", "voice": "Satvik", "lang": "hi", "slot": "catchphrase", "text": "सोचो, गिनो, खोजो!" },
+  { "id": "aud_arya_satvik_welcome",     "teacher": "aryabhata", "voice": "Satvik", "lang": "hi", "slot": "welcome",     "text": "चलो, अंकों का रहस्य खोजें।" },
+  { "id": "aud_arya_satvik_correct",     "teacher": "aryabhata", "voice": "Satvik", "lang": "hi", "slot": "correct",     "text": "तुमने खुद रास्ता खोज लिया!" },
+  { "id": "aud_arya_satvik_wrong",       "teacher": "aryabhata", "voice": "Satvik", "lang": "hi", "slot": "wrong",       "text": "रास्ता थोड़ा और देखें।" },
+  { "id": "aud_arya_satvik_wait",        "teacher": "aryabhata", "voice": "Satvik", "lang": "hi", "slot": "wait",        "text": "पहला इशारा ढूँढो।" },
+  { "id": "aud_arya_satvik_three",       "teacher": "aryabhata", "voice": "Satvik", "lang": "hi", "slot": "count_3",     "text": "तीन।" },
+
+  { "id": "aud_arya_siddhant_catchphrase", "teacher": "aryabhata", "voice": "Siddhant", "lang": "hi", "slot": "catchphrase", "text": "सोचो, गिनो, खोजो!" },
+  { "id": "aud_arya_siddhant_welcome",     "teacher": "aryabhata", "voice": "Siddhant", "lang": "hi", "slot": "welcome",     "text": "चलो, अंकों का रहस्य खोजें।" },
+  { "id": "aud_arya_siddhant_correct",     "teacher": "aryabhata", "voice": "Siddhant", "lang": "hi", "slot": "correct",     "text": "तुमने खुद रास्ता खोज लिया!" },
+  { "id": "aud_arya_siddhant_wrong",       "teacher": "aryabhata", "voice": "Siddhant", "lang": "hi", "slot": "wrong",       "text": "रास्ता थोड़ा और देखें।" },
+  { "id": "aud_arya_siddhant_wait",        "teacher": "aryabhata", "voice": "Siddhant", "lang": "hi", "slot": "wait",        "text": "पहला इशारा ढूँढो।" },
+  { "id": "aud_arya_siddhant_three",       "teacher": "aryabhata", "voice": "Siddhant", "lang": "hi", "slot": "count_3",     "text": "तीन।" },
+
+  { "id": "aud_jadu_abhay_catchphrase", "teacher": "danda_sir", "voice": "Abhay", "lang": "hi", "slot": "catchphrase", "text": "छू-मंतर, जवाब अंदर!" },
+  { "id": "aud_jadu_abhay_welcome",     "teacher": "danda_sir", "voice": "Abhay", "lang": "hi", "slot": "welcome",     "text": "सावधान! जादू की क्लास शुरू!" },
+  { "id": "aud_jadu_abhay_correct",     "teacher": "danda_sir", "voice": "Abhay", "lang": "hi", "slot": "correct",     "text": "इतनी मेहनत! मेरी छड़ी नाच उठी!" },
+  { "id": "aud_jadu_abhay_wrong",       "teacher": "danda_sir", "voice": "Abhay", "lang": "hi", "slot": "wrong",       "text": "अरे, मेरा जादू फिसल गया! फिर देखें।" },
+  { "id": "aud_jadu_abhay_wait",        "teacher": "danda_sir", "voice": "Abhay", "lang": "hi", "slot": "wait",        "text": "मेरी मूँछ भी सोच रही है।" },
+  { "id": "aud_jadu_abhay_three",       "teacher": "danda_sir", "voice": "Abhay", "lang": "hi", "slot": "count_3",     "text": "तीन।" },
+
+  { "id": "aud_gappu_nakul_catchphrase", "teacher": "gappu_robot", "voice": "Nakul", "lang": "hi", "slot": "catchphrase", "text": "बीप-बीप, आप मेरे टीचर!" },
+  { "id": "aud_gappu_nakul_welcome",     "teacher": "gappu_robot", "voice": "Nakul", "lang": "hi", "slot": "welcome",     "text": "मुझे गिनती सिखाओगे?" },
+  { "id": "aud_gappu_nakul_correct",     "teacher": "gappu_robot", "voice": "Nakul", "lang": "hi", "slot": "correct",     "text": "आपने समझाया, मैंने सीखा!" },
+  { "id": "aud_gappu_nakul_wrong",       "teacher": "gappu_robot", "voice": "Nakul", "lang": "hi", "slot": "wrong",       "text": "हम्म, दोनों मिलकर देखें?" },
+  { "id": "aud_gappu_nakul_wait",        "teacher": "gappu_robot", "voice": "Nakul", "lang": "hi", "slot": "wait",        "text": "मेरा एंटीना सुन रहा है।" },
+  { "id": "aud_gappu_nakul_three",       "teacher": "gappu_robot", "voice": "Nakul", "lang": "hi", "slot": "count_3",     "text": "तीन।" }
+]

@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpcjeyd3e3.wav",
+    "duration": 3.17
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.16, "value": "C" },
+    { "start": 0.16, "end": 0.37, "value": "B" },
+    { "start": 0.37, "end": 0.44, "value": "C" },
+    { "start": 0.44, "end": 0.51, "value": "B" },
+    { "start": 0.51, "end": 0.86, "value": "C" },
+    { "start": 0.86, "end": 1.39, "value": "B" },
+    { "start": 1.39, "end": 1.52, "value": "C" },
+    { "start": 1.52, "end": 1.94, "value": "B" },
+    { "start": 1.94, "end": 2.02, "value": "A" },
+    { "start": 2.02, "end": 2.34, "value": "E" },
+    { "start": 2.34, "end": 2.41, "value": "B" },
+    { "start": 2.41, "end": 2.62, "value": "C" },
+    { "start": 2.62, "end": 2.76, "value": "B" },
+    { "start": 2.76, "end": 3.17, "value": "X" }
+  ]
+}

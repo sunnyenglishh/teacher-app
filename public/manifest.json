@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "3D Teacher — Kids Smart Learning Game",
+  "short_name": "3D Teacher",
+  "description": "Fun & safe 3D animated Hindi and English learning game for children with Math, English, Hindi, Science, and Colors.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1220",
+  "theme_color": "#0c1220",
+  "lang": "hi-IN",
+  "prefer_related_applications": false,
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

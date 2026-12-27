@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmptozm1tcu.wav",
+    "duration": 2.13
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.15, "value": "A" },
+    { "start": 0.15, "end": 0.45, "value": "D" },
+    { "start": 0.45, "end": 0.50, "value": "C" },
+    { "start": 0.50, "end": 0.68, "value": "B" },
+    { "start": 0.68, "end": 0.94, "value": "C" },
+    { "start": 0.94, "end": 0.99, "value": "E" },
+    { "start": 0.99, "end": 1.17, "value": "F" },
+    { "start": 1.17, "end": 1.31, "value": "A" },
+    { "start": 1.31, "end": 1.37, "value": "B" },
+    { "start": 1.37, "end": 1.63, "value": "C" },
+    { "start": 1.63, "end": 1.70, "value": "B" },
+    { "start": 1.70, "end": 2.13, "value": "X" }
+  ]
+}

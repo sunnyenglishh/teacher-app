@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpezs__aak.wav",
+    "duration": 4.20
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.14, "value": "C" },
+    { "start": 0.14, "end": 0.24, "value": "A" },
+    { "start": 0.24, "end": 0.30, "value": "C" },
+    { "start": 0.30, "end": 0.36, "value": "B" },
+    { "start": 0.36, "end": 0.71, "value": "C" },
+    { "start": 0.71, "end": 0.85, "value": "E" },
+    { "start": 0.85, "end": 1.13, "value": "C" },
+    { "start": 1.13, "end": 1.65, "value": "X" },
+    { "start": 1.65, "end": 1.85, "value": "F" },
+    { "start": 1.85, "end": 1.99, "value": "C" },
+    { "start": 1.99, "end": 2.07, "value": "A" },
+    { "start": 2.07, "end": 2.57, "value": "B" },
+    { "start": 2.57, "end": 2.64, "value": "C" },
+    { "start": 2.64, "end": 3.12, "value": "B" },
+    { "start": 3.12, "end": 3.40, "value": "F" },
+    { "start": 3.40, "end": 3.47, "value": "B" },
+    { "start": 3.47, "end": 3.75, "value": "C" },
+    { "start": 3.75, "end": 3.89, "value": "B" },
+    { "start": 3.89, "end": 4.20, "value": "X" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp_7j8wyzk.wav",
+    "duration": 5.07
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.15, "value": "B" },
+    { "start": 0.15, "end": 0.22, "value": "D" },
+    { "start": 0.22, "end": 0.36, "value": "F" },
+    { "start": 0.36, "end": 1.18, "value": "B" },
+    { "start": 1.18, "end": 1.25, "value": "E" },
+    { "start": 1.25, "end": 1.38, "value": "C" },
+    { "start": 1.38, "end": 1.46, "value": "A" },
+    { "start": 1.46, "end": 1.84, "value": "B" },
+    { "start": 1.84, "end": 1.92, "value": "A" },
+    { "start": 1.92, "end": 2.20, "value": "C" },
+    { "start": 2.20, "end": 2.55, "value": "B" },
+    { "start": 2.55, "end": 2.62, "value": "C" },
+    { "start": 2.62, "end": 2.83, "value": "B" },
+    { "start": 2.83, "end": 3.41, "value": "X" },
+    { "start": 3.41, "end": 3.57, "value": "B" },
+    { "start": 3.57, "end": 3.71, "value": "E" },
+    { "start": 3.71, "end": 3.78, "value": "C" },
+    { "start": 3.78, "end": 3.86, "value": "A" },
+    { "start": 3.86, "end": 3.98, "value": "B" },
+    { "start": 3.98, "end": 4.40, "value": "C" },
+    { "start": 4.40, "end": 4.61, "value": "B" },
+    { "start": 4.61, "end": 5.07, "value": "X" }
+  ]
+}

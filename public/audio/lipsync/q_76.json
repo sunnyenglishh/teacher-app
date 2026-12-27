@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmph8lo7v73.wav",
+    "duration": 5.78
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.42, "value": "B" },
+    { "start": 0.42, "end": 0.52, "value": "A" },
+    { "start": 0.52, "end": 0.77, "value": "X" },
+    { "start": 0.77, "end": 0.85, "value": "A" },
+    { "start": 0.85, "end": 1.07, "value": "C" },
+    { "start": 1.07, "end": 1.28, "value": "E" },
+    { "start": 1.28, "end": 1.35, "value": "F" },
+    { "start": 1.35, "end": 2.33, "value": "B" },
+    { "start": 2.33, "end": 2.40, "value": "F" },
+    { "start": 2.40, "end": 2.48, "value": "A" },
+    { "start": 2.48, "end": 2.73, "value": "D" },
+    { "start": 2.73, "end": 2.80, "value": "C" },
+    { "start": 2.80, "end": 3.08, "value": "B" },
+    { "start": 3.08, "end": 3.34, "value": "X" },
+    { "start": 3.34, "end": 3.44, "value": "B" },
+    { "start": 3.44, "end": 3.58, "value": "G" },
+    { "start": 3.58, "end": 3.65, "value": "B" },
+    { "start": 3.65, "end": 3.72, "value": "C" },
+    { "start": 3.72, "end": 3.79, "value": "F" },
+    { "start": 3.79, "end": 4.10, "value": "G" },
+    { "start": 4.10, "end": 4.18, "value": "B" },
+    { "start": 4.18, "end": 4.26, "value": "A" },
+    { "start": 4.26, "end": 4.48, "value": "B" },
+    { "start": 4.48, "end": 4.62, "value": "C" },
+    { "start": 4.62, "end": 4.70, "value": "A" },
+    { "start": 4.70, "end": 4.90, "value": "B" },
+    { "start": 4.90, "end": 4.97, "value": "F" },
+    { "start": 4.97, "end": 5.11, "value": "B" },
+    { "start": 5.11, "end": 5.32, "value": "C" },
+    { "start": 5.32, "end": 5.46, "value": "B" },
+    { "start": 5.46, "end": 5.78, "value": "X" }
+  ]
+}

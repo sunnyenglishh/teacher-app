@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpzsirdgwa.wav",
+    "duration": 4.59
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.08, "value": "B" },
+    { "start": 0.08, "end": 0.22, "value": "C" },
+    { "start": 0.22, "end": 0.29, "value": "G" },
+    { "start": 0.29, "end": 0.43, "value": "C" },
+    { "start": 0.43, "end": 0.50, "value": "B" },
+    { "start": 0.50, "end": 0.93, "value": "X" },
+    { "start": 0.93, "end": 1.19, "value": "B" },
+    { "start": 1.19, "end": 1.40, "value": "C" },
+    { "start": 1.40, "end": 1.48, "value": "A" },
+    { "start": 1.48, "end": 1.74, "value": "F" },
+    { "start": 1.74, "end": 1.88, "value": "B" },
+    { "start": 1.88, "end": 2.47, "value": "X" },
+    { "start": 2.47, "end": 2.68, "value": "E" },
+    { "start": 2.68, "end": 2.82, "value": "B" },
+    { "start": 2.82, "end": 2.90, "value": "A" },
+    { "start": 2.90, "end": 3.01, "value": "F" },
+    { "start": 3.01, "end": 3.22, "value": "B" },
+    { "start": 3.22, "end": 3.64, "value": "C" },
+    { "start": 3.64, "end": 3.72, "value": "A" },
+    { "start": 3.72, "end": 4.19, "value": "B" },
+    { "start": 4.19, "end": 4.59, "value": "X" }
+  ]
+}

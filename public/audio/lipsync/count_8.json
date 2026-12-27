@@ -1,13 +1,16 @@
 {
   "metadata": {
-    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp21zrlkl2.wav",
-    "duration": 1.04
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp9b_1vwyn.wav",
+    "duration": 1.90
   },
   "mouthCues": [
-    { "start": 0.00, "end": 0.03, "value": "X" },
-    { "start": 0.03, "end": 0.09, "value": "B" },
-    { "start": 0.09, "end": 0.21, "value": "D" },
-    { "start": 0.21, "end": 0.56, "value": "B" },
-    { "start": 0.56, "end": 1.04, "value": "X" }
+    { "start": 0.00, "end": 0.21, "value": "D" },
+    { "start": 0.21, "end": 0.28, "value": "F" },
+    { "start": 0.28, "end": 0.49, "value": "B" },
+    { "start": 0.49, "end": 0.95, "value": "X" },
+    { "start": 0.95, "end": 1.02, "value": "B" },
+    { "start": 1.02, "end": 1.15, "value": "F" },
+    { "start": 1.15, "end": 1.43, "value": "B" },
+    { "start": 1.43, "end": 1.90, "value": "X" }
   ]
 }

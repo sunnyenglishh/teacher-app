@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpggnyezko.wav",
+    "duration": 4.83
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.23, "value": "F" },
+    { "start": 0.23, "end": 0.31, "value": "A" },
+    { "start": 0.31, "end": 0.42, "value": "F" },
+    { "start": 0.42, "end": 0.47, "value": "E" },
+    { "start": 0.47, "end": 0.82, "value": "H" },
+    { "start": 0.82, "end": 0.89, "value": "F" },
+    { "start": 0.89, "end": 1.10, "value": "B" },
+    { "start": 1.10, "end": 1.17, "value": "C" },
+    { "start": 1.17, "end": 1.24, "value": "E" },
+    { "start": 1.24, "end": 1.31, "value": "D" },
+    { "start": 1.31, "end": 1.46, "value": "A" },
+    { "start": 1.46, "end": 1.58, "value": "B" },
+    { "start": 1.58, "end": 1.87, "value": "X" },
+    { "start": 1.87, "end": 1.94, "value": "B" },
+    { "start": 1.94, "end": 2.00, "value": "A" },
+    { "start": 2.00, "end": 2.05, "value": "B" },
+    { "start": 2.05, "end": 2.17, "value": "E" },
+    { "start": 2.17, "end": 2.38, "value": "F" },
+    { "start": 2.38, "end": 2.52, "value": "B" },
+    { "start": 2.52, "end": 2.90, "value": "X" },
+    { "start": 2.90, "end": 2.96, "value": "B" },
+    { "start": 2.96, "end": 3.01, "value": "F" },
+    { "start": 3.01, "end": 3.09, "value": "A" },
+    { "start": 3.09, "end": 3.19, "value": "H" },
+    { "start": 3.19, "end": 3.26, "value": "B" },
+    { "start": 3.26, "end": 3.41, "value": "A" },
+    { "start": 3.41, "end": 3.47, "value": "B" },
+    { "start": 3.47, "end": 3.52, "value": "C" },
+    { "start": 3.52, "end": 3.59, "value": "B" },
+    { "start": 3.59, "end": 3.87, "value": "C" },
+    { "start": 3.87, "end": 4.43, "value": "B" },
+    { "start": 4.43, "end": 4.83, "value": "X" }
+  ]
+}
