@@ -469,12 +469,12 @@ export function renderAdminHtml() {
         return '<tr class="hover:bg-slate-800/40">' +
           '<td class="px-4 py-3 font-mono text-slate-400">' + t.id + '</td>' +
           '<td class="px-4 py-3 font-bold text-white">' + (t.nameHi || t.name || t.id) + '</td>' +
-          '<td class="px-4 py-3"><select onchange="updateTeacherVoice(\'' + t.id + '\', this.value)" class="rounded-lg border border-amber-500/40 bg-slate-950 px-2.5 py-1 text-xs font-bold text-amber-300">' + opts + '</select></td>' +
+          '<td class="px-4 py-3"><select data-tid="' + t.id + '" onchange="updateTeacherVoice(this.dataset.tid, this.value)" class="rounded-lg border border-amber-500/40 bg-slate-950 px-2.5 py-1 text-xs font-bold text-amber-300">' + opts + '</select></td>' +
           '<td class="px-4 py-3 text-slate-300">' + (t.pointer || '—') + '</td>' +
           '<td class="px-4 py-3 text-slate-400">' + (t.catchphraseHi || '—') + '</td>' +
           '<td class="px-4 py-3 text-right space-x-1.5">' +
-            '<button onclick="playTeacherSample(\'' + t.id + '\')" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20">&#9654; Test</button>' +
-            '<button onclick="copyColabCmd(\'' + t.id + '\', \'' + (t.mayaVoice || 'Ahana') + '\')" class="rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/20">Copy Colab Sync</button>' +
+            '<button data-tid="' + t.id + '" onclick="playTeacherSample(this.dataset.tid)" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20">&#9654; Test</button>' +
+            '<button data-tid="' + t.id + '" data-voice="' + (t.mayaVoice || 'Ahana') + '" onclick="copyColabCmd(this.dataset.tid, this.dataset.voice)" class="rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/20">Copy Colab Sync</button>' +
           '</td>' +
         '</tr>';
       }).join('');
