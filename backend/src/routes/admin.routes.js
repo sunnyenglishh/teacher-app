@@ -125,3 +125,51 @@ export async function handleAdminDeleteQuestion(idParam) {
     body: { ok: true, deletedId: id, deletedFrom },
   };
 }
+
+export const MAYA2_VOICE_CATALOG = [
+  { id: "Ahana", gender: "female", style: "Warm Kindergarten Teacher (Hindi/English)" },
+  { id: "Ananya", gender: "female", style: "Bright Storytelling Female" },
+  { id: "Ira", gender: "female", style: "Gentle Friendly Female" },
+  { id: "Kavya", gender: "female", style: "Clear Crisp Female" },
+  { id: "Ritvik", gender: "male", style: "Energetic Scientist Male" },
+  { id: "Siddhant", gender: "male", style: "Wise Calm Mentor Male" },
+  { id: "Abhay", gender: "male", style: "Playful Jadu Sir Male" },
+  { id: "Nakul", gender: "male", style: "Fun Robot Buddy Male" },
+  { id: "Akshat", gender: "male", style: "Clear Bilingual Narrator Male" },
+  { id: "Aarav", gender: "male", style: "Cheerful Young Teacher Male" },
+];
+
+export async function handleAdminUpdateTeacherVoice(teacherId, body) {
+  const voice = String(body?.mayaVoice || "").trim();
+  if (!MAYA2_VOICE_CATALOG.some((v) => v.id === voice)) {
+    return { status: 400, body: { ok: false, error: `Unknown Maya 2 voice: ${voice}` } };
+  }
+  const pool = getPgPool();
+  const sb = getSupabase();
+  let savedTo = "memory-only";
+  if (pool) {
+    await pool.query("update public.teachers set maya_voice = $1, updated_at = now() where id = $2", [voice, teacherId]);
+    savedTo = "supabase-postgres";
+  } else if (sb) {
+    await sb.from("teachers").update({ maya_voice: voice, updated_at: new Date().toISOString() }).eq("id", teacherId);
+    savedTo = "supabase-postgres";
+  }
+  if (dataLoader.voiceProfiles?.teachers?.[teacherId]) {
+    dataLoader.voiceProfiles.teachers[teacherId].mayaVoice = voice;
+  }
+  return { status: 200, body: { ok: true, teacherId, mayaVoice: voice, savedTo } };
+}
+
+export function handleAdminColabBatch(teacherId, url) {
+  const voice = url.searchParams.get("voice") || dataLoader.voiceProfiles?.teachers?.[teacherId]?.mayaVoice || "Ahana";
+  const allQs = dataLoader.getAllQuestions();
+  const isMeethi = teacherId === "meethi_madam";
+  const qPrefix = isMeethi ? "mq_" : `${teacherId.slice(0, 1)}q_`;
+  const items = allQs.slice(0, 50).map((q) => ({
+    id: `${qPrefix}${q.id}`,
+    lang: "hi",
+    voice,
+    text: q.prompt,
+  }));
+  return { status: 200, body: { ok: true, teacherId, voice, count: items.length, items } };
+}

@@ -191,9 +191,10 @@ export function renderAdminHtml() {
                 <tr>
                   <th class="px-4 py-3">Teacher ID</th>
                   <th class="px-4 py-3">Name</th>
-                  <th class="px-4 py-3">Locked Maya 2 Voice</th>
+                  <th class="px-4 py-3">Select Maya 2 Voice (10 Models)</th>
                   <th class="px-4 py-3">3D Pointer</th>
                   <th class="px-4 py-3">Catchphrase</th>
+                  <th class="px-4 py-3 text-right">Colab Pipeline</th>
                 </tr>
               </thead>
               <tbody id="tBody" class="divide-y divide-slate-800/70"></tbody>
@@ -455,11 +456,52 @@ export function renderAdminHtml() {
     }
 
     async function loadTeachers() {
-      const res = await fetch('/api/teachers');
+      const [tRes, vRes] = await Promise.all([fetch('/api/teachers'), fetch('/api/admin/voices')]);
+      const data = await tRes.json();
+      const vData = await vRes.json();
+      const voices = vData.voices || [];
+      document.getElementById('tBody').innerHTML = (data.teachers || []).map(t => {
+        const opts = voices.map(v =>
+          '<option value="' + v.id + '"' + (v.id === t.mayaVoice ? ' selected' : '') + '>' +
+            v.id + ' (' + (v.gender === 'female' ? 'F' : 'M') + ' • ' + v.style.split(' ')[0] + ')' +
+          '</option>'
+        ).join('');
+        return '<tr class="hover:bg-slate-800/40">' +
+          '<td class="px-4 py-3 font-mono text-slate-400">' + t.id + '</td>' +
+          '<td class="px-4 py-3 font-bold text-white">' + (t.nameHi || t.name || t.id) + '</td>' +
+          '<td class="px-4 py-3"><select onchange="updateTeacherVoice(\'' + t.id + '\', this.value)" class="rounded-lg border border-amber-500/40 bg-slate-950 px-2.5 py-1 text-xs font-bold text-amber-300">' + opts + '</select></td>' +
+          '<td class="px-4 py-3 text-slate-300">' + (t.pointer || '—') + '</td>' +
+          '<td class="px-4 py-3 text-slate-400">' + (t.catchphraseHi || '—') + '</td>' +
+          '<td class="px-4 py-3 text-right space-x-1.5">' +
+            '<button onclick="playTeacherSample(\'' + t.id + '\')" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20">&#9654; Test</button>' +
+            '<button onclick="copyColabCmd(\'' + t.id + '\', \'' + (t.mayaVoice || 'Ahana') + '\')" class="rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/20">Copy Colab Sync</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    let sampleAudio = null;
+    function playTeacherSample(teacherId) {
+      if (sampleAudio) { sampleAudio.pause(); sampleAudio = null; }
+      sampleAudio = new Audio('/api/audio/sample/' + encodeURIComponent(teacherId) + '?t=' + Date.now());
+      sampleAudio.play().catch(() => alert('Sample audio could not play.'));
+    }
+
+    async function updateTeacherVoice(teacherId, mayaVoice) {
+      const res = await fetch('/api/admin/teachers/' + encodeURIComponent(teacherId) + '/voice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mayaVoice }),
+      });
       const data = await res.json();
-      document.getElementById('tBody').innerHTML = (data.teachers || []).map(t =>
-        '<tr class="hover:bg-slate-800/40"><td class="px-4 py-3 font-mono text-slate-400">' + t.id + '</td><td class="px-4 py-3 font-bold text-white">' + (t.nameHi || t.name || t.id) + '</td><td class="px-4 py-3"><span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">' + (t.mayaVoice || '—') + '</span></td><td class="px-4 py-3 text-slate-300">' + (t.pointer || '—') + '</td><td class="px-4 py-3 text-slate-400">' + (t.catchphraseHi || '—') + '</td></tr>'
-      ).join('');
+      if (data.ok) alert('Updated ' + teacherId + ' -> Maya 2 voice: ' + mayaVoice + ' (' + data.savedTo + ')');
+    }
+
+    function copyColabCmd(teacherId, voice) {
+      const url = window.location.origin + '/api/admin/colab-batch/' + encodeURIComponent(teacherId) + '?voice=' + encodeURIComponent(voice);
+      const cmd = '!curl -sL "' + url + '" -o /content/batch.json && echo "Ready for Maya 2 (' + voice + ')"';
+      navigator.clipboard?.writeText(cmd);
+      alert('Colab sync command copied for ' + teacherId + ' (' + voice + ')!');
     }
 
     async function loadProgress() {

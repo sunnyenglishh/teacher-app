@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ENV } from "./config/env.js";
 import { isSupabaseConfigured } from "./config/supabase.js";
 import { isPgConfigured } from "./config/pgPool.js";
@@ -7,9 +9,12 @@ import { handleAudioAuditRoute, handleAudioManifestRoute } from "./routes/audio.
 import { handleTeachersRoute } from "./routes/teachers.routes.js";
 import { handleGetProgress, handlePostProgress } from "./routes/progress.routes.js";
 import {
+  handleAdminColabBatch,
   handleAdminCreateQuestion,
   handleAdminDeleteQuestion,
   handleAdminListProgress,
+  handleAdminUpdateTeacherVoice,
+  MAYA2_VOICE_CATALOG,
 } from "./routes/admin.routes.js";
 import { renderAdminHtml } from "./admin/adminHtml.js";
 import {
@@ -100,6 +105,23 @@ export async function handleRequest(req, res) {
       return sendJson(res, 401, { ok: false, error: "Admin authentication required" });
     }
 
+    if (req.method === "GET" && p === "/api/admin/voices") {
+      return sendJson(res, 200, { ok: true, voices: MAYA2_VOICE_CATALOG });
+    }
+
+    if (req.method === "POST" && p.startsWith("/api/admin/teachers/") && p.endsWith("/voice")) {
+      const teacherId = decodeURIComponent(p.slice("/api/admin/teachers/".length, -"/voice".length));
+      const body = await readBody(req);
+      const r = await handleAdminUpdateTeacherVoice(teacherId, body);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p.startsWith("/api/admin/colab-batch/")) {
+      const teacherId = decodeURIComponent(p.slice("/api/admin/colab-batch/".length));
+      const r = handleAdminColabBatch(teacherId, url);
+      return sendJson(res, r.status, r.body);
+    }
+
     if (req.method === "GET" && p === "/api/admin/progress") {
       const r = await handleAdminListProgress();
       return sendJson(res, r.status, r.body);
@@ -136,6 +158,31 @@ export async function handleRequest(req, res) {
     if (req.method === "GET" && p === "/api/questions") {
       const r = await handleQuestionsRoute(url);
       return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p.startsWith("/api/audio/sample/")) {
+      const teacherId = decodeURIComponent(p.slice("/api/audio/sample/".length));
+      const sampleMap = {
+        meethi_madam: "mexp_1.mp3",
+        scientist: "intro.mp3",
+        aryabhata: "intro_aryabhata.mp3",
+        danda_sir: "danda_wrong_1.mp3",
+        gappu_robot: "intro.mp3",
+      };
+      const file = sampleMap[teacherId] || "intro.mp3";
+      const abs = path.join(ENV.PUBLIC_DIR, "audio", file);
+      if (!fs.existsSync(abs)) {
+        return sendJson(res, 404, { ok: false, error: `Sample MP3 not found: ${file}` });
+      }
+      const buf = fs.readFileSync(abs);
+      res.writeHead(200, {
+        "Content-Type": "audio/mpeg",
+        "Content-Length": buf.length,
+        "Access-Control-Allow-Origin": ENV.CORS_ORIGIN,
+        "Cache-Control": "no-store",
+      });
+      res.end(buf);
+      return;
     }
 
     if (req.method === "GET" && p === "/api/audio/manifest") {
