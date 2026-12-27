@@ -1,0 +1,6296 @@
+[
+  {
+    "id": "intro",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो मेरी लैब में मज़ेदार खेल खेलते हैं!"
+  },
+  {
+    "id": "intro_aryabhata",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में मज़ेदार पढ़ाई और खेल शुरू करते हैं!"
+  },
+  {
+    "id": "outro_high",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वाह! कमाल कर दिया बेटा! तुम तो छोटे चैंपियन बन गए! चलो फिर खेलें!"
+  },
+  {
+    "id": "outro_mid",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बहुत बढ़िया कोशिश की बेटा! एक बार और खेलोगे तो पूरे नंबर आएंगे!"
+  },
+  {
+    "id": "angry_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे बाप रे! मेरे बाल और खड़े हो गए! चलो ध्यान से समझते हैं!"
+  },
+  {
+    "id": "angry_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओहो! गलत बटन दब गया रे! रुको मैं समझाता हूँ!"
+  },
+  {
+    "id": "angry_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे दादा रे! मेरी मूँछें घूम गईं! चलो सही उत्तर देखते हैं!"
+  },
+  {
+    "id": "angry_4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हे भगवान! मेरा चश्मा नाक से फिसल गया! चलो साथ सीखें!"
+  },
+  {
+    "id": "angry_5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे नहीं! मेरे दिमाग़ से धुआँ निकलने लगा! रुको मैं बताता हूँ!"
+  },
+  {
+    "id": "angry_6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाय रब्बा! मेरे जूते उल्टे हो गए! चलो फिर से गिनें!"
+  },
+  {
+    "id": "angry_7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे मम्मी रे! यह कौन सा जादू कर दिया तुमने? चलो सीखते हैं!"
+  },
+  {
+    "id": "angry_8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "उफ़्फ़! मेरी तो घंटी ही बज गई! आओ सही जवाब देखें!"
+  },
+  {
+    "id": "angry_9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे बाप रे! मेरे कानों से भाप निकल रही है! ध्यान से देखो!"
+  },
+  {
+    "id": "angry_10",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओ तेरी! यह जवाब सुनकर तो ग्लोब भी उल्टा घूमने लगा!"
+  },
+  {
+    "id": "angry_11",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे रे रे! तुमने तो मुझे चक्कर ही दिला दिए! चलो समझाता हूँ!"
+  },
+  {
+    "id": "angry_12",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हे प्रभु! मेरे नोट्स हवा में उड़ गए! आओ मिलकर सीखें!"
+  },
+  {
+    "id": "angry_13",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे चाचा! यह बटन तो शरारती निकला! सही वाला देखते हैं!"
+  },
+  {
+    "id": "angry_14",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओहो हो! मेरा सिर चकरा गया बेटा! चलो आराम से समझें!"
+  },
+  {
+    "id": "angry_15",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे वाह रे शरारती बच्चे! तुम तो मेरी परीक्षा ले रहे हो!"
+  },
+  {
+    "id": "angry_16",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हैं?! यह क्या दबा दिया? मेरे तो होश उड़ गए!"
+  },
+  {
+    "id": "angry_17",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे बाप रे! मेरी पॉइंटर छड़ी भी हैरान रह गई!"
+  },
+  {
+    "id": "angry_18",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओ नो! यह तो गोलमाल हो गया! चलो सीधा तरीका देखते हैं!"
+  },
+  {
+    "id": "angry_19",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे बाबा! मेरी चाय ठंडी हो गई सोचते-सोचते! चलो सीखें!"
+  },
+  {
+    "id": "angry_20",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे छोटे उस्ताद! थोड़ा सा चूक गए, अब पक्का समझ आएगा!"
+  },
+  {
+    "id": "rare_flask",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बूम! अरे बाप रे! जादुई फ्लास्क में बुलबुले फूट गए! चलो सही जवाब समझते हैं!"
+  },
+  {
+    "id": "rare_chair",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "धड़ाम! मैं तो हँसते-हँसते डोल गया! रुको मैं संभल के समझाता हूँ!"
+  },
+  {
+    "id": "happy_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शाबाश बेटा! बिल्कुल सही जवाब!"
+  },
+  {
+    "id": "happy_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वाह वाह! तुम तो बहुत होशियार हो!"
+  },
+  {
+    "id": "happy_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कमाल कर दिया! खुशी से नाचने का मन कर रहा है!"
+  },
+  {
+    "id": "happy_4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एकदम सटीक! तुम्हें मिलता है गोल्ड स्टार!"
+  },
+  {
+    "id": "happy_5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बहुत बढ़िया! तुम तो छोटे जीनियस हो!"
+  },
+  {
+    "id": "streak_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सुपर स्ट्रीक! लगातार तीन सही जवाब! वाह भाई वाह!"
+  },
+  {
+    "id": "sneeze",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आछीं! अरे बेटा, मेरी नाक पर गुदगुदी मत करो!"
+  },
+  {
+    "id": "q_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, बताओ 2 और 2 मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "q_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सोचकर बताओ, 3 में 1 जोड़ने पर क्या मिलेगा?"
+  },
+  {
+    "id": "q_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जल्दी गिनो, 4 और 2 कितने होते हैं?"
+  },
+  {
+    "id": "q_4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चलो हिसाब लगाओ, 5 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "q_5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अपने दोनों हाथ गिनो, 5 और 5 कितने होते हैं?"
+  },
+  {
+    "id": "q_6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सबसे आसान सवाल! 1 और 1 कितने होते हैं?"
+  },
+  {
+    "id": "q_7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, 1 और 2 को जोड़ोगे तो क्या आएगा?"
+  },
+  {
+    "id": "q_8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "उंगलियों पर गिनो, 2 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "q_9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बताओ छोटे दोस्त, 3 और 3 कितने होते हैं?"
+  },
+  {
+    "id": "q_10",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ध्यान से गिनो, 4 और 3 मिलकर कितने बनते हैं?"
+  },
+  {
+    "id": "q_11",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, 5 और 2 कितने होते हैं?"
+  },
+  {
+    "id": "q_12",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सोचो तो ज़रा, 4 और 4 कितने होते हैं?"
+  },
+  {
+    "id": "q_13",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चलो बताओ, 6 में 2 जोड़ें तो कितना होगा?"
+  },
+  {
+    "id": "q_14",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, 5 और 4 मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "q_15",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मज़ेदार जोड़! बताओ 6 और 4 कितने होते हैं?"
+  },
+  {
+    "id": "q_16",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ए, बी, सी के बाद अंग्रेज़ी में कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "q_17",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, ए फॉर क्या होता है जो लाल और मीठा होता है?"
+  },
+  {
+    "id": "q_18",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बताओ, बी फॉर क्या होता है जिससे हम खेलते हैं?"
+  },
+  {
+    "id": "q_19",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ई, एफ़, जी के बाद कौन सा अक्षर आएगा?"
+  },
+  {
+    "id": "q_20",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सी फॉर क्या होता है जो म्याऊँ बोलती है?"
+  },
+  {
+    "id": "q_21",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डी फॉर क्या होता है जो भौंकता है?"
+  },
+  {
+    "id": "q_22",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ई फॉर कौन सा बड़ा जानवर होता है जिसकी लंबी सूँड है?"
+  },
+  {
+    "id": "q_23",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एफ़ फॉर क्या होता है जो पानी में तैरती है?"
+  },
+  {
+    "id": "q_24",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जी फॉर कौन सा खट्टा-मीठा फल होता है?"
+  },
+  {
+    "id": "q_25",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एच फॉर क्या होता है जहाँ हम सब रहते हैं?"
+  },
+  {
+    "id": "q_26",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आई, जे, के के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "q_27",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एल फॉर कौन सा जंगल का राजा होता है?"
+  },
+  {
+    "id": "q_28",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एम फॉर कौन सा फलों का राजा होता है?"
+  },
+  {
+    "id": "q_29",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एस फॉर क्या होता है जो दिन में चमकता है?"
+  },
+  {
+    "id": "q_30",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एक्स और वाई के बाद एबीसीडी का आख़िरी अक्षर कौन सा है?"
+  },
+  {
+    "id": "q_31",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हिंदी स्वर में अ, आ, इ के बाद क्या आता है?"
+  },
+  {
+    "id": "q_32",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, क से कौन सा सुंदर फूल होता है?"
+  },
+  {
+    "id": "q_33",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बताओ, पके हुए मीठे आम का रंग कैसा होता है?"
+  },
+  {
+    "id": "q_34",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क और ख के बाद कौन सा व्यंजन आता है?"
+  },
+  {
+    "id": "q_35",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "म से कौन सी जल की रानी होती है?"
+  },
+  {
+    "id": "q_36",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अ से कौन सा लाल दानों वाला फल होता है?"
+  },
+  {
+    "id": "q_37",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आ से कौन सा गर्मियों का मीठा फल होता है?"
+  },
+  {
+    "id": "q_38",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ग से क्या होता है जिसमें हम पौधा लगाते हैं?"
+  },
+  {
+    "id": "q_39",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घ से क्या होता है जहाँ हमारा परिवार रहता है?"
+  },
+  {
+    "id": "q_40",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "च से क्या होता है जिससे हम खाना खाते हैं?"
+  },
+  {
+    "id": "q_41",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "छ से क्या होता है जो हमें बारिश से बचाता है?"
+  },
+  {
+    "id": "q_42",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज से क्या होता है जो समुद्र के पानी पर चलता है?"
+  },
+  {
+    "id": "q_43",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ट से कौन सी लाल गोल सब्ज़ी होती है?"
+  },
+  {
+    "id": "q_44",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प से क्या होता है जो आसमान में उड़ती है?"
+  },
+  {
+    "id": "q_45",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फ से क्या होता है जिसे खाकर हम ताक़तवर बनते हैं?"
+  },
+  {
+    "id": "q_46",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊपर देखो! दिन में साफ़ आसमान का रंग कैसा होता है?"
+  },
+  {
+    "id": "q_47",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अपना एक हाथ उठाओ और बताओ उसमें कितनी उंगलियाँ हैं?"
+  },
+  {
+    "id": "q_48",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सुबह-सुबह हमें दिन में रोशनी कौन देता है?"
+  },
+  {
+    "id": "q_49",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हरे-भरे पौधे हमें साँस लेने के लिए क्या देते हैं?"
+  },
+  {
+    "id": "q_50",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बारिश के बाद दिखने वाले इंद्रधनुष में कितने रंग होते हैं?"
+  },
+  {
+    "id": "q_51",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जब रात हो जाती है तो आसमान में क्या चमकता है?"
+  },
+  {
+    "id": "q_52",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्यारी सी मछली कहाँ रहती है?"
+  },
+  {
+    "id": "q_53",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ के पत्तों का रंग ज़्यादातर कैसा होता है?"
+  },
+  {
+    "id": "q_54",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बच्चों को रोज़ पीने के लिए मीठा दूध कौन देता है?"
+  },
+  {
+    "id": "q_55",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बर्फ़ को हाथ से छूने पर वह कैसी लगती है?"
+  },
+  {
+    "id": "q_56",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रिमझिम बारिश आसमान में किससे आती है?"
+  },
+  {
+    "id": "q_57",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम अपने आसपास की दुनिया किस अंग से देखते हैं?"
+  },
+  {
+    "id": "q_58",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम गाना और कहानी किस अंग से सुनते हैं?"
+  },
+  {
+    "id": "q_59",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जंगल का राजा किस बहादुर जानवर को कहते हैं?"
+  },
+  {
+    "id": "q_60",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आग के पास जाने पर वह कैसी लगती है?"
+  },
+  {
+    "id": "exp_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "देखो बेटा, 2 और 2 जोड़ने पर 4 आता है! अब 4 दबाओ!"
+  },
+  {
+    "id": "exp_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "3 के बाद 1 और गिनो तो 4 बन जाता है! सही जवाब 4 है!"
+  },
+  {
+    "id": "exp_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "4 और 2 मिलकर 6 होते हैं! चलो 6 चुनो!"
+  },
+  {
+    "id": "exp_4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "5 और 3 गिनने पर 8 आता है! सही बटन 8 है!"
+  },
+  {
+    "id": "exp_5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दोनों हाथों की 5 और 5 उंगलियाँ मिलकर 10 होती हैं!"
+  },
+  {
+    "id": "exp_6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "1 और 1 जोड़कर 2 बनता है! बहुत आसान है!"
+  },
+  {
+    "id": "exp_7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "1 में 2 मिलाने पर 3 हो जाता है! अब 3 दबाओ!"
+  },
+  {
+    "id": "exp_8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "2 और 3 गिनो तो 5 आता है! सही जवाब 5 है!"
+  },
+  {
+    "id": "exp_9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "3 और 3 को साथ रखोगे तो 6 बनेगा!"
+  },
+  {
+    "id": "exp_10",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "4 और 3 जोड़ने पर 7 मिलता है! अब 7 चुनो!"
+  },
+  {
+    "id": "exp_11",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "5 के आगे 2 गिनो, छह और सात! यानी 5 और 2 हुए 7!"
+  },
+  {
+    "id": "exp_12",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "4 और 4 मिलकर पूरे 8 होते हैं! चलो 8 दबाओ!"
+  },
+  {
+    "id": "exp_13",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "6 में 2 जोड़ने पर 8 आता है! सही उत्तर 8 है!"
+  },
+  {
+    "id": "exp_14",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "5 और 4 गिनने पर 9 बनता है! अब 9 पर टैप करो!"
+  },
+  {
+    "id": "exp_15",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "6 और 4 मिलकर पूरे 10 बनते हैं! सही जवाब 10 है!"
+  },
+  {
+    "id": "exp_16",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ए, बी, सी के तुरंत बाद डी आता है! अब डी चुनो!"
+  },
+  {
+    "id": "exp_17",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ए फॉर एप्पल होता है, जो लाल और मीठा सेब है!"
+  },
+  {
+    "id": "exp_18",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बी फॉर बॉल होता है जिससे हम क्रिकेट और फुटबॉल खेलते हैं!"
+  },
+  {
+    "id": "exp_19",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ई, एफ़, जी के बाद एच आता है! एच फॉर हाउस!"
+  },
+  {
+    "id": "exp_20",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सी फॉर कैट यानी प्यारी बिल्ली होती है!"
+  },
+  {
+    "id": "exp_21",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डी फॉर डॉग होता है जो हमारा वफ़ादार दोस्त है!"
+  },
+  {
+    "id": "exp_22",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ई फॉर एलीफ़ेंट यानी बड़ा हाथी होता है!"
+  },
+  {
+    "id": "exp_23",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एफ़ फॉर फ़िश यानी मछली होती है!"
+  },
+  {
+    "id": "exp_24",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जी फॉर ग्रेप्स यानी खट्टे-मीठे अंगूर होते हैं!"
+  },
+  {
+    "id": "exp_25",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एच फॉर हाउस यानी हमारा सुंदर घर होता है!"
+  },
+  {
+    "id": "exp_26",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आई, जे, के के बाद एल आता है! अब एल दबाओ!"
+  },
+  {
+    "id": "exp_27",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एल फॉर लायन यानी जंगल का राजा शेर होता है!"
+  },
+  {
+    "id": "exp_28",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एम फॉर मैंगो यानी मीठा आम होता है!"
+  },
+  {
+    "id": "exp_29",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एस फॉर सन यानी चमकता सूरज होता है!"
+  },
+  {
+    "id": "exp_30",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एक्स और वाई के बाद आख़िरी अक्षर ज़ेड आता है!"
+  },
+  {
+    "id": "exp_31",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अ, आ, इ के बाद बड़ी ई आती है! अब ई दबाओ!"
+  },
+  {
+    "id": "exp_32",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क से कमल होता है जो तालाब में खिलता है!"
+  },
+  {
+    "id": "exp_33",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पका हुआ मीठा आम हमेशा पीले रंग का होता है!"
+  },
+  {
+    "id": "exp_34",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क और ख के बाद ग आता है! ग से गमला!"
+  },
+  {
+    "id": "exp_35",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "म से मछली होती है जो पानी में तैरती है!"
+  },
+  {
+    "id": "exp_36",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अ से अनार होता है जिसके दाने लाल और मीठे होते हैं!"
+  },
+  {
+    "id": "exp_37",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आ से आम होता है जो सबको बहुत पसंद है!"
+  },
+  {
+    "id": "exp_38",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ग से गमला होता है जिसमें सुंदर फूल उगते हैं!"
+  },
+  {
+    "id": "exp_39",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घ से घर होता है जहाँ हम प्यार से रहते हैं!"
+  },
+  {
+    "id": "exp_40",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "च से चम्मच होता है जिससे हम खीर खाते हैं!"
+  },
+  {
+    "id": "exp_41",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "छ से छाता होता है जो धूप और बारिश से बचाता है!"
+  },
+  {
+    "id": "exp_42",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज से जहाज़ होता है जो पानी की लहरों पर चलता है!"
+  },
+  {
+    "id": "exp_43",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ट से टमाटर होता है जो एकदम लाल और गोल है!"
+  },
+  {
+    "id": "exp_44",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प से पतंग होती है जो हवा में ऊँची उड़ती है!"
+  },
+  {
+    "id": "exp_45",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फ से फल होते हैं जो हमारी सेहत के लिए अच्छे हैं!"
+  },
+  {
+    "id": "exp_46",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दिन में साफ़ आसमान नीले रंग का दिखाई देता है!"
+  },
+  {
+    "id": "exp_47",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एक हाथ में पूरी 5 उंगलियाँ होती हैं! गिनकर देखो!"
+  },
+  {
+    "id": "exp_48",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूर्य यानी सूरज हमें दिन में रोशनी और गर्मी देता है!"
+  },
+  {
+    "id": "exp_49",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पौधे हमें साँस लेने के लिए ताज़ी ऑक्सीजन देते हैं!"
+  },
+  {
+    "id": "exp_50",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "इंद्रधनुष में पूरे 7 सुंदर रंग होते हैं!"
+  },
+  {
+    "id": "exp_51",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रात के आसमान में चाँद और टिमटिमाते तारे चमकते हैं!"
+  },
+  {
+    "id": "exp_52",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मछली हमेशा पानी में रहती है, बाहर नहीं रह सकती!"
+  },
+  {
+    "id": "exp_53",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ के पत्ते ज़्यादातर हरे रंग के होते हैं!"
+  },
+  {
+    "id": "exp_54",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गाय हमें सेहतमंद और मीठा दूध देती है!"
+  },
+  {
+    "id": "exp_55",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बर्फ़ जमे हुए पानी से बनती है इसलिए बहुत ठंडी होती है!"
+  },
+  {
+    "id": "exp_56",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बारिश आसमान के काले-घने बादलों से आती है!"
+  },
+  {
+    "id": "exp_57",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम अपनी आँखों से रंग-बिरंगी दुनिया देखते हैं!"
+  },
+  {
+    "id": "exp_58",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम अपने कानों से मधुर संगीत और आवाज़ें सुनते हैं!"
+  },
+  {
+    "id": "exp_59",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शेर को उसकी ताक़त के कारण जंगल का राजा कहते हैं!"
+  },
+  {
+    "id": "exp_60",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आग बहुत गरम होती है, इसलिए उससे दूर रहना चाहिए!"
+  },
+  {
+    "id": "opt_60c7b7c7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डी"
+  },
+  {
+    "id": "opt_90f9deb0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एफ़"
+  },
+  {
+    "id": "opt_39604866",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज़ेड"
+  },
+  {
+    "id": "opt_1dbf2930",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एम"
+  },
+  {
+    "id": "opt_0a54d474",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एप्पल"
+  },
+  {
+    "id": "opt_ea2d6db3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बॉल"
+  },
+  {
+    "id": "opt_4edaa36f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कैट"
+  },
+  {
+    "id": "opt_c956d822",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डॉग"
+  },
+  {
+    "id": "opt_89b0c4f4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फ़िश"
+  },
+  {
+    "id": "opt_aaf3f2a6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सन"
+  },
+  {
+    "id": "opt_48866249",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "के"
+  },
+  {
+    "id": "opt_627afbe1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एच"
+  },
+  {
+    "id": "opt_4027bc7b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पी"
+  },
+  {
+    "id": "opt_92d917fe",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टी"
+  },
+  {
+    "id": "opt_3ab12328",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एग"
+  },
+  {
+    "id": "opt_df1cd874",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हैट"
+  },
+  {
+    "id": "opt_b891741e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कार"
+  },
+  {
+    "id": "opt_a43a8e7f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "स्टार"
+  },
+  {
+    "id": "opt_a0e2ab22",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एलीफ़ेंट"
+  },
+  {
+    "id": "opt_c02725a4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लायन"
+  },
+  {
+    "id": "opt_fa736603",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डक"
+  },
+  {
+    "id": "opt_21759106",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गोट"
+  },
+  {
+    "id": "opt_9a3916d8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बर्ड"
+  },
+  {
+    "id": "opt_9995edc6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कप"
+  },
+  {
+    "id": "opt_d9ca9748",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ग्रेप्स"
+  },
+  {
+    "id": "opt_11a36a10",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मैंगो"
+  },
+  {
+    "id": "opt_a6af11ad",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ट्री"
+  },
+  {
+    "id": "opt_4a08ab2b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाउस"
+  },
+  {
+    "id": "opt_f02c03c6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बुक"
+  },
+  {
+    "id": "opt_69da3c29",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेन"
+  },
+  {
+    "id": "opt_3850040e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एल"
+  },
+  {
+    "id": "opt_29558119",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एन"
+  },
+  {
+    "id": "opt_3d38b20a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क्यू"
+  },
+  {
+    "id": "opt_7373b3a8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आर"
+  },
+  {
+    "id": "opt_7c489852",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेयर"
+  },
+  {
+    "id": "opt_e53dc68c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फ़्रॉग"
+  },
+  {
+    "id": "opt_a54ecd27",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऑरेंज"
+  },
+  {
+    "id": "opt_86aee09c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बनाना"
+  },
+  {
+    "id": "opt_6763e3c0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मून"
+  },
+  {
+    "id": "opt_22c3b3d7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क्लाउड"
+  },
+  {
+    "id": "opt_fc6b1574",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रेन"
+  },
+  {
+    "id": "opt_4e27314e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डब्ल्यू"
+  },
+  {
+    "id": "opt_ed46c654",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वी"
+  },
+  {
+    "id": "opt_331287e3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यू"
+  },
+  {
+    "id": "opt_06655f4c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ई"
+  },
+  {
+    "id": "opt_fcce4891",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "उ"
+  },
+  {
+    "id": "opt_241cc838",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क"
+  },
+  {
+    "id": "opt_f7ba234a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "म"
+  },
+  {
+    "id": "opt_289387bd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कमल"
+  },
+  {
+    "id": "opt_ddaf51a4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आम"
+  },
+  {
+    "id": "opt_9635bf03",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मछली"
+  },
+  {
+    "id": "opt_dc7fbfeb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नल"
+  },
+  {
+    "id": "opt_30922e5c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पीला"
+  },
+  {
+    "id": "opt_f736e3d2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीला"
+  },
+  {
+    "id": "opt_1c2f91f4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काला"
+  },
+  {
+    "id": "opt_6ed392c8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सफ़ेद"
+  },
+  {
+    "id": "opt_506b947f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ग"
+  },
+  {
+    "id": "opt_cb837d86",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "च"
+  },
+  {
+    "id": "opt_dcd0dc96",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प"
+  },
+  {
+    "id": "opt_1f70efde",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "र"
+  },
+  {
+    "id": "opt_51a6de05",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घर"
+  },
+  {
+    "id": "opt_cc2d4586",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फल"
+  },
+  {
+    "id": "opt_8b0b9e31",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अनार"
+  },
+  {
+    "id": "opt_15f378a6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "इमली"
+  },
+  {
+    "id": "opt_8f7fffc9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊँट"
+  },
+  {
+    "id": "opt_9369ea61",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चम्मच"
+  },
+  {
+    "id": "opt_904bc7c6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गमला"
+  },
+  {
+    "id": "opt_86bb1da9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घड़ी"
+  },
+  {
+    "id": "opt_caf7545f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चश्मा"
+  },
+  {
+    "id": "opt_03ef9acf",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "छाता"
+  },
+  {
+    "id": "opt_bfef93cb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बकरी"
+  },
+  {
+    "id": "opt_ed582633",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रथ"
+  },
+  {
+    "id": "opt_50a36553",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जहाज़"
+  },
+  {
+    "id": "opt_145adbf7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टमाटर"
+  },
+  {
+    "id": "opt_64d0d81b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "तितली"
+  },
+  {
+    "id": "opt_a40739f1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "झंडा"
+  },
+  {
+    "id": "opt_8aa977df",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डमरू"
+  },
+  {
+    "id": "opt_21e73870",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पतंग"
+  },
+  {
+    "id": "opt_4797fe69",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लड्डू"
+  },
+  {
+    "id": "opt_36377472",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाथी"
+  },
+  {
+    "id": "opt_f75ea1e3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शेर"
+  },
+  {
+    "id": "opt_95d93e09",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "केला"
+  },
+  {
+    "id": "opt_dc8352f4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "संतरा"
+  },
+  {
+    "id": "opt_1d43c65e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अंगूर"
+  },
+  {
+    "id": "opt_ee329445",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नाव"
+  },
+  {
+    "id": "opt_6fe386e9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गुलाब"
+  },
+  {
+    "id": "opt_8eee32d7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ताला"
+  },
+  {
+    "id": "opt_60fb5bb6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जंगल"
+  },
+  {
+    "id": "opt_c2422af7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चंदा"
+  },
+  {
+    "id": "opt_e984e345",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूरज"
+  },
+  {
+    "id": "opt_92e20d87",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हरा"
+  },
+  {
+    "id": "opt_4e9b43d1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल"
+  },
+  {
+    "id": "opt_42935be6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूर्य"
+  },
+  {
+    "id": "opt_47f29049",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चाँद"
+  },
+  {
+    "id": "opt_48eb48b8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बादल"
+  },
+  {
+    "id": "opt_d904d382",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़"
+  },
+  {
+    "id": "opt_85490957",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऑक्सीजन"
+  },
+  {
+    "id": "opt_8eebb0cd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "धुआँ"
+  },
+  {
+    "id": "opt_2b36a79c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रेत"
+  },
+  {
+    "id": "opt_ab50bc8a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बर्फ़"
+  },
+  {
+    "id": "opt_41c7a416",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चाँद और तारे"
+  },
+  {
+    "id": "opt_debd5fa9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "इंद्रधनुष"
+  },
+  {
+    "id": "opt_bd1a1784",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पानी में"
+  },
+  {
+    "id": "opt_80fb9d33",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ पर"
+  },
+  {
+    "id": "opt_50d36ecf",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आसमान में"
+  },
+  {
+    "id": "opt_bf908f9b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रेत में"
+  },
+  {
+    "id": "opt_573538cb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गुलाबी"
+  },
+  {
+    "id": "opt_1c2e4659",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बैंगनी"
+  },
+  {
+    "id": "opt_06f66ffb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गाय"
+  },
+  {
+    "id": "opt_bca27e31",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कौआ"
+  },
+  {
+    "id": "opt_27c3c5bf",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ठंडी"
+  },
+  {
+    "id": "opt_4a99a858",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गरम"
+  },
+  {
+    "id": "opt_3f6c5813",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठी"
+  },
+  {
+    "id": "opt_f2959f65",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "तीखी"
+  },
+  {
+    "id": "opt_2a352cbb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बादलों से"
+  },
+  {
+    "id": "opt_6adbf237",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पहाड़ों से"
+  },
+  {
+    "id": "opt_9b65bfd5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ों से"
+  },
+  {
+    "id": "opt_6731d97c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सड़क से"
+  },
+  {
+    "id": "opt_4bbfffeb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आँखें"
+  },
+  {
+    "id": "opt_7b06d17d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कान"
+  },
+  {
+    "id": "opt_b1d13c9c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाथ"
+  },
+  {
+    "id": "opt_83c2216b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पैर"
+  },
+  {
+    "id": "opt_a58c6234",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नाक"
+  },
+  {
+    "id": "opt_1fd03adc",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बिल्ली"
+  },
+  {
+    "id": "opt_69eeb78a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खरगोश"
+  },
+  {
+    "id": "opt_e504f400",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गीली"
+  },
+  {
+    "id": "danda_welcome_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चुप! क्लास शुरू। आज कोई बहाना नहीं।"
+  },
+  {
+    "id": "danda_question_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ध्यान से सुनो, दोबारा नहीं बोलूँगा... अच्छा, बोल दूँगा। बताओ, दो और दो मिलकर कितने होते हैं?"
+  },
+  {
+    "id": "danda_correct_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम्म... सही है। पर ज़्यादा ख़ुश मत हो।"
+  },
+  {
+    "id": "danda_wrong_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे रे! मेरी मूँछ भी चौंक गई। फिर से करो।"
+  },
+  {
+    "id": "danda_late_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सो गए क्या? मैं भी सो जाऊँ?"
+  },
+  {
+    "id": "danda_streak_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ये लो, मुझे हँसा ही दिया!"
+  },
+  {
+    "id": "danda_farewell_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कल आना... मुझे अच्छा लगेगा। किसी को बताना मत।"
+  },
+  {
+    "id": "happy_6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टिंग-टोंग! गोल्डन ट्रॉफ़ी तुम्हारे नाम! तुम तो सुपरस्टार हो!"
+  },
+  {
+    "id": "happy_7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वाह भाई वाह! मेरा तो नाचने का मन कर गया! गोल्डन स्टार मिला!"
+  },
+  {
+    "id": "happy_8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओए होए! इतने तेज़ दिमाग़ को तो गोल्ड मेडल मिलना चाहिए!"
+  },
+  {
+    "id": "happy_9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शाबाश चैंपियन! तुमने तो मेरी लैब में जादू कर दिया!"
+  },
+  {
+    "id": "happy_10",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हिप हिप हुर्रे! बिल्कुल सही! एक और गोल्डन अवॉर्ड पक्का!"
+  },
+  {
+    "id": "angry_21",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे गुदगुदी हो गई! ये वाला बटन तो शरारती निकला! चलो फिर से देखें!"
+  },
+  {
+    "id": "angry_22",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओहो! मेरी टोपी उछल गई! कोई बात नहीं, अबकी बार पक्का जीतोगे!"
+  },
+  {
+    "id": "angry_23",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हि-हि-हि! ये जवाब तो छिपकर भाग गया! चलो सही वाला पकड़ते हैं!"
+  },
+  {
+    "id": "angry_24",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे वाह रे छोटे जादूगर! एक बार और कोशिश करो, तुम कर सकते हो!"
+  },
+  {
+    "id": "angry_25",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे दादा! मेरा चश्मा गोल-गोल घूम गया! चलो मिलकर सही बटन दबाएँ!"
+  },
+  {
+    "id": "arya_happy_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अति उत्तम बालक! तुम्हारी बुद्धि तो सूर्य जैसी तेज है!"
+  },
+  {
+    "id": "arya_happy_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "साधुवाद! तुमने बिल्कुल सटीक उत्तर दिया! गोल्डन स्टार तुम्हारा!"
+  },
+  {
+    "id": "arya_happy_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वाह मेरे प्यारे शिष्य! गुरुकुल का नाम रोशन कर दिया!"
+  },
+  {
+    "id": "arya_angry_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे नन्हे शिष्य, थोड़ा ध्यान लगाओ! चलो आराम से साथ समझते हैं।"
+  },
+  {
+    "id": "arya_angry_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओहो, मेरा ताड़पत्र भी हँस पड़ा! कोई बात नहीं, फिर से प्रयास करो!"
+  },
+  {
+    "id": "arya_angry_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शांत मन से सोचो बेटा, सही उत्तर तुम्हारे सामने ही है!"
+  },
+  {
+    "id": "danda_happy_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शाबाश! मानना पड़ेगा, आज तुमने मेरी क्लास में कमाल कर दिया!"
+  },
+  {
+    "id": "danda_happy_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे वाह! गोल्डन अवॉर्ड जीत लिया! किसी को बताना मत कि मैं ख़ुश हूँ!"
+  },
+  {
+    "id": "danda_wrong_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे अरे! मेरा चश्मा हिल गया! ध्यान से देखो, फिर से सही बटन दबाओ!"
+  },
+  {
+    "id": "danda_wrong_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "धड़ाम! ये क्या दबा दिया छोटे उस्ताद? चलो अबकी बार सही दिखाओ!"
+  },
+  {
+    "id": "q_96",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आई फॉर क्या होता है जो ठंडा और मीठा होता है?"
+  },
+  {
+    "id": "exp_96",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आई फॉर आइसक्रीम होती है!"
+  },
+  {
+    "id": "q_97",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जे फॉर क्या होता है जिसमें हम पानी भरते हैं?"
+  },
+  {
+    "id": "exp_97",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जे फॉर जग होता है!"
+  },
+  {
+    "id": "q_98",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "के फॉर क्या होता है जो आसमान में उड़ती है?"
+  },
+  {
+    "id": "exp_98",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "के फॉर काइट यानी पतंग होती है!"
+  },
+  {
+    "id": "q_99",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एन फॉर क्या होता है जिसमें चिड़िया रहती है?"
+  },
+  {
+    "id": "exp_99",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एन फॉर नेस्ट यानी घोंसला होता है!"
+  },
+  {
+    "id": "q_100",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओ फॉर कौन सा खट्टा-मीठा नारंगी फल है?"
+  },
+  {
+    "id": "exp_100",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओ फॉर ऑरेंज यानी संतरा होता है!"
+  },
+  {
+    "id": "q_101",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पी फॉर कौन सा हरा पक्षी मिट्ठू बोलता है?"
+  },
+  {
+    "id": "exp_101",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पी फॉर पैरेट यानी तोता होता है!"
+  },
+  {
+    "id": "q_102",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क्यू फॉर कौन होती हैं जो मुकुट पहनती हैं?"
+  },
+  {
+    "id": "exp_102",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "क्यू फॉर क्वीन यानी रानी होती हैं!"
+  },
+  {
+    "id": "q_103",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आर फॉर कौन सा प्यारा सफ़ेद जानवर गाजर खाता है?"
+  },
+  {
+    "id": "exp_103",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आर फॉर रैबिट यानी खरगोश होता है!"
+  },
+  {
+    "id": "q_104",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टी फॉर कौन सा धारियों वाला बहादुर जानवर है?"
+  },
+  {
+    "id": "exp_104",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टी फॉर टाइगर यानी बाघ होता है!"
+  },
+  {
+    "id": "q_105",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यू फॉर क्या होता है जो बारिश में काम आता है?"
+  },
+  {
+    "id": "exp_105",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यू फॉर अम्ब्रेला यानी छाता होता है!"
+  },
+  {
+    "id": "q_106",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वी फॉर कौन सी गाड़ी बच्चों को स्कूल ले जाती है?"
+  },
+  {
+    "id": "exp_106",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वी फॉर वैन होती है!"
+  },
+  {
+    "id": "q_107",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डब्ल्यू फॉर क्या होता है जो हमें समय बताता है?"
+  },
+  {
+    "id": "exp_107",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डब्ल्यू फॉर वॉच यानी घड़ी होती है!"
+  },
+  {
+    "id": "q_108",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज़ेड फॉर कौन से जानवर पर काली-सफ़ेद धारियाँ होती हैं?"
+  },
+  {
+    "id": "exp_108",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज़ेड फॉर ज़ेब्रा होता है!"
+  },
+  {
+    "id": "q_109",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ए, बी, सी, डी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_109",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डी के बाद ई आता है!"
+  },
+  {
+    "id": "q_110",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एम, एन, ओ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_110",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओ के बाद पी आता है!"
+  },
+  {
+    "id": "q_111",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पी, क्यू, आर के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_111",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आर के बाद एस आता है!"
+  },
+  {
+    "id": "q_112",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टी, यू, वी के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_112",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वी के बाद डब्ल्यू आता है!"
+  },
+  {
+    "id": "q_113",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बिग यानी बड़े का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_113",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बिग का उल्टा स्मॉल यानी छोटा होता है!"
+  },
+  {
+    "id": "q_114",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हॉट यानी गरम का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_114",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हॉट का उल्टा कोल्ड यानी ठंडा होता है!"
+  },
+  {
+    "id": "q_115",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डे यानी दिन का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_115",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डे का उल्टा नाइट यानी रात होता है!"
+  },
+  {
+    "id": "q_116",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हैप्पी यानी ख़ुश का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_116",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हैप्पी का उल्टा सैड यानी उदास होता है!"
+  },
+  {
+    "id": "q_117",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अप यानी ऊपर का उल्टा क्या होता है?"
+  },
+  {
+    "id": "exp_117",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अप का उल्टा डाउन यानी नीचे होता है!"
+  },
+  {
+    "id": "q_118",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पके हुए बनाना यानी केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_118",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बनाना का रंग येलो यानी पीला होता है!"
+  },
+  {
+    "id": "q_119",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मिल्क यानी दूध का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_119",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दूध का रंग व्हाइट यानी सफ़ेद होता है!"
+  },
+  {
+    "id": "q_120",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ग्रास यानी घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_120",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घास का रंग ग्रीन यानी हरा होता है!"
+  },
+  {
+    "id": "q_121",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कैट यानी बिल्ली के छोटे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "exp_121",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बिल्ली के बच्चे को किटन कहते हैं!"
+  },
+  {
+    "id": "q_122",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डॉग के छोटे प्यारे बच्चे को क्या कहते हैं?"
+  },
+  {
+    "id": "exp_122",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डॉग के बच्चे को पप्पी कहते हैं!"
+  },
+  {
+    "id": "q_123",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काउ यानी गाय के बछड़े को इंग्लिश में क्या कहते हैं?"
+  },
+  {
+    "id": "exp_123",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गाय के बच्चे को काफ़ कहते हैं!"
+  },
+  {
+    "id": "q_124",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "इनमें से आसमान में कौन उड़ता है?"
+  },
+  {
+    "id": "exp_124",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बर्ड यानी चिड़िया आसमान में उड़ती है!"
+  },
+  {
+    "id": "q_125",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम स्कूल में क्या पढ़ते हैं?"
+  },
+  {
+    "id": "exp_125",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम बुक यानी किताब पढ़ते हैं!"
+  },
+  {
+    "id": "q_126",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्यास लगने पर हम क्या पीते हैं?"
+  },
+  {
+    "id": "exp_126",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्यास लगने पर हम वॉटर यानी पानी पीते हैं!"
+  },
+  {
+    "id": "q_127",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एक हफ़्ते में कितने दिन होते हैं? गिनकर बताओ!"
+  },
+  {
+    "id": "q_128",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एक साल में कुल कितने महीने होते हैं?"
+  },
+  {
+    "id": "exp_128",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एक साल में बारह, ट्वेल्व महीने होते हैं!"
+  },
+  {
+    "id": "q_129",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमारे चेहरे पर कितनी आँखें होती हैं?"
+  },
+  {
+    "id": "q_130",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गाय के कितने पैर होते हैं?"
+  },
+  {
+    "id": "q_131",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "उ से रात में जागने वाला कौन सा पक्षी होता है?"
+  },
+  {
+    "id": "exp_131",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "उ से उल्लू होता है!"
+  },
+  {
+    "id": "q_132",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊ से क्या होता है जिससे स्वेटर बनता है?"
+  },
+  {
+    "id": "exp_132",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊ से ऊन होता है!"
+  },
+  {
+    "id": "q_133",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ए से हमारे पैर का कौन सा हिस्सा होता है?"
+  },
+  {
+    "id": "exp_133",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ए से एड़ी होती है!"
+  },
+  {
+    "id": "q_134",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऐ से क्या होता है जिसे हम आँखों पर पहनते हैं?"
+  },
+  {
+    "id": "exp_134",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऐ से ऐनक यानी चश्मा होता है!"
+  },
+  {
+    "id": "q_135",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओ से क्या होता है जिसमें मसाला कूटते हैं?"
+  },
+  {
+    "id": "exp_135",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओ से ओखली होती है!"
+  },
+  {
+    "id": "q_136",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अं से कौन सा हरे दानों वाला मीठा फल है?"
+  },
+  {
+    "id": "exp_136",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अं से अंगूर होता है!"
+  },
+  {
+    "id": "q_137",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ख से कौन सा तेज़ दौड़ने वाला प्यारा जानवर है?"
+  },
+  {
+    "id": "exp_137",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ख से खरगोश होता है!"
+  },
+  {
+    "id": "q_138",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हिंदी में च और छ के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_138",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "च और छ के बाद ज आता है!"
+  },
+  {
+    "id": "q_139",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "त से कौन सा बाहर से हरा और अंदर से लाल फल है?"
+  },
+  {
+    "id": "exp_139",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "त से तरबूज़ होता है!"
+  },
+  {
+    "id": "q_140",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "थ से क्या होता है जिसमें पानी गरम या ठंडा रहता है?"
+  },
+  {
+    "id": "exp_140",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "थ से थर्मस होता है!"
+  },
+  {
+    "id": "q_141",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "द से क्या होता है जिसमें स्याही रखी जाती है?"
+  },
+  {
+    "id": "exp_141",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "द से दवात होती है!"
+  },
+  {
+    "id": "q_142",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ध से क्या होता है जिससे बाण चलाते हैं?"
+  },
+  {
+    "id": "exp_142",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ध से धनुष होता है!"
+  },
+  {
+    "id": "q_143",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "न से क्या होता है जिससे साफ़ पानी आता है?"
+  },
+  {
+    "id": "exp_143",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "न से नल होता है!"
+  },
+  {
+    "id": "q_144",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ब से कौन सा पक्षी पानी में तैरता है?"
+  },
+  {
+    "id": "exp_144",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ब से बतख होती है!"
+  },
+  {
+    "id": "q_145",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भ से कौन सा शहद खाने वाला जानवर है?"
+  },
+  {
+    "id": "exp_145",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भ से भालू होता है!"
+  },
+  {
+    "id": "q_146",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "र से कौन सी पुरानी शाही सवारी होती है?"
+  },
+  {
+    "id": "exp_146",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "र से रथ होता है!"
+  },
+  {
+    "id": "q_147",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ल से कौन सा खिलौना गोल-गोल घूमता है?"
+  },
+  {
+    "id": "exp_147",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ल से लट्टू होता है!"
+  },
+  {
+    "id": "q_148",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "व से क्या होता है जहाँ बहुत सारे पेड़ होते हैं?"
+  },
+  {
+    "id": "exp_148",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "व से वन यानी जंगल होता है!"
+  },
+  {
+    "id": "q_149",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "स से बीन बजाने वाले को क्या कहते हैं?"
+  },
+  {
+    "id": "exp_149",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "स से सपेरा होता है!"
+  },
+  {
+    "id": "q_150",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ह से लंबी सूँड वाला बड़ा जानवर कौन है?"
+  },
+  {
+    "id": "exp_150",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ह से हाथी होता है!"
+  },
+  {
+    "id": "q_151",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दिन का उल्टा यानी विलोम शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_151",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दिन का विलोम रात होता है!"
+  },
+  {
+    "id": "q_152",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बड़ा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_152",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बड़ा का उल्टा छोटा होता है!"
+  },
+  {
+    "id": "q_153",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊपर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_153",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊपर का उल्टा नीचे होता है!"
+  },
+  {
+    "id": "q_154",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अंदर का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_154",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अंदर का उल्टा बाहर होता है!"
+  },
+  {
+    "id": "q_155",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गर्म का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_155",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गर्म का उल्टा ठंडा होता है!"
+  },
+  {
+    "id": "q_156",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठा का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_156",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठा का उल्टा कड़वा होता है!"
+  },
+  {
+    "id": "q_157",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काला का उल्टा रंग कौन सा होता है?"
+  },
+  {
+    "id": "exp_157",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काला का उल्टा सफ़ेद होता है!"
+  },
+  {
+    "id": "q_158",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हँसना का उल्टा शब्द क्या होता है?"
+  },
+  {
+    "id": "exp_158",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हँसना का उल्टा रोना होता है!"
+  },
+  {
+    "id": "q_159",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमारे प्यारे देश का नाम क्या है?"
+  },
+  {
+    "id": "exp_159",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमारे देश का नाम भारत है!"
+  },
+  {
+    "id": "q_160",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बारिश में पंख फैलाकर नाचने वाला राष्ट्रीय पक्षी कौन है?"
+  },
+  {
+    "id": "exp_160",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमारा राष्ट्रीय पक्षी मोर है!"
+  },
+  {
+    "id": "q_161",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत का राष्ट्रीय फूल कौन सा है?"
+  },
+  {
+    "id": "exp_161",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत का राष्ट्रीय फूल कमल है!"
+  },
+  {
+    "id": "q_162",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत का राष्ट्रीय पशु कौन है?"
+  },
+  {
+    "id": "exp_162",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत का राष्ट्रीय पशु बाघ है!"
+  },
+  {
+    "id": "q_163",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सप्ताह में स्कूल खुलने वाला पहला दिन कौन सा है?"
+  },
+  {
+    "id": "exp_163",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पहला दिन सोमवार होता है!"
+  },
+  {
+    "id": "q_164",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमारे राष्ट्रीय ध्वज तिरंगे में कितने रंग होते हैं?"
+  },
+  {
+    "id": "q_165",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प, फ, ब के बाद कौन सा अक्षर आता है?"
+  },
+  {
+    "id": "exp_165",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ब के बाद भ आता है!"
+  },
+  {
+    "id": "q_166",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फूल की ख़ुशबू हम किस अंग से सूँघते हैं?"
+  },
+  {
+    "id": "exp_166",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम अपनी नाक से सूँघते हैं!"
+  },
+  {
+    "id": "q_167",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठा या खट्टा स्वाद हमें किस अंग से पता चलता है?"
+  },
+  {
+    "id": "exp_167",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमें अपनी जीभ से स्वाद पता चलता है!"
+  },
+  {
+    "id": "q_168",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम दौड़ते और चलते किस अंग की मदद से हैं?"
+  },
+  {
+    "id": "exp_168",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम अपने पैरों से चलते हैं!"
+  },
+  {
+    "id": "q_169",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "साफ़-सुथरे दाँतों का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_169",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "साफ़ दाँतों का रंग सफ़ेद होता है!"
+  },
+  {
+    "id": "q_170",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कार के कितने पहिये होते हैं?"
+  },
+  {
+    "id": "q_171",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बच्चों की साइकिल में कितने पहिये होते हैं?"
+  },
+  {
+    "id": "q_172",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नन्हे पौधे को बड़ा होने के लिए क्या चाहिए?"
+  },
+  {
+    "id": "exp_172",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पौधे को पानी और धूप चाहिए!"
+  },
+  {
+    "id": "q_173",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठा-मीठा शहद कौन सा कीट बनाता है?"
+  },
+  {
+    "id": "exp_173",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठा शहद मधुमक्खी बनाती है!"
+  },
+  {
+    "id": "q_174",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "इनमें से अंडे कौन देती है?"
+  },
+  {
+    "id": "exp_174",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मुर्गी अंडे देती है!"
+  },
+  {
+    "id": "q_175",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सर्दियों के स्वेटर के लिए ऊन किस जानवर से मिलती है?"
+  },
+  {
+    "id": "exp_175",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊन हमें भेड़ से मिलती है!"
+  },
+  {
+    "id": "q_176",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जंगल में सबसे तेज़ कौन दौड़ता है?"
+  },
+  {
+    "id": "exp_176",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चीता सबसे तेज़ दौड़ता है!"
+  },
+  {
+    "id": "q_177",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लंबी गर्दन वाला सबसे ऊँचा जानवर कौन है?"
+  },
+  {
+    "id": "exp_177",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जिराफ़ सबसे लंबा जानवर है!"
+  },
+  {
+    "id": "q_178",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रेत पर आसानी से चलने वाला रेगिस्तान का जहाज़ कौन है?"
+  },
+  {
+    "id": "exp_178",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊँट को रेगिस्तान का जहाज़ कहते हैं!"
+  },
+  {
+    "id": "q_179",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ों से हमें क्या-क्या मिलता है?"
+  },
+  {
+    "id": "exp_179",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ों से हमें मीठे फल और ठंडी छाया मिलती है!"
+  },
+  {
+    "id": "q_180",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "साफ़ पीने के पानी का कोई रंग होता है क्या?"
+  },
+  {
+    "id": "exp_180",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "साफ़ पानी रंगहीन यानी बिना रंग का होता है!"
+  },
+  {
+    "id": "q_181",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सुबह-सुबह सूरज किस दिशा से उगता है?"
+  },
+  {
+    "id": "exp_181",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूरज हमेशा पूर्व दिशा से निकलता है!"
+  },
+  {
+    "id": "q_182",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शाम को सूरज किस दिशा में डूबता है?"
+  },
+  {
+    "id": "exp_182",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूरज पश्चिम दिशा में डूबता है!"
+  },
+  {
+    "id": "q_183",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम सब किस सुंदर नीले ग्रह पर रहते हैं?"
+  },
+  {
+    "id": "exp_183",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम पृथ्वी ग्रह पर रहते हैं!"
+  },
+  {
+    "id": "q_184",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हवाई जहाज़ कहाँ उड़ता है?"
+  },
+  {
+    "id": "exp_184",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हवाई जहाज़ ऊँचे आसमान में उड़ता है!"
+  },
+  {
+    "id": "q_185",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नाव कहाँ चलती है?"
+  },
+  {
+    "id": "exp_185",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नाव पानी में चलती है!"
+  },
+  {
+    "id": "q_186",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर रुकते हैं?"
+  },
+  {
+    "id": "exp_186",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल बत्ती देखकर रुकना चाहिए!"
+  },
+  {
+    "id": "q_187",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ट्रैफ़िक सिग्नल पर कौन सी बत्ती देखकर आगे चलते हैं?"
+  },
+  {
+    "id": "exp_187",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हरी बत्ती होने पर आगे चलते हैं!"
+  },
+  {
+    "id": "q_188",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गर्मी के मौसम में हमें कैसे कपड़े पहनने चाहिए?"
+  },
+  {
+    "id": "exp_188",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गर्मियों में हल्के सूती कपड़े पहनते हैं!"
+  },
+  {
+    "id": "q_189",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ठंड लगने पर सर्दियों में हम क्या पहनते हैं?"
+  },
+  {
+    "id": "exp_189",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सर्दियों में हम गरम स्वेटर पहनते हैं!"
+  },
+  {
+    "id": "q_190",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बारिश से बचने के लिए हम क्या लेकर निकलते हैं?"
+  },
+  {
+    "id": "exp_190",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बारिश में छाता हमें भीगने से बचाता है!"
+  },
+  {
+    "id": "q_191",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आँखों के लिए अच्छी गाजर किस रंग की होती है?"
+  },
+  {
+    "id": "exp_191",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गाजर लाल-नारंगी रंग की होती है!"
+  },
+  {
+    "id": "q_192",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आलू पौधे के ऊपर उगता है या मिट्टी के नीचे?"
+  },
+  {
+    "id": "exp_192",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आलू मिट्टी के नीचे उगता है!"
+  },
+  {
+    "id": "q_193",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चिड़िया आसमान में किसकी मदद से उड़ती है?"
+  },
+  {
+    "id": "exp_193",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चिड़िया अपने पंखों से उड़ती है!"
+  },
+  {
+    "id": "q_194",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शरारती बंदर को कौन सा पीला फल सबसे ज़्यादा पसंद है?"
+  },
+  {
+    "id": "exp_194",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बंदर को केला बहुत पसंद है!"
+  },
+  {
+    "id": "q_195",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टर्र-टर्र बोलने वाला मेंढक कहाँ रहता है?"
+  },
+  {
+    "id": "exp_195",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मेंढक पानी और ज़मीन दोनों जगह रहता है!"
+  },
+  {
+    "id": "q_196",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अच्छे बच्चे खाना खाने से पहले क्या करते हैं?"
+  },
+  {
+    "id": "exp_196",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खाना खाने से पहले साबुन से हाथ धोते हैं!"
+  },
+  {
+    "id": "q_197",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दाँत चमकाने के लिए दिन में कितनी बार ब्रश करना चाहिए?"
+  },
+  {
+    "id": "q_198",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमेशा कचरा कहाँ फेंकना चाहिए?"
+  },
+  {
+    "id": "exp_198",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कचरा हमेशा कूड़ेदान में डालना चाहिए!"
+  },
+  {
+    "id": "q_199",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमारी आँखों को तेज़ बनाने के लिए क्या खाना चाहिए?"
+  },
+  {
+    "id": "exp_199",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हरी सब्ज़ियाँ और गाजर खाने से आँखें तेज़ होती हैं!"
+  },
+  {
+    "id": "q_200",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत में मुख्य रूप से कितने मौसम होते हैं? गर्मी, सर्दी और बारिश!"
+  },
+  {
+    "id": "opt_4905f676",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Ice Cream"
+  },
+  {
+    "id": "opt_9f6290f4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Apple"
+  },
+  {
+    "id": "opt_e9989db5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Car"
+  },
+  {
+    "id": "opt_c935d187",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Dog"
+  },
+  {
+    "id": "opt_0918007b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Jug"
+  },
+  {
+    "id": "opt_353df421",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Ball"
+  },
+  {
+    "id": "opt_fa3ebd67",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Cat"
+  },
+  {
+    "id": "opt_ef6572e4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Sun"
+  },
+  {
+    "id": "opt_65c449ad",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Kite"
+  },
+  {
+    "id": "opt_071642fa",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Fish"
+  },
+  {
+    "id": "opt_95f8c2da",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Mango"
+  },
+  {
+    "id": "opt_234782fd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Cup"
+  },
+  {
+    "id": "opt_fe60251d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Nest"
+  },
+  {
+    "id": "opt_60d28e7d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Lion"
+  },
+  {
+    "id": "opt_6e4b38bf",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Bus"
+  },
+  {
+    "id": "opt_ef829858",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Pen"
+  },
+  {
+    "id": "opt_909cea0c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Orange"
+  },
+  {
+    "id": "opt_a10d7a62",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Hat"
+  },
+  {
+    "id": "opt_2b1f94ef",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Book"
+  },
+  {
+    "id": "opt_e7cb1e97",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Parrot"
+  },
+  {
+    "id": "opt_fe0707cc",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Cow"
+  },
+  {
+    "id": "opt_26f93e6e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Star"
+  },
+  {
+    "id": "opt_2c2d2c02",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Queen"
+  },
+  {
+    "id": "opt_719ef271",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "King"
+  },
+  {
+    "id": "opt_d82b0920",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Boy"
+  },
+  {
+    "id": "opt_34dd4150",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Rabbit"
+  },
+  {
+    "id": "opt_454c9843",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Tiger"
+  },
+  {
+    "id": "opt_d502a50e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Moon"
+  },
+  {
+    "id": "opt_938db156",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Ant"
+  },
+  {
+    "id": "opt_f97ca8de",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Duck"
+  },
+  {
+    "id": "opt_3b0c1477",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Tree"
+  },
+  {
+    "id": "opt_91e0703a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Umbrella"
+  },
+  {
+    "id": "opt_73f78303",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Shoe"
+  },
+  {
+    "id": "opt_585f98ed",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Van"
+  },
+  {
+    "id": "opt_f769aafb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Boat"
+  },
+  {
+    "id": "opt_ebe418ae",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Bird"
+  },
+  {
+    "id": "opt_f2065865",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Watch"
+  },
+  {
+    "id": "opt_d3ab3d51",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Bag"
+  },
+  {
+    "id": "opt_6d122ee3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Zebra"
+  },
+  {
+    "id": "opt_3a3ea00c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "E"
+  },
+  {
+    "id": "opt_dfcf28d0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "G"
+  },
+  {
+    "id": "opt_5dbc98dc",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "S"
+  },
+  {
+    "id": "opt_02129bb8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "X"
+  },
+  {
+    "id": "opt_57cec413",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Y"
+  },
+  {
+    "id": "opt_2660064e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Small"
+  },
+  {
+    "id": "opt_31fdedff",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Tall"
+  },
+  {
+    "id": "opt_e16b5b7f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Fast"
+  },
+  {
+    "id": "opt_4194726e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Hot"
+  },
+  {
+    "id": "opt_1a3c2e99",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Cold"
+  },
+  {
+    "id": "opt_18297117",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Warm"
+  },
+  {
+    "id": "opt_ee38e4d5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Red"
+  },
+  {
+    "id": "opt_bbdc4863",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Dry"
+  },
+  {
+    "id": "opt_0edc9b07",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Night"
+  },
+  {
+    "id": "opt_b311a3fe",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Morning"
+  },
+  {
+    "id": "opt_8f8315c0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Noon"
+  },
+  {
+    "id": "opt_debd770b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Sad"
+  },
+  {
+    "id": "opt_0c6ad70b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Good"
+  },
+  {
+    "id": "opt_d491538d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Big"
+  },
+  {
+    "id": "opt_08a38277",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Down"
+  },
+  {
+    "id": "opt_efeb369c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "In"
+  },
+  {
+    "id": "opt_7c147cda",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Out"
+  },
+  {
+    "id": "opt_945d5e23",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Left"
+  },
+  {
+    "id": "opt_51e6cd92",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Yellow"
+  },
+  {
+    "id": "opt_9594eec9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Blue"
+  },
+  {
+    "id": "opt_e90dfb84",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Black"
+  },
+  {
+    "id": "opt_8dc5344b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Pink"
+  },
+  {
+    "id": "opt_25a81701",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "White"
+  },
+  {
+    "id": "opt_d382816a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Green"
+  },
+  {
+    "id": "opt_b9ba865f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Purple"
+  },
+  {
+    "id": "opt_9b160550",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Kitten"
+  },
+  {
+    "id": "opt_936c6531",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Puppy"
+  },
+  {
+    "id": "opt_b1958c4a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Calf"
+  },
+  {
+    "id": "opt_869f6345",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Cub"
+  },
+  {
+    "id": "opt_f6238a0a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Duckling"
+  },
+  {
+    "id": "opt_27634ff8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Water"
+  },
+  {
+    "id": "opt_2ff4ab1d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Stone"
+  },
+  {
+    "id": "opt_d0a662a5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Paper"
+  },
+  {
+    "id": "opt_a60db0f0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Chair"
+  },
+  {
+    "id": "opt_c20ad4d7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "12"
+  },
+  {
+    "id": "opt_f4aa766d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "उल्लू"
+  },
+  {
+    "id": "opt_33c1f576",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आम"
+  },
+  {
+    "id": "opt_11057247",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कमल"
+  },
+  {
+    "id": "opt_afad092e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पतंग"
+  },
+  {
+    "id": "opt_28f1a980",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊन"
+  },
+  {
+    "id": "opt_69889bcd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अनार"
+  },
+  {
+    "id": "opt_b779c822",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घर"
+  },
+  {
+    "id": "opt_220dfad1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बस"
+  },
+  {
+    "id": "opt_feb640d9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "एड़ी"
+  },
+  {
+    "id": "opt_7a4ff154",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आग"
+  },
+  {
+    "id": "opt_adee128c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नल"
+  },
+  {
+    "id": "opt_7cf96a67",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फल"
+  },
+  {
+    "id": "opt_28e6117e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऐनक"
+  },
+  {
+    "id": "opt_4f524072",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जहाज़"
+  },
+  {
+    "id": "opt_893e0c4b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओखली"
+  },
+  {
+    "id": "opt_fd24300c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सेब"
+  },
+  {
+    "id": "opt_10744010",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गाय"
+  },
+  {
+    "id": "opt_55e17cf7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अंगूर"
+  },
+  {
+    "id": "opt_51b23d11",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "केला"
+  },
+  {
+    "id": "opt_f021eed0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खरगोश"
+  },
+  {
+    "id": "opt_26ba5015",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शेर"
+  },
+  {
+    "id": "opt_aeae3059",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाथी"
+  },
+  {
+    "id": "opt_3fbc5adc",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज"
+  },
+  {
+    "id": "opt_eef57c40",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "तरबूज़"
+  },
+  {
+    "id": "opt_bcecdc73",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टमाटर"
+  },
+  {
+    "id": "opt_2a3e23c1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "थर्मस"
+  },
+  {
+    "id": "opt_11cfefb3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चम्मच"
+  },
+  {
+    "id": "opt_b484182a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गमला"
+  },
+  {
+    "id": "opt_508eac02",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "छाता"
+  },
+  {
+    "id": "opt_6cf580e2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दवात"
+  },
+  {
+    "id": "opt_bc3f9917",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "किताब"
+  },
+  {
+    "id": "opt_4740016c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेन"
+  },
+  {
+    "id": "opt_a5d34280",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बॉल"
+  },
+  {
+    "id": "opt_3f5b94b1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "धनुष"
+  },
+  {
+    "id": "opt_012bd289",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "तलवार"
+  },
+  {
+    "id": "opt_6beb1da1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गेंद"
+  },
+  {
+    "id": "opt_903731fd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़"
+  },
+  {
+    "id": "opt_2e883d4d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चाँद"
+  },
+  {
+    "id": "opt_39449b16",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बतख"
+  },
+  {
+    "id": "opt_2c35d9a9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भालू"
+  },
+  {
+    "id": "opt_5c6bc01c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बिल्ली"
+  },
+  {
+    "id": "opt_2bbf2f3f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चूहा"
+  },
+  {
+    "id": "opt_36906b4c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मछली"
+  },
+  {
+    "id": "opt_bc2dbde4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रथ"
+  },
+  {
+    "id": "opt_566fe75f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नाव"
+  },
+  {
+    "id": "opt_c83adc0b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लट्टू"
+  },
+  {
+    "id": "opt_f5a7e673",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कार"
+  },
+  {
+    "id": "opt_17caabe9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वन"
+  },
+  {
+    "id": "opt_920a1df2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कमरा"
+  },
+  {
+    "id": "opt_a687fd38",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सड़क"
+  },
+  {
+    "id": "opt_2debcf61",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सपेरा"
+  },
+  {
+    "id": "opt_77ec194f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डॉक्टर"
+  },
+  {
+    "id": "opt_af930664",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "किसान"
+  },
+  {
+    "id": "opt_57b92589",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टीचर"
+  },
+  {
+    "id": "opt_8a32fee5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बंदर"
+  },
+  {
+    "id": "opt_0b074dcf",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हिरण"
+  },
+  {
+    "id": "opt_511737ee",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रात"
+  },
+  {
+    "id": "opt_8a9a4efc",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सुबह"
+  },
+  {
+    "id": "opt_18b2c1ae",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शाम"
+  },
+  {
+    "id": "opt_cc8cb900",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "धूप"
+  },
+  {
+    "id": "opt_1140d9ee",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "छोटा"
+  },
+  {
+    "id": "opt_c523aa9c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लंबा"
+  },
+  {
+    "id": "opt_9655e2f4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मोटा"
+  },
+  {
+    "id": "opt_683bcdf3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "तेज़"
+  },
+  {
+    "id": "opt_12087784",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीचे"
+  },
+  {
+    "id": "opt_2e4f2560",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अंदर"
+  },
+  {
+    "id": "opt_9772d5a9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बाहर"
+  },
+  {
+    "id": "opt_cdbe3695",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पास"
+  },
+  {
+    "id": "opt_187f5a66",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आगे"
+  },
+  {
+    "id": "opt_d5843690",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पीछे"
+  },
+  {
+    "id": "opt_029ad85f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ठंडा"
+  },
+  {
+    "id": "opt_c50419b9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठा"
+  },
+  {
+    "id": "opt_82a8ff49",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खट्टा"
+  },
+  {
+    "id": "opt_e774b7df",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कड़वा"
+  },
+  {
+    "id": "opt_f6cf4d2f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नमकीन"
+  },
+  {
+    "id": "opt_af70ca06",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हरा"
+  },
+  {
+    "id": "opt_2f7e5c10",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सफ़ेद"
+  },
+  {
+    "id": "opt_3edb7219",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल"
+  },
+  {
+    "id": "opt_3d411ee5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीला"
+  },
+  {
+    "id": "opt_b8959dae",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पीला"
+  },
+  {
+    "id": "opt_3a2d49fe",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रोना"
+  },
+  {
+    "id": "opt_ffb7198e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सोना"
+  },
+  {
+    "id": "opt_d828ac20",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खाना"
+  },
+  {
+    "id": "opt_1c89a8ca",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खेलना"
+  },
+  {
+    "id": "opt_c86a0fd0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत"
+  },
+  {
+    "id": "opt_22e2e4b6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूरज"
+  },
+  {
+    "id": "opt_334aa49f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हिमालय"
+  },
+  {
+    "id": "opt_d360b30a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मोर"
+  },
+  {
+    "id": "opt_498ba8f9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कौआ"
+  },
+  {
+    "id": "opt_41539aae",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "तोता"
+  },
+  {
+    "id": "opt_8b32820c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कबूतर"
+  },
+  {
+    "id": "opt_dbf4b996",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गुलाब"
+  },
+  {
+    "id": "opt_c0900fe5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गेंदा"
+  },
+  {
+    "id": "opt_1237cc97",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चमेली"
+  },
+  {
+    "id": "opt_4f811a58",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बाघ"
+  },
+  {
+    "id": "opt_77601d50",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घोड़ा"
+  },
+  {
+    "id": "opt_9701a740",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सोमवार"
+  },
+  {
+    "id": "opt_cde78730",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रविवार"
+  },
+  {
+    "id": "opt_6fba8a13",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शुक्रवार"
+  },
+  {
+    "id": "opt_c40a459a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शनिवार"
+  },
+  {
+    "id": "opt_98f71008",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भ"
+  },
+  {
+    "id": "opt_3d52a33e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ट"
+  },
+  {
+    "id": "opt_224509fe",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नाक"
+  },
+  {
+    "id": "opt_36baea8f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कान"
+  },
+  {
+    "id": "opt_08e7ec29",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आँख"
+  },
+  {
+    "id": "opt_4aac0dab",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाथ"
+  },
+  {
+    "id": "opt_ececacd7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जीभ"
+  },
+  {
+    "id": "opt_cbb0e43b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पैर"
+  },
+  {
+    "id": "opt_713211c9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काला"
+  },
+  {
+    "id": "opt_097f430f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पानी और धूप"
+  },
+  {
+    "id": "opt_a8a3e159",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खिलौने"
+  },
+  {
+    "id": "opt_06c277b2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टीवी"
+  },
+  {
+    "id": "opt_4666241c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बर्फ़"
+  },
+  {
+    "id": "opt_2b21fc7a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मधुमक्खी"
+  },
+  {
+    "id": "opt_30539a52",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मुर्गी"
+  },
+  {
+    "id": "opt_ad35658c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कुत्ता"
+  },
+  {
+    "id": "opt_b0d4fd94",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बकरी"
+  },
+  {
+    "id": "opt_f13c5e93",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भेड़"
+  },
+  {
+    "id": "opt_fc323a70",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चीता"
+  },
+  {
+    "id": "opt_bcc46411",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कछुआ"
+  },
+  {
+    "id": "opt_b8fc033e",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जिराफ़"
+  },
+  {
+    "id": "opt_90dfe0c7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मेंढक"
+  },
+  {
+    "id": "opt_a71c99b4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊँट"
+  },
+  {
+    "id": "opt_1d9b5ef8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फल और छाया"
+  },
+  {
+    "id": "opt_a47961ab",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्लास्टिक"
+  },
+  {
+    "id": "opt_2e66959c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मोबाइल"
+  },
+  {
+    "id": "opt_a7f5e2c0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लोहा"
+  },
+  {
+    "id": "opt_0a3373f3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रंगहीन"
+  },
+  {
+    "id": "opt_d2f2723c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पूर्व"
+  },
+  {
+    "id": "opt_e9557ef4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पश्चिम"
+  },
+  {
+    "id": "opt_5c38f9c1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "उत्तर"
+  },
+  {
+    "id": "opt_15e35f12",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दक्षिण"
+  },
+  {
+    "id": "opt_b5aba9b5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पृथ्वी"
+  },
+  {
+    "id": "opt_e83bb59f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "तारे"
+  },
+  {
+    "id": "opt_8229e517",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आसमान में"
+  },
+  {
+    "id": "opt_5ce419b1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पानी में"
+  },
+  {
+    "id": "opt_9643a36f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज़मीन के अंदर"
+  },
+  {
+    "id": "opt_c02814b3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सड़क पर"
+  },
+  {
+    "id": "opt_a86d4793",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ पर"
+  },
+  {
+    "id": "opt_83d0b4cd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूती हल्के"
+  },
+  {
+    "id": "opt_9c8a6261",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऊनी स्वेटर"
+  },
+  {
+    "id": "opt_72e218b3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रेनकोट"
+  },
+  {
+    "id": "opt_5146dea4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कंबल"
+  },
+  {
+    "id": "opt_b8b1bf96",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "स्वेटर"
+  },
+  {
+    "id": "opt_eda4088a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "छतरी"
+  },
+  {
+    "id": "opt_795fd884",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "धूप का चश्मा"
+  },
+  {
+    "id": "opt_33008e1b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पंखा"
+  },
+  {
+    "id": "opt_ac0042e2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल-नारंगी"
+  },
+  {
+    "id": "opt_3d84b408",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीली"
+  },
+  {
+    "id": "opt_d9b9624b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काली"
+  },
+  {
+    "id": "opt_a9e553f2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ के ऊपर"
+  },
+  {
+    "id": "opt_297eaaf9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पंखों से"
+  },
+  {
+    "id": "opt_23e3ad03",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पैरों से"
+  },
+  {
+    "id": "opt_72b166d9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दाँतों से"
+  },
+  {
+    "id": "opt_9a711f48",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पूंछ से"
+  },
+  {
+    "id": "opt_559a320d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मिर्च"
+  },
+  {
+    "id": "opt_f4f81ec0",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नींबू"
+  },
+  {
+    "id": "opt_1a505c41",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्याज़"
+  },
+  {
+    "id": "opt_76ce2f4f",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पानी और ज़मीन दोनों"
+  },
+  {
+    "id": "opt_6dc5b374",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सिर्फ़ आग में"
+  },
+  {
+    "id": "opt_5e2599c1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सिर्फ़ आसमान में"
+  },
+  {
+    "id": "opt_106d24c7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सिर्फ़ पेड़ में"
+  },
+  {
+    "id": "opt_2e3fd876",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाथ धोएँ"
+  },
+  {
+    "id": "opt_a5aa63bb",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टीवी देखें"
+  },
+  {
+    "id": "opt_d2049cf8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कूदें"
+  },
+  {
+    "id": "opt_20c65a6a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सो जाएँ"
+  },
+  {
+    "id": "opt_d270a605",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "2 बार"
+  },
+  {
+    "id": "opt_9f255efd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "0 बार"
+  },
+  {
+    "id": "opt_d52fd47a",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "10 बार"
+  },
+  {
+    "id": "opt_20a0eb70",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "5 बार"
+  },
+  {
+    "id": "opt_c64c729b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कूड़ेदान में"
+  },
+  {
+    "id": "opt_7bfa762d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बिस्तर पर"
+  },
+  {
+    "id": "opt_7573073c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नदी में"
+  },
+  {
+    "id": "opt_7cfc169c",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हरी सब्ज़ियाँ"
+  },
+  {
+    "id": "opt_adcdd451",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बहुत ज़्यादा मोबाइल"
+  },
+  {
+    "id": "opt_527837b7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मिट्टी"
+  },
+  {
+    "id": "opt_2271e7ac",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कैंडी"
+  },
+  {
+    "id": "q_201",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, इस चमकते गोले को देखो! यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_201",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह लाल यानी रेड रंग है — बिल्कुल मीठे सेब जैसा!"
+  },
+  {
+    "id": "opt_81c168af",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल , Red"
+  },
+  {
+    "id": "opt_519fe643",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीला , Blue"
+  },
+  {
+    "id": "opt_2dad13fd",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हरा , Green"
+  },
+  {
+    "id": "opt_5f716d0b",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पीला , Yellow"
+  },
+  {
+    "id": "q_202",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ध्यान से देखो! यह साफ़ आसमान जैसा कौन सा रंग है?"
+  },
+  {
+    "id": "exp_202",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह नीला यानी ब्लू रंग है!"
+  },
+  {
+    "id": "opt_13f35558",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काला , Black"
+  },
+  {
+    "id": "q_203",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पेड़ के पत्तों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_203",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह हरा यानी ग्रीन रंग है!"
+  },
+  {
+    "id": "opt_1e03385d",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गुलाबी , Pink"
+  },
+  {
+    "id": "opt_441cfbed",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नारंगी , Orange"
+  },
+  {
+    "id": "q_204",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूरज और पके आम जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_204",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह पीला यानी येलो रंग है!"
+  },
+  {
+    "id": "opt_c94af8f2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भूरा , Brown"
+  },
+  {
+    "id": "opt_d0e6f867",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सफ़ेद , White"
+  },
+  {
+    "id": "q_205",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मीठे संतरे जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_205",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह नारंगी यानी ऑरेंज रंग है!"
+  },
+  {
+    "id": "q_206",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कमल के फूल जैसा यह प्यारा सा कौन सा रंग है?"
+  },
+  {
+    "id": "exp_206",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह गुलाबी यानी पिंक रंग है!"
+  },
+  {
+    "id": "q_207",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अंगूर और बैंगन जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_207",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह बैंगनी यानी पर्पल रंग है!"
+  },
+  {
+    "id": "opt_1a2368e6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बैंगनी , Purple"
+  },
+  {
+    "id": "q_208",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दूध और बर्फ़ जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_208",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह सफ़ेद यानी व्हाइट रंग है!"
+  },
+  {
+    "id": "q_209",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रात और हमारे बालों जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_209",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह काला यानी ब्लैक रंग है!"
+  },
+  {
+    "id": "q_210",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चॉकलेट और पेड़ के तने जैसा यह कौन सा रंग है?"
+  },
+  {
+    "id": "exp_210",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यह भूरा यानी ब्राउन रंग है!"
+  },
+  {
+    "id": "q_211",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बताओ, पके हुए टमाटर का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_211",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "टमाटर का रंग लाल यानी रेड होता है!"
+  },
+  {
+    "id": "q_212",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बताओ, मीठे पके केले का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_212",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पके केले का रंग पीला यानी येलो होता है!"
+  },
+  {
+    "id": "q_213",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बगीचे की घास का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_213",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घास का रंग हरा यानी ग्रीन होता है!"
+  },
+  {
+    "id": "q_214",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गहरे समुद्र और आसमान का रंग कैसा दिखता है?"
+  },
+  {
+    "id": "exp_214",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "समुद्र का रंग नीला यानी ब्लू दिखता है!"
+  },
+  {
+    "id": "q_215",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्यारे सफ़ेद खरगोश का रंग कौन सा है?"
+  },
+  {
+    "id": "exp_215",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खरगोश का रंग सफ़ेद यानी व्हाइट होता है!"
+  },
+  {
+    "id": "q_216",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बताओ, संतरे का रंग कौन सा होता है?"
+  },
+  {
+    "id": "exp_216",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "संतरे का रंग नारंगी यानी ऑरेंज होता है!"
+  },
+  {
+    "id": "q_217",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सुंदर कमल के फूल का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_217",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कमल का रंग गुलाबी यानी पिंक होता है!"
+  },
+  {
+    "id": "q_218",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बताओ, बैंगन का रंग कौन सा होता है?"
+  },
+  {
+    "id": "exp_218",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बैंगन का रंग बैंगनी यानी पर्पल होता है!"
+  },
+  {
+    "id": "q_219",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यम्मी चॉकलेट का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_219",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चॉकलेट का रंग भूरा यानी ब्राउन होता है!"
+  },
+  {
+    "id": "q_220",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "काँव-काँव करने वाले कौए का रंग कैसा होता है?"
+  },
+  {
+    "id": "exp_220",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कौए का रंग काला यानी ब्लैक होता है!"
+  },
+  {
+    "id": "exp_8001",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है मंगल (Mars)!"
+  },
+  {
+    "id": "q_8002",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सौरमंडल का सबसे बड़ा ग्रह कौन सा है?"
+  },
+  {
+    "id": "q_8003",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वयस्क मानव शरीर में कुल कितनी हड्डियाँ होती हैं?"
+  },
+  {
+    "id": "q_8001",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "किस ग्रह को 'लाल ग्रह' (Red Planet) कहते हैं?"
+  },
+  {
+    "id": "exp_8003",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है 206!"
+  },
+  {
+    "id": "exp_8004",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है प्रकाश संश्लेषण (Photosynthesis)!"
+  },
+  {
+    "id": "q_8005",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पानी कितने डिग्री सेल्सियस पर उबलता है?"
+  },
+  {
+    "id": "exp_8006",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है 0°C!"
+  },
+  {
+    "id": "q_8004",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पौधे धूप से अपना भोजन बनाने की प्रक्रिया को क्या कहते हैं?"
+  },
+  {
+    "id": "exp_8005",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है 100°C!"
+  },
+  {
+    "id": "exp_8002",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है बृहस्पति (Jupiter)!"
+  },
+  {
+    "id": "exp_8007",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है विटामिन D!"
+  },
+  {
+    "id": "q_8007",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सुबह की धूप से हमें कौन सा विटामिन मिलता है?"
+  },
+  {
+    "id": "q_8006",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पानी कितने डिग्री सेल्सियस पर बर्फ़ बनकर जमता है?"
+  },
+  {
+    "id": "q_8008",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मानव शरीर का सबसे बड़ा अंग कौन सा है?"
+  },
+  {
+    "id": "exp_8008",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है त्वचा (Skin)!"
+  },
+  {
+    "id": "exp_8009",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है कार्बन डाइऑक्साइड (CO₂)!"
+  },
+  {
+    "id": "q_8009",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हम साँस छोड़ते समय कौन सी गैस बाहर निकालते हैं?"
+  },
+  {
+    "id": "exp_8010",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है गुरुत्वाकर्षण (Gravity)!"
+  },
+  {
+    "id": "q_8010",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पृथ्वी पर हर चीज़ नीचे की ओर किस बल से खिंचती है?"
+  },
+  {
+    "id": "q_8011",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पृथ्वी के सबसे नज़दीक तारा कौन सा है?"
+  },
+  {
+    "id": "exp_8012",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है खून (Blood)!"
+  },
+  {
+    "id": "exp_8011",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है सूर्य (Sun)!"
+  },
+  {
+    "id": "q_8012",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हमारा दिल (Heart) पूरे शरीर में क्या पंप करता है?"
+  },
+  {
+    "id": "exp_8013",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है Went!"
+  },
+  {
+    "id": "q_8013",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'Go' का Past Tense (भूतकाल) क्या है?"
+  },
+  {
+    "id": "exp_8014",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है Children!"
+  },
+  {
+    "id": "q_8014",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'Child' का बहुवचन (Plural) क्या होता है?"
+  },
+  {
+    "id": "exp_8015",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है Courageous!"
+  },
+  {
+    "id": "exp_8016",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है Modern!"
+  },
+  {
+    "id": "q_8015",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'Brave' का समानार्थी शब्द (Synonym) क्या है?"
+  },
+  {
+    "id": "q_8016",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'Ancient' (प्राचीन) का विलोम (Antonym) क्या है?"
+  },
+  {
+    "id": "exp_8017",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है K!"
+  },
+  {
+    "id": "exp_8018",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है Pride!"
+  },
+  {
+    "id": "q_8018",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शेरों के झुंड को इंग्लिश में क्या कहते हैं?"
+  },
+  {
+    "id": "q_8017",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'Knife' शब्द में कौन सा अक्षर Silent (मौन) है?"
+  },
+  {
+    "id": "q_8019",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अंग्रेज़ी वर्णमाला में कुल कितने स्वर (Vowels) होते हैं?"
+  },
+  {
+    "id": "exp_8020",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है Better!"
+  },
+  {
+    "id": "exp_8019",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है 5 (A, E, I, O, U)!"
+  },
+  {
+    "id": "q_8020",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'Good' की Comparative degree क्या है?"
+  },
+  {
+    "id": "q_8021",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'Mouse' का बहुवचन (Plural) क्या होता है?"
+  },
+  {
+    "id": "exp_8021",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है Mice!"
+  },
+  {
+    "id": "exp_8022",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है goes!"
+  },
+  {
+    "id": "exp_8023",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है बहुत प्यारा!"
+  },
+  {
+    "id": "q_8024",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?"
+  },
+  {
+    "id": "exp_8024",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है भाग जाना!"
+  },
+  {
+    "id": "q_8022",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'She ___ to school every day.' सही क्रिया चुनें:"
+  },
+  {
+    "id": "exp_8026",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है पंकज!"
+  },
+  {
+    "id": "exp_8025",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है दिनकर!"
+  },
+  {
+    "id": "q_8026",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'कमल' का पर्यायवाची शब्द कौन सा है?"
+  },
+  {
+    "id": "q_8028",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दुनिया का सबसे ऊँचा पर्वत कौन सा है?"
+  },
+  {
+    "id": "q_8023",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'आँखों का तारा' मुहावरे का सही अर्थ क्या है?"
+  },
+  {
+    "id": "exp_8028",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है माउंट एवरेस्ट!"
+  },
+  {
+    "id": "exp_8027",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है रबींद्रनाथ टैगोर!"
+  },
+  {
+    "id": "q_8025",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'सूर्य' का पर्यायवाची शब्द कौन सा है?"
+  },
+  {
+    "id": "exp_8030",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है नीर!"
+  },
+  {
+    "id": "q_8032",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीला (Blue) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "exp_8032",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है हरा (Green)!"
+  },
+  {
+    "id": "q_8030",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "'जल' का पर्यायवाची शब्द चुनें:"
+  },
+  {
+    "id": "exp_8029",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है डॉ. राजेंद्र प्रसाद!"
+  },
+  {
+    "id": "exp_8033",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है नारंगी (Orange)!"
+  },
+  {
+    "id": "q_8034",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्राथमिक रंग (Primary Colors) कुल कितने होते हैं?"
+  },
+  {
+    "id": "q_8031",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल (Red) और नीला (Blue) मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "exp_8035",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है हरा (Green)!"
+  },
+  {
+    "id": "exp_8034",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है 3 (लाल, नीला, पीला)!"
+  },
+  {
+    "id": "q_8029",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत के प्रथम राष्ट्रपति कौन थे?"
+  },
+  {
+    "id": "q_8035",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "इंद्रधनुष (VIBGYOR) के ठीक बीच में कौन सा रंग होता है?"
+  },
+  {
+    "id": "q_8036",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल (Red) और सफ़ेद (White) मिलाने से कौन सा रंग बनता है?"
+  },
+  {
+    "id": "q_8027",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भारत के राष्ट्रगान 'जन गण मन' के रचयिता कौन हैं?"
+  },
+  {
+    "id": "exp_8031",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है बैंगनी (Purple)!"
+  },
+  {
+    "id": "q_8033",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "लाल (Red) और पीला (Yellow) मिलाने पर कौन सा रंग बनता है?"
+  },
+  {
+    "id": "exp_8036",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सही जवाब है गुलाबी (Pink)!"
+  },
+  {
+    "id": "touch_meethi_madam_nose_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हाय! बीप-बीप! मेरी नाक कोई घंटी है क्या? चलो प्यार से पढ़ाई करते हैं बेटा।"
+  },
+  {
+    "id": "touch_meethi_madam_head_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे, मेरे गजरे का ध्यान रखो नन्हे दोस्त! चलो अगला प्यारा सवाल देखें।"
+  },
+  {
+    "id": "touch_meethi_madam_body_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ही-ही! मुझे गुदगुदी मत करो, वरना मैं भी तुम्हें गुदगुदी कर दूँगी! चलो गेम खेलें।"
+  },
+  {
+    "id": "touch_scientist_nose_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ज़ूम-बज़्ज़! नाक मत दबाओ, मेरी लैब में कोई रॉकेट लॉन्च हो जाएगा! पढ़ाई पर ध्यान दो बेटा।"
+  },
+  {
+    "id": "touch_scientist_head_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "यूरेका! मेरे सिर पर टैप किया और नया आइडिया आ गया! पर अभी सवाल हल करो।"
+  },
+  {
+    "id": "touch_scientist_body_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरे! मेरा एक्सपेरिमेंट हिल गया! शैतानी बंद करो और सुपर साइंटिस्ट बनो!"
+  },
+  {
+    "id": "arya_wrong_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चिंता मत करो बालक! प्रयास से ही ज्ञान मिलता है। चलो साथ में समझते हैं!"
+  },
+  {
+    "id": "touch_aryabhata_nose_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बेटा, ध्यान की मुद्रा में नाक को मत छेड़ो! ज्ञान पाने आए हो, चलो सवाल पर ध्यान दो।"
+  },
+  {
+    "id": "touch_aryabhata_head_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "आशीर्वाद है बेटा, पर मेरा सिर छूने से ज़्यादा ज़रूरी अपना दिमाग चलाना है!"
+  },
+  {
+    "id": "touch_aryabhata_body_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरेरे, यह तो आश्रम का नियम नहीं है! शांति से बैठो और सही उत्तर चुनें।"
+  },
+  {
+    "id": "intro_danda",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चुप-चाप बैठो... अरे नहीं, पहले मुस्कुराओ! मैं हूँ जादू सर!"
+  },
+  {
+    "id": "danda_happy_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "छू-मंतर, जवाब अंदर! वाह, मेरी जादुई छड़ी भी खुश हो गई!"
+  },
+  {
+    "id": "touch_danda_sir_nose_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरेरे! मेरी नाक पर हाथ मत लगाओ बेटा, पढ़ाई करने आए हो या नाक दबाने?"
+  },
+  {
+    "id": "touch_danda_sir_head_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ओए! सिर मत खुजाओ मेरा, दिमाग बहुत तेज़ चलता है! चलो सवाल का जवाब दो।"
+  },
+  {
+    "id": "touch_danda_sir_body_hi",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हटो-हटो, गुदगुदी हो रही है! तुम बहुत शैतान हो गए हो, अब जल्दी सही जवाब दो!"
+  },
+  {
+    "id": "opt_hm_1",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मंगल"
+  },
+  {
+    "id": "opt_hm_2",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शुक्र"
+  },
+  {
+    "id": "opt_hm_3",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शनि"
+  },
+  {
+    "id": "opt_hm_4",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बुध"
+  },
+  {
+    "id": "opt_hm_5",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बृहस्पति"
+  },
+  {
+    "id": "opt_hm_6",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पृथ्वी"
+  },
+  {
+    "id": "opt_hm_7",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "206"
+  },
+  {
+    "id": "opt_hm_8",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "106"
+  },
+  {
+    "id": "opt_hm_9",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "306"
+  },
+  {
+    "id": "opt_hm_10",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "150"
+  },
+  {
+    "id": "opt_hm_11",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "प्रकाश संश्लेषण"
+  },
+  {
+    "id": "opt_hm_12",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "वाष्पीकरण"
+  },
+  {
+    "id": "opt_hm_13",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पाचन"
+  },
+  {
+    "id": "opt_hm_14",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "श्वसन"
+  },
+  {
+    "id": "opt_hm_15",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "100°C"
+  },
+  {
+    "id": "opt_hm_16",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "50°C"
+  },
+  {
+    "id": "opt_hm_17",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "0°C"
+  },
+  {
+    "id": "opt_hm_18",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "200°C"
+  },
+  {
+    "id": "opt_hm_19",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "10°C"
+  },
+  {
+    "id": "opt_hm_20",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "विटामिन D"
+  },
+  {
+    "id": "opt_hm_21",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "विटामिन C"
+  },
+  {
+    "id": "opt_hm_22",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "विटामिन B"
+  },
+  {
+    "id": "opt_hm_23",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "विटामिन K"
+  },
+  {
+    "id": "opt_hm_24",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "त्वचा"
+  },
+  {
+    "id": "opt_hm_25",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हृदय"
+  },
+  {
+    "id": "opt_hm_26",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मस्तिष्क"
+  },
+  {
+    "id": "opt_hm_27",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "फेफड़े"
+  },
+  {
+    "id": "opt_hm_28",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "कार्बन डाइऑक्साइड"
+  },
+  {
+    "id": "opt_hm_29",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ऑक्सीजन"
+  },
+  {
+    "id": "opt_hm_30",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हीलियम"
+  },
+  {
+    "id": "opt_hm_31",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नाइट्रोजन"
+  },
+  {
+    "id": "opt_hm_32",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गुरुत्वाकर्षण"
+  },
+  {
+    "id": "opt_hm_33",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "घर्षण"
+  },
+  {
+    "id": "opt_hm_34",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चुंबकत्व"
+  },
+  {
+    "id": "opt_hm_35",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "विद्युत"
+  },
+  {
+    "id": "opt_hm_36",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूर्य"
+  },
+  {
+    "id": "opt_hm_37",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "ध्रुव तारा"
+  },
+  {
+    "id": "opt_hm_38",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "चाँद"
+  },
+  {
+    "id": "opt_hm_39",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "खून"
+  },
+  {
+    "id": "opt_hm_40",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पानी"
+  },
+  {
+    "id": "opt_hm_41",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "हवा"
+  },
+  {
+    "id": "opt_hm_42",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भोजन"
+  },
+  {
+    "id": "opt_hm_43",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Went"
+  },
+  {
+    "id": "opt_hm_44",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Goed"
+  },
+  {
+    "id": "opt_hm_45",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Going"
+  },
+  {
+    "id": "opt_hm_46",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Goes"
+  },
+  {
+    "id": "opt_hm_47",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Children"
+  },
+  {
+    "id": "opt_hm_48",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Childs"
+  },
+  {
+    "id": "opt_hm_49",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Childes"
+  },
+  {
+    "id": "opt_hm_50",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Childrens"
+  },
+  {
+    "id": "opt_hm_51",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Courageous"
+  },
+  {
+    "id": "opt_hm_52",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Scared"
+  },
+  {
+    "id": "opt_hm_53",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Lazy"
+  },
+  {
+    "id": "opt_hm_54",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Weak"
+  },
+  {
+    "id": "opt_hm_55",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Modern"
+  },
+  {
+    "id": "opt_hm_56",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Old"
+  },
+  {
+    "id": "opt_hm_57",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Past"
+  },
+  {
+    "id": "opt_hm_58",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Historic"
+  },
+  {
+    "id": "opt_hm_59",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Pride"
+  },
+  {
+    "id": "opt_hm_60",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Flock"
+  },
+  {
+    "id": "opt_hm_61",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Herd"
+  },
+  {
+    "id": "opt_hm_62",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "School"
+  },
+  {
+    "id": "opt_hm_63",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "5"
+  },
+  {
+    "id": "opt_hm_64",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Better"
+  },
+  {
+    "id": "opt_hm_65",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Gooder"
+  },
+  {
+    "id": "opt_hm_66",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "More good"
+  },
+  {
+    "id": "opt_hm_67",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Best"
+  },
+  {
+    "id": "opt_hm_68",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Mice"
+  },
+  {
+    "id": "opt_hm_69",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Mouses"
+  },
+  {
+    "id": "opt_hm_70",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Mices"
+  },
+  {
+    "id": "opt_hm_71",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "Mousies"
+  },
+  {
+    "id": "opt_hm_72",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "goes"
+  },
+  {
+    "id": "opt_hm_73",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "go"
+  },
+  {
+    "id": "opt_hm_74",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "going"
+  },
+  {
+    "id": "opt_hm_75",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "gone"
+  },
+  {
+    "id": "opt_hm_76",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बहुत प्यारा"
+  },
+  {
+    "id": "opt_hm_77",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बहुत दूर"
+  },
+  {
+    "id": "opt_hm_78",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गुस्सा होना"
+  },
+  {
+    "id": "opt_hm_79",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नींद आना"
+  },
+  {
+    "id": "opt_hm_80",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "भाग जाना"
+  },
+  {
+    "id": "opt_hm_81",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जोड़ करना"
+  },
+  {
+    "id": "opt_hm_82",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सो जाना"
+  },
+  {
+    "id": "opt_hm_83",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जीत जाना"
+  },
+  {
+    "id": "opt_hm_84",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "दिनकर"
+  },
+  {
+    "id": "opt_hm_85",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "शशि"
+  },
+  {
+    "id": "opt_hm_86",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीर"
+  },
+  {
+    "id": "opt_hm_87",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पवन"
+  },
+  {
+    "id": "opt_hm_88",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पंकज"
+  },
+  {
+    "id": "opt_hm_89",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "गगन"
+  },
+  {
+    "id": "opt_hm_90",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अग्नि"
+  },
+  {
+    "id": "opt_hm_91",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "पर्वत"
+  },
+  {
+    "id": "opt_hm_92",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "रबींद्रनाथ टैगोर"
+  },
+  {
+    "id": "opt_hm_93",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "महात्मा गांधी"
+  },
+  {
+    "id": "opt_hm_94",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "मुंशी प्रेमचंद"
+  },
+  {
+    "id": "opt_hm_95",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सूरदास"
+  },
+  {
+    "id": "opt_hm_96",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "माउंट एवरेस्ट"
+  },
+  {
+    "id": "opt_hm_97",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अरावली"
+  },
+  {
+    "id": "opt_hm_98",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "विंध्याचल"
+  },
+  {
+    "id": "opt_hm_99",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नीलगिरि"
+  },
+  {
+    "id": "opt_hm_100",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डॉ. राजेंद्र प्रसाद"
+  },
+  {
+    "id": "opt_hm_101",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "जवाहरलाल नेहरू"
+  },
+  {
+    "id": "opt_hm_102",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "डॉ. एपीजे अब्दुल कलाम"
+  },
+  {
+    "id": "opt_hm_103",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "सरदार पटेल"
+  },
+  {
+    "id": "opt_hm_104",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "अनल"
+  },
+  {
+    "id": "opt_hm_105",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "नभ"
+  },
+  {
+    "id": "opt_hm_106",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "धरा"
+  },
+  {
+    "id": "opt_hm_107",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "3"
+  },
+  {
+    "id": "opt_hm_108",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "बैंगनी"
+  },
+  {
+    "id": "q_8037",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "6 × 4 = ?"
+  },
+  {
+    "id": "q_8038",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "7 × 5 = ?"
+  },
+  {
+    "id": "q_8039",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "8 × 6 = ?"
+  },
+  {
+    "id": "q_8040",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "9 × 4 = ?"
+  },
+  {
+    "id": "q_8041",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "12 × 5 = ?"
+  },
+  {
+    "id": "q_8042",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "15 + 17 = ?"
+  },
+  {
+    "id": "q_8043",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "25 + 18 = ?"
+  },
+  {
+    "id": "q_8044",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "50 - 16 = ?"
+  },
+  {
+    "id": "q_8045",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "72 - 28 = ?"
+  },
+  {
+    "id": "q_8046",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "36 ÷ 6 = ?"
+  },
+  {
+    "id": "q_8047",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "45 ÷ 5 = ?"
+  },
+  {
+    "id": "q_8048",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "56 ÷ 8 = ?"
+  },
+  {
+    "id": "q_8049",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "100 - 35 = ?"
+  },
+  {
+    "id": "q_8050",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "9 × 7 = ?"
+  },
+  {
+    "id": "q_8051",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "8 × 8 = ?"
+  },
+  {
+    "id": "q_8052",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "11 × 6 = ?"
+  },
+  {
+    "id": "q_8053",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "81 ÷ 9 = ?"
+  },
+  {
+    "id": "q_8054",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "40 + 35 = ?"
+  },
+  {
+    "id": "q_8055",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "64 ÷ 8 = ?"
+  },
+  {
+    "id": "q_8056",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "14 × 3 = ?"
+  },
+  {
+    "id": "exp_8037",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "6 गुणा 4 बराबर 24 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8038",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "7 गुणा 5 बराबर 35 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8039",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "8 गुणा 6 बराबर 48 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8040",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "9 गुणा 4 बराबर 36 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8041",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "12 गुणा 5 बराबर 60 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8042",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "15 जोड़ 17 बराबर 32 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8043",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "25 जोड़ 18 बराबर 43 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8044",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "50 घटाओ 16 बराबर 34 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8045",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "72 घटाओ 28 बराबर 44 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8046",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "36 भाग 6 बराबर 6 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8047",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "45 भाग 5 बराबर 9 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8048",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "56 भाग 8 बराबर 7 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8049",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "100 घटाओ 35 बराबर 65 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8050",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "9 गुणा 7 बराबर 63 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8051",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "8 गुणा 8 बराबर 64 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8052",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "11 गुणा 6 बराबर 66 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8053",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "81 भाग 9 बराबर 9 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8054",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "40 जोड़ 35 बराबर 75 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8055",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "64 भाग 8 बराबर 8 होता है। बहुत अच्छे!"
+  },
+  {
+    "id": "exp_8056",
+    "lang": "hi",
+    "voice": "Satvik",
+    "text": "14 गुणा 3 बराबर 42 होता है। बहुत अच्छे!"
+  }
+]

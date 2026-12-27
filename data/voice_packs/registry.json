@@ -1,27 +1,43 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-27T17:00:00+05:30",
-  "notes": "Single source of truth for Voice Packs. Rule: each teacher speaks with EXACTLY ONE voice & engine per language. A pack switches to active only when complete (0 missing, 1 voice, 1 engine, matching lip-sync).",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-27T18:08:00+05:30",
+  "audioStandard": {
+    "engine": "maya2",
+    "model": "maya2-native",
+    "sampleRate": 24000,
+    "channels": 1,
+    "bitrate": "64k",
+    "ffmpegLoudnorm": "loudnorm=I=-14:TP=-1.5:LRA=11",
+    "targetLufs": -14
+  },
+  "singleSourceVoiceLock": {
+    "meethi_madam": "Ahana",
+    "scientist": "Satvik",
+    "aryabhata": "Satvik",
+    "danda_sir": "Satvik",
+    "gappu_robot": "Satvik"
+  },
+  "notes": "Single Source of Truth: Meethi Madam (female) uses 100% Ahana; ALL 4 male/robot teachers share 100% Satvik (bilingual HI+EN, -14 LUFS) first so ZERO voices ever mix or drop in volume. Distinct male Maya 2 voices can be upgraded later per complete pack.",
   "packs": {
     "meethi_madam": {
-      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "upgrading" },
-      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "upgrading" }
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "generating_final_457" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "queued" }
     },
     "scientist": {
-      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ritvik", "status": "planned" },
-      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ritvik", "status": "planned" }
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" }
     },
     "aryabhata": {
-      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Siddhant", "status": "planned" },
-      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Siddhant", "status": "planned" }
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" }
     },
     "danda_sir": {
-      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Abhay", "status": "planned" },
-      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Abhay", "status": "planned" }
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" }
     },
     "gappu_robot": {
-      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Nakul", "status": "planned" },
-      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Nakul", "status": "planned" }
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Satvik", "status": "queued" }
     }
   }
 }
