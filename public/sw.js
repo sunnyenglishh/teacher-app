@@ -2,8 +2,8 @@
 // - Always network-first for HTML & .json (never serves stale manifest.json or lipsync cues)
 // - Never intercepts HTTP Range requests (preserves 206 Partial Content streaming)
 // - Cache-first for immutable audio binary clips (/audio/*.mp3, /audio/opus/*.opus)
-const CACHE_NAME = "teacher-pwa-v2";
-const AUDIO_CACHE = "teacher-audio-sw-v5";
+const CACHE_NAME = "teacher-pwa-v4";
+const AUDIO_CACHE = "teacher-audio-sw-v6";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

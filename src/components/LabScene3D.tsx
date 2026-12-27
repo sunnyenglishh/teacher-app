@@ -19,7 +19,8 @@ import {
   type CharacterId,
 } from "@/character";
 import { SceneProps3D } from "./SceneProps3D";
-import { SmartLEDBoard3D } from "./SmartLEDBoard3D";
+import { BoardView } from "./BoardView";
+import { buildBoardForQuestion } from "@/lib/boardContent";
 
 // Check WebGL support safely before mounting R3F <Canvas> so non-WebGL / weak devices never crash!
 function isWebGLAvailable(): boolean {
@@ -236,7 +237,7 @@ function CharacterGLB({
     return baseSkinColor.clone().lerp(new THREE.Color(safe.colorHex), safe.intensity);
   }, [characterId, baseSkinColor]);
 
-  const blinkTimerRef = useRef(1.6);
+  const blinkClockRef = useRef({ t: 0, next: 1.5 });
   const gazeTimerRef = useRef(1.2);
   const gazeTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
@@ -686,13 +687,33 @@ function CharacterGLB({
         }
       }
 
-      // Real 3D Eyelid Blinking every ~2.2–4.2s (snappy 110ms blink, never frozen closed)
-      blinkTimerRef.current -= delta;
-      if (blinkTimerRef.current <= -0.11) {
-        blinkTimerRef.current = 2.2 + Math.random() * 2.0;
+      // Smooth Talking-Tom cartoon blink (0.10s close, 0.035s hold, 0.165s soft open + 15% double-blink)
+      const bc = blinkClockRef.current;
+      bc.t += delta;
+      const sinceBlink = bc.t - bc.next;
+      const BLINK_CLOSE = 0.1;
+      const BLINK_HOLD = 0.035;
+      const BLINK_OPEN = 0.165;
+      const BLINK_TOTAL = BLINK_CLOSE + BLINK_HOLD + BLINK_OPEN;
+      const easeSmooth = (x: number) => x * x * (3 - 2 * x);
+      const blinkWeight =
+        sinceBlink < 0 || sinceBlink > BLINK_TOTAL
+          ? 0
+          : sinceBlink < BLINK_CLOSE
+            ? easeSmooth(sinceBlink / BLINK_CLOSE)
+            : sinceBlink < BLINK_CLOSE + BLINK_HOLD
+              ? 1
+              : 1 - easeSmooth((sinceBlink - BLINK_CLOSE - BLINK_HOLD) / BLINK_OPEN);
+      if (sinceBlink > BLINK_TOTAL) {
+        bc.next = bc.t + (Math.random() < 0.15 ? 0.08 : 2.5 + Math.random() * 3.0);
       }
-      const isBlinking = blinkTimerRef.current < 0;
-      dampKey(["blink"], isBlinking ? 0.85 : 0.0, isBlinking ? 58 : 42);
+      const isBlinking = blinkWeight > 0.35;
+      for (const m of morphMeshesRef.current) {
+        const idx = m.morphTargetDictionary?.["blink"] ?? m.morphTargetDictionary?.["Blink"];
+        if (idx !== undefined && m.morphTargetInfluences) {
+          m.morphTargetInfluences[idx] = blinkWeight * 0.92;
+        }
+      }
 
       // Natural Eye Saccades ("इधर-उधर देखना")
       gazeTimerRef.current -= delta;
@@ -1304,6 +1325,28 @@ function CountingBoard3D() {
   );
 }
 
+/**
+ * Deterministic Canvas2D green blackboard overlay for ALL non-tally questions
+ * (Math Hard, English, Hindi, Science, Colors). Returns null when 3D counting sticks are active.
+ */
+function SmartBoard3D() {
+  const tallyVisible = useGameStore((s) => s.tally.visible);
+  const currentQ = useGameStore((s) => s.roundQuestions[s.currentIdx]);
+  const phase = useGameStore((s) => s.phase);
+  const lang = useGameStore((s) => s.lang);
+  const started = useGameStore((s) => s.started);
+
+  const board = useMemo(
+    () => (currentQ ? buildBoardForQuestion(currentQ, lang) : null),
+    [currentQ, lang]
+  );
+
+  if (!started || tallyVisible || !board) return null;
+
+  const stage = phase === "solved" ? "reveal" : phase === "explaining" ? "explain" : "before";
+  return <BoardView items={board[stage]} />;
+}
+
 function PlaceholderCharacter() {
   // No white capsule flash — let the gradient stage + loader pill show cleanly until GLB mounts.
   return null;
@@ -1687,7 +1730,7 @@ export function LabScene3D() {
             )}
             <DynamicSceneEffects />
             <CountingBoard3D />
-            <SmartLEDBoard3D />
+            <SmartBoard3D />
             <SceneProps3D />
             <CharacterGLB
               key={modelUrl}

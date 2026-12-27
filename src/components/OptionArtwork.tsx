@@ -1,6 +1,13 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import optionIconsJson from "@/data/optionIcons.json";
+import optionIconMapJson from "@/data/optionIconMap.json";
+
+const OPTION_ICONS = optionIconsJson as Record<string, { w: number; h: number; b: string }>;
+const OPTION_ICON_MAP = optionIconMapJson as Record<string, string>;
+
+const COLOR_ONLY_RE =
+  /^(लाल|नीला|हरा|पीला|नारंगी|गुलाबी|बैंगनी|सफ़ेद|सफेद|काला|भूरा)(\s*\([A-Za-z]+\))?$/i;
 
 /** Removes raw Unicode emojis & variation selectors so zero missing-font boxes (▯) ever appear. */
 export function stripOptionEmoji(text: string): string {
@@ -121,6 +128,47 @@ export function OptionArtwork({
       >
         {clean}
       </span>
+    );
+  }
+
+  // 1b. Pure color swatch circle (Colors questions)
+  if (COLOR_ONLY_RE.test(clean)) {
+    for (const [re, hex] of COLOR_HEX_MAP) {
+      if (re.test(clean)) {
+        return (
+          <span
+            style={{ width: size * 0.86, height: size * 0.86, backgroundColor: hex }}
+            className="inline-block rounded-full border-4 border-white/90 shadow-md"
+          />
+        );
+      }
+    }
+  }
+
+  // 1c. Single alphabet letter badge (English / Hindi sequence questions)
+  if (Array.from(clean).length === 1) {
+    return (
+      <span
+        style={{ width: size * 0.88, height: size * 0.88 }}
+        className="inline-flex items-center justify-center rounded-2xl border-2 border-white/35 bg-white/20 text-xl font-black tracking-tight shadow-inner"
+      >
+        {clean}
+      </span>
+    );
+  }
+
+  // 1d. Uniform MIT-licensed Microsoft Fluent Emoji Flat SVG bundle (100% offline, zero OS glyph gaps!)
+  const fluentId = OPTION_ICON_MAP[lower];
+  const fluentSvg = fluentId ? OPTION_ICONS[fluentId] : undefined;
+  if (fluentSvg) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${fluentSvg.w} ${fluentSvg.h}`}
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: fluentSvg.b }}
+      />
     );
   }
 
@@ -391,6 +439,190 @@ export function OptionArtwork({
         <path d="M15 46a17 17 0 0 1 34 0" stroke="#facc15" strokeWidth="5" fill="none" />
         <path d="M20 46a12 12 0 0 1 24 0" stroke="#22c55e" strokeWidth="5" fill="none" />
         <path d="M25 46a7 7 0 0 1 14 0" stroke="#3b82f6" strokeWidth="5" fill="none" />
+      </svg>
+    );
+  }
+
+  // 18b. Everyday Toddler Picture Cards (चम्मच, थर्मस, जूता, कप, गेंद, अंडा, तितली, झंडा, ताला, नाव/जहाज़, बस/वैन, बैग, घोंसला)
+  if (/चम्मच|\bspoon\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <ellipse cx="32" cy="18" rx="9" ry="12" fill="#e2e8f0" stroke="#475569" strokeWidth="2.5" />
+        <ellipse cx="30" cy="15" rx="3" ry="5" fill="#ffffff" opacity="0.7" />
+        <rect x="29" y="29" width="6" height="27" rx="3" fill="#cbd5e1" stroke="#475569" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+  if (/थर्मस|\bthermos\b|\bflask\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="23" y="8" width="18" height="8" rx="3" fill="#ef4444" stroke="#7f1d1d" strokeWidth="2.2" />
+        <rect x="20" y="16" width="24" height="40" rx="6" fill="#0ea5e9" stroke="#0369a1" strokeWidth="2.5" />
+        <rect x="20" y="28" width="24" height="10" fill="#fde047" />
+        <rect x="44" y="24" width="6" height="18" rx="3" fill="#334155" />
+      </svg>
+    );
+  }
+  if (/जूता|\bshoe\b|\bboot\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M12 24h14l6 12h16a8 8 0 0 1 8 8v4H10V26a2 2 0 0 1 2-2Z" fill="#ef4444" stroke="#7f1d1d" strokeWidth="2.5" strokeLinejoin="round" />
+        <rect x="10" y="45" width="46" height="6" rx="3" fill="#f8fafc" stroke="#334155" strokeWidth="2" />
+        <line x1="28" y1="30" x2="36" y2="30" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (/\bकप\b|\bcup\b|\bmug\b|\bjug\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M44 26h6a6 6 0 0 1 0 12h-6" stroke="#f59e0b" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M16 20h28v22a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10V20Z" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
+        <rect x="18" y="22" width="24" height="5" rx="2" fill="#92400e" />
+      </svg>
+    );
+  }
+  if (/गेंद|\bball\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="21" fill="#f97316" stroke="#9a3412" strokeWidth="2.5" />
+        <path d="M11 32h42M32 11v42" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+        <circle cx="24" cy="22" r="4" fill="#fed7aa" opacity="0.7" />
+      </svg>
+    );
+  }
+  if (/अंडा|\begg\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 10c12 0 19 16 19 27a19 19 0 0 1-38 0c0-11 7-27 19-27Z" fill="#fefce8" stroke="#ca8a04" strokeWidth="2.5" />
+        <ellipse cx="26" cy="28" rx="4" ry="7" fill="#ffffff" opacity="0.8" />
+      </svg>
+    );
+  }
+  if (/तितली|\bbutterfly\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <ellipse cx="20" cy="25" rx="12" ry="10" fill="#ec4899" stroke="#831843" strokeWidth="2.2" />
+        <ellipse cx="44" cy="25" rx="12" ry="10" fill="#ec4899" stroke="#831843" strokeWidth="2.2" />
+        <ellipse cx="22" cy="40" rx="9" ry="8" fill="#facc15" stroke="#a16207" strokeWidth="2.2" />
+        <ellipse cx="42" cy="40" rx="9" ry="8" fill="#facc15" stroke="#a16207" strokeWidth="2.2" />
+        <rect x="29" y="18" width="6" height="30" rx="3" fill="#1e293b" />
+      </svg>
+    );
+  }
+  if (/झंडा|\bflag\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="16" y="10" width="5" height="46" rx="2" fill="#78350f" />
+        <rect x="21" y="12" width="32" height="9" fill="#f97316" />
+        <rect x="21" y="21" width="32" height="9" fill="#ffffff" />
+        <circle cx="37" cy="25.5" r="3.2" stroke="#1d4ed8" strokeWidth="1.8" fill="none" />
+        <rect x="21" y="30" width="32" height="9" fill="#16a34a" />
+      </svg>
+    );
+  }
+  if (/ताला|\block\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M22 28v-6a10 10 0 0 1 20 0v6" stroke="#64748b" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <rect x="16" y="28" width="32" height="24" rx="5" fill="#f59e0b" stroke="#92400e" strokeWidth="2.5" />
+        <circle cx="32" cy="39" r="3.5" fill="#1e293b" />
+        <rect x="30.5" y="40" width="3" height="6" fill="#1e293b" />
+      </svg>
+    );
+  }
+  if (/जहाज़|नाव|\bship\b|\bboat\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,12 32,38 50,38" fill="#fef3c7" stroke="#b45309" strokeWidth="2" />
+        <path d="M10 38h44l-6 14H16L10 38Z" fill="#0284c7" stroke="#0c4a6e" strokeWidth="2.5" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (/बस|वैन|\bbus\b|\bvan\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="10" y="18" width="44" height="26" rx="5" fill="#facc15" stroke="#a16207" strokeWidth="2.5" />
+        <rect x="14" y="23" width="10" height="9" rx="2" fill="#bae6fd" stroke="#0369a1" strokeWidth="1.5" />
+        <rect x="27" y="23" width="10" height="9" rx="2" fill="#bae6fd" stroke="#0369a1" strokeWidth="1.5" />
+        <rect x="40" y="23" width="10" height="9" rx="2" fill="#bae6fd" stroke="#0369a1" strokeWidth="1.5" />
+        <circle cx="20" cy="46" r="6" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+        <circle cx="44" cy="46" r="6" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (/बैग|थैला|\bbag\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M24 22v-4a8 8 0 0 1 16 0v4" stroke="#7c3aed" strokeWidth="4" fill="none" />
+        <rect x="14" y="22" width="36" height="30" rx="7" fill="#a78bfa" stroke="#4c1d95" strokeWidth="2.5" />
+        <rect x="22" y="34" width="20" height="10" rx="3" fill="#ede9fe" stroke="#5b21b6" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (/घोंसला|\bnest\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <ellipse cx="26" cy="30" rx="6" ry="8" fill="#bae6fd" stroke="#0284c7" strokeWidth="2" />
+        <ellipse cx="38" cy="30" rx="6" ry="8" fill="#bae6fd" stroke="#0284c7" strokeWidth="2" />
+        <path d="M12 34h40c0 12-9 18-20 18S12 46 12 34Z" fill="#92400e" stroke="#451a03" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+  if (/हाथी|\belephant\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="16" cy="30" r="10" fill="#64748b" />
+        <circle cx="48" cy="30" r="10" fill="#64748b" />
+        <circle cx="32" cy="30" r="16" fill="#94a3b8" stroke="#334155" strokeWidth="2.5" />
+        <path d="M32 36v14a4 4 0 0 1-8 0" stroke="#94a3b8" strokeWidth="8" strokeLinecap="round" fill="none" />
+        <circle cx="26" cy="26" r="2.5" fill="#0f172a" />
+        <circle cx="38" cy="26" r="2.5" fill="#0f172a" />
+      </svg>
+    );
+  }
+  if (/शेर|\blion\b|\btiger\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="20" fill="#b45309" stroke="#78350f" strokeWidth="2.5" />
+        <circle cx="32" cy="33" r="13" fill="#fbbf24" />
+        <circle cx="27" cy="30" r="2.3" fill="#0f172a" />
+        <circle cx="37" cy="30" r="2.3" fill="#0f172a" />
+        <circle cx="32" cy="35" r="2.8" fill="#78350f" />
+      </svg>
+    );
+  }
+  if (/बिल्ली|\bcat\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="16,28 20,12 29,22" fill="#f59e0b" stroke="#92400e" strokeWidth="2" />
+        <polygon points="48,28 44,12 35,22" fill="#f59e0b" stroke="#92400e" strokeWidth="2" />
+        <circle cx="32" cy="35" r="16" fill="#fcd34d" stroke="#92400e" strokeWidth="2.5" />
+        <circle cx="26" cy="32" r="2.5" fill="#0f172a" />
+        <circle cx="38" cy="32" r="2.5" fill="#0f172a" />
+        <circle cx="32" cy="37" r="2.5" fill="#ec4899" />
+      </svg>
+    );
+  }
+  if (/कुत्ता|\bdog\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <ellipse cx="16" cy="34" rx="7" ry="12" fill="#78350f" />
+        <ellipse cx="48" cy="34" rx="7" ry="12" fill="#78350f" />
+        <circle cx="32" cy="32" r="16" fill="#d97706" stroke="#451a03" strokeWidth="2.5" />
+        <circle cx="26" cy="29" r="2.5" fill="#0f172a" />
+        <circle cx="38" cy="29" r="2.5" fill="#0f172a" />
+        <ellipse cx="32" cy="36" rx="4" ry="3" fill="#1e293b" />
+      </svg>
+    );
+  }
+  if (/गाय|\bcow\b/i.test(clean)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="30" r="16" fill="#f8fafc" stroke="#334155" strokeWidth="2.5" />
+        <circle cx="24" cy="24" r="5" fill="#1e293b" />
+        <ellipse cx="32" cy="39" rx="11" ry="7" fill="#fbcfe8" stroke="#be185d" strokeWidth="2" />
+        <circle cx="26" cy="28" r="2.3" fill="#0f172a" />
+        <circle cx="38" cy="28" r="2.3" fill="#0f172a" />
       </svg>
     );
   }

@@ -53,7 +53,7 @@ export interface AudioStatusSnapshot {
 
 type StatusListener = (snapshot: AudioStatusSnapshot) => void;
 
-const AUDIO_CACHE_NAME = "teacher-audio-cache-v3";
+const AUDIO_CACHE_NAME = "teacher-audio-cache-v4";
 
 /**
  * Monotonic single-channel playback lock.
@@ -182,7 +182,7 @@ class LabAudioEngine {
     totalBytesPrefetched: 0,
   };
 
-  private static readonly ASSET_VERSION = "10";
+  private static readonly ASSET_VERSION = "12";
   private static readonly STALL_TIMEOUT_MS = 7500;
   private static readonly MAX_RETRIES = 2;
   private lastSpamBeepAt = 0;
@@ -229,13 +229,8 @@ class LabAudioEngine {
     return this.opusSupported;
   }
 
-  private resolveUrl(mp3Url: string, forceMp3 = false): { url: string; isOpus: boolean } {
-    if (!forceMp3 && this.detectOpusSupport() && /^\/audio\/[^/]+\.mp3$/i.test(mp3Url)) {
-      return {
-        url: withVersion(toOpusUrl(mp3Url), LabAudioEngine.ASSET_VERSION),
-        isOpus: true,
-      };
-    }
+  private resolveUrl(mp3Url: string, _forceMp3 = false): { url: string; isOpus: boolean } {
+    // Always serve canonical verified Maya 2 MP3 files (never stale legacy Edge-TTS /audio/opus/*.opus!)
     return {
       url: withVersion(mp3Url, LabAudioEngine.ASSET_VERSION),
       isOpus: false,

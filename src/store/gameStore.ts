@@ -12,6 +12,7 @@ import gappuRobotData from "../../data/teachers/gappu_robot.json";
 import touchReactionsData from "../../data/touch_reactions.json";
 import { audioEngine } from "@/lib/audioEngine";
 import { getSavedChildName, syncChildProgressToBackend } from "@/lib/backendClient";
+import { type Deck, draw, emptyDeck } from "@/lib/questionDeck";
 
 export type TouchZone = "nose" | "head" | "body";
 interface TouchReactionSpec {
@@ -263,6 +264,7 @@ interface GameState {
   selectedOption: string | null;
   lastWrongOption: string | null;
   highlightedOptionIdx: number | null;
+  revealedOptionCount: number;
   isBusy: boolean;
   isExplaining: boolean;
   phase: QuizPhase;
@@ -603,6 +605,26 @@ function classifyBaseDifficulty(q: MathQuestion): "easy" | "medium" {
   return q.id <= 210 ? "easy" : "medium";
 }
 
+function shuffleQuestionOptions(q: MathQuestion): MathQuestion {
+  const idx = q.options.map((_, k) => k);
+  for (let i = idx.length - 1; i > 0; i--) {
+    let j = 0;
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      j = buf[0] % (i + 1);
+    } else {
+      j = Math.floor(Math.random() * (i + 1));
+    }
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return {
+    ...q,
+    options: idx.map((k) => q.options[k]),
+    optionsEn: q.optionsEn ? idx.map((k) => q.optionsEn![k]) : undefined,
+  };
+}
+
 function pickRoundQuestions(
   category: SubjectCategory,
   difficulty: DifficultyLevel = "easy"
@@ -627,42 +649,44 @@ function pickRoundQuestions(
     pool = base.filter((q) => classifyBaseDifficulty(q) === "easy");
   }
 
-  // Prefer unseen questions for this student so questions don't repeat until pool is exhausted
-  if (typeof window !== "undefined" && pool.length > 5) {
+  // True CSPRNG shuffle-bag deck (persisted per category+difficulty — ZERO repeats until full pool used!)
+  const byId = new Map(pool.map((q) => [String(q.id), q]));
+  const poolIds = pool.map((q) => String(q.id));
+  const picked: MathQuestion[] = [];
+
+  if (typeof window !== "undefined" && pool.length > 0) {
     try {
-      const seenKey = `teacher_app_seen_${category}_${difficulty}`;
-      const seen: number[] = JSON.parse(window.localStorage.getItem(seenKey) || "[]");
-      const seenSet = new Set(seen);
-      const unseen = pool.filter((q) => !seenSet.has(q.id));
-      if (unseen.length >= 5) {
-        pool = unseen;
-      } else {
-        window.localStorage.removeItem(seenKey);
+      const deckKey = `teacher_app_deck_v1_${category}_${difficulty}`;
+      let deck: Deck = emptyDeck;
+      const saved = window.localStorage.getItem(deckKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.queue) && Array.isArray(parsed.used)) {
+          deck = parsed;
+        }
       }
-      const nextSeen = [...seen, ...pool.slice(0, 10).map((q) => q.id)].slice(-250);
-      window.localStorage.setItem(seenKey, JSON.stringify(nextSeen));
+      for (let k = 0; k < pool.length; k++) {
+        const res = draw(deck, poolIds);
+        deck = res.deck;
+        if (res.id && byId.has(res.id)) picked.push(byId.get(res.id)!);
+      }
+      window.localStorage.setItem(deckKey, JSON.stringify(deck));
     } catch {
-      // Ignore storage errors
+      // Fallback to in-memory CSPRNG draw below
     }
   }
 
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  // Shuffle each question's 4 options (keeping options & optionsEn perfectly aligned!) so index 0 isn't always right!
-  return pool.map((q) => {
-    const idx = q.options.map((_, k) => k);
-    for (let i = idx.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [idx[i], idx[j]] = [idx[j], idx[i]];
+  if (picked.length === 0) {
+    let memDeck: Deck = emptyDeck;
+    for (let k = 0; k < pool.length; k++) {
+      const res = draw(memDeck, poolIds);
+      memDeck = res.deck;
+      if (res.id && byId.has(res.id)) picked.push(byId.get(res.id)!);
     }
-    return {
-      ...q,
-      options: idx.map((k) => q.options[k]),
-      optionsEn: q.optionsEn ? idx.map((k) => q.optionsEn![k]) : undefined,
-    };
-  });
+  }
+
+  // Shuffle each question's 4 options (keeping options & optionsEn perfectly aligned!) so index 0 isn't always right!
+  return picked.map(shuffleQuestionOptions);
 }
 
 function pickRandomDistinct(arr: string[], lastIdx: number): [string, number] {
@@ -689,6 +713,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   selectedOption: null,
   lastWrongOption: null,
   highlightedOptionIdx: null,
+  revealedOptionCount: 4,
   isBusy: false,
   isExplaining: false,
   phase: "asking",
@@ -796,7 +821,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     const safeIds = Array.isArray(saved.questionIds) ? saved.questionIds : [];
     const restoredRound = safeIds
       .map((id) => byId.get(id))
-      .filter((q): q is MathQuestion => Boolean(q));
+      .filter((q): q is MathQuestion => Boolean(q))
+      .map(shuffleQuestionOptions);
     const round =
       restoredRound.length > 0 && saved.difficulty === savedDiff
         ? restoredRound
@@ -816,11 +842,11 @@ export const useGameStore = create<GameState>((set, get) => ({
   startGame: async () => {
     const myToken = startNewTimeline();
     const prev = get();
-    const hasSavedRound = prev.currentIdx > 0 && prev.currentIdx < prev.roundQuestions.length;
-    const round = hasSavedRound ? prev.roundQuestions : pickRoundQuestions(prev.category, prev.difficulty);
-    const startIdx = hasSavedRound ? prev.currentIdx : 0;
-    const startScore = hasSavedRound ? prev.score : 0;
-    const startStreak = hasSavedRound ? prev.streak : 0;
+    // Always draw a fresh CSPRNG shuffled round on Play so the child NEVER gets stuck on the same first question!
+    const round = pickRoundQuestions(prev.category, prev.difficulty);
+    const startIdx = 0;
+    const startScore = 0;
+    const startStreak = 0;
     set({
       started: true,
       characterLoaded: false,
@@ -833,6 +859,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       hadWrongOnCurrent: false,
       selectedOption: null,
       lastWrongOption: null,
+      revealedOptionCount: 0,
       isBusy: true,
       isExplaining: false,
       phase: "asking",
@@ -957,11 +984,12 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     // Allow kids to tap immediately while options are read aloud & highlighted one-by-one!
     set({ isBusy: false });
+    set({ isBusy: true, highlightedOptionIdx: null, revealedOptionCount: 0 });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
       const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
       const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
       if (optClip) {
         await audioEngine.playClip(optClip);
       } else {
@@ -971,6 +999,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       await sleep(160);
       if (timelineToken !== myToken) return;
     }
+    if (timelineToken !== myToken) return;
+    set({ isBusy: false, revealedOptionCount: q.options.length });
     if (timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
   },
@@ -1025,6 +1055,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       hadWrongOnCurrent: false,
       selectedOption: null,
       lastWrongOption: null,
+      revealedOptionCount: 0,
       isBusy: true,
       isExplaining: false,
       phase: "asking",
@@ -1053,7 +1084,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken !== myToken) return;
       const optClip = resolveOptionClip(get().characterId, first, i, get().lang);
       const optLabel = get().lang === "en" ? (first.optionsEn?.[i] ?? first.options[i]) : first.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
       if (timelineToken !== myToken) return;
@@ -1061,7 +1092,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken !== myToken) return;
     }
     if (timelineToken !== myToken) return;
-    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, isBusy: false, revealedOptionCount: first.options.length, subtitle: qText });
   },
 
   replayQuestion: async () => {
@@ -1090,7 +1121,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken !== myToken) return;
       const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
       const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
       if (timelineToken !== myToken) return;
@@ -1098,7 +1129,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken !== myToken) return;
     }
     if (timelineToken !== myToken) return;
-    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qTextReplay });
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, isBusy: false, revealedOptionCount: q.options.length, subtitle: qTextReplay });
   },
 
   skipToNext: async () => {
@@ -1177,7 +1208,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken !== myToken) return;
       const optClip = resolveOptionClip(state.characterId, nextQ, i, get().lang);
       const optLabel = get().lang === "en" ? (nextQ.optionsEn?.[i] ?? nextQ.options[i]) : nextQ.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
       if (optClip) await audioEngine.playClip(optClip);
       else await sleep(260);
       if (timelineToken !== myToken) return;
@@ -1189,6 +1220,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       clip: "idle",
       faceMood: "happy",
       highlightedOptionIdx: null,
+      isBusy: false,
+      revealedOptionCount: nextQ.options.length,
       subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
     });
   },
@@ -1267,11 +1300,8 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const q = state.roundQuestions[state.currentIdx];
     if (!q) return;
-    // Allow 0ms instant reaction even while intro/question/explanation is playing!
-    // Anti-spam guard: while teacher is explaining a wrong answer, play gentle "टू-टू!" beep
-    // so kids hear the explanation instead of mashing all 4 options rapidly!
-    if (state.isExplaining || state.phase === "explaining") {
-      // No scolding beep for young kids — buttons simply stay paused while explanation finishes.
+    // Anti-spam guard: ignore ALL taps while teacher is speaking the question, intro, or explanation!
+    if (state.isBusy || state.isExplaining || state.phase === "explaining") {
       return;
     }
     // Only ignore duplicate taps after the correct answer for this question is already selected.
@@ -1441,7 +1471,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         if (timelineToken !== myToken) return;
         const optClip = resolveOptionClip(state.characterId, nextQ, i, get().lang);
         const optLabel = get().lang === "en" ? (nextQ.optionsEn?.[i] ?? nextQ.options[i]) : nextQ.options[i];
-        set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+        set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
         if (optClip) await audioEngine.playClip(optClip);
         if (timelineToken !== myToken) return;
         await sleep(160);
@@ -1452,6 +1482,8 @@ export const useGameStore = create<GameState>((set, get) => ({
         clip: "idle",
         faceMood: "happy",
         highlightedOptionIdx: null,
+        isBusy: false,
+        revealedOptionCount: nextQ.options.length,
         subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
       });
       return;
@@ -1700,7 +1732,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken !== myToken) return;
       const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
       const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
       if (optClip) {
         await audioEngine.playClip(optClip);
       } else {

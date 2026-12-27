@@ -8,6 +8,7 @@ import { handleQuestionsRoute } from "./routes/questions.routes.js";
 import { handleAudioAuditRoute, handleAudioManifestRoute } from "./routes/audio.routes.js";
 import { handleTeachersRoute } from "./routes/teachers.routes.js";
 import { handleGetProgress, handlePostProgress } from "./routes/progress.routes.js";
+import { getSttStatus, handleSttRoute } from "./routes/stt.routes.js";
 import {
   handleAdminColabBatch,
   handleAdminCreateQuestion,
@@ -220,6 +221,15 @@ export async function handleRequest(req, res) {
 
     if (req.method === "GET" && p === "/api/audio/audit") {
       const r = handleAudioAuditRoute(url);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p === "/api/stt/status") {
+      return sendJson(res, 200, { ok: true, ...getSttStatus() });
+    }
+
+    if (req.method === "POST" && p === "/api/stt") {
+      const r = await handleSttRoute(req);
       return sendJson(res, r.status, r.body);
     }
 

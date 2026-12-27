@@ -16,6 +16,8 @@ import {
   Languages,
   LayoutGrid,
   Leaf,
+  Mic,
+  MicOff,
   Music,
   Palette,
   Play,
@@ -28,11 +30,13 @@ import {
 } from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
 import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
+import { StartScreen } from "@/components/StartScreen";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { toggleReducedMotion, useReducedMotion } from "@/character/core/reducedMotionStore";
 import { audioEngine, type AudioStatusSnapshot } from "@/lib/audioEngine";
 import { getSavedChildName, saveChildName } from "@/lib/backendClient";
+import { useMicAnswer } from "@/lib/useMicAnswer";
 import { useGameStore, type DifficultyLevel, type SubjectCategory } from "@/store/gameStore";
 
 const LabScene3D = dynamic(
@@ -195,6 +199,7 @@ export default function VaigyanikUnclePage() {
     selectedOption,
     lastWrongOption,
     highlightedOptionIdx,
+    revealedOptionCount,
     isBusy,
     phase,
     isFinished,
@@ -263,7 +268,38 @@ export default function VaigyanikUnclePage() {
 
   useEffect(() => {
     hydrateFromStorage();
+    try {
+      const savedChar = window.localStorage.getItem("teacher_app_char_v1") as typeof characterId | null;
+      if (savedChar && ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot"].includes(savedChar)) {
+        setCharacterId(savedChar);
+      }
+      const savedCat = window.localStorage.getItem("teacher_app_cat_v1") as SubjectCategory | null;
+      if (savedCat && ["all", "math", "english", "hindi", "science", "colors"].includes(savedCat)) {
+        setCategory(savedCat);
+      }
+      // Pure in-app state persistence: reload stays on the exact screen without touching URL routes!
+      if (window.localStorage.getItem("teacher_app_screen_v1") === "play") {
+        useGameStore.setState({ started: true });
+      }
+    } catch {
+      // ignore storage errors
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrateFromStorage]);
+
+  const handlePlay = () => {
+    try {
+      window.localStorage.setItem("teacher_app_screen_v1", "play");
+    } catch {}
+    void startGame();
+  };
+
+  const handleExitToMenu = () => {
+    try {
+      window.localStorage.setItem("teacher_app_screen_v1", "start");
+    } catch {}
+    exitToMenu();
+  };
 
   // Start-screen fast prefetch: pre-parse active teacher GLB, warm 3D chunk, and
   // preload ONLY manifest + selected teacher's tiny intro clip (~18KB Opus).
@@ -304,20 +340,85 @@ export default function VaigyanikUnclePage() {
   }, [started, characterId]);
 
   const currentQ = roundQuestions[currentIdx];
+  const mic = useMicAnswer();
 
-  // Auto-repeat question if child is inactive for 15s OR returns after switching apps/tabs
+  // Always cancel active mic listening when question changes or teacher starts speaking
   useEffect(() => {
-    if (!started || isFinished || phase !== "asking" || isBusy || !currentQ) return;
+    mic.cancelMic();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentQ?.id, phase]);
+
+  // Auto-activate microphone immediately once all 4 options finish speaking (zero manual "Speak" click needed!)
+  useEffect(() => {
+    if (
+      !started ||
+      isFinished ||
+      !currentQ ||
+      !mic.micEnabled ||
+      isBusy ||
+      phase !== "asking" ||
+      revealedOptionCount < currentQ.options.length ||
+      selectedOption === currentQ.answer
+    ) {
+      return;
+    }
+    const tid = window.setTimeout(() => {
+      void mic.listenOnce({
+        options: currentQ.options,
+        optionsEn: currentQ.optionsEn,
+        correctAnswer: currentQ.answer,
+        lang,
+        onPick: (opt) => selectOption(opt),
+      });
+    }, 250);
+    return () => window.clearTimeout(tid);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [started, isFinished, currentQ?.id, mic.micEnabled, isBusy, phase, revealedOptionCount, lang]);
+
+  const handleSelectCategory = (cat: SubjectCategory) => {
+    setCategory(cat);
+    try {
+      window.localStorage.setItem("teacher_app_cat_v1", cat);
+    } catch {}
+  };
+
+  const handleSelectTeacher = (id: typeof characterId) => {
+    setCharacterId(id);
+    try {
+      window.localStorage.setItem("teacher_app_char_v1", id);
+    } catch {}
+  };
+
+  const handleSelectDifficulty = (diff: DifficultyLevel) => {
+    setDifficulty(diff);
+    try {
+      window.localStorage.setItem("teacher_app_diff_v1", diff);
+    } catch {}
+  };
+
+  // Auto-repeat question ONLY when child is truly silent for 15s (NEVER interrupt while mic is listening/child is trying to speak!)
+  useEffect(() => {
+    if (
+      !started ||
+      isFinished ||
+      phase !== "asking" ||
+      isBusy ||
+      !currentQ ||
+      mic.micState === "listening" ||
+      mic.micState === "checking"
+    ) {
+      return;
+    }
     let repeatedOnce = false;
     const inactivityTimer = window.setTimeout(() => {
-      if (!repeatedOnce) {
+      if (!repeatedOnce && mic.micState !== "listening" && mic.micState !== "checking") {
         repeatedOnce = true;
         void replayQuestion();
       }
     }, 15000);
 
     const onReturn = () => {
-      if (document.visibilityState === "visible") {
+      if (document.visibilityState === "visible" && mic.micState !== "listening") {
         void replayQuestion();
       }
     };
@@ -326,7 +427,7 @@ export default function VaigyanikUnclePage() {
       window.clearTimeout(inactivityTimer);
       document.removeEventListener("visibilitychange", onReturn);
     };
-  }, [started, isFinished, phase, isBusy, currentQ, replayQuestion]);
+  }, [started, isFinished, phase, isBusy, currentQ, replayQuestion, mic.micState, mic.lastHeard]);
   const totalQuestions = Math.max(1, roundQuestions.length);
   const progressPct = Math.min(
     100,
@@ -336,336 +437,28 @@ export default function VaigyanikUnclePage() {
   const starCount = accuracyPct >= 80 ? 3 : accuracyPct >= 50 ? 2 : 1;
   const activeTeacher = TEACHER_META[characterId];
 
-  // ==================== FULL-SCREEN ADAPTIVE START / SELECTION SCREEN ====================
+  // ==================== FULL-SCREEN MOBILE-FIRST START / SELECTION SCREEN ====================
   if (!started) {
     return (
-      <div className="lab-start-shell select-none">
-        <motion.div
-          initial={{ y: 12, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="start-card"
-        >
-          <div className="mx-auto max-w-[38ch]">
-            {/* Dynamic Child Name Input (e.g. Victor) — synced directly to Admin Panel */}
-            <div className="mb-3 flex items-center justify-center gap-2">
-              <input
-                type="text"
-                value={childName}
-                onChange={(e) => setChildName(e.target.value)}
-                onBlur={() => saveChildName(childName)}
-                maxLength={24}
-                placeholder={lang === "en" ? "Child's Name (e.g. Victor)" : "बच्चे का नाम लिखें (जैसे Victor)"}
-                className="w-56 rounded-full border border-amber-400/50 bg-slate-900/80 px-4 py-1.5 text-center text-xs font-bold text-amber-200 placeholder-slate-400 focus:border-amber-300 focus:outline-none"
-              />
-              {childName.trim() && (
-                <button
-                  type="button"
-                  onClick={() => saveChildName(childName)}
-                  className="rounded-full bg-amber-400 px-3 py-1.5 text-[11px] font-black text-slate-950 shadow hover:bg-amber-300 transition"
-                >
-                  {lang === "en" ? "Save" : "सेव"}
-                </button>
-              )}
-            </div>
-
-            {/* Start-Screen Language Switcher (persisted in localStorage) */}
-            <div className="mb-3 flex justify-center">
-              <div
-                role="group"
-                aria-label="Language"
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] p-1"
-              >
-                <Globe className="ml-2 h-4 w-4 text-amber-300" aria-hidden="true" />
-                <button
-                  type="button"
-                  onClick={() => changeLanguage("hi")}
-                  className={`rounded-full px-3 py-1 text-xs font-extrabold transition cursor-pointer ${
-                    lang === "hi"
-                      ? "bg-amber-400 text-slate-950 shadow-sm"
-                      : "text-slate-300 hover:text-white"
-                  }`}
-                >
-                  हिंदी
-                </button>
-                <button
-                  type="button"
-                  onClick={() => changeLanguage("en")}
-                  className={`rounded-full px-3 py-1 text-xs font-extrabold transition cursor-pointer ${
-                    lang === "en"
-                      ? "bg-amber-400 text-slate-950 shadow-sm"
-                      : "text-slate-300 hover:text-white"
-                  }`}
-                >
-                  English
-                </button>
-              </div>
-            </div>
-            <h1 className="start-title">
-              {lang === "hi" ? "अपना टीचर चुनें और खेलें" : "Choose Your Teacher & Play"}
-            </h1>
-            <p className="start-subtitle">
-              {lang === "hi"
-                ? "सुनो, समझो और सही जवाब चुनकर स्टार जीतो"
-                : "Listen, learn, and win stars with every answer"}
-            </p>
-          </div>
-
-          {/* Container-Query Responsive Character Cards */}
-          <div className="teacher-grid">
-            {(["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot"] as const).map((id) => {
-              const meta = TEACHER_META[id];
-              const isSelected = characterId === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    setCharacterId(id);
-                    void sharedAssetManager.preloadAndParse(meta.modelUrl);
-                  }}
-                  onPointerEnter={() => void sharedAssetManager.prefetchRaw(meta.modelUrl)}
-                  onFocus={() => void sharedAssetManager.prefetchRaw(meta.modelUrl)}
-                  className={`teacher-card border ${
-                    isSelected
-                      ? meta.activeClass
-                      : "border-white/10 bg-white/[0.035] text-slate-200 hover:bg-white/[0.07] hover:border-white/20"
-                  }`}
-                >
-                  {isSelected && (
-                    <span
-                      aria-hidden="true"
-                      className={`absolute top-2.5 right-2.5 flex h-5 w-5 items-center justify-center rounded-full shadow-sm ${meta.badgeClass}`}
-                    >
-                      <Check className="h-3.5 w-3.5 stroke-[3]" />
-                    </span>
-                  )}
-
-                  {id === "scientist" && (
-                    <svg viewBox="0 0 80 80" className="teacher-avatar" aria-label="वैज्ञानिक अंकल">
-                      <path
-                        d="M18 76 C18 58 28 52 40 52 C52 52 62 58 62 76 Z"
-                        fill="#f8fafc"
-                        stroke="#cbd5e1"
-                        strokeWidth="2"
-                      />
-                      <path d="M36 54 L40 68 L44 54 Z" fill="#38bdf8" />
-                      <path
-                        d="M18 34 L12 22 L24 24 L26 10 L36 18 L44 8 L50 18 L62 12 L58 24 L68 24 L62 34 Z"
-                        fill="#f1f5f9"
-                        stroke="#cbd5e1"
-                        strokeWidth="1.5"
-                      />
-                      <circle cx="40" cy="36" r="18" fill="#fdba74" />
-                      <circle cx="33" cy="35" r="6" fill="#e0f2fe" stroke="#1e293b" strokeWidth="2.5" />
-                      <circle cx="47" cy="35" r="6" fill="#e0f2fe" stroke="#1e293b" strokeWidth="2.5" />
-                      <line x1="39" y1="35" x2="41" y2="35" stroke="#1e293b" strokeWidth="2.5" />
-                      <circle cx="33" cy="35" r="2.2" fill="#0f172a" />
-                      <circle cx="47" cy="35" r="2.2" fill="#0f172a" />
-                      <path d="M31 44 Q40 40 49 44 Q40 48 31 44 Z" fill="#f8fafc" />
-                      <path
-                        d="M35 47 Q40 51 45 47"
-                        fill="none"
-                        stroke="#9a3412"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  )}
-
-                  {id === "aryabhata" && (
-                    <svg viewBox="0 0 80 80" className="teacher-avatar" aria-label="आर्यभट्ट जी">
-                      <path
-                        d="M18 76 C18 58 28 52 40 52 C52 52 62 58 62 76 Z"
-                        fill="#f97316"
-                        stroke="#c2410c"
-                        strokeWidth="2"
-                      />
-                      <path d="M26 54 L54 76" stroke="#fde047" strokeWidth="3.5" strokeLinecap="round" />
-                      <circle cx="40" cy="14" r="7" fill="#1e293b" />
-                      <path d="M22 34 C22 20 30 16 40 16 C50 16 58 20 58 34 Z" fill="#1e293b" />
-                      <circle cx="40" cy="36" r="17" fill="#d99b66" />
-                      <path d="M40 25 L40 31" stroke="#fef08a" strokeWidth="2.8" strokeLinecap="round" />
-                      <circle cx="40" cy="28" r="1.8" fill="#dc2626" />
-                      <circle cx="33" cy="35" r="2.2" fill="#0f172a" />
-                      <circle cx="47" cy="35" r="2.2" fill="#0f172a" />
-                      <path d="M26 42 Q40 58 54 42 Q40 48 26 42 Z" fill="#1e293b" />
-                      <path
-                        d="M35 44 Q40 48 45 44"
-                        fill="none"
-                        stroke="#fef3c7"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  )}
-
-                  {id === "danda_sir" && (
-                    <svg viewBox="0 0 80 80" className="teacher-avatar" aria-label="डंडा सर">
-                      <ellipse cx="40" cy="68" rx="25" ry="18" fill="#7c2d12" stroke="#f59e0b" strokeWidth="2" />
-                      <circle cx="40" cy="62" r="2.2" fill="#facc15" />
-                      <circle cx="40" cy="70" r="2.2" fill="#facc15" />
-                      <line x1="62" y1="68" x2="74" y2="34" stroke="#b45309" strokeWidth="3.5" strokeLinecap="round" />
-                      <circle cx="22" cy="30" r="8" fill="#1e293b" />
-                      <circle cx="58" cy="30" r="8" fill="#1e293b" />
-                      <circle cx="40" cy="36" r="18" fill="#e5a978" />
-                      <line x1="27" y1="27" x2="37" y2="30" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
-                      <line x1="53" y1="27" x2="43" y2="30" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
-                      <circle
-                        cx="33"
-                        cy="36"
-                        r="6"
-                        fill="#fef9c3"
-                        fillOpacity="0.4"
-                        stroke="#eab308"
-                        strokeWidth="2.4"
-                      />
-                      <circle
-                        cx="47"
-                        cy="36"
-                        r="6"
-                        fill="#fef9c3"
-                        fillOpacity="0.4"
-                        stroke="#eab308"
-                        strokeWidth="2.4"
-                      />
-                      <line x1="39" y1="36" x2="41" y2="36" stroke="#eab308" strokeWidth="2.4" />
-                      <circle cx="33" cy="36" r="2.2" fill="#0f172a" />
-                      <circle cx="47" cy="36" r="2.2" fill="#0f172a" />
-                      <path d="M27 45 Q40 39 53 45 Q40 50 27 45 Z" fill="#0f172a" />
-                    </svg>
-                  )}
-
-                  {id === "meethi_madam" && (
-                    <svg viewBox="0 0 80 80" className="teacher-avatar" aria-label="मीठी मैडम">
-                      {/* Magenta Saree + Gold Pallu */}
-                      <path d="M18 76 C18 58 28 52 40 52 C52 52 62 58 62 76 Z" fill="#db2777" stroke="#facc15" strokeWidth="2" />
-                      <path d="M25 54 L56 76" stroke="#facc15" strokeWidth="4" strokeLinecap="round" />
-                      {/* Black Hair Bun (Juda) + White Gajra */}
-                      <circle cx="57" cy="24" r="8" fill="#0f172a" />
-                      <circle cx="54" cy="24" r="7.5" fill="none" stroke="#fefce8" strokeWidth="2.4" strokeDasharray="3 2" />
-                      <path d="M21 36 C21 18 30 14 40 14 C50 14 59 18 59 36 Z" fill="#0f172a" />
-                      {/* Round Warm Face */}
-                      <circle cx="40" cy="36" r="17" fill="#f3be96" />
-                      {/* Red Bindi */}
-                      <circle cx="40" cy="27" r="2.3" fill="#dc2626" />
-                      {/* Big Expressive Eyes */}
-                      <circle cx="33" cy="36" r="3" fill="#0f172a" />
-                      <circle cx="47" cy="36" r="3" fill="#0f172a" />
-                      <circle cx="34" cy="35" r="1" fill="#ffffff" />
-                      <circle cx="48" cy="35" r="1" fill="#ffffff" />
-                      {/* Gold Jhumkas */}
-                      <circle cx="22" cy="41" r="2.6" fill="#facc15" />
-                      <circle cx="58" cy="41" r="2.6" fill="#facc15" />
-                      {/* Warm Smile */}
-                      <path d="M34 45 Q40 50 46 45" fill="none" stroke="#be123c" strokeWidth="2.4" strokeLinecap="round" />
-                    </svg>
-                  )}
-
-                  {id === "gappu_robot" && (
-                    <svg viewBox="0 0 80 80" className="teacher-avatar" aria-label="गप्पू रोबोट">
-                      {/* Top antenna */}
-                      <line x1="40" y1="10" x2="40" y2="18" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
-                      <circle cx="40" cy="8" r="4.5" fill="#ffd43b" />
-                      {/* Yellow round bolt ears */}
-                      <circle cx="17" cy="37" r="6" fill="#ffd43b" />
-                      <circle cx="63" cy="37" r="6" fill="#ffd43b" />
-                      {/* Sky-blue torso + yellow heart */}
-                      <path d="M22 76 C22 57 29 53 40 53 C51 53 58 57 58 76 Z" fill="#2196f3" />
-                      <path d="M40 69 C35 65 33 61 36 59 C38 57.5 40 59.5 40 59.5 C40 59.5 42 57.5 44 59 C47 61 45 65 40 69 Z" fill="#ffd43b" />
-                      {/* Round white head with sky-blue rim */}
-                      <circle cx="40" cy="36" r="19" fill="#f8fafc" stroke="#2196f3" strokeWidth="3.5" />
-                      {/* Big dark-blue sparkling eyes */}
-                      <circle cx="32.5" cy="34" r="5" fill="#0d3b66" />
-                      <circle cx="47.5" cy="34" r="5" fill="#0d3b66" />
-                      <circle cx="34" cy="32.5" r="1.8" fill="#ffffff" />
-                      <circle cx="49" cy="32.5" r="1.8" fill="#ffffff" />
-                      {/* Rosy pink cheeks */}
-                      <circle cx="25.5" cy="40" r="3.4" fill="#f783ac" opacity="0.85" />
-                      <circle cx="54.5" cy="40" r="3.4" fill="#f783ac" opacity="0.85" />
-                      {/* Happy smiling mouth */}
-                      <path d="M32 43 Q40 51 48 43 Z" fill="#6b1d2b" />
-                    </svg>
-                  )}
-
-                  <div className="teacher-text">
-                    <span className="teacher-name">{lang === "hi" ? meta.name : meta.nameEn}</span>
-                    <span className="teacher-tagline">{lang === "hi" ? meta.tagline : meta.taglineEn}</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Fluid Auto-Fit Subject Filter Tray */}
-          <div role="group" aria-label="विषय चुनें" className="category-tray">
-            {CATEGORIES.map((cat) => {
-              const isSelected = category === cat.id;
-              const CatIcon = cat.Icon;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setCategory(cat.id)}
-                  className={`category-btn inline-flex items-center gap-1.5 ${
-                    isSelected
-                      ? "bg-amber-400 text-slate-950 shadow-sm"
-                      : "text-slate-300 hover:bg-white/[0.08] hover:text-white"
-                  }`}
-                >
-                  <CatIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{lang === "hi" ? cat.labelHi : cat.labelEn}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Difficulty Level Selector (Easy 3-5y / Medium 6-8y / Hard 8-10y) */}
-          <div role="group" aria-label="Difficulty level" className="mt-2 flex flex-wrap justify-center gap-2">
-            {DIFFICULTIES.map((d) => {
-              const isSelected = difficulty === d.id;
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setDifficulty(d.id)}
-                  className={`rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
-                    isSelected
-                      ? d.id === "hard"
-                        ? "border-rose-300 bg-rose-500/25 text-rose-100 shadow-sm"
-                        : d.id === "medium"
-                          ? "border-sky-300 bg-sky-500/25 text-sky-100 shadow-sm"
-                          : "border-emerald-300 bg-emerald-500/25 text-emerald-100 shadow-sm"
-                      : "border-white/12 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]"
-                  }`}
-                >
-                  {lang === "hi" ? `${d.labelHi} · ${d.ageHi}` : `${d.labelEn} · ${d.ageEn}`}
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={startGame}
-            className="toy-btn start-cta-btn inline-flex items-center justify-center gap-2 [--toy-shadow:#0f766e] bg-gradient-to-b from-emerald-400 to-teal-500 text-slate-950"
-          >
-            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-            <span>
-              {currentIdx > 0
-                ? lang === "hi"
-                  ? "जारी रखें"
-                  : "Continue"
-                : lang === "hi"
-                  ? "शुरू करो"
-                  : "Start Game"}
-            </span>
-          </button>
-        </motion.div>
-      </div>
+      <StartScreen
+        lang={lang}
+        onChangeLang={changeLanguage}
+        characterId={characterId}
+        onSelectTeacher={handleSelectTeacher}
+        category={category}
+        onSelectCategory={handleSelectCategory}
+        difficulty={difficulty}
+        onSelectDifficulty={handleSelectDifficulty}
+        childName={childName}
+        onChangeChildName={setChildName}
+        micEnabled={mic.micEnabled}
+        onToggleMic={mic.setMicEnabled}
+        hasMicConsent={mic.hasParentConsent}
+        consentOpen={mic.consentOpen}
+        onCloseConsent={() => mic.setConsentOpen(false)}
+        onGrantConsent={mic.grantParentConsent}
+        onPlay={handlePlay}
+      />
     );
   }
 
@@ -686,7 +479,7 @@ export default function VaigyanikUnclePage() {
           <div className="flex min-w-0 items-center gap-[clamp(8px,1.5vw,18px)]">
             <button
               type="button"
-              onClick={exitToMenu}
+              onClick={handleExitToMenu}
               className="header-back-btn inline-flex items-center gap-1.5 border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] text-slate-100"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -716,6 +509,112 @@ export default function VaigyanikUnclePage() {
           </div>
 
           <div className="flex shrink-0 items-center gap-[clamp(4px,0.9vw,10px)]">
+            {/* Clickable Cartoon Voice VU Meter (shows disconnected/connected + taps to request permission & resolve!) */}
+            {mic.micEnabled && (
+              <button
+                type="button"
+                onClick={() => void mic.connectMic(lang)}
+                aria-label={
+                  mic.micConn === "connected"
+                    ? lang === "hi" ? "माइक जुड़ा है" : "Mic connected"
+                    : lang === "hi" ? "माइक डिस्कनेक्ट है — जोड़ने के लिए टैप करें" : "Mic disconnected — tap to connect"
+                }
+                title={
+                  mic.micState === "listening"
+                    ? mic.lastHeard
+                      ? `${lang === "hi" ? "सुना" : "Heard"}: ${mic.lastHeard}`
+                      : lang === "hi" ? "माइक सुन रहा है..." : "Mic is listening..."
+                    : mic.micConn === "connected"
+                      ? lang === "hi" ? "माइक जुड़ा है" : "Mic connected"
+                      : lang === "hi" ? "माइक जोड़ने के लिए टैप करें" : "Tap to connect mic"
+                }
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 transition-all cursor-pointer ${
+                  mic.micState === "listening"
+                    ? "border-emerald-300/80 bg-emerald-500/25 shadow-[0_0_14px_rgba(16,185,129,0.5)]"
+                    : mic.micConn === "denied" || mic.micConn === "offline"
+                      ? "border-rose-400/70 bg-rose-500/20"
+                      : mic.micConn === "connected"
+                        ? "border-emerald-400/45 bg-emerald-950/60"
+                        : "border-amber-400/50 bg-amber-500/15"
+                }`}
+              >
+                {/* Tiny smiling/sleeping cartoon mic buddy */}
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+                  <rect
+                    x="7"
+                    y="2.5"
+                    width="10"
+                    height="13"
+                    rx="5"
+                    fill={
+                      mic.micState === "listening"
+                        ? "#34d399"
+                        : mic.micConn === "denied" || mic.micConn === "offline"
+                          ? "#fb7185"
+                          : mic.micConn === "connected"
+                            ? "#38bdf8"
+                            : "#fbbf24"
+                    }
+                    stroke="#0f172a"
+                    strokeWidth="1.4"
+                  />
+                  <circle cx="10.2" cy="7.5" r="1" fill="#0f172a" />
+                  <circle cx="13.8" cy="7.5" r="1" fill="#0f172a" />
+                  <path
+                    d={
+                      mic.micConn === "denied" || mic.micConn === "offline"
+                        ? "M10.2 12 Q12 10.4 13.8 12"
+                        : "M10.2 10.6 Q12 12.2 13.8 10.6"
+                    }
+                    fill="none"
+                    stroke="#0f172a"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                  />
+                  <path d="M5 11.5 A7 7 0 0 0 19 11.5" fill="none" stroke="#e2e8f0" strokeWidth="1.6" strokeLinecap="round" />
+                  <line x1="12" y1="18.5" x2="12" y2="21.5" stroke="#e2e8f0" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+                {/* 5 colorful live VU bars or Disconnected badge */}
+                {mic.micConn !== "connected" && mic.micState !== "listening" ? (
+                  <span className="text-[10px] font-black text-amber-200 whitespace-nowrap">
+                    {mic.micConn === "offline"
+                      ? lang === "hi" ? "ऑफ़लाइन" : "Offline"
+                      : mic.micConn === "denied"
+                        ? lang === "hi" ? "बंद · टैप करें" : "Blocked"
+                        : lang === "hi" ? "जोड़ें" : "Connect"}
+                  </span>
+                ) : (
+                  <div className="flex h-4 items-end gap-[2.5px]">
+                    {[
+                      { w: 0.55, color: "bg-emerald-400" },
+                      { w: 0.85, color: "bg-sky-400" },
+                      { w: 1.0, color: "bg-amber-300" },
+                      { w: 0.8, color: "bg-pink-400" },
+                      { w: 0.5, color: "bg-violet-400" },
+                    ].map((bar, bi) => {
+                      const active = mic.micState === "listening";
+                      const pct = active
+                        ? Math.max(22, Math.min(100, Math.round((0.18 + mic.micLevel * 0.95) * bar.w * 100)))
+                        : 22;
+                      return (
+                        <span
+                          key={bi}
+                          style={{ height: `${pct}%` }}
+                          className={`w-[3px] rounded-full transition-[height] duration-75 ${
+                            active ? bar.color : "bg-emerald-400/55"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
+                {mic.micState === "listening" && mic.lastHeard && (
+                  <span className="hidden sm:inline max-w-[76px] truncate text-[10px] font-extrabold text-emerald-200">
+                    {mic.lastHeard}
+                  </span>
+                )}
+              </button>
+            )}
             <div
               role="group"
               aria-label="Language"
@@ -831,6 +730,44 @@ export default function VaigyanikUnclePage() {
                       <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{lang === "hi" ? "सुनो" : "Listen"}</span>
                     </button>
+                    {mic.micEnabled && (
+                      <button
+                        type="button"
+                        disabled={isBusy || phase === "solved" || revealedOptionCount < currentQ.options.length}
+                        onClick={() => {
+                          if (mic.micState === "listening") {
+                            mic.cancelMic();
+                            return;
+                          }
+                          void mic.listenOnce({
+                            options: currentQ.options,
+                            optionsEn: currentQ.optionsEn,
+                            correctAnswer: currentQ.answer,
+                            lang,
+                            onPick: (opt) => selectOption(opt),
+                          });
+                        }}
+                        title={lang === "hi" ? "बोलकर जवाब दें" : "Answer by voice"}
+                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-extrabold transition ${
+                          mic.micState === "listening"
+                            ? "border-rose-300 bg-rose-600 text-white shadow-lg"
+                            : "border-sky-300/40 bg-sky-800/80 text-sky-50 hover:bg-sky-700/90 disabled:opacity-45"
+                        }`}
+                      >
+                        {mic.micState === "listening" ? (
+                          <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {mic.micState === "listening"
+                            ? lang === "hi" ? "सुन रहा..." : "Listening..."
+                            : mic.micState === "checking"
+                              ? lang === "hi" ? "जाँच..." : "Checking..."
+                              : lang === "hi" ? "बोलो" : "Speak"}
+                        </span>
+                      </button>
+                    )}
                     {phase === "solved" && (
                       <button
                         type="button"
@@ -844,46 +781,6 @@ export default function VaigyanikUnclePage() {
                   </div>
                 </div>
               </div>
-
-              <AnimatePresence>
-                {superStreakBanner && (
-                  <motion.div
-                    initial={{ y: -8, scale: 0.9, opacity: 0 }}
-                    animate={{ y: 0, scale: 1, opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="rounded-full border border-white/40 bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-1 text-xs font-black text-slate-950 shadow-lg"
-                  >
-                    अरे वाह, मेरे लड्डू! लगातार 3 सही जवाब!
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* 3-Streak Mischief Reward ("शरारत बटन"): Balloon Pop or 3D Joker Hat! */}
-              <AnimatePresence>
-                {prankUnlocked && (
-                  <motion.div
-                    initial={{ scale: 0.7, y: -6, opacity: 0 }}
-                    animate={{ scale: 1, y: 0, opacity: 1 }}
-                    exit={{ scale: 0.7, opacity: 0 }}
-                    className="pointer-events-auto flex items-center gap-2 pt-1"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => triggerPrankReward("balloon")}
-                      className="toy-btn animate-bounce rounded-full border-2 border-pink-200 bg-gradient-to-r from-pink-500 to-rose-500 [--toy-shadow:#9d174d] px-3.5 py-1.5 text-xs sm:text-sm font-black text-white shadow-xl cursor-pointer"
-                    >
-                      {lang === "hi" ? "शरारत: गुब्बारा फोड़ो!" : "Prank: Pop Balloon!"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => triggerPrankReward("joker_hat")}
-                      className="toy-btn animate-bounce rounded-full border-2 border-amber-200 bg-gradient-to-r from-purple-500 to-indigo-600 [--toy-shadow:#4c1d95] px-3.5 py-1.5 text-xs sm:text-sm font-black text-white shadow-xl cursor-pointer"
-                    >
-                      {lang === "hi" ? "शरारत: जोकर टोपी!" : "Prank: Joker Hat!"}
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </div>
           )}
 
@@ -914,74 +811,191 @@ export default function VaigyanikUnclePage() {
             )}
           </AnimatePresence>
 
-          {/* Bottom 4 Large Picture Cards (2x2 on Portrait Phone, 4-across on Laptop, ZERO क ख ग घ labels, ZERO emojis!) */}
+          {/* Bottom 4 Large Picture Cards — pure CSS visibility/pop (zero stuck opacity, zero faded blinking!) */}
           {!isFinished && currentQ && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-2.5 sm:px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2">
-              <div className="pointer-events-auto mx-auto grid w-full max-w-[min(100%,56rem)] grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-                {currentQ.options.map((opt, idx) => {
-                  const isCorrectPicked = selectedOption === opt && opt === currentQ.answer;
-                  const isWrongPicked = lastWrongOption === opt;
-                  const isSpokenHighlight = highlightedOptionIdx === idx;
-                  const isColorQuestion =
-                    currentQ.category === "colors" ||
-                    currentQ.options.filter((o, i) =>
-                      Boolean(getColorOptionStyle(`${o} ${currentQ.optionsEn?.[i] ?? ""}`))
-                    ).length >= 2;
-                  const trueColor = isColorQuestion
-                    ? getColorOptionStyle(`${opt} ${currentQ.optionsEn?.[idx] ?? ""}`)
-                    : null;
-                  const displayRaw = lang === "en" ? (currentQ.optionsEn?.[idx] ?? opt) : opt;
-                  const cleanText = stripOptionEmoji(displayRaw);
+              {/* 3-Streak Banner & Mischief Reward Buttons docked cleanly above cards (never covering face or blackboard) */}
+              {(superStreakBanner || prankUnlocked) && (
+                <div className="mb-2 flex flex-col items-center gap-1.5">
+                  <AnimatePresence>
+                    {superStreakBanner && (
+                      <motion.div
+                        initial={{ y: 8, scale: 0.9, opacity: 0 }}
+                        animate={{ y: 0, scale: 1, opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="rounded-full border border-white/40 bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-1 text-xs font-black text-slate-950 shadow-lg"
+                      >
+                        अरे वाह, मेरे लड्डू! लगातार 3 सही जवाब!
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <AnimatePresence>
+                    {prankUnlocked && (
+                      <motion.div
+                        initial={{ scale: 0.8, y: 8, opacity: 0 }}
+                        animate={{ scale: 1, y: 0, opacity: 1 }}
+                        exit={{ scale: 0.8, opacity: 0 }}
+                        className="pointer-events-auto flex flex-wrap items-center justify-center gap-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => triggerPrankReward("balloon")}
+                          className="toy-btn rounded-full border-2 border-pink-200 bg-gradient-to-r from-pink-500 to-rose-500 [--toy-shadow:#9d174d] px-3.5 py-1.5 text-xs sm:text-sm font-black text-white shadow-xl cursor-pointer"
+                        >
+                          {lang === "hi" ? "शरारत: गुब्बारा फोड़ो!" : "Prank: Pop Balloon!"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => triggerPrankReward("joker_hat")}
+                          className="toy-btn rounded-full border-2 border-amber-200 bg-gradient-to-r from-purple-500 to-indigo-600 [--toy-shadow:#4c1d95] px-3.5 py-1.5 text-xs sm:text-sm font-black text-white shadow-xl cursor-pointer"
+                        >
+                          {lang === "hi" ? "शरारत: जोकर टोपी!" : "Prank: Joker Hat!"}
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )}
 
-                  return (
-                    <motion.div
-                      key={`${currentQ.id}-${opt}`}
-                      animate={
-                        isWrongPicked
-                          ? { x: [0, -6, 6, -4, 4, 0] }
-                          : isCorrectPicked
-                            ? { scale: [1, 1.06, 1] }
+              {revealedOptionCount === 0 ? (
+                <div className="mx-auto flex max-w-xs items-center justify-center gap-2 rounded-full border border-white/25 bg-slate-950/75 px-4 py-2.5 text-sm font-extrabold text-amber-200 shadow-lg backdrop-blur-sm">
+                  <Volume2 className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                  <span>{lang === "hi" ? "ध्यान से सुनो..." : "Listen carefully..."}</span>
+                </div>
+              ) : (
+                <div className="pointer-events-auto mx-auto grid w-full max-w-[min(100%,56rem)] grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
+                  {currentQ.options.map((opt, idx) => {
+                    const isRevealed = idx < revealedOptionCount;
+                    const isCorrectPicked = selectedOption === opt && opt === currentQ.answer;
+                    const isWrongPicked = lastWrongOption === opt;
+                    const isSpokenHighlight = highlightedOptionIdx === idx;
+                    const allSpoken = revealedOptionCount >= currentQ.options.length;
+                    const isColorQuestion =
+                      currentQ.category === "colors" ||
+                      currentQ.options.filter((o, i) =>
+                        Boolean(getColorOptionStyle(`${o} ${currentQ.optionsEn?.[i] ?? ""}`))
+                      ).length >= 2;
+                    const trueColor = isColorQuestion
+                      ? getColorOptionStyle(`${opt} ${currentQ.optionsEn?.[idx] ?? ""}`)
+                      : null;
+                    const displayRaw = lang === "en" ? (currentQ.optionsEn?.[idx] ?? opt) : opt;
+                    const cleanText = stripOptionEmoji(displayRaw);
+
+                    return (
+                      <div
+                        key={`${currentQ.id}-${idx}`}
+                        className={`relative transition-all duration-200 ${
+                          !isRevealed
+                            ? "opacity-0 scale-90 translate-y-2 pointer-events-none"
                             : isSpokenHighlight
-                              ? { scale: 1.03 }
-                              : { scale: 1 }
-                      }
-                      transition={{ duration: 0.25 }}
-                    >
-                      <button
-                        type="button"
-                        disabled={
-                          selectedOption === currentQ.answer ||
-                          phase === "solved" ||
-                          phase === "explaining" ||
-                          (phase === "guide" && opt !== currentQ.answer)
-                        }
-                        onClick={() => selectOption(opt)}
-                        className={`toy-btn flex w-full min-w-0 min-h-[80px] sm:min-h-[90px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition overflow-hidden ${
-                          phase === "guide" && opt === currentQ.answer
-                            ? "animate-pulse ring-4 ring-emerald-300 shadow-[0_0_28px_rgba(52,211,153,0.75)] "
-                            : phase === "guide" && opt !== currentQ.answer
-                              ? "opacity-40 cursor-not-allowed "
-                              : phase === "explaining"
-                                ? "opacity-75 cursor-wait "
-                                : "cursor-pointer "
-                        }${
-                          isCorrectPicked
-                            ? "bg-gradient-to-b from-emerald-400 to-green-600 [--toy-shadow:#14532d] text-white ring-2 ring-emerald-200"
-                            : isWrongPicked
-                              ? "bg-gradient-to-b from-rose-500 to-rose-700 [--toy-shadow:#7f1d1d] text-white ring-2 ring-rose-300"
-                              : trueColor
-                                ? trueColor.tileClass
-                                : getSemanticOptionTileClass(opt, OPTION_STYLES[idx % OPTION_STYLES.length])
+                              ? "opacity-100 scale-105 -translate-y-1.5 z-10"
+                              : "opacity-100 scale-100 translate-y-0"
                         }`}
                       >
-                        <OptionArtwork label={displayRaw} size={42} />
-                        <span className="text-[clamp(0.92rem,3vw,1.12rem)] font-black leading-tight">
-                          {cleanText}
-                        </span>
-                      </button>
-                    </motion.div>
-                  );
-                })}
+                        <button
+                          type="button"
+                          disabled={
+                            !isRevealed ||
+                            !allSpoken ||
+                            isBusy ||
+                            selectedOption === currentQ.answer ||
+                            phase === "solved" ||
+                            phase === "explaining" ||
+                            (phase === "guide" && opt !== currentQ.answer)
+                          }
+                          onClick={() => {
+                            mic.cancelMic();
+                            selectOption(opt);
+                          }}
+                          className={`toy-btn flex w-full min-w-0 min-h-[80px] sm:min-h-[90px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center transition-all duration-150 overflow-hidden ${
+                            isSpokenHighlight
+                              ? "ring-4 ring-yellow-300 shadow-[0_0_28px_rgba(253,224,71,0.95)] brightness-110 cursor-wait "
+                              : phase === "guide" && opt === currentQ.answer
+                                ? "ring-4 ring-emerald-300 shadow-[0_0_24px_rgba(52,211,153,0.85)] "
+                                : phase === "guide" && opt !== currentQ.answer
+                                  ? "opacity-40 cursor-not-allowed "
+                                  : phase === "explaining"
+                                    ? "cursor-wait "
+                                    : allSpoken && !isBusy
+                                      ? "cursor-pointer "
+                                      : "cursor-wait "
+                          }${
+                            isCorrectPicked
+                              ? "bg-gradient-to-b from-emerald-400 to-green-600 [--toy-shadow:#14532d] text-white ring-2 ring-emerald-200"
+                              : isWrongPicked
+                                ? "bg-gradient-to-b from-rose-500 to-rose-700 [--toy-shadow:#7f1d1d] text-white ring-2 ring-rose-300"
+                                : trueColor
+                                  ? trueColor.tileClass
+                                  : getSemanticOptionTileClass(opt, OPTION_STYLES[idx % OPTION_STYLES.length])
+                          }`}
+                        >
+                          {/^\d+$/.test(cleanText) || Array.from(cleanText).length === 1 ? (
+                            <span className="text-[clamp(1.65rem,5.2vw,2.35rem)] font-black leading-none tracking-tight drop-shadow-sm">
+                              {cleanText}
+                            </span>
+                          ) : (
+                            <>
+                              <OptionArtwork label={displayRaw} size={42} />
+                              <span className="text-[clamp(0.92rem,3vw,1.12rem)] font-black leading-tight">
+                                {cleanText}
+                              </span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Optional Voice Mode status notice (no blocking confirmation popup!) */}
+          {(mic.micNotice || mic.micState === "noMatch" || mic.micState === "denied" || mic.micState === "unsupported") && (
+            <div className="pointer-events-none absolute left-1/2 top-20 z-30 max-w-[92vw] -translate-x-1/2 rounded-full border border-white/25 bg-slate-950/92 px-4 py-1.5 text-center text-xs font-bold text-amber-200 shadow-lg">
+              {mic.micNotice
+                ? mic.micNotice
+                : mic.micState === "denied"
+                  ? lang === "hi" ? "माइक की अनुमति बंद है — बटन दबाकर चुनें।" : "Mic permission denied — please tap an answer."
+                  : mic.micState === "unsupported"
+                    ? lang === "hi" ? "इस ब्राउज़र में माइक उपलब्ध नहीं — बटन दबाएँ।" : "Voice not supported here — please tap."
+                    : lang === "hi"
+                      ? "बोलो बेटा, कोशिश करो! दोबारा बोलो या बटन दबाओ।"
+                      : "Keep trying! Say it again or tap a button!"}
+            </div>
+          )}
+
+          {/* DPDP Act Parent Opt-In Modal (Mic is OFF by default; ZERO audio stored) */}
+          {mic.consentOpen && (
+            <div className="pointer-events-auto absolute inset-0 z-40 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
+              <div className="w-full max-w-sm rounded-3xl border border-sky-400/40 bg-slate-900 p-5 text-center shadow-2xl">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-sky-500/20 text-sky-300">
+                  <Mic className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-black text-white">
+                  {lang === "hi" ? "माता-पिता की अनुमति (वॉइस मोड)" : "Parent Consent (Voice Mode)"}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                  {lang === "hi"
+                    ? "वॉइस मोड पूरी तरह वैकल्पिक है और कोई भी आवाज़ रिकॉर्ड या सेव नहीं की जाती। आप कभी भी केवल बटन टैप करके खेल सकते हैं।"
+                    : "Voice Mode is completely optional and zero child audio is ever saved or stored. Children can always play using tap buttons only."}
+                </p>
+                <div className="mt-4 flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => mic.setConsentOpen(false)}
+                    className="rounded-full border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
+                  >
+                    {lang === "hi" ? "अभी नहीं" : "Not now"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={mic.grantParentConsent}
+                    className="rounded-full bg-sky-500 px-4 py-2 text-xs font-black text-white shadow hover:bg-sky-400"
+                  >
+                    {lang === "hi" ? "अनुमति दें" : "Allow Mic"}
+                  </button>
+                </div>
               </div>
             </div>
           )}

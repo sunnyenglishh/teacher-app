@@ -44,3 +44,8 @@ next-env.d.ts
 /tools/.piper_cache/
 
 tools/rhubarb/
+*.zip
+/maya2_audition_48/
+/maya2_casting_test/
+/tools/_*.json
+/tools/_*.txt

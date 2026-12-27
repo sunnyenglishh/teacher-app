@@ -416,10 +416,10 @@ export function renderAdminHtml() {
       box.innerHTML = '<div class="col-span-full rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-center text-xs text-slate-400">Loading all 4 teachers (HI + EN)...</div>';
       const teachers = [
         { id: 'meethi_madam', name: 'मीठी मैडम (Meethi Madam)', voice: 'Ahana', accent: 'from-pink-500 to-rose-400' },
-        { id: 'scientist', name: 'वैज्ञानिक अंकल (Scientist Uncle)', voice: 'Ritvik', accent: 'from-sky-500 to-cyan-400' },
-        { id: 'aryabhata', name: 'आर्यभट्ट जी (Aryabhata Ji)', voice: 'Siddhant', accent: 'from-amber-500 to-yellow-400' },
-        { id: 'danda_sir', name: 'जादू सर (Jadu Sir)', voice: 'Abhay', accent: 'from-violet-500 to-purple-400' },
-        { id: 'gappu_robot', name: 'गप्पू रोबोट (Gappu Robot)', voice: 'Nakul', accent: 'from-sky-400 to-blue-500' },
+        { id: 'scientist', name: 'वैज्ञानिक अंकल (Scientist Uncle)', voice: 'Satvik', accent: 'from-sky-500 to-cyan-400' },
+        { id: 'aryabhata', name: 'आर्यभट्ट जी (Aryabhata Ji)', voice: 'Satvik', accent: 'from-amber-500 to-yellow-400' },
+        { id: 'danda_sir', name: 'जादू सर (Jadu Sir)', voice: 'Satvik', accent: 'from-violet-500 to-purple-400' },
+        { id: 'gappu_robot', name: 'गप्पू रोबोट (Gappu Robot)', voice: 'Satvik', accent: 'from-sky-400 to-blue-500' },
       ];
       const results = await Promise.all(
         teachers.map(async (t) => {
@@ -459,7 +459,19 @@ export function renderAdminHtml() {
                   missingList.slice(0, 24).map(c => '<span class="rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] text-rose-300">' + c + '</span>').join('') +
                   (missingTotal > 24 ? '<span class="px-1.5 py-0.5 text-[10px] text-slate-400">+' + (missingTotal - 24) + ' more</span>' : '') +
                 '</div></details>'
-              : '<div class="mt-2 text-[11px] font-semibold text-emerald-400">All MP3 files verified on disk</div>') +
+              : '<div class="mt-2 text-[11px] font-semibold text-emerald-400">All Q/Exp/Sys MP3 verified on disk</div>') +
+            ((data.totalMismatched ?? 0) > 0
+              ? '<details class="mt-1"><summary class="cursor-pointer text-[11px] font-semibold text-amber-300 hover:text-amber-200">Mismatched Voice: ' + data.totalMismatched + ' clip(s) (view)</summary>' +
+                '<div class="mt-1 flex flex-wrap gap-1">' +
+                  (data.mismatchedSample || []).map(c => '<span class="rounded border border-amber-500/30 bg-amber-950/40 px-1.5 py-0.5 font-mono text-[10px] text-amber-200">' + c + '</span>').join('') +
+                '</div></details>'
+              : '<div class="mt-1 text-[11px] font-semibold text-emerald-400">Mismatched Voice: 0</div>') +
+            ((data.missingOptionsCount ?? 0) > 0
+              ? '<details class="mt-1"><summary class="cursor-pointer text-[11px] font-semibold text-rose-300 hover:text-rose-200">Missing Option Audio: ' + data.missingOptionsCount + ' (view)</summary>' +
+                '<div class="mt-1 flex flex-wrap gap-1">' +
+                  (data.missingOptionsSample || []).map(c => '<span class="rounded border border-rose-500/30 bg-rose-950/40 px-1.5 py-0.5 text-[10px] text-rose-200">' + c + '</span>').join('') +
+                '</div></details>'
+              : '<div class="mt-1 text-[11px] font-semibold text-emerald-400">Option Audio: 100% mapped</div>') +
           '</div>'
         );
       }
@@ -468,7 +480,7 @@ export function renderAdminHtml() {
         '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">' +
           '<div class="flex items-center justify-between">' +
             '<div><h3 class="text-sm font-bold text-white">' + t.name + '</h3><div class="text-[11px] text-slate-400">ID: <code>' + t.id + '</code></div></div>' +
-            '<span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">Maya: ' + t.voice + '</span>' +
+            '<span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">Maya: ' + (t.hi?.lockedVoice || t.voice) + '</span>' +
           '</div>' +
           '<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">' +
             renderLangBlock('Hindi (HI)', t.hi, t.accent) +
