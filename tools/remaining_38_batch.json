@@ -1,0 +1,218 @@
+[
+  {
+    "id": "meethi_intro",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "नमस्ते मेरे प्यारे बच्चों! मैं हूँ मीठी मैडम! चलो खेलते-खेलते सीखते हैं!"
+  },
+  {
+    "id": "meethi_happy_1",
+    "lang": "hi",
+    "voice": "Ahana",
+    "text": "अरे वाह, मेरे लड्डू! बिल्कुल सही जवाब!"
+  },
+  {
+    "id": "en_meethi_madam_intro",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Hello my little stars! I am Meethi Madam! Let us play and learn together!"
+  },
+  {
+    "id": "en_meethi_madam_happy_1",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Wonderful job, my sweet star! That is completely right!"
+  },
+  {
+    "id": "en_meethi_madam_wrong_1",
+    "lang": "en",
+    "voice": "Ahana",
+    "text": "Oh, nice try! Let us figure this out together!"
+  },
+  {
+    "id": "farewell_good",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "शाबाश छोटे वैज्ञानिक! आज तुमने कमाल कर दिया! कल फिर मिलेंगे!"
+  },
+  {
+    "id": "en_scientist_intro",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Hello young explorer! I am Scientist Uncle! Welcome to my fun lab!"
+  },
+  {
+    "id": "en_scientist_happy_1",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Boom! Your brain is super sharp! Awesome answer!"
+  },
+  {
+    "id": "en_scientist_wrong_1",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Good try! Even great scientists test twice. Let us check together!"
+  },
+  {
+    "id": "touch_scientist_nose_hi",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "ज़ूम-बज़्ज़! नाक मत दबाओ, मेरी लैब में कोई रॉकेट लॉन्च हो जाएगा! पढ़ाई पर ध्यान दो बेटा।"
+  },
+  {
+    "id": "touch_scientist_head_hi",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "यूरेका! मेरे सिर पर टैप किया और नया आइडिया आ गया! पर अभी सवाल हल करो।"
+  },
+  {
+    "id": "touch_scientist_body_hi",
+    "lang": "hi",
+    "voice": "Ritvik",
+    "text": "अरे! मेरा एक्सपेरिमेंट हिल गया! शैतानी बंद करो और सुपर साइंटिस्ट बनो!"
+  },
+  {
+    "id": "touch_scientist_nose_en",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Bzzt! Don't push my nose—you might launch a rocket in the lab! Back to science!"
+  },
+  {
+    "id": "touch_scientist_head_en",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Eureka! You tapped my head and unlocked a new idea! Now solve this quiz!"
+  },
+  {
+    "id": "touch_scientist_body_en",
+    "lang": "en",
+    "voice": "Ritvik",
+    "text": "Whoa! You shook my experiment! Stop playing around and be a super scientist!"
+  },
+  {
+    "id": "arya_wrong_1",
+    "lang": "hi",
+    "voice": "Siddhant",
+    "text": "चिंता मत करो बालक! प्रयास से ही ज्ञान मिलता है। चलो साथ में समझते हैं!"
+  },
+  {
+    "id": "en_aryabhata_intro",
+    "lang": "en",
+    "voice": "Siddhant",
+    "text": "Namaste young scholar! I am Aryabhata Ji! Ready for wisdom and fun?"
+  },
+  {
+    "id": "en_aryabhata_happy_1",
+    "lang": "en",
+    "voice": "Siddhant",
+    "text": "Zero mistakes, full marks! Brilliant work, young scholar!"
+  },
+  {
+    "id": "en_aryabhata_wrong_1",
+    "lang": "en",
+    "voice": "Siddhant",
+    "text": "Do not worry! Every mistake teaches us something new. Let us solve it together!"
+  },
+  {
+    "id": "touch_aryabhata_nose_hi",
+    "lang": "hi",
+    "voice": "Siddhant",
+    "text": "बेटा, ध्यान की मुद्रा में नाक को मत छेड़ो! ज्ञान पाने आए हो, चलो सवाल पर ध्यान दो।"
+  },
+  {
+    "id": "touch_aryabhata_head_hi",
+    "lang": "hi",
+    "voice": "Siddhant",
+    "text": "आशीर्वाद है बेटा, पर मेरा सिर छूने से ज़्यादा ज़रूरी अपना दिमाग चलाना है!"
+  },
+  {
+    "id": "touch_aryabhata_body_hi",
+    "lang": "hi",
+    "voice": "Siddhant",
+    "text": "अरेरे, यह तो आश्रम का नियम नहीं है! शांति से बैठो और सही उत्तर चुनें।"
+  },
+  {
+    "id": "touch_aryabhata_nose_en",
+    "lang": "en",
+    "voice": "Siddhant",
+    "text": "Dear child, please don't poke a meditating sage's nose! Focus your mind on learning!"
+  },
+  {
+    "id": "touch_aryabhata_head_en",
+    "lang": "en",
+    "voice": "Siddhant",
+    "text": "Blessings, child—but using your own brain works better than tapping mine!"
+  },
+  {
+    "id": "touch_aryabhata_body_en",
+    "lang": "en",
+    "voice": "Siddhant",
+    "text": "Oh my, that's not the Gurukul way! Sit calmly and pick the right answer!"
+  },
+  {
+    "id": "intro_danda",
+    "lang": "hi",
+    "voice": "Abhay",
+    "text": "चुप-चाप बैठो... अरे नहीं, पहले मुस्कुराओ! मैं हूँ जादू सर!"
+  },
+  {
+    "id": "danda_happy_1",
+    "lang": "hi",
+    "voice": "Abhay",
+    "text": "छू-मंतर, जवाब अंदर! वाह, मेरी जादुई छड़ी भी खुश हो गई!"
+  },
+  {
+    "id": "en_danda_sir_intro",
+    "lang": "en",
+    "voice": "Abhay",
+    "text": "Sit straight... haha just kidding, smile first! I am Jadu Sir!"
+  },
+  {
+    "id": "en_danda_sir_happy_1",
+    "lang": "en",
+    "voice": "Abhay",
+    "text": "Abracadabra, right answer! Even my magic wand is cheering!"
+  },
+  {
+    "id": "en_danda_sir_wrong_1",
+    "lang": "en",
+    "voice": "Abhay",
+    "text": "Whoops, the magic slipped a little! Let us count together!"
+  },
+  {
+    "id": "touch_danda_sir_nose_hi",
+    "lang": "hi",
+    "voice": "Abhay",
+    "text": "अरेरे! मेरी नाक पर हाथ मत लगाओ बेटा, पढ़ाई करने आए हो या नाक दबाने?"
+  },
+  {
+    "id": "touch_danda_sir_head_hi",
+    "lang": "hi",
+    "voice": "Abhay",
+    "text": "ओए! सिर मत खुजाओ मेरा, दिमाग बहुत तेज़ चलता है! चलो सवाल का जवाब दो।"
+  },
+  {
+    "id": "touch_danda_sir_body_hi",
+    "lang": "hi",
+    "voice": "Abhay",
+    "text": "हटो-हटो, गुदगुदी हो रही है! तुम बहुत शैतान हो गए हो, अब जल्दी सही जवाब दो!"
+  },
+  {
+    "id": "touch_danda_sir_nose_en",
+    "lang": "en",
+    "voice": "Abhay",
+    "text": "Hey! Don't poke my nose! Did you come here to study or to press my nose button?"
+  },
+  {
+    "id": "touch_danda_sir_head_en",
+    "lang": "en",
+    "voice": "Abhay",
+    "text": "Whoa! Watch the head, my brain is already sharp! Now focus and answer the question!"
+  },
+  {
+    "id": "touch_danda_sir_body_en",
+    "lang": "en",
+    "voice": "Abhay",
+    "text": "Hey, stop tickling me! You're being super naughty today—now give me the right answer!"
+  }
+]
