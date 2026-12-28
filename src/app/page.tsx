@@ -31,6 +31,7 @@ import {
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
 import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
 import { StartScreen } from "@/components/StartScreen";
+import { getCharacterProfile } from "@/character/config/profiles";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { toggleReducedMotion, useReducedMotion } from "@/character/core/reducedMotionStore";
@@ -215,6 +216,7 @@ export default function VaigyanikUnclePage() {
     setCategory,
     setDifficulty,
     hydrateFromStorage,
+    resumeSavedRound,
     startGame,
     exitToMenu,
     restartRound,
@@ -258,6 +260,8 @@ export default function VaigyanikUnclePage() {
   };
 
   const [childName, setChildName] = useState("");
+  const [hydrated, setHydrated] = useState(false);
+  const [canResume, setCanResume] = useState(false);
   useEffect(() => {
     setChildName(getSavedChildName());
   }, []);
@@ -277,67 +281,84 @@ export default function VaigyanikUnclePage() {
       if (savedCat && ["all", "math", "english", "hindi", "science", "colors"].includes(savedCat)) {
         setCategory(savedCat);
       }
-      // Pure in-app state persistence: reload stays on the exact screen without touching URL routes!
+      // After reload mid-game, show one big "Continue / आगे खेलें" button so a user tap unlocks audio cleanly!
       if (window.localStorage.getItem("teacher_app_screen_v1") === "play") {
-        useGameStore.setState({ started: true });
+        setCanResume(true);
       }
     } catch {
       // ignore storage errors
+    } finally {
+      setHydrated(true);
     }
+    const onPopState = () => {
+      if (useGameStore.getState().started) {
+        try {
+          window.localStorage.setItem("teacher_app_screen_v1", "start");
+        } catch {}
+        exitToMenu();
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrateFromStorage]);
 
   const handlePlay = () => {
+    setCanResume(false);
     try {
       window.localStorage.setItem("teacher_app_screen_v1", "play");
+      window.history.pushState({ screen: "play" }, "");
     } catch {}
     void startGame();
   };
 
+  const handleResume = () => {
+    setCanResume(false);
+    try {
+      window.localStorage.setItem("teacher_app_screen_v1", "play");
+      window.history.pushState({ screen: "play" }, "");
+    } catch {}
+    void resumeSavedRound();
+  };
+
   const handleExitToMenu = () => {
+    setCanResume(false);
     try {
       window.localStorage.setItem("teacher_app_screen_v1", "start");
     } catch {}
     exitToMenu();
   };
 
-  // Start-screen fast prefetch: pre-parse active teacher GLB, warm 3D chunk, and
-  // preload ONLY manifest + selected teacher's tiny intro clip (~18KB Opus).
+  // Start-screen fast prefetch: pre-parse active teacher GLB using single source of truth MODEL_URLS,
+  // warm 3D chunk, and load ONLY the tiny active audio shard (~106-184 KB)!
   useEffect(() => {
-    if (started) return;
-    const activeUrl =
-      characterId === "gappu_robot"
-        ? "/models/gappu_robot.glb?v=4"
-        : characterId === "danda_sir"
-          ? "/models/danda_sir.glb"
-          : characterId === "aryabhata"
-            ? "/models/aryabhata.glb"
-            : characterId === "meethi_madam"
-              ? "/models/meethi_madam.glb"
-              : "/models/scientist.glb";
+    if (started || !hydrated) return;
+    const activeUrl = getCharacterProfile(characterId).originalModelUrl;
     const introId =
       characterId === "gappu_robot"
-        ? "gappu_welcome_1"
+        ? lang === "en" ? "en_gappu_robot_intro" : "pick_gappu_robot_hi"
         : characterId === "danda_sir"
-          ? "danda_welcome_1"
+          ? lang === "en" ? "en_danda_sir_welcome" : "danda_welcome_1"
           : characterId === "aryabhata"
-            ? "intro_aryabhata"
+            ? lang === "en" ? "en_aryabhata_welcome" : "intro_aryabhata"
             : characterId === "meethi_madam"
-              ? "meethi_welcome_1"
-              : "intro";
+              ? lang === "en" ? "en_meethi_madam_welcome" : "meethi_welcome_1"
+              : lang === "en" ? "en_scientist_welcome" : "intro";
     const prof = detectDeviceProfile();
     const tid = window.setTimeout(() => {
       void sharedAssetManager.preloadAndParse(activeUrl);
       if (!prof.saveData) {
         void import("@/components/LabScene3D");
-        void audioEngine.prefetchClipIds([introId]);
+        void audioEngine.loadShard(characterId, lang).then(() => {
+          void audioEngine.prefetchClipIds([introId]);
+        });
         if (characterId === "scientist") {
           void sharedAssetManager.preloadAndParse("/models/lab.glb");
         }
       }
     }, 80);
     return () => window.clearTimeout(tid);
-  }, [started, characterId]);
+  }, [started, hydrated, characterId, lang]);
 
   const currentQ = roundQuestions[currentIdx];
   const mic = useMicAnswer();
@@ -348,13 +369,14 @@ export default function VaigyanikUnclePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentQ?.id, phase]);
 
-  // Auto-activate microphone immediately once all 4 options finish speaking (zero manual "Speak" click needed!)
+  // Auto-activate microphone ONLY after explicit user permission (micConn === "connected") so popup never fires prematurely!
   useEffect(() => {
     if (
       !started ||
       isFinished ||
       !currentQ ||
       !mic.micEnabled ||
+      mic.micConn !== "connected" ||
       isBusy ||
       phase !== "asking" ||
       revealedOptionCount < currentQ.options.length ||
@@ -373,7 +395,7 @@ export default function VaigyanikUnclePage() {
     }, 250);
     return () => window.clearTimeout(tid);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started, isFinished, currentQ?.id, mic.micEnabled, isBusy, phase, revealedOptionCount, lang]);
+  }, [started, isFinished, currentQ?.id, mic.micEnabled, mic.micConn, isBusy, phase, revealedOptionCount, lang]);
 
   const handleSelectCategory = (cat: SubjectCategory) => {
     setCategory(cat);
@@ -437,6 +459,11 @@ export default function VaigyanikUnclePage() {
   const starCount = accuracyPct >= 80 ? 3 : accuracyPct >= 50 ? 2 : 1;
   const activeTeacher = TEACHER_META[characterId];
 
+  // Neutral splash until localStorage is hydrated (prevents hydration mismatch & flash)
+  if (!hydrated) {
+    return <div className="h-[100dvh] w-full bg-[#0f1629]" aria-busy="true" />;
+  }
+
   // ==================== FULL-SCREEN MOBILE-FIRST START / SELECTION SCREEN ====================
   if (!started) {
     return (
@@ -458,6 +485,8 @@ export default function VaigyanikUnclePage() {
         onCloseConsent={() => mic.setConsentOpen(false)}
         onGrantConsent={mic.grantParentConsent}
         onPlay={handlePlay}
+        canResume={canResume}
+        onResume={handleResume}
       />
     );
   }
@@ -724,11 +753,22 @@ export default function VaigyanikUnclePage() {
                   <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={replayQuestion}
-                      className="inline-flex items-center gap-1 rounded-full border border-emerald-300/40 bg-emerald-800/80 px-2.5 py-1 text-xs font-extrabold text-emerald-50 hover:bg-emerald-700/90"
+                      onClick={() => {
+                        audioEngine.unlockAudio();
+                        void replayQuestion();
+                      }}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-extrabold ${
+                        audioStatus.status === "error"
+                          ? "border-amber-300 bg-amber-400 text-slate-950 animate-pulse"
+                          : "border-emerald-300/40 bg-emerald-800/80 text-emerald-50 hover:bg-emerald-700/90"
+                      }`}
                     >
                       <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{lang === "hi" ? "सुनो" : "Listen"}</span>
+                      <span>
+                        {audioStatus.status === "error"
+                          ? lang === "hi" ? "टैप कर सुनें" : "Tap to hear"
+                          : lang === "hi" ? "सुनो" : "Listen"}
+                      </span>
                     </button>
                     {mic.micEnabled && (
                       <button
@@ -928,8 +968,10 @@ export default function VaigyanikUnclePage() {
                                   : getSemanticOptionTileClass(opt, OPTION_STYLES[idx % OPTION_STYLES.length])
                           }`}
                         >
-                          {/^\d+$/.test(cleanText) || Array.from(cleanText).length === 1 ? (
-                            <span className="text-[clamp(1.65rem,5.2vw,2.35rem)] font-black leading-none tracking-tight drop-shadow-sm">
+                          {/^\d+$/.test(cleanText) ||
+                          Array.from(cleanText).length === 1 ||
+                          /^baby of\b/i.test(currentQ.promptEn ?? currentQ.prompt) ? (
+                            <span className="text-[clamp(1.25rem,4.4vw,2rem)] font-black leading-none tracking-tight drop-shadow-sm">
                               {cleanText}
                             </span>
                           ) : (

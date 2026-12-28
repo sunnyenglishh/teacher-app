@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { audioEngine } from "@/lib/audioEngine";
+import { getBackendBaseUrl } from "@/lib/backendClient";
 import { buildVoiceOptions, matchAnswer, type Match } from "@/lib/voiceTurn";
 
 const CONSENT_KEY = "teacher-app-mic-parent-consent-v1";
 const MIC_ENABLED_KEY = "teacher-app-mic-enabled-v1";
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
 
 export type MicState =
   | "idle"
@@ -59,6 +60,19 @@ export function useMicAnswer() {
   const abortRef = useRef<AbortController | null>(null);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
   const meterCleanupRef = useRef<(() => void) | null>(null);
+  const noticeTimerRef = useRef<number | null>(null);
+
+  const showNotice = useCallback((msg: string, ms: number) => {
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    setMicNotice(msg);
+    if (msg && ms > 0) {
+      noticeTimerRef.current = window.setTimeout(() => setMicNotice(""), ms);
+    }
+  }, []);
+
+  useEffect(() => () => {
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+  }, []);
 
   const stopMeter = useCallback(() => {
     meterCleanupRef.current?.();
@@ -132,15 +146,15 @@ export function useMicAnswer() {
         const perm = await navigator.permissions?.query?.({ name: "microphone" as PermissionName });
         if (perm) {
           const mapState = (s: PermissionState): MicConnStatus =>
-            s === "granted" ? "connected" : s === "denied" ? "denied" : "disconnected";
+            s === "granted" ? "connected" : s === "denied" ? "denied" : "unknown";
           setMicConn(mapState(perm.state));
           perm.onchange = () => setMicConn(mapState(perm.state));
           return;
         }
       } catch {
-        // Safari/iOS doesn't support permissions.query("microphone")
+        // Safari/iOS doesn't support permissions.query("microphone") — keep unknown (idle), never false-denied!
       }
-      setMicConn("disconnected");
+      setMicConn("unknown");
     };
     void checkStatus();
     const onOnline = () => void checkStatus();
@@ -158,51 +172,52 @@ export function useMicAnswer() {
    * and shows a clear actionable notice if blocked or offline.
    */
   const connectMic = useCallback(async (lang: "hi" | "en") => {
-    setMicNotice("");
+    showNotice("", 0);
     if (typeof navigator !== "undefined" && !navigator.onLine) {
       setMicConn("offline");
-      setMicNotice(
+      showNotice(
         lang === "hi"
           ? "इंटरनेट बंद है — ऑनलाइन होकर दोबारा टैप करें या बटन दबाएँ।"
-          : "You are offline — connect to the internet or use tap buttons."
+          : "You are offline — connect to the internet or use tap buttons.",
+        3200
       );
-      window.setTimeout(() => setMicNotice(""), 3200);
       return false;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
       setMicConn("disconnected");
-      setMicNotice(
+      showNotice(
         lang === "hi"
           ? "इस ब्राउज़र में माइक उपलब्ध नहीं है — कृपया Chrome/Safari इस्तेमाल करें।"
-          : "Microphone unavailable in this browser — use Chrome or Safari."
+          : "Microphone unavailable in this browser — use Chrome or Safari.",
+        3200
       );
-      window.setTimeout(() => setMicNotice(""), 3200);
       return false;
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       stream.getTracks().forEach((t) => t.stop());
       setMicConn("connected");
-      setMicNotice(lang === "hi" ? "माइक जुड़ गया! अब 'बोलो' दबाकर जवाब दें।" : "Mic connected! Tap Speak to answer.");
-      window.setTimeout(() => setMicNotice(""), 2400);
+      setMicState("idle");
+      showNotice(lang === "hi" ? "माइक जुड़ गया! अब 'बोलो' दबाकर जवाब दें।" : "Mic connected! Tap Speak to answer.", 2400);
       return true;
     } catch (err) {
       const name = err instanceof Error ? err.name : "";
       const isDenied = name === "NotAllowedError" || name === "PermissionDeniedError";
       setMicConn(isDenied ? "denied" : "disconnected");
-      setMicNotice(
+      setMicState(isDenied ? "denied" : "idle");
+      showNotice(
         isDenied
           ? lang === "hi"
             ? "माइक की अनुमति बंद है — ब्राउज़र/फोन सेटिंग में Microphone Allow करें।"
             : "Mic permission is blocked — allow Microphone in browser/device settings."
           : lang === "hi"
             ? "कोई माइक डिवाइस नहीं मिला — माइक चेक करके दोबारा टैप करें।"
-            : "No microphone detected — check your mic and tap again."
+            : "No microphone detected — check your mic and tap again.",
+        3800
       );
-      window.setTimeout(() => setMicNotice(""), 3800);
       return false;
     }
-  }, []);
+  }, [showNotice]);
 
   const setMicEnabled = useCallback((next: boolean) => {
     if (!next) {
@@ -262,6 +277,8 @@ export function useMicAnswer() {
       }
 
       cancelMic();
+      // Always stop teacher narration before opening the mic so child speech isn't polluted
+      audioEngine.stopVoice();
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       setLastHeard("");
@@ -296,26 +313,30 @@ export function useMicAnswer() {
       }
 
       try {
-        // 1) Check if backend Sarvam Saaras v4 proxy is configured
+        // 1) Only probe backend Sarvam proxy when NEXT_PUBLIC_BACKEND_URL is configured (or localhost dev)!
+        const backendBase = getBackendBaseUrl();
         let useBackendStt = false;
-        try {
-          const st = await fetch(`${BACKEND_URL}/api/stt/status`, {
-            signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(1200)]),
-          });
-          if (st.ok) {
-            const j = (await st.json()) as { configured?: boolean };
-            useBackendStt = Boolean(j.configured);
+        if (backendBase) {
+          try {
+            const st = await fetch(`${backendBase}/api/stt/status`, {
+              signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(1200)]),
+            });
+            if (st.ok) {
+              const j = (await st.json()) as { configured?: boolean };
+              useBackendStt = Boolean(j.configured);
+            }
+          } catch {
+            useBackendStt = false;
           }
-        } catch {
-          useBackendStt = false;
         }
 
         if (ctrl.signal.aborted) return;
 
-        if (useBackendStt && typeof MediaRecorder !== "undefined" && navigator.mediaDevices?.getUserMedia) {
+        if (backendBase && useBackendStt && typeof MediaRecorder !== "undefined" && navigator.mediaDevices?.getUserMedia) {
           const stream = await navigator.mediaDevices.getUserMedia({
             audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
           });
+          setMicConn("connected");
           startMeterFromStream(stream);
           const recorder = new MediaRecorder(stream);
           const chunks: Blob[] = [];
@@ -343,7 +364,7 @@ export function useMicAnswer() {
           });
           if (ctrl.signal.aborted || !blob) return;
           setMicState("checking");
-          const resp = await fetch(`${BACKEND_URL}/api/stt`, {
+          const resp = await fetch(`${backendBase}/api/stt`, {
             method: "POST",
             headers: {
               "Content-Type": blob.type || "audio/webm",
@@ -367,32 +388,39 @@ export function useMicAnswer() {
           return;
         }
 
-        const rec = new SR();
-        recRef.current = rec;
-        rec.lang = params.lang === "en" ? "en-IN" : "hi-IN";
-        rec.interimResults = true;
-        rec.maxAlternatives = 3;
-
-        // Open lightweight mic stream strictly for live cartoon VU meter bars (never recorded or uploaded)
+        // Never start SpeechRecognition and getUserMedia concurrently — obtain stream FIRST (sequential)!
         let meterStream: MediaStream | null = null;
         if (navigator.mediaDevices?.getUserMedia) {
-          navigator.mediaDevices
-            .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
-            .then((s) => {
-              if (ctrl.signal.aborted) {
-                s.getTracks().forEach((t) => t.stop());
-                return;
-              }
-              meterStream = s;
-              startMeterFromStream(s);
-            })
-            .catch(() => {});
+          try {
+            meterStream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            });
+            if (ctrl.signal.aborted) {
+              meterStream.getTracks().forEach((t) => t.stop());
+              return;
+            }
+            setMicConn("connected");
+            startMeterFromStream(meterStream);
+          } catch (err) {
+            const name = err instanceof Error ? err.name : "";
+            const isDenied = name === "NotAllowedError" || name === "PermissionDeniedError";
+            if (isDenied) {
+              setMicConn("denied");
+              throw new Error("denied");
+            }
+          }
         }
         const releaseMeterStream = () => {
           stopMeter();
           meterStream?.getTracks().forEach((t) => t.stop());
           meterStream = null;
         };
+
+        const rec = new SR();
+        recRef.current = rec;
+        rec.lang = params.lang === "en" ? "en-IN" : "hi-IN";
+        rec.interimResults = true;
+        rec.maxAlternatives = 3;
 
         const transcript = await new Promise<string>((resolve, reject) => {
           let settled = false;

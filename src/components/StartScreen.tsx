@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check, Mic, Play, Star, User, FlaskConical } from "lucide-react";
 import { sharedAssetManager } from "@/character/core/assetManager";
+import { getCharacterProfile } from "@/character/config/profiles";
 import { audioEngine } from "@/lib/audioEngine";
 import { saveChildName } from "@/lib/backendClient";
 import type { CharacterId, DifficultyLevel, SubjectCategory } from "@/store/gameStore";
@@ -207,6 +208,8 @@ export interface StartScreenProps {
   onCloseConsent: () => void;
   onGrantConsent: () => void;
   onPlay: () => void;
+  canResume?: boolean;
+  onResume?: () => void;
 }
 
 export function StartScreen({
@@ -227,6 +230,8 @@ export function StartScreen({
   onCloseConsent,
   onGrantConsent,
   onPlay,
+  canResume = false,
+  onResume,
 }: StartScreenProps) {
   const [parentOpen, setParentOpenState] = useState(false);
 
@@ -234,6 +239,9 @@ export function StartScreen({
     setParentOpenState(next);
     try {
       window.localStorage.setItem("teacher_app_screen_v1", next ? "parents" : "start");
+      if (next) {
+        window.history.pushState({ screen: "parents" }, "");
+      }
     } catch {}
   };
 
@@ -243,6 +251,14 @@ export function StartScreen({
         setParentOpenState(true);
       }
     } catch {}
+    const onPop = () => {
+      setParentOpenState(false);
+      try {
+        window.localStorage.setItem("teacher_app_screen_v1", "start");
+      } catch {}
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
   const [holdProgress, setHoldProgress] = useState(0);
   const [holdHint, setHoldHint] = useState(false);
@@ -295,7 +311,9 @@ export function StartScreen({
   const handleTeacherTap = (id: CharacterId) => {
     onSelectTeacher(id);
     const info = TEACHER_INFO[id];
-    void sharedAssetManager.preloadAndParse(info.modelUrl);
+    const url = getCharacterProfile(id).originalModelUrl;
+    void sharedAssetManager.preloadAndParse(url);
+    audioEngine.unlockAudio();
     const pickId = lang === "en" ? info.pickEn : info.pickHi;
     void audioEngine.playClip(pickId).catch(() => {});
   };
@@ -681,14 +699,34 @@ export function StartScreen({
               ? `${currentLevel.hi} · ${currentLevel.ageHi}`
               : `${currentLevel.en} · ${currentLevel.ageEn}`}
           </p>
-          <button
-            type="button"
-            onClick={onPlay}
-            className="toy-btn inline-flex w-full lg:max-w-sm items-center justify-center gap-2 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3.5 text-lg font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
-          >
-            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-            <span>{lang === "hi" ? "खेलो" : "Play"}</span>
-          </button>
+          {canResume && onResume ? (
+            <div className="flex flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={onResume}
+                className="toy-btn inline-flex w-full lg:max-w-sm items-center justify-center gap-2 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3.5 text-lg font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
+              >
+                <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+                <span>{lang === "hi" ? "आगे खेलें" : "Continue"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onPlay}
+                className="text-xs font-extrabold text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"
+              >
+                {lang === "hi" ? "नया खेल शुरू करें" : "Start New Game"}
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={onPlay}
+              className="toy-btn inline-flex w-full lg:max-w-sm items-center justify-center gap-2 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3.5 text-lg font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
+            >
+              <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+              <span>{lang === "hi" ? "खेलो" : "Play"}</span>
+            </button>
+          )}
         </div>
         </div>
       </div>

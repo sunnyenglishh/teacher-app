@@ -1,19 +1,19 @@
-// Consolidated Root PWA + Audio Service Worker (single SW — zero dual-scope conflicts!)
-// - Always network-first for HTML & .json (never serves stale manifest.json or lipsync cues)
-// - Never intercepts HTTP Range requests (preserves 206 Partial Content streaming)
-// - Cache-first for immutable audio binary clips (/audio/*.mp3, /audio/opus/*.opus)
-const CACHE_NAME = "teacher-pwa-v4";
-const AUDIO_CACHE = "teacher-audio-sw-v6";
+// Consolidated Root PWA + Audio Service Worker
+// - No skipWaiting() so an update never swaps files mid-lesson
+// - Network-first for HTML navigation (saves offline fallback for '/')
+// - Never intercepts HTTP Range requests or .json manifests/shards
+// - Cache-first for immutable audio binaries & 3D models & Next static chunks
+const ASSETS = "assets-v1";
+const PAGES = "pages-v1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open(CACHE_NAME)
+      .open(PAGES)
       .then((cache) =>
-        cache.addAll(["/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"]).catch(() => {})
+        cache.addAll(["/", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png"]).catch(() => {})
       )
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -25,8 +25,9 @@ self.addEventListener("activate", (event) => {
           keys
             .filter(
               (k) =>
-                (k.startsWith("teacher-pwa-") && k !== CACHE_NAME) ||
-                (k.startsWith("teacher-audio-sw-") && k !== AUDIO_CACHE)
+                (k.startsWith("teacher-") || k.startsWith("assets-") || k.startsWith("pages-")) &&
+                k !== ASSETS &&
+                k !== PAGES
             )
             .map((k) => caches.delete(k))
         )
@@ -42,18 +43,22 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (req.headers.has("range")) return;
 
-  // Never cache-first JSON manifests or lip-sync cues
+  // Always network-fresh for JSON manifests, shards, and lipsync cues
   if (url.pathname.endsWith(".json")) return;
 
-  // Cache-first for immutable audio binaries
-  if (url.pathname.startsWith("/audio/")) {
+  const isFixedAsset =
+    url.pathname.startsWith("/audio/") ||
+    url.pathname.startsWith("/models/") ||
+    url.pathname.startsWith("/_next/static/");
+
+  if (isFixedAsset) {
     event.respondWith(
-      caches.open(AUDIO_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
-        if (cached) return cached;
+      caches.open(ASSETS).then(async (cache) => {
+        const hit = await cache.match(req);
+        if (hit) return hit;
         const res = await fetch(req);
         if (res.ok && res.status === 200) {
-          void cache.put(req, res.clone()).catch(() => {});
+          event.waitUntil(cache.put(req, res.clone()).catch(() => {}));
         }
         return res;
       })
@@ -61,7 +66,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (req.mode === "navigate") {
-    event.respondWith(fetch(req).catch(() => caches.match("/")));
+  if (req.mode === "navigate" && url.pathname === "/") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            event.waitUntil(caches.open(PAGES).then((c) => c.put("/", copy)).catch(() => {}));
+          }
+          return res;
+        })
+        .catch(() => caches.match("/"))
+    );
   }
 });

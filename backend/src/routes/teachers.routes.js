@@ -13,28 +13,28 @@ const CHARACTER_BIBLE_DEFAULTS = {
     nameEn: "Scientist Uncle",
     pointer: "रोशनी वाला एंटीना",
     catchphrase: "धमाका! दिमाग चल गया!",
-    mayaVoice: "Ritvik",
+    mayaVoice: "Satvik",
   },
   aryabhata: {
     name: "आर्यभट्ट जी",
     nameEn: "Aryabhata Ji",
     pointer: "लकड़ी की कलम",
     catchphrase: "शून्य गलती, पूरे अंक!",
-    mayaVoice: "Siddhant",
+    mayaVoice: "Satvik",
   },
   danda_sir: {
     name: "जादू सर",
     nameEn: "Jadu Sir",
     pointer: "तारे वाली जादुई छड़ी",
     catchphrase: "छू-मंतर, जवाब अंदर!",
-    mayaVoice: "Abhay",
+    mayaVoice: "Satvik",
   },
   gappu_robot: {
     name: "गप्पू रोबोट",
     nameEn: "Gappu Robot",
     pointer: "लंबी होने वाली उँगली",
     catchphrase: "बीप-बूप! सुपर चार्ज!",
-    mayaVoice: "Nakul",
+    mayaVoice: "Satvik",
   },
 };
 
@@ -61,7 +61,7 @@ export function handleTeachersRoute() {
       catchphraseHi: catchphrase,
       mayaVoice: v.mayaVoice ?? t.voice?.mayaVoice ?? def.mayaVoice ?? null,
       alternateVoice: v.alternateVoice ?? t.voice?.alternateVoice ?? null,
-      has3DModel: id !== "gappu_robot",
+      has3DModel: true,
     };
   });
 

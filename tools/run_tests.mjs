@@ -196,8 +196,8 @@ test("UI & Store Guardrails: zero speechSynthesis, zero debug labels, zero broke
   assert.ok(storeSrc.includes("resolveOptionClip") && storeSrc.includes("OPT_AUDIO_MAP_EN"), "English & Hindi option audio routing must be wired in gameStore.ts!");
   const engineSrc = fs.readFileSync(path.join(ROOT, "src/lib/audioEngine.ts"), "utf-8");
   assert.ok(engineSrc.includes('cache: "no-cache"'), "manifest.json must not use force-cache!");
-  const swSrc = fs.readFileSync(path.join(ROOT, "public/audio-sw.js"), "utf-8");
-  assert.ok(swSrc.includes('endsWith(".json")'), "audio-sw.js must never cache-first .json files!");
+  const swSrc = fs.readFileSync(path.join(ROOT, "public/sw.js"), "utf-8");
+  assert.ok(swSrc.includes('endsWith(".json")'), "sw.js must never cache-first .json files!");
 });
 
 // 5. Strict 3-Tier Difficulty Sync (Hard 8-10yr Bank + All Bilingual Voices)

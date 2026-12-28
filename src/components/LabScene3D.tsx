@@ -279,11 +279,11 @@ function CharacterGLB({
         // Skip preloading all other 3D rigs on low-RAM ₹10K Android phones to prevent GPU OOM
         if (preloadOthers && detectDeviceProfile().tier !== "low") {
           const others = [
-            "/models/scientist.glb?v=5",
-            "/models/aryabhata.glb?v=5",
-            "/models/danda_sir.glb?v=5",
-            "/models/meethi_madam.glb?v=5",
-            "/models/gappu_robot.glb?v=2",
+            getCharacterProfile("scientist").originalModelUrl,
+            getCharacterProfile("aryabhata").originalModelUrl,
+            getCharacterProfile("danda_sir").originalModelUrl,
+            getCharacterProfile("meethi_madam").originalModelUrl,
+            getCharacterProfile("gappu_robot").originalModelUrl,
             "/models/lab.glb",
           ].filter((u) => u !== modelUrl);
           sharedAssetManager.preloadInBackground(others);
@@ -441,6 +441,23 @@ function CharacterGLB({
       mixerRef.current = null;
       actionsRef.current = {};
       prevActionRef.current = null;
+      // On low-tier phones, dispose GPU buffers on switch to keep memory flat across teacher switches
+      if (detectDeviceProfile().tier === "low") {
+        scene.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          mesh.geometry?.dispose?.();
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          for (const m of mats) {
+            if (!m) continue;
+            const anyM = m as unknown as Record<string, { dispose?: () => void }>;
+            for (const tk of ["map", "normalMap", "roughnessMap", "metalnessMap", "emissiveMap"]) {
+              anyM[tk]?.dispose?.();
+            }
+            m.dispose?.();
+          }
+        });
+      }
     };
   }, [loadedAsset, shadowsEnabled, characterId]);
 
@@ -1510,6 +1527,18 @@ function DynamicSceneEffects() {
   return null;
 }
 
+function LowTierFrameTicker({ active }: { active: boolean }) {
+  const { invalidate } = useThree();
+  useEffect(() => {
+    if (!active) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden) invalidate();
+    }, 33); // steady ~30 FPS on ₹10K Android phones
+    return () => window.clearInterval(id);
+  }, [active, invalidate]);
+  return null;
+}
+
 export function LabScene3D() {
   const faceMood = useGameStore((s) => s.faceMood);
   const characterId = useGameStore((s) => s.characterId);
@@ -1521,7 +1550,14 @@ export function LabScene3D() {
   const [loadProgress, setLoadProgress] = useState(0);
   const [webglLost, setWebglLost] = useState(false);
   const [hasWebGL, setHasWebGL] = useState(true);
+  const [pageHidden, setPageHidden] = useState(false);
   const pointerGazeRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const onVis = () => setPageHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
 
   useEffect(() => {
     const ok = isWebGLAvailable();
@@ -1615,6 +1651,7 @@ export function LabScene3D() {
           }
         >
       <Canvas
+        frameloop={deviceProfile.tier === "low" || pageHidden ? "demand" : "always"}
         shadows={shadowsEnabled}
         dpr={dprValue}
         onCreated={({ gl }) => {
@@ -1745,6 +1782,7 @@ export function LabScene3D() {
         </ModelErrorBoundary>
 
         <CameraRig />
+        <LowTierFrameTicker active={deviceProfile.tier === "low" && !pageHidden} />
       </Canvas>
         </ModelErrorBoundary>
       )}

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Privacy Policy — 3D टीचर",
-  description: "Privacy Policy for 3D Teacher Kids Learning App (Google Play Families Safe).",
+  description: "Privacy Policy for 3D Teacher Kids Learning App (COPPA, DPDP & Google Play Families).",
 };
 
 export default function PrivacyPolicyPage() {
@@ -21,37 +21,49 @@ export default function PrivacyPolicyPage() {
           </Link>
         </div>
 
-        <p className="text-sm text-slate-400">Effective Date: December 26, 2026</p>
+        <p className="text-sm text-slate-400">Updated: December 28, 2026</p>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">1. Children&apos;s Privacy (COPPA &amp; Google Play Families)</h2>
+          <h2 className="text-lg font-bold text-white">1. Children&apos;s Privacy (COPPA, DPDP &amp; Google Play Families)</h2>
           <p className="text-slate-300 leading-relaxed">
-            <strong>3D टीचर (3D Teacher Kids Learning App)</strong> is designed specifically for children
-            and families. We do <strong>not</strong> collect, store, sell, or share any personally identifiable
-            information (PII) such as names, email addresses, phone numbers, photos, microphone recordings,
-            or precise location data from children or parents.
+            <strong>3D टीचर (3D Teacher Kids Learning App)</strong> is designed for children and families.
+            We do <strong>not</strong> sell or share personal information, and we do not collect email addresses,
+            phone numbers, photos, or precise location data.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">2. Local Progress Only</h2>
+          <h2 className="text-lg font-bold text-white">2. Local Display Name &amp; Progress</h2>
           <p className="text-slate-300 leading-relaxed">
-            Your child&apos;s selected teacher, language preference (Hindi/English), difficulty level,
-            and quiz score are stored strictly on your own device using browser <code>localStorage</code>.
-            This data never leaves your device.
+            If a parent enters a child&apos;s display name in Parent Settings, it is stored{" "}
+            <strong>only locally</strong> in browser <code>localStorage</code> and is{" "}
+            <strong>never sent</strong> to our servers. When our optional backend is connected, only an
+            anonymous random device ID (<code>kid_...</code>) and quiz scores/categories are synced.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">3. No Third-Party Ads or Tracking</h2>
+          <h2 className="text-lg font-bold text-white">3. Optional Voice Mode (Microphone)</h2>
           <p className="text-slate-300 leading-relaxed">
-            This app contains <strong>zero</strong> third-party advertisements, zero behavioral tracking SDKs,
-            and zero external social-media links accessible to children.
+            Voice Answer Mode is <strong>OFF by default</strong> and gated behind a press-and-hold Parent
+            Settings screen plus explicit parental consent. When enabled on supported web browsers, short
+            spoken answers are processed either by the browser&apos;s built-in speech recognition service
+            (e.g., Chrome/Apple servers) or by our stateless speech-to-text proxy (Sarvam AI{" "}
+            <code>saaras:v4</code>) strictly to return the spoken text. Our app and server{" "}
+            <strong>never record, save, or log</strong> any child audio.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">4. Contact Us</h2>
+          <h2 className="text-lg font-bold text-white">4. No Third-Party Ads or Tracking</h2>
+          <p className="text-slate-300 leading-relaxed">
+            This app contains <strong>zero</strong> third-party advertisements, zero behavioral analytics
+            or tracking SDKs, and zero social-media links accessible to children.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-white">5. Contact Us</h2>
           <p className="text-slate-300 leading-relaxed">
             If you have any questions about this Privacy Policy, please contact us at{" "}
             <a href="mailto:sunnyenglish.live@gmail.com" className="text-amber-300 underline">

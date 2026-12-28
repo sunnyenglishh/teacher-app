@@ -49,6 +49,11 @@ body {
 
 button {
   touch-action: manipulation;
+  transition: transform 90ms ease, opacity 120ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.96);
 }
 
 button:focus-visible {

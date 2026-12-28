@@ -24,35 +24,25 @@ export function getSavedChildName(): string {
 export function saveChildName(name: string): string {
   const clean = name.trim().slice(0, 24);
   if (typeof window !== "undefined") {
+    // Kept strictly local on this device — NEVER transmitted as childId/PII to backend!
     if (clean) window.localStorage.setItem("teacher_app_child_name", clean);
     else window.localStorage.removeItem("teacher_app_child_name");
-  }
-  const base = getBackendBaseUrl();
-  if (base && clean) {
-    void fetch(`${base}/api/progress`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        childId: clean,
-        category: "profile",
-        correct: true,
-        streak: 0,
-        sticker: `name:${clean}`,
-      }),
-      keepalive: true,
-    }).catch(() => {});
   }
   return clean;
 }
 
 export function getAnonymousChildId(): string {
   if (typeof window === "undefined") return "anon_device";
-  const savedName = getSavedChildName();
-  if (savedName) return savedName;
   const key = "teacher_app_anon_child_id";
   let id = window.localStorage.getItem(key);
   if (!id) {
-    id = `kid_${Math.random().toString(36).slice(2, 10)}`;
+    const rand =
+      typeof crypto !== "undefined" && crypto.getRandomValues
+        ? Array.from(crypto.getRandomValues(new Uint8Array(6)))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("")
+        : Math.random().toString(36).slice(2, 10);
+    id = `kid_${rand}`;
     window.localStorage.setItem(key, id);
   }
   return id;

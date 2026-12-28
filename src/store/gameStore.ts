@@ -295,6 +295,7 @@ interface GameState {
   setDifficulty: (diff: DifficultyLevel) => void;
   setCharacterLoaded: (loaded: boolean) => void;
   hydrateFromStorage: () => void;
+  resumeSavedRound: () => Promise<void>;
   startGame: () => Promise<void>;
   exitToMenu: () => void;
   restartRound: () => Promise<void>;
@@ -426,11 +427,15 @@ function resolveCountClip(charId: CharacterId, n: number, lang: "hi" | "en"): st
 
 function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
   if (lang === "en") {
-    const enIntro = `en_${charId}_welcome`;
+    const enWelcome = `en_${charId}_welcome`;
+    if (audioEngine.getEntry(enWelcome)) return enWelcome;
+    const enIntro = `en_${charId}_intro`;
     if (audioEngine.getEntry(enIntro)) return enIntro;
   }
   return charId === "gappu_robot"
-    ? "gappu_welcome_1"
+    ? audioEngine.getEntry("pick_gappu_robot_hi")
+      ? "pick_gappu_robot_hi"
+      : "intro"
     : charId === "meethi_madam"
       ? "meethi_welcome_1"
       : charId === "danda_sir"
@@ -438,6 +443,19 @@ function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
         : charId === "aryabhata"
           ? "intro_aryabhata"
           : "intro";
+}
+
+function shouldPlayIntroToday(charId: CharacterId): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const key = `teacher_app_intro_day_v1_${charId}`;
+    if (window.localStorage.getItem(key) === today) return false;
+    window.localStorage.setItem(key, today);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 const EN_WELCOME: Record<CharacterId, string> = {
@@ -685,8 +703,16 @@ function pickRoundQuestions(
     }
   }
 
-  // Shuffle each question's 4 options (keeping options & optionsEn perfectly aligned!) so index 0 isn't always right!
-  return picked.map(shuffleQuestionOptions);
+  // Shuffle each question's 4 options (aligned) and skip duplicate prompts (e.g. id 91..95 vs 1,5,9,10,12)
+  const seenPrompts = new Set<string>();
+  const deduped: MathQuestion[] = [];
+  for (const q of picked) {
+    const key = q.category === "colors" && q.colorSwatch ? `color:${q.colorSwatch}` : q.prompt.trim().toLowerCase();
+    if (seenPrompts.has(key)) continue;
+    seenPrompts.add(key);
+    deduped.push(shuffleQuestionOptions(q));
+  }
+  return deduped;
 }
 
 function pickRandomDistinct(arr: string[], lastIdx: number): [string, number] {
@@ -848,28 +874,73 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
   },
 
+  resumeSavedRound: async () => {
+    const myToken = startNewTimeline();
+    const cur = get();
+    audioEngine.unlockAudio();
+    const q = cur.roundQuestions[cur.currentIdx] ?? cur.roundQuestions[0];
+    if (!q) {
+      await get().startGame();
+      return;
+    }
+    const curLang = cur.lang;
+    const qText = curLang === "en" ? (q.promptEn ?? q.prompt) : q.prompt;
+    const fx = detectSceneContext(`${q.prompt} ${qText}`);
+    set({
+      started: true,
+      isBusy: false,
+      isExplaining: false,
+      phase: "asking",
+      isFinished: false,
+      selectedOption: null,
+      lastWrongOption: null,
+      highlightedOptionIdx: null,
+      revealedOptionCount: q.options.length,
+      sceneEnvFx: fx.envFx,
+      charFx: "none",
+      sceneProp3D: fx.prop3D,
+      topicProp: fx.topicProp,
+      clip: "talking",
+      faceMood: "happy",
+      subtitle: qText,
+    });
+    await audioEngine.loadShard(cur.characterId, curLang);
+    if (timelineToken !== myToken) return;
+    preloadQuestionAudio(cur.characterId, q, curLang);
+    const qId = resolveQuestionClip(cur.characterId, q.id, curLang);
+    if (qId) await audioEngine.playClip(qId);
+    if (timelineToken !== myToken) return;
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
+  },
+
   startGame: async () => {
     const myToken = startNewTimeline();
     const prev = get();
-    // Always draw a fresh CSPRNG shuffled round on Play so the child NEVER gets stuck on the same first question!
+    // Unlock AudioContext & iOS playback session synchronously inside the user gesture!
+    audioEngine.unlockAudio();
+
     const round = pickRoundQuestions(prev.category, prev.difficulty);
-    const startIdx = 0;
-    const startScore = 0;
-    const startStreak = 0;
+    const q = round[0];
+    const curLang = prev.lang;
+    const charId = prev.characterId;
+    const qText = q ? (curLang === "en" ? (q.promptEn ?? q.prompt) : q.prompt) : "नमस्ते बच्चों!";
+    const fx = q ? detectSceneContext(`${q.prompt} ${qText}`) : { envFx: "default" as SceneEnvFx, prop3D: null as SceneProp3D, topicProp: null as TopicProp | null };
+
+    // Show question & all 4 options IMMEDIATELY and tappable — narration runs in cancellable background!
     set({
       started: true,
-      characterLoaded: false,
       roundQuestions: round,
-      currentIdx: startIdx,
-      score: startScore,
-      streak: startStreak,
+      currentIdx: 0,
+      score: 0,
+      streak: 0,
       consecutiveWrongs: 0,
       wrongAttemptsOnCurrent: 0,
       hadWrongOnCurrent: false,
       selectedOption: null,
       lastWrongOption: null,
-      revealedOptionCount: 0,
-      isBusy: true,
+      highlightedOptionIdx: null,
+      revealedOptionCount: q ? q.options.length : 0,
+      isBusy: false,
       isExplaining: false,
       phase: "asking",
       isFinished: false,
@@ -878,139 +949,59 @@ export const useGameStore = create<GameState>((set, get) => ({
       activePrank: "none",
       tally: EMPTY_TALLY,
       rareEvent: "none",
-      clip: "idle",
-      faceMood: "happy",
-      subtitle: "टीचर जी आ रहे हैं...",
-    });
-
-    // Unlock AudioContext synchronously & start streaming BGM without blocking intro audio!
-    audioEngine.unlockAndStartBgm();
-
-    // Preload counting clips (1..10) into tiny AudioBuffers -> zero gap while counting!
-    void audioEngine.preloadClips(
-      Array.from({ length: 10 }, (_, i) => `count_${i + 1}`)
-    );
-
-    // Wait until the 3D character model is actually mounted & visible (up to 3s max)
-    const waitStart = Date.now();
-    while (!get().characterLoaded && Date.now() - waitStart < 3000) {
-      await sleep(80);
-      if (timelineToken !== myToken) return;
-    }
-    await sleep(250);
-    if (timelineToken !== myToken) return;
-
-    // Ensure fresh manifest.json is loaded BEFORE resolving EN/HI clip IDs!
-    await audioEngine.loadManifest();
-    if (timelineToken !== myToken) return;
-
-    preloadQuestionAudio(get().characterId, get().roundQuestions[0], get().lang);
-    set({ clip: "talking" });
-
-    const charId = get().characterId;
-    const curLang = get().lang;
-    const introId = resolveIntroClip(charId, curLang);
-    const introEntry = audioEngine.getEntry(introId);
-    const dandaWelcome = dandaSirData.states.welcome[0];
-    const meethiWelcome = meethiMadamData.states.welcome[0];
-    const gappuWelcome = gappuRobotData.states.welcome[0];
-    set({
-      clip:
-        charId === "gappu_robot"
-          ? (gappuWelcome.animation as ScientistClip)
-          : charId === "danda_sir"
-            ? (dandaWelcome.animation as ScientistClip)
-            : charId === "meethi_madam"
-              ? (meethiWelcome.animation as ScientistClip)
-              : "talking",
-      faceMood:
-        charId === "danda_sir"
-          ? "thinking"
-          : "happy",
-      subtitle:
-        get().lang === "en"
-          ? EN_WELCOME[charId]
-          : charId === "gappu_robot"
-            ? gappuWelcome.text
-            : charId === "meethi_madam"
-              ? meethiWelcome.text
-              : charId === "danda_sir"
-                ? dandaWelcome.text
-                : introEntry?.text ??
-                  (charId === "aryabhata"
-                    ? "नमस्ते बच्चों! मैं हूँ आर्यभट्ट! चलो मेरे गुरुकुल में गणित खेलते हैं!"
-                    : "नमस्ते बच्चों! मैं हूँ वैज्ञानिक अंकल! चलो जोड़ का खेल खेलते हैं!"),
-    });
-    await audioEngine.playClip(introId);
-    if (timelineToken !== myToken) return;
-
-    // Idle-late state ("देर"): managed timer, auto-canceled on next/skip/exit/answer!
-    if (charId === "danda_sir") {
-      scheduleManagedTimeout(() => {
-        const cur = get();
-        if (
-          timelineToken === myToken &&
-          cur.started &&
-          !cur.isBusy &&
-          !cur.isFinished &&
-          cur.characterId === "danda_sir" &&
-          !audioEngine.getIsSpeaking()
-        ) {
-          const late = dandaSirData.states.idle_late[0];
-          set({
-            clip: late.animation as ScientistClip,
-            faceMood: late.expression as FaceMood,
-            topicProp: { emoji: "🥱", label: late.gesture },
-            subtitle: late.text,
-          });
-          void audioEngine.playClip("danda_late_1");
-        }
-      }, 12000);
-    }
-
-    const q = get().roundQuestions[get().currentIdx] ?? get().roundQuestions[0];
-    const qId = resolveQuestionClip(charId, q.id, get().lang);
-    const qEntry = qId ? audioEngine.getEntry(qId) : undefined;
-    const qText = get().lang === "en" ? (q.promptEn ?? q.prompt) : (qEntry?.text ?? q.prompt);
-    const fx = detectSceneContext(`${q.prompt} ${qText}`);
-    set({
-      clip: "talking",
-      faceMood: "thinking",
-      highlightedOptionIdx: null,
       sceneEnvFx: fx.envFx,
       charFx: "none",
       sceneProp3D: fx.prop3D,
       topicProp: fx.topicProp,
+      clip: "talking",
+      faceMood: "happy",
       subtitle: qText,
     });
-    const nextAfterFirst = get().roundQuestions[get().currentIdx + 1];
-    preloadQuestionAudio(charId, nextAfterFirst, get().lang);
-    void audioEngine.prefetchClipIds([
-      ...(charId === "meethi_madam" ? [`mexp_${q.id}`] : [`exp_${q.id}`]),
-      ...(nextAfterFirst ? [charId === "meethi_madam" ? `mq_${nextAfterFirst.id}` : `q_${nextAfterFirst.id}`] : []),
-    ]);
-    if (qId) await audioEngine.playClip(qId);
-    else await sleep(600);
+    saveProgressToStorage(get());
+
+    // Load only the lightweight active shard (~106-184 KB instead of 1.39 MB!)
+    await audioEngine.loadShard(charId, curLang);
     if (timelineToken !== myToken) return;
 
-    // Allow kids to tap immediately while options are read aloud & highlighted one-by-one!
-    set({ isBusy: false, highlightedOptionIdx: null, revealedOptionCount: 0 });
+    preloadQuestionAudio(charId, q, curLang);
+    const nextAfterFirst = get().roundQuestions[1];
+    preloadQuestionAudio(charId, nextAfterFirst, curLang);
+
+    // Preload counting clips (1..10) quietly in background
+    void audioEngine.preloadClips(
+      Array.from({ length: 10 }, (_, i) => (charId === "meethi_madam" ? `mcount_${i + 1}` : `count_${i + 1}`))
+    );
+
+    // Play intro at most ONCE per day (and never block tapping options!)
+    if (shouldPlayIntroToday(charId)) {
+      const introId = resolveIntroClip(charId, curLang);
+      const introEntry = audioEngine.getEntry(introId);
+      set({
+        subtitle:
+          curLang === "en"
+            ? EN_WELCOME[charId]
+            : introEntry?.text ?? qText,
+      });
+      await Promise.race([audioEngine.playClip(introId), sleep(2000)]);
+      if (timelineToken !== myToken) return;
+    }
+
+    if (!q) return;
+    const qId = resolveQuestionClip(charId, q.id, curLang);
+    set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qText });
+    if (qId) await audioEngine.playClip(qId);
+    if (timelineToken !== myToken) return;
+
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
       const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
       const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
-      if (optClip) {
-        await audioEngine.playClip(optClip);
-      } else {
-        await sleep(320);
-      }
+      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+      if (optClip) await audioEngine.playClip(optClip);
       if (timelineToken !== myToken) return;
-      await sleep(160);
+      await sleep(90);
       if (timelineToken !== myToken) return;
     }
-    if (timelineToken !== myToken) return;
-    set({ isBusy: false, revealedOptionCount: q.options.length });
     if (timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
   },
@@ -1363,8 +1354,12 @@ export const useGameStore = create<GameState>((set, get) => ({
             : happyId
         : happyId;
       const enClipCandidate = isSuperStreak
-        ? `en_${state.characterId}_streak`
-        : `en_${state.characterId}_ok_${(nextIdx % 3) + 1}`;
+        ? audioEngine.getEntry(`en_${state.characterId}_streak`)
+          ? `en_${state.characterId}_streak`
+          : `en_${state.characterId}_happy_1`
+        : audioEngine.getEntry(`en_${state.characterId}_ok_${(nextIdx % 3) + 1}`)
+          ? `en_${state.characterId}_ok_${(nextIdx % 3) + 1}`
+          : `en_${state.characterId}_happy_1`;
       const savedSlug = getSavedChildName().toLowerCase().replace(/[^a-z0-9]/g, "");
       const personalNameClip = savedSlug ? `name_${savedSlug}_${state.characterId}_${state.lang}` : "";
       const usePersonalName =
@@ -1414,7 +1409,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         origin: { y: 0.65 },
       });
 
-      await Promise.race([audioEngine.playClip(clipId), sleep(4500)]);
+      await Promise.race([audioEngine.playClip(clipId), sleep(2500)]);
       if (timelineToken !== myToken) return;
 
       set({ clip: "celebrate" });
@@ -1601,7 +1596,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken === myToken) set({ screenShake: false });
     }, 800);
 
-    const enWrongCandidate = `en_${state.characterId}_no_${(nextConsecutiveWrongs % 3) + 1}`;
+    const enWrongRaw = `en_${state.characterId}_no_${(nextConsecutiveWrongs % 3) + 1}`;
+    const enWrongCandidate = audioEngine.getEntry(enWrongRaw) ? enWrongRaw : `en_${state.characterId}_wrong_1`;
     const resolvedAngryId =
       state.lang === "en" && audioEngine.getEntry(enWrongCandidate)
         ? enWrongCandidate

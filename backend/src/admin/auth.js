@@ -2,7 +2,24 @@ import crypto from "node:crypto";
 import { ENV } from "../config/env.js";
 
 const SESSION_COOKIE = "teacher_admin_sid";
-const activeSessions = new Set();
+const SESSION_TTL_SEC = 86400;
+
+function getSessionSecret() {
+  return process.env.ADMIN_SESSION_SECRET || ENV.ADMIN_PASS || "";
+}
+
+function signPayload(payloadB64) {
+  const secret = getSessionSecret();
+  if (!secret) return "";
+  return crypto.createHmac("sha256", secret).update(payloadB64).digest("base64url");
+}
+
+function safeEqual(a, b) {
+  const ba = Buffer.from(String(a || ""), "utf8");
+  const bb = Buffer.from(String(b || ""), "utf8");
+  if (ba.length !== bb.length) return false;
+  return crypto.timingSafeEqual(ba, bb);
+}
 
 function parseCookies(req) {
   const header = req.headers.cookie || "";
@@ -19,24 +36,39 @@ function parseCookies(req) {
 export function isAdminAuthenticated(req) {
   if (!ENV.ADMIN_PASS) return false;
   const cookies = parseCookies(req);
-  const sid = cookies[SESSION_COOKIE];
-  return Boolean(sid && activeSessions.has(sid));
+  const raw = cookies[SESSION_COOKIE];
+  if (!raw) return false;
+  const parts = raw.split(".");
+  if (parts.length !== 2) return false;
+  const [payloadB64, sig] = parts;
+  const expected = signPayload(payloadB64);
+  if (!expected || !safeEqual(sig, expected)) return false;
+  try {
+    const data = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
+    return data?.u === ENV.ADMIN_USER && Number(data?.exp) > Date.now();
+  } catch {
+    return false;
+  }
 }
 
 export function createAdminSession(username, password) {
-  const uOk = String(username || "").trim() === ENV.ADMIN_USER;
-  const pOk = String(password || "") === ENV.ADMIN_PASS;
+  if (!ENV.ADMIN_PASS) return null;
+  const uOk = safeEqual(String(username || "").trim(), ENV.ADMIN_USER);
+  const pOk = safeEqual(String(password || ""), ENV.ADMIN_PASS);
   if (!uOk || !pOk) return null;
-  const token = crypto.randomBytes(24).toString("hex");
-  activeSessions.add(token);
-  return `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400`;
+  const payloadB64 = Buffer.from(
+    JSON.stringify({ u: ENV.ADMIN_USER, exp: Date.now() + SESSION_TTL_SEC * 1000 })
+  ).toString("base64url");
+  const sig = signPayload(payloadB64);
+  const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
+  const secure = isProd ? "; Secure" : "";
+  return `${SESSION_COOKIE}=${payloadB64}.${sig}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_SEC}${secure}`;
 }
 
-export function destroyAdminSession(req) {
-  const cookies = parseCookies(req);
-  const sid = cookies[SESSION_COOKIE];
-  if (sid) activeSessions.delete(sid);
-  return `${SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`;
+export function destroyAdminSession() {
+  const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
+  const secure = isProd ? "; Secure" : "";
+  return `${SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure}`;
 }
 
 export function renderLoginHtml() {

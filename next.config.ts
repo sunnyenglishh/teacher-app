@@ -64,11 +64,20 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/audio-sw.js",
+        source: "/sw.js",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=0, must-revalidate",
+          },
+        ],
+      },
+      {
+        source: "/audio/index.json",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache",
           },
         ],
       },
