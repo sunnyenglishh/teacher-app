@@ -499,7 +499,8 @@ function CharacterGLB({
           ? Math.min(1, (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b))
           : 0;
 
-      // During 3D counting, Meethi Madam stands cleanly on the LEFT of the board (zero sticks covered!)
+      // During 3D counting, shift teacher left so sticks stay uncovered — keep closer on narrow portrait phones!
+      const isNarrowPortrait = state.size.width / Math.max(1, state.size.height) < 0.75;
       const rawTargetZ = isMeethiCounting
         ? -0.60
         : clip === "angry"
@@ -511,7 +512,7 @@ function CharacterGLB({
         ? rawTargetZ
         : THREE.MathUtils.clamp(rawTargetZ, -0.14, 0.22);
       const rawTargetX = isMeethiCounting
-        ? -1.00
+        ? (isNarrowPortrait ? -0.72 : -1.00)
         : charFx === "fall"
           ? -0.10
           : clip === "counting"
@@ -901,6 +902,8 @@ function LabRoomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
     labScene.traverse((obj) => {
       if (obj.name === "GlobeSphere") globeRef.current = obj;
       if (obj.name === "WallClock" || obj.name === "WallClockRim") obj.visible = false;
+      // Hide lab.glb's forward BlackboardFrame (z=-0.35) which hid CountingBoard3D (-1.40) and BoardView (-1.465)
+      if (obj.name === "BlackboardFrame") obj.visible = false;
       if ((obj as THREE.Mesh).isMesh) {
         obj.castShadow = shadowsEnabled;
         obj.receiveShadow = shadowsEnabled;
@@ -932,6 +935,17 @@ function LabRoomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
   return (
     <group>
       {labScene && <primitive object={labScene} />}
+      {/* Aligned Lab Classroom Blackboard at exact z=-1.52 (surface -1.475) matching all other teachers */}
+      <group position={[0, 1.88, -1.52]}>
+        <mesh castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[3.5, 1.68, 0.08]} />
+          <meshStandardMaterial color="#78350f" roughness={0.62} />
+        </mesh>
+        <mesh position={[0, 0, 0.045]}>
+          <planeGeometry args={[3.28, 1.46]} />
+          <meshStandardMaterial color="#0f5132" roughness={0.86} />
+        </mesh>
+      </group>
       <group ref={atomRef} position={[-1.78, 2.25, -1.25]}>
         <mesh>
           <sphereGeometry args={[0.11, 16, 16]} />
@@ -1380,17 +1394,21 @@ function CameraRig() {
     const t = state.clock.getElapsedTime();
     const isAngry = clip === "angry";
     const isMeethiCounting = tallyVisible;
-    // Frame full classroom & teacher cleanly above bottom picture cards on both desktop and mobile!
+    // Frame full classroom, teacher, and all counting sticks cleanly above bottom option cards on phone & desktop
     const aspect = size.width / Math.max(1, size.height);
-    const portraitPullback = aspect < 0.85 ? THREE.MathUtils.clamp((0.85 - aspect) * 1.45, 0, 0.85) : 0;
+    const isNarrow = aspect < 0.75;
     const baseZ = isMeethiCounting
-      ? (aspect < 0.85 ? 4.45 + portraitPullback * 0.45 : 3.95)
-      : (aspect < 0.85 ? 4.65 + portraitPullback * 0.35 : 4.55);
+      ? isNarrow
+        ? THREE.MathUtils.clamp(3.9 + (0.85 - aspect) * 6.8, 4.6, 7.6)
+        : 3.95
+      : aspect < 0.85
+        ? THREE.MathUtils.clamp(4.55 + (0.85 - aspect) * 1.9, 4.55, 5.5)
+        : 4.55;
     let cx = isMeethiCounting
-      ? 0.08
+      ? isNarrow ? 0.14 : 0.08
       : Math.sin(t * 0.45) * (isAngry ? 0.04 : 0.08);
     let cy = isMeethiCounting
-      ? 1.56
+      ? isNarrow ? 1.48 : 1.56
       : 1.46;
 
     if (screenShake) {
@@ -1402,8 +1420,8 @@ function CameraRig() {
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.14);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.12);
     camera.lookAt(
-      isMeethiCounting ? 0.08 : 0,
-      isMeethiCounting ? 1.48 : 1.24,
+      isMeethiCounting ? (isNarrow ? 0.14 : 0.08) : 0,
+      isMeethiCounting ? (isNarrow ? 1.28 : 1.48) : 1.24,
       isMeethiCounting ? -0.95 : 0
     );
   });
