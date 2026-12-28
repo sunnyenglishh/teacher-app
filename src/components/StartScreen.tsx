@@ -208,6 +208,7 @@ export interface StartScreenProps {
   onCloseConsent: () => void;
   onGrantConsent: () => void;
   onPlay: () => void;
+  onOpenLevels?: () => void;
   canResume?: boolean;
   onResume?: () => void;
 }
@@ -230,6 +231,7 @@ export function StartScreen({
   onCloseConsent,
   onGrantConsent,
   onPlay,
+  onOpenLevels,
   canResume = false,
   onResume,
 }: StartScreenProps) {
@@ -716,24 +718,54 @@ export function StartScreen({
               <button
                 type="button"
                 onClick={onResume}
-                className="toy-btn inline-flex w-full lg:max-w-sm items-center justify-center gap-2 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3.5 text-lg font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
+                className="toy-btn inline-flex min-h-[50px] w-full lg:max-w-sm items-center justify-center gap-2 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3 text-base sm:text-lg font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
               >
                 <Play className="h-5 w-5 fill-current" aria-hidden="true" />
                 <span>{lang === "hi" ? "आगे खेलें" : "Continue"}</span>
               </button>
+              <div className="flex items-center gap-4">
+                {onOpenLevels && (
+                  <button
+                    type="button"
+                    onClick={onOpenLevels}
+                    className="min-h-[36px] text-xs font-extrabold text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"
+                  >
+                    {lang === "hi" ? "लेवल मैप" : "Levels"}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onPlay}
+                  className="min-h-[36px] text-xs font-extrabold text-slate-300 hover:text-white underline underline-offset-2 cursor-pointer"
+                >
+                  {lang === "hi" ? "फ्री प्ले" : "Free Play"}
+                </button>
+              </div>
+            </div>
+          ) : onOpenLevels ? (
+            <div className="mx-auto grid w-full lg:max-w-md grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenLevels}
+                className="toy-btn inline-flex min-h-[52px] w-full items-center justify-center gap-1.5 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3 text-base font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
+              >
+                <Star className="h-5 w-5 fill-current" aria-hidden="true" />
+                <span>{lang === "hi" ? "लेवल" : "Levels"}</span>
+              </button>
               <button
                 type="button"
                 onClick={onPlay}
-                className="text-xs font-extrabold text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"
+                className="toy-btn inline-flex min-h-[52px] w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-amber-400/60 bg-[#172038] [--toy-shadow:#0b1120] py-3 text-base font-black text-amber-200 shadow-lg cursor-pointer active:translate-y-0.5"
               >
-                {lang === "hi" ? "नया खेल शुरू करें" : "Start New Game"}
+                <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                <span>{lang === "hi" ? "फ्री प्ले" : "Free Play"}</span>
               </button>
             </div>
           ) : (
             <button
               type="button"
               onClick={onPlay}
-              className="toy-btn inline-flex w-full lg:max-w-sm items-center justify-center gap-2 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3.5 text-lg font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
+              className="toy-btn inline-flex min-h-[52px] w-full lg:max-w-sm items-center justify-center gap-2 rounded-2xl [--toy-shadow:#0f766e] bg-[#10b981] py-3.5 text-lg font-black text-slate-950 shadow-xl cursor-pointer active:translate-y-0.5"
             >
               <Play className="h-5 w-5 fill-current" aria-hidden="true" />
               <span>{lang === "hi" ? "खेलो" : "Play"}</span>

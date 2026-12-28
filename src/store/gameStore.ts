@@ -12,6 +12,7 @@ import gappuRobotData from "../../data/teachers/gappu_robot.json";
 import touchReactionsData from "../../data/touch_reactions.json";
 import { audioEngine } from "@/lib/audioEngine";
 import { getSavedChildName, syncChildProgressToBackend } from "@/lib/backendClient";
+import { computeLevelStars, saveLevelCompletion, type LevelDef } from "@/lib/levelProgress";
 import { type Deck, draw, emptyDeck } from "@/lib/questionDeck";
 
 export type TouchZone = "nose" | "head" | "body";
@@ -269,6 +270,8 @@ interface GameState {
   isExplaining: boolean;
   phase: QuizPhase;
   isFinished: boolean;
+  activeLevel: LevelDef | null;
+  lastEarnedStars: 1 | 2 | 3;
   superStreakBanner: boolean;
   prankUnlocked: boolean;
   activePrank: "none" | "balloon" | "joker_hat";
@@ -297,6 +300,7 @@ interface GameState {
   hydrateFromStorage: () => void;
   resumeSavedRound: () => Promise<void>;
   startGame: () => Promise<void>;
+  startLevel: (level: LevelDef) => Promise<void>;
   exitToMenu: () => void;
   restartRound: () => Promise<void>;
   selectOption: (value: string) => Promise<void>;
@@ -319,6 +323,7 @@ interface SavedProgress {
   score: number;
   streak: number;
   questionIds: number[];
+  activeLevel?: LevelDef | null;
 }
 
 function saveProgressToStorage(state: {
@@ -329,6 +334,7 @@ function saveProgressToStorage(state: {
   score: number;
   streak: number;
   roundQuestions: MathQuestion[];
+  activeLevel?: LevelDef | null;
 }) {
   if (typeof window === "undefined") return;
   try {
@@ -340,6 +346,7 @@ function saveProgressToStorage(state: {
       score: state.score,
       streak: state.streak,
       questionIds: state.roundQuestions.map((q) => q.id),
+      activeLevel: state.activeLevel ?? null,
     };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch {
@@ -807,6 +814,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   isExplaining: false,
   phase: "asking",
   isFinished: false,
+  activeLevel: null,
+  lastEarnedStars: 1,
   superStreakBanner: false,
   prankUnlocked: false,
   activePrank: "none",
@@ -939,6 +948,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       currentIdx: safeIdx,
       score: saved.score || 0,
       streak: saved.streak || 0,
+      activeLevel: saved.activeLevel ?? null,
     });
   },
 
@@ -1007,6 +1017,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     // Show question & all 4 options IMMEDIATELY and tappable — narration runs in cancellable background!
     set({
       started: true,
+      activeLevel: null,
+      lastEarnedStars: 1,
       roundQuestions: round,
       currentIdx: 0,
       score: 0,
@@ -1081,6 +1093,94 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
   },
 
+  startLevel: async (level: LevelDef) => {
+    const myEpoch = ++sessionEpoch;
+    const myToken = startNewTimeline();
+    const prev = get();
+    audioEngine.setActiveSession(prev.characterId, prev.lang);
+    audioEngine.unlockAudio();
+
+    const round = pickRoundQuestions(level.category, level.difficulty, level.questionCount);
+    const q = round[0];
+    const curLang = prev.lang;
+    const charId = prev.characterId;
+    const qText = q ? (curLang === "en" ? (q.promptEn ?? q.prompt) : q.prompt) : "नमस्ते बच्चों!";
+    const fx = q
+      ? detectSceneContext(`${q.prompt} ${qText}`)
+      : { envFx: "default" as SceneEnvFx, prop3D: null as SceneProp3D, topicProp: null as TopicProp | null };
+
+    set({
+      started: true,
+      category: level.category,
+      difficulty: level.difficulty,
+      activeLevel: level,
+      lastEarnedStars: 1,
+      roundQuestions: round,
+      currentIdx: 0,
+      score: 0,
+      streak: 0,
+      consecutiveWrongs: 0,
+      wrongAttemptsOnCurrent: 0,
+      hadWrongOnCurrent: false,
+      selectedOption: null,
+      lastWrongOption: null,
+      highlightedOptionIdx: null,
+      revealedOptionCount: q ? q.options.length : 0,
+      isBusy: false,
+      isExplaining: false,
+      phase: "asking",
+      isFinished: false,
+      superStreakBanner: false,
+      prankUnlocked: false,
+      activePrank: "none",
+      tally: EMPTY_TALLY,
+      rareEvent: "none",
+      sceneEnvFx: fx.envFx,
+      charFx: "none",
+      sceneProp3D: fx.prop3D,
+      topicProp: fx.topicProp,
+      clip: "talking",
+      faceMood: "happy",
+      subtitle: qText,
+    });
+    saveProgressToStorage(get());
+    if (q) markQuestionShownInDeck(level.category, level.difficulty, q.id);
+
+    await audioEngine.loadShard(charId, curLang);
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+
+    preloadQuestionAudio(charId, q, curLang, myEpoch);
+    preloadQuestionAudio(charId, get().roundQuestions[1], curLang, myEpoch);
+    preloadCountAudio(charId, curLang, myEpoch);
+
+    const introId = resolveIntroClip(charId, curLang);
+    const introEntry = audioEngine.getEntry(introId);
+    set({
+      subtitle: curLang === "en" ? EN_WELCOME[charId] : introEntry?.text ?? qText,
+    });
+    await audioEngine.playClip(introId);
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+
+    if (!q) return;
+    const qId = resolveQuestionClip(charId, q.id, curLang);
+    set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qText });
+    if (qId) await audioEngine.playClip(qId);
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+
+    for (let i = 0; i < q.options.length; i++) {
+      if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
+      const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
+      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+      if (optClip) await audioEngine.playClip(optClip);
+      if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+      await sleep(90);
+      if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+    }
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+    set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
+  },
+
   exitToMenu: () => {
     sessionEpoch++;
     clearManagedTimers();
@@ -1088,6 +1188,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     audioEngine.clearSceneCache();
     set({
       started: false,
+      activeLevel: null,
       isBusy: false,
       isExplaining: false,
       phase: "asking",
@@ -1118,7 +1219,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     const curLang = get().lang;
     audioEngine.setActiveSession(charId, curLang);
     audioEngine.clearSceneCache();
-    const round = pickRoundQuestions(get().category, get().difficulty);
+    const activeLvl = get().activeLevel;
+    const round = activeLvl
+      ? pickRoundQuestions(activeLvl.category, activeLvl.difficulty, activeLvl.questionCount)
+      : pickRoundQuestions(get().category, get().difficulty);
     const first = round[0];
     if (!first) return;
     const initialText = curLang === "en" ? (first.promptEn ?? first.prompt) : first.prompt;
@@ -1233,6 +1337,10 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const nextIdx = state.currentIdx + 1;
     if (nextIdx >= state.roundQuestions.length) {
+      const earnedStars = computeLevelStars(state.score, state.roundQuestions.length);
+      if (state.activeLevel) {
+        saveLevelCompletion(state.activeLevel.difficulty, state.activeLevel.levelNumber, earnedStars);
+      }
       const outroId = resolveFarewellClip(
         state.characterId,
         state.score,
@@ -1244,6 +1352,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       const dandaBye = dandaSirData.states.farewell[0];
       set({
         isFinished: true,
+        lastEarnedStars: earnedStars,
         isBusy: false,
         highlightedOptionIdx: null,
         superStreakBanner: false,
@@ -1518,6 +1627,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       // Advance to next question or finish round
       const nextQuestionIdx = state.currentIdx + 1;
       if (nextQuestionIdx >= state.roundQuestions.length) {
+        const earnedStars = computeLevelStars(nextScore, state.roundQuestions.length);
+        if (state.activeLevel) {
+          saveLevelCompletion(state.activeLevel.difficulty, state.activeLevel.levelNumber, earnedStars);
+        }
         const outroId = resolveFarewellClip(
           state.characterId,
           nextScore,
@@ -1529,6 +1642,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         const isDanda = state.characterId === "danda_sir";
         set({
           isFinished: true,
+          lastEarnedStars: earnedStars,
           isBusy: false,
           superStreakBanner: false,
           clip: isDanda ? (dandaBye.animation as ScientistClip) : "celebrate",

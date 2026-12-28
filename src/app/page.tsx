@@ -23,14 +23,17 @@ import {
   Play,
   RotateCcw,
   Sparkles,
+  Star,
   Trophy,
   Volume2,
   VolumeX,
   X,
 } from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
+import { LevelMap } from "@/components/LevelMap";
 import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
 import { StartScreen } from "@/components/StartScreen";
+import { getLevelDef, getLevelPath, type LevelDef } from "@/lib/levelProgress";
 import { getCharacterProfile } from "@/character/config/profiles";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
@@ -204,6 +207,8 @@ export default function VaigyanikUnclePage() {
     isBusy,
     phase,
     isFinished,
+    activeLevel,
+    lastEarnedStars,
     superStreakBanner,
     prankUnlocked,
     subtitle,
@@ -218,6 +223,7 @@ export default function VaigyanikUnclePage() {
     hydrateFromStorage,
     resumeSavedRound,
     startGame,
+    startLevel,
     exitToMenu,
     restartRound,
     selectOption,
@@ -262,6 +268,7 @@ export default function VaigyanikUnclePage() {
   const [childName, setChildName] = useState("");
   const [hydrated, setHydrated] = useState(false);
   const [canResume, setCanResume] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   useEffect(() => {
     setChildName(getSavedChildName());
   }, []);
@@ -282,8 +289,11 @@ export default function VaigyanikUnclePage() {
         setCategory(savedCat);
       }
       // After reload mid-game, show one big "Continue / आगे खेलें" button so a user tap unlocks audio cleanly!
-      if (window.localStorage.getItem("teacher_app_screen_v1") === "play") {
+      const savedScreen = window.localStorage.getItem("teacher_app_screen_v1");
+      if (savedScreen === "play") {
         setCanResume(true);
+      } else if (savedScreen === "map") {
+        setMapOpen(true);
       }
     } catch {
       // ignore storage errors
@@ -291,11 +301,29 @@ export default function VaigyanikUnclePage() {
       setHydrated(true);
     }
     const onPopState = () => {
-      if (useGameStore.getState().started) {
+      const curState = useGameStore.getState();
+      if (curState.started) {
+        if (curState.activeLevel) {
+          // Android Back inside a level: Quiz -> Map
+          try {
+            window.localStorage.setItem("teacher_app_screen_v1", "map");
+          } catch {}
+          exitToMenu();
+          setMapOpen(true);
+        } else {
+          try {
+            window.localStorage.setItem("teacher_app_screen_v1", "start");
+          } catch {}
+          exitToMenu();
+          setMapOpen(false);
+        }
+      } else {
+        // Android Back from Map -> Start Screen
+        audioEngine.stopVoice();
         try {
           window.localStorage.setItem("teacher_app_screen_v1", "start");
         } catch {}
-        exitToMenu();
+        setMapOpen(false);
       }
     };
     window.addEventListener("popstate", onPopState);
@@ -305,6 +333,7 @@ export default function VaigyanikUnclePage() {
 
   const handlePlay = () => {
     setCanResume(false);
+    setMapOpen(false);
     try {
       window.localStorage.setItem("teacher_app_screen_v1", "play");
       window.history.pushState({ screen: "play" }, "");
@@ -312,8 +341,36 @@ export default function VaigyanikUnclePage() {
     void startGame();
   };
 
+  const handleOpenLevels = () => {
+    audioEngine.stopVoice();
+    setMapOpen(true);
+    try {
+      window.localStorage.setItem("teacher_app_screen_v1", "map");
+      window.history.pushState({ screen: "map" }, "");
+    } catch {}
+  };
+
+  const handleBackFromMap = () => {
+    audioEngine.stopVoice();
+    setMapOpen(false);
+    try {
+      window.localStorage.setItem("teacher_app_screen_v1", "start");
+    } catch {}
+  };
+
+  const handleSelectLevel = (level: LevelDef) => {
+    setCanResume(false);
+    setMapOpen(false);
+    try {
+      window.localStorage.setItem("teacher_app_screen_v1", "play");
+      window.history.pushState({ screen: "play" }, "");
+    } catch {}
+    void startLevel(level);
+  };
+
   const handleResume = () => {
     setCanResume(false);
+    setMapOpen(false);
     try {
       window.localStorage.setItem("teacher_app_screen_v1", "play");
       window.history.pushState({ screen: "play" }, "");
@@ -323,10 +380,20 @@ export default function VaigyanikUnclePage() {
 
   const handleExitToMenu = () => {
     setCanResume(false);
+    setMapOpen(false);
     try {
       window.localStorage.setItem("teacher_app_screen_v1", "start");
     } catch {}
     exitToMenu();
+  };
+
+  const handleExitToMap = () => {
+    setCanResume(false);
+    try {
+      window.localStorage.setItem("teacher_app_screen_v1", "map");
+    } catch {}
+    exitToMenu();
+    setMapOpen(true);
   };
 
   // Start-screen fast prefetch: pre-parse active teacher GLB using single source of truth MODEL_URLS,
@@ -464,6 +531,18 @@ export default function VaigyanikUnclePage() {
     return <div className="h-[100dvh] w-full bg-[#0f1629]" aria-busy="true" />;
   }
 
+  // ==================== LEVEL MAP SCREEN (3D rendering 100% paused!) ====================
+  if (!started && mapOpen) {
+    return (
+      <LevelMap
+        lang={lang}
+        difficulty={difficulty}
+        onBack={handleBackFromMap}
+        onSelectLevel={handleSelectLevel}
+      />
+    );
+  }
+
   // ==================== FULL-SCREEN MOBILE-FIRST START / SELECTION SCREEN ====================
   if (!started) {
     return (
@@ -485,6 +564,7 @@ export default function VaigyanikUnclePage() {
         onCloseConsent={() => mic.setConsentOpen(false)}
         onGrantConsent={mic.grantParentConsent}
         onPlay={handlePlay}
+        onOpenLevels={handleOpenLevels}
         canResume={canResume}
         onResume={handleResume}
       />
@@ -508,12 +588,22 @@ export default function VaigyanikUnclePage() {
           <div className="flex min-w-0 items-center gap-[clamp(8px,1.5vw,18px)]">
             <button
               type="button"
-              onClick={handleExitToMenu}
+              onClick={activeLevel ? handleExitToMap : handleExitToMenu}
               className="header-back-btn inline-flex items-center gap-1.5 border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] text-slate-100"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>{lang === "hi" ? "मेनू" : "Menu"}</span>
+              <span>
+                {activeLevel
+                  ? lang === "hi" ? "मैप" : "Map"
+                  : lang === "hi" ? "मेनू" : "Menu"}
+              </span>
             </button>
+
+            {activeLevel && (
+              <span className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-black text-emerald-200 whitespace-nowrap">
+                {lang === "hi" ? `लेवल ${activeLevel.levelNumber}` : `Level ${activeLevel.levelNumber}`}
+              </span>
+            )}
 
             <span className="header-teacher-name">
               {lang === "hi" ? activeTeacher.name : activeTeacher.nameEn}
@@ -1041,36 +1131,115 @@ export default function VaigyanikUnclePage() {
             </div>
           )}
 
-          {/* Round Complete Overlay */}
-          {isFinished && (
-            <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
-              <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border border-amber-300/30 bg-slate-900/95 p-6 text-center shadow-2xl">
-                <Trophy className="h-14 w-14 text-amber-300" aria-hidden="true" />
-                <h2 className="text-2xl font-black text-amber-200">
-                  {lang === "hi" ? "आज बहुत अच्छी कोशिश की!" : "Great effort today!"}
-                </h2>
-                <p className="text-base font-bold text-slate-200">
-                  {score} / {roundQuestions.length} ({accuracyPct}%)
-                </p>
-                <div className="grid w-full grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={restartRound}
-                    className="toy-btn rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 [--toy-shadow:#b45309] py-3 font-black text-slate-950"
-                  >
-                    {lang === "hi" ? "फिर खेलें" : "Play Again"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={exitToMenu}
-                    className="toy-btn rounded-2xl border border-white/15 bg-white/10 [--toy-shadow:#0f172a] py-3 font-black text-white"
-                  >
-                    {lang === "hi" ? "← मेनू" : "← Menu"}
-                  </button>
+          {/* Round / Level Complete Overlay */}
+          {isFinished && (() => {
+            const nextLvl = activeLevel
+              ? getLevelDef(activeLevel.difficulty, activeLevel.levelNumber + 1)
+              : null;
+            const isPathDone = Boolean(
+              activeLevel && activeLevel.levelNumber >= getLevelPath(activeLevel.difficulty).length
+            );
+            return (
+              <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
+                <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border border-amber-300/30 bg-slate-900/95 p-6 text-center shadow-2xl">
+                  <Trophy className="h-14 w-14 text-amber-300" aria-hidden="true" />
+                  <h2 className="text-2xl font-black text-amber-200">
+                    {isPathDone
+                      ? lang === "hi"
+                        ? "शाबाश! सभी लेवल पूरे!"
+                        : "Hooray! All Levels Done!"
+                      : activeLevel
+                        ? lang === "hi"
+                          ? `लेवल ${activeLevel.levelNumber} पूरा!`
+                          : `Level ${activeLevel.levelNumber} Complete!`
+                        : lang === "hi"
+                          ? "आज बहुत अच्छी कोशिश की!"
+                          : "Great effort today!"}
+                  </h2>
+                  {activeLevel && (
+                    <div className="flex items-center justify-center gap-2" aria-label={`${lastEarnedStars} stars`}>
+                      {[1, 2, 3].map((s) => (
+                        <Star
+                          key={s}
+                          className={`h-9 w-9 transition-transform ${
+                            s <= lastEarnedStars
+                              ? "fill-amber-400 text-amber-400 scale-110"
+                              : "fill-slate-800 text-slate-600"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <p className="text-base font-bold text-slate-200">
+                    {score} / {roundQuestions.length} ({accuracyPct}%)
+                  </p>
+                  {activeLevel ? (
+                    nextLvl ? (
+                      <div className="flex w-full flex-col gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectLevel(nextLvl)}
+                          className="toy-btn min-h-[50px] w-full rounded-2xl bg-[#10b981] [--toy-shadow:#0f766e] py-3 text-base font-black text-slate-950 cursor-pointer"
+                        >
+                          {lang === "hi" ? "अगला लेवल →" : "Next Level →"}
+                        </button>
+                        <div className="grid w-full grid-cols-2 gap-2.5">
+                          <button
+                            type="button"
+                            onClick={restartRound}
+                            className="toy-btn min-h-[48px] rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 [--toy-shadow:#b45309] py-2.5 text-sm font-black text-slate-950 cursor-pointer"
+                          >
+                            {lang === "hi" ? "फिर खेलें" : "Replay"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleExitToMap}
+                            className="toy-btn min-h-[48px] rounded-2xl border border-white/15 bg-white/10 [--toy-shadow:#0f172a] py-2.5 text-sm font-black text-white cursor-pointer"
+                          >
+                            {lang === "hi" ? "मैप" : "Map"}
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid w-full grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={handleExitToMap}
+                          className="toy-btn min-h-[50px] rounded-2xl bg-[#10b981] [--toy-shadow:#0f766e] py-3 font-black text-slate-950 cursor-pointer"
+                        >
+                          {lang === "hi" ? "मैप" : "Map"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={restartRound}
+                          className="toy-btn min-h-[50px] rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 [--toy-shadow:#b45309] py-3 font-black text-slate-950 cursor-pointer"
+                        >
+                          {lang === "hi" ? "फिर खेलें" : "Replay"}
+                        </button>
+                      </div>
+                    )
+                  ) : (
+                    <div className="grid w-full grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={restartRound}
+                        className="toy-btn min-h-[50px] rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 [--toy-shadow:#b45309] py-3 font-black text-slate-950 cursor-pointer"
+                      >
+                        {lang === "hi" ? "फिर खेलें" : "Play Again"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleExitToMenu}
+                        className="toy-btn min-h-[50px] rounded-2xl border border-white/15 bg-white/10 [--toy-shadow:#0f172a] py-3 font-black text-white cursor-pointer"
+                      >
+                        {lang === "hi" ? "← मेनू" : "← Menu"}
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </main>
     </motion.div>
   );
