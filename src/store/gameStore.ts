@@ -1456,7 +1456,8 @@ export const useGameStore = create<GameState>((set, get) => ({
         origin: { y: 0.65 },
       });
 
-      await Promise.race([audioEngine.playClip(clipId), sleep(2500)]);
+      const praiseCapMs = Math.max(4500, Math.round((entry?.duration ?? 5.5) * 1000) + 1500);
+      await Promise.race([audioEngine.playClip(clipId), sleep(praiseCapMs)]);
       if (timelineToken !== myToken) return;
 
       set({ clip: "celebrate" });
