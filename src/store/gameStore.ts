@@ -525,6 +525,7 @@ const EN_WRONG_SATIRE: Record<CharacterId, string[]> = {
 let angryDeck: string[] = [];
 let lastHappyIdx = -1;
 let timelineToken = 0;
+let sessionEpoch = 0;
 const managedTimers = new Set<ReturnType<typeof setTimeout>>();
 
 function clearManagedTimers(): void {
@@ -723,13 +724,26 @@ function pickRandomDistinct(arr: string[], lastIdx: number): [string, number] {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function preloadQuestionAudio(charId: CharacterId, q: MathQuestion | undefined, lang: "hi" | "en") {
+function preloadQuestionAudio(
+  charId: CharacterId,
+  q: MathQuestion | undefined,
+  lang: "hi" | "en",
+  expectedEpoch?: number
+) {
   if (!q) return;
+  if (expectedEpoch !== undefined && expectedEpoch !== sessionEpoch) return;
   const ids = [
     resolveQuestionClip(charId, q.id, lang),
     ...q.options.map((_, i) => resolveOptionClip(charId, q, i, lang)),
   ].filter((id): id is string => Boolean(id));
   void audioEngine.prefetchClipIds(ids);
+}
+
+function preloadCountAudio(charId: CharacterId, lang: "hi" | "en", expectedEpoch?: number) {
+  if (expectedEpoch !== undefined && expectedEpoch !== sessionEpoch) return;
+  const ids = Array.from({ length: 10 }, (_, i) => resolveCountClip(charId, i + 1, lang))
+    .filter((id): id is string => Boolean(id));
+  void audioEngine.preloadClips(ids);
 }
 
 export const useGameStore = create<GameState>((set, get) => ({
@@ -775,6 +789,8 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   setLang: (lang) => {
     const cur = get();
+    const myEpoch = ++sessionEpoch;
+    audioEngine.setActiveSession(cur.characterId, lang);
     // Cancel any active Hindi/English explanation timeline so old-language audio never leaks!
     if (cur.started) {
       startNewTimeline();
@@ -782,13 +798,25 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({ lang, isExplaining: false, isBusy: false, highlightedOptionIdx: null });
     if (cur.started && !cur.isFinished) {
       const q = cur.roundQuestions[cur.currentIdx];
+      const nextQ = cur.roundQuestions[cur.currentIdx + 1];
       if (q) {
         set({ subtitle: lang === "en" ? (q.promptEn ?? q.prompt) : q.prompt });
       }
+      // Load new language shard & warm current + next question audio non-blocking
+      void audioEngine.loadShard(cur.characterId, lang).then(() => {
+        if (myEpoch !== sessionEpoch) return;
+        preloadQuestionAudio(cur.characterId, q, lang, myEpoch);
+        preloadQuestionAudio(cur.characterId, nextQ, lang, myEpoch);
+        const expId = q ? resolveExpClip(cur.characterId, q.id, lang) : null;
+        if (expId) void audioEngine.prefetchClipIds([expId]);
+        preloadCountAudio(cur.characterId, lang, myEpoch);
+      });
     }
   },
 
   setCharacterId: (id) => {
+    sessionEpoch++;
+    audioEngine.setActiveSession(id, get().lang);
     set({ characterId: id });
     saveProgressToStorage({ ...get(), characterId: id });
   },
@@ -875,8 +903,10 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   resumeSavedRound: async () => {
+    const myEpoch = ++sessionEpoch;
     const myToken = startNewTimeline();
     const cur = get();
+    audioEngine.setActiveSession(cur.characterId, cur.lang);
     audioEngine.unlockAudio();
     const q = cur.roundQuestions[cur.currentIdx] ?? cur.roundQuestions[0];
     if (!q) {
@@ -905,17 +935,24 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: qText,
     });
     await audioEngine.loadShard(cur.characterId, curLang);
-    if (timelineToken !== myToken) return;
-    preloadQuestionAudio(cur.characterId, q, curLang);
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+    const nextQ = cur.roundQuestions[cur.currentIdx + 1];
+    preloadQuestionAudio(cur.characterId, q, curLang, myEpoch);
+    preloadQuestionAudio(cur.characterId, nextQ, curLang, myEpoch);
+    const expId = resolveExpClip(cur.characterId, q.id, curLang);
+    if (expId) void audioEngine.prefetchClipIds([expId]);
+    preloadCountAudio(cur.characterId, curLang, myEpoch);
     const qId = resolveQuestionClip(cur.characterId, q.id, curLang);
     if (qId) await audioEngine.playClip(qId);
-    if (timelineToken !== myToken) return;
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null });
   },
 
   startGame: async () => {
+    const myEpoch = ++sessionEpoch;
     const myToken = startNewTimeline();
     const prev = get();
+    audioEngine.setActiveSession(prev.characterId, prev.lang);
     // Unlock AudioContext & iOS playback session synchronously inside the user gesture!
     audioEngine.unlockAudio();
 
@@ -961,16 +998,14 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     // Load only the lightweight active shard (~106-184 KB instead of 1.39 MB!)
     await audioEngine.loadShard(charId, curLang);
-    if (timelineToken !== myToken) return;
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
 
-    preloadQuestionAudio(charId, q, curLang);
+    preloadQuestionAudio(charId, q, curLang, myEpoch);
     const nextAfterFirst = get().roundQuestions[1];
-    preloadQuestionAudio(charId, nextAfterFirst, curLang);
+    preloadQuestionAudio(charId, nextAfterFirst, curLang, myEpoch);
 
-    // Preload counting clips (1..10) quietly in background
-    void audioEngine.preloadClips(
-      Array.from({ length: 10 }, (_, i) => (charId === "meethi_madam" ? `mcount_${i + 1}` : `count_${i + 1}`))
-    );
+    // Preload counting clips (1..10) quietly in background using active language resolver
+    preloadCountAudio(charId, curLang, myEpoch);
 
     // Play complete teacher intro in cancellable background (options stay immediately tappable!)
     const introId = resolveIntroClip(charId, curLang);
@@ -1005,6 +1040,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   exitToMenu: () => {
+    sessionEpoch++;
     clearManagedTimers();
     ++timelineToken;
     audioEngine.clearSceneCache();
@@ -1034,15 +1070,17 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   restartRound: async () => {
+    const myEpoch = ++sessionEpoch;
     const myToken = startNewTimeline();
+    const charId = get().characterId;
+    const curLang = get().lang;
+    audioEngine.setActiveSession(charId, curLang);
     audioEngine.clearSceneCache();
     const round = pickRoundQuestions(get().category, get().difficulty);
     const first = round[0];
     if (!first) return;
-    const qId = resolveQuestionClip(get().characterId, first.id, get().lang);
-    const qEntry = qId ? audioEngine.getEntry(qId) : undefined;
-    const qText = get().lang === "en" ? (first.promptEn ?? first.prompt) : (qEntry?.text ?? first.prompt);
-    const fx = detectSceneContext(`${first.prompt} ${qText}`);
+    const initialText = curLang === "en" ? (first.promptEn ?? first.prompt) : first.prompt;
+    const fx = detectSceneContext(`${first.prompt} ${initialText}`);
 
     set({
       roundQuestions: round,
@@ -1071,8 +1109,20 @@ export const useGameStore = create<GameState>((set, get) => ({
       screenShake: false,
       clip: "talking",
       faceMood: "happy",
-      subtitle: qText,
+      subtitle: initialText,
     });
+
+    await audioEngine.loadShard(charId, curLang);
+    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+    const qId = resolveQuestionClip(charId, first.id, curLang);
+    const qEntry = qId ? audioEngine.getEntry(qId) : undefined;
+    const qText = curLang === "en" ? (first.promptEn ?? first.prompt) : (qEntry?.text ?? first.prompt);
+    if (qText !== initialText) set({ subtitle: qText });
+    preloadQuestionAudio(charId, first, curLang, myEpoch);
+    preloadQuestionAudio(charId, round[1], curLang, myEpoch);
+    const firstExpId = resolveExpClip(charId, first.id, curLang);
+    if (firstExpId) void audioEngine.prefetchClipIds([firstExpId]);
+    preloadCountAudio(charId, curLang, myEpoch);
 
     if (qId) await audioEngine.playClip(qId);
     else await sleep(600);
@@ -1194,11 +1244,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
     saveProgressToStorage(get());
     const upcoming = state.roundQuestions[nextIdx + 1];
-    preloadQuestionAudio(state.characterId, upcoming, get().lang);
-    void audioEngine.prefetchClipIds([
-      ...(state.characterId === "meethi_madam" ? [`mexp_${nextQ.id}`] : [`exp_${nextQ.id}`]),
-      ...(upcoming ? [state.characterId === "meethi_madam" ? `mq_${upcoming.id}` : `q_${upcoming.id}`] : []),
-    ]);
+    const curLang = get().lang;
+    const expId = resolveExpClip(state.characterId, nextQ.id, curLang);
+    preloadQuestionAudio(state.characterId, upcoming, curLang, sessionEpoch);
+    if (expId) void audioEngine.prefetchClipIds([expId]);
     if (nextQId) await audioEngine.playClip(nextQId);
     else await sleep(600);
     if (timelineToken !== myToken) return;
@@ -1462,11 +1511,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       });
       saveProgressToStorage(get());
       const afterNext = state.roundQuestions[nextQuestionIdx + 1];
-      preloadQuestionAudio(state.characterId, afterNext, get().lang);
-      void audioEngine.prefetchClipIds([
-        ...(state.characterId === "meethi_madam" ? [`mexp_${nextQ.id}`] : [`exp_${nextQ.id}`]),
-        ...(afterNext ? [state.characterId === "meethi_madam" ? `mq_${afterNext.id}` : `q_${afterNext.id}`] : []),
-      ]);
+      const curLangNext = get().lang;
+      const nextExpId = resolveExpClip(state.characterId, nextQ.id, curLangNext);
+      preloadQuestionAudio(state.characterId, afterNext, curLangNext, sessionEpoch);
+      if (nextExpId) void audioEngine.prefetchClipIds([nextExpId]);
       if (nextQId) await audioEngine.playClip(nextQId);
       else await sleep(600);
       if (timelineToken !== myToken) return;

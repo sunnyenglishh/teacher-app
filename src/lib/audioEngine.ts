@@ -131,8 +131,11 @@ class LabAudioEngine {
   private manifest: AudioManifest = {};
   private loadedShards = new Set<string>();
   private shardPromises = new Map<string, Promise<AudioManifest>>();
+  private activeTeacherId = "scientist";
+  private activeLang: "hi" | "en" = "hi";
   private manifestLoaded = false;
   private manifestPromise: Promise<AudioManifest> | null = null;
+  private preloadEpoch = 0;
 
   // Bounded LRU cache of decoded AudioBuffers (instant replay, zero re-decode)
   private rawAudioCache = new Map<string, ArrayBuffer>();
@@ -248,7 +251,29 @@ class LabAudioEngine {
   }
 
   /**
+   * Tracks the active teacher + language and cancels stale background preloads when changed.
+   */
+  setActiveSession(teacherId: string, lang: "hi" | "en"): void {
+    if (this.activeTeacherId === teacherId && this.activeLang === lang) return;
+    this.activeTeacherId = teacherId;
+    this.activeLang = lang;
+    this.cancelPendingPreloads();
+  }
+
+  cancelPendingPreloads(): void {
+    this.preloadEpoch++;
+    this.pendingWarmUrls.clear();
+  }
+
+  private async ensureActiveShard(): Promise<AudioManifest> {
+    const key = `${this.activeTeacherId}_${this.activeLang}`;
+    if (this.loadedShards.has(key)) return this.manifest;
+    return this.loadShard(this.activeTeacherId, this.activeLang);
+  }
+
+  /**
    * Loads the lightweight per-teacher+language shard (~106-184 KB instead of 1.39 MB!).
+   * Shares one in-flight promise per shard key; falls back to manifest.json ONLY if shard fetch fails.
    */
   async loadShard(teacherId: string, lang: "hi" | "en"): Promise<AudioManifest> {
     const key = `${teacherId}_${lang}`;
@@ -373,14 +398,20 @@ class LabAudioEngine {
     this.unlockAudio();
   }
 
-  private async warmUrlCache(mp3Url: string): Promise<void> {
-    if (typeof window === "undefined" || !getNetworkProfile().allowPrefetch) return;
+  private async warmUrlCache(mp3Url: string, expectedEpoch: number): Promise<void> {
+    if (
+      typeof window === "undefined" ||
+      !getNetworkProfile().allowPrefetch ||
+      expectedEpoch !== this.preloadEpoch
+    ) {
+      return;
+    }
     const url = this.resolveUrl(mp3Url);
     if (this.bufferCache.has(url) || this.inflightPrefetch.has(url)) return this.inflightPrefetch.get(url);
 
     const p = (async () => {
       try {
-        await this.fetchBuffer(mp3Url);
+        await this.fetchBuffer(mp3Url, expectedEpoch);
       } catch {
         // Non-fatal speculative prefetch failure
       } finally {
@@ -394,10 +425,13 @@ class LabAudioEngine {
 
   async prefetchClipIds(ids: string[]): Promise<void> {
     if (!getNetworkProfile().allowPrefetch) return;
-    if (!this.manifestLoaded) await this.loadManifest();
+    const epoch = this.preloadEpoch;
+    await this.ensureActiveShard();
+    if (epoch !== this.preloadEpoch) return;
     const urls = ids.map((id) => this.manifest[id]?.file).filter((u): u is string => Boolean(u));
     for (const url of urls) {
-      void this.warmUrlCache(url);
+      if (epoch !== this.preloadEpoch) return;
+      void this.warmUrlCache(url, epoch);
     }
   }
 
@@ -470,7 +504,8 @@ class LabAudioEngine {
     return p;
   }
 
-  private async fetchBuffer(mp3Url: string): Promise<AudioBuffer | null> {
+  private async fetchBuffer(mp3Url: string, expectedEpoch?: number): Promise<AudioBuffer | null> {
+    if (expectedEpoch !== undefined && expectedEpoch !== this.preloadEpoch) return null;
     const url = this.resolveUrl(mp3Url);
     const cached = this.bufferCache.get(url);
     if (cached) {
@@ -481,7 +516,9 @@ class LabAudioEngine {
     }
 
     const existing = this.inflightBuffers.get(url);
-    if (existing) return existing;
+    // Only reuse an in-flight buffer promise for speculative preloads so real playback
+    // can never receive a null from a cancelled preload epoch.
+    if (existing && expectedEpoch !== undefined) return existing;
 
     const ctx = this.ensureContext();
     if (!ctx) return null;
@@ -490,7 +527,9 @@ class LabAudioEngine {
       try {
         const arr = await this.fetchRawBytes(mp3Url);
         if (!arr) return null;
+        if (expectedEpoch !== undefined && expectedEpoch !== this.preloadEpoch) return null;
         const decoded = await ctx.decodeAudioData(arr.slice(0));
+        if (expectedEpoch !== undefined && expectedEpoch !== this.preloadEpoch) return null;
         this.rawAudioCache.delete(url);
         this.bufferCache.set(url, decoded);
         if (this.bufferCache.size > LabAudioEngine.MAX_BUFFERS) {
@@ -551,6 +590,7 @@ class LabAudioEngine {
   }
 
   clearSceneCache(): void {
+    this.cancelPendingPreloads();
     this.stopVoice();
     for (const key of Array.from(this.bufferCache.keys())) {
       if (!key.includes("count_") && !key.includes("pick_")) {
@@ -563,12 +603,15 @@ class LabAudioEngine {
   }
 
   async preloadClips(ids: string[]): Promise<void> {
-    if (!this.manifestLoaded) await this.loadManifest();
     if (!getNetworkProfile().allowPrefetch) return;
+    const epoch = this.preloadEpoch;
+    await this.ensureActiveShard();
+    if (epoch !== this.preloadEpoch) return;
     await Promise.all(
       ids.map((id) => {
+        if (epoch !== this.preloadEpoch) return Promise.resolve(null);
         const entry = this.manifest[id];
-        return entry ? this.fetchBuffer(entry.file) : Promise.resolve(null);
+        return entry ? this.fetchBuffer(entry.file, epoch) : Promise.resolve(null);
       })
     );
   }
@@ -720,8 +763,10 @@ class LabAudioEngine {
     this.voiceToken = myToken;
     this.haltActiveSource();
 
-    if (!this.manifestLoaded) await this.loadManifest();
-    if (!this.channelLock.isActive(myToken) || this.voiceToken !== myToken) return;
+    if (!this.manifest[id]) {
+      await this.ensureActiveShard();
+      if (!this.channelLock.isActive(myToken) || this.voiceToken !== myToken) return;
+    }
 
     const entry = this.manifest[id];
     const fallbackMs = Math.max(400, Math.round((entry?.duration ?? 1.2) * 1000));
