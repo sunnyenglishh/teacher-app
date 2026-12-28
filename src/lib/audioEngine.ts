@@ -155,6 +155,7 @@ class LabAudioEngine {
   private rhubarbCache = new Map<string, RhubarbMouthCue[] | null>();
 
   private activeSource: AudioBufferSourceNode | null = null;
+  private activeSourceGain: GainNode | null = null;
   private activeResolve: (() => void) | null = null;
   private activeFallbackTimer: ReturnType<typeof setTimeout> | null = null;
   private activeSafetyTimer: ReturnType<typeof setTimeout> | null = null;
@@ -575,14 +576,35 @@ class LabAudioEngine {
     this.clearVoiceTimers();
     this.channelLock.cancelAll();
     if (this.activeSource) {
+      const src = this.activeSource;
+      const srcGain = this.activeSourceGain;
+      this.activeSource = null;
+      this.activeSourceGain = null;
       try {
-        this.activeSource.onended = null;
-        this.activeSource.stop();
-        this.activeSource.disconnect();
+        src.onended = null;
+        if (srcGain && this.ctx && this.ctx.state === "running") {
+          // Smooth 10 ms fade-out before stop() to kill click/cut artifacts between clips!
+          const t = this.ctx.currentTime;
+          srcGain.gain.cancelScheduledValues(t);
+          srcGain.gain.setValueAtTime(srcGain.gain.value, t);
+          srcGain.gain.linearRampToValueAtTime(0, t + 0.01);
+          src.stop(t + 0.012);
+          window.setTimeout(() => {
+            try {
+              src.disconnect();
+              srcGain.disconnect();
+            } catch {
+              // Ignore already disconnected
+            }
+          }, 25);
+        } else {
+          src.stop();
+          src.disconnect();
+          srcGain?.disconnect();
+        }
       } catch {
         // Ignore already stopped
       }
-      this.activeSource = null;
     }
     this.isPlayingVoice = false;
     this.activeClipId = null;
@@ -720,10 +742,14 @@ class LabAudioEngine {
 
     await new Promise<void>((resolve) => {
       const src = ctx.createBufferSource();
+      const srcGain = ctx.createGain();
+      srcGain.gain.setValueAtTime(1.0, ctx.currentTime);
       src.buffer = buf;
-      src.connect(this.voiceGain!);
+      src.connect(srcGain);
+      srcGain.connect(this.voiceGain!);
 
       this.activeSource = src;
+      this.activeSourceGain = srcGain;
       this.activeClipId = id;
       this.activeStartTime = ctx.currentTime;
       this.isPlayingVoice = true;
@@ -738,10 +764,12 @@ class LabAudioEngine {
           try {
             src.onended = null;
             src.disconnect();
+            srcGain.disconnect();
           } catch {
             // Safe disconnect
           }
           this.activeSource = null;
+          this.activeSourceGain = null;
           this.activeRhubarbCues = null;
           this.isPlayingVoice = false;
           this.activeClipId = null;

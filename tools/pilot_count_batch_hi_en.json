@@ -1,0 +1,26 @@
+{
+  "name": "pilot_count_1_to_10_hi_en",
+  "notes": "Pilot batch verifying Maya 2 carrier-phrase stability (words only, normalize=False, zero raw digits).",
+  "clips": [
+    { "key": "count_1", "lang": "hi", "text": "एक", "useCarrier": true, "replace": true },
+    { "key": "count_2", "lang": "hi", "text": "दो", "useCarrier": true, "replace": true },
+    { "key": "count_3", "lang": "hi", "text": "तीन", "useCarrier": true, "replace": true },
+    { "key": "count_4", "lang": "hi", "text": "चार", "useCarrier": true, "replace": true },
+    { "key": "count_5", "lang": "hi", "text": "पाँच", "useCarrier": true, "replace": true },
+    { "key": "count_6", "lang": "hi", "text": "छह", "useCarrier": true, "replace": true },
+    { "key": "count_7", "lang": "hi", "text": "सात", "useCarrier": true, "replace": true },
+    { "key": "count_8", "lang": "hi", "text": "आठ", "useCarrier": true, "replace": true },
+    { "key": "count_9", "lang": "hi", "text": "नौ", "useCarrier": true, "replace": true },
+    { "key": "count_10", "lang": "hi", "text": "दस", "useCarrier": true, "replace": true },
+    { "key": "en_count_1", "lang": "en", "text": "one", "useCarrier": true, "replace": true },
+    { "key": "en_count_2", "lang": "en", "text": "two", "useCarrier": true, "replace": true },
+    { "key": "en_count_3", "lang": "en", "text": "three", "useCarrier": true, "replace": true },
+    { "key": "en_count_4", "lang": "en", "text": "four", "useCarrier": true, "replace": true },
+    { "key": "en_count_5", "lang": "en", "text": "five", "useCarrier": true, "replace": true },
+    { "key": "en_count_6", "lang": "en", "text": "six", "useCarrier": true, "replace": true },
+    { "key": "en_count_7", "lang": "en", "text": "seven", "useCarrier": true, "replace": true },
+    { "key": "en_count_8", "lang": "en", "text": "eight", "useCarrier": true, "replace": true },
+    { "key": "en_count_9", "lang": "en", "text": "nine", "useCarrier": true, "replace": true },
+    { "key": "en_count_10", "lang": "en", "text": "ten", "useCarrier": true, "replace": true }
+  ]
+}
