@@ -1632,17 +1632,21 @@ export function LabScene3D() {
         ? "#ffedd5"
         : isAngry
           ? "#fde2e4"
-          : isAryabhata
-            ? "#bae6fd"
-            : "#e0f2fe";
+          : isGuddi
+            ? "#BDE8FF"
+            : isAryabhata
+              ? "#bae6fd"
+              : "#e0f2fe";
   const wallColor = isNight
     ? "#1e293b"
     : sceneEnvFx === "snow"
       ? "#e0f2fe"
       : isAngry
         ? "#fecdd3"
-        : isMeethiMadam
-          ? "#fce7f3"
+        : isGuddi
+          ? "#dcfce7"
+          : isMeethiMadam
+            ? "#fce7f3"
           : isGappuRobot
             ? "#dbeafe"
             : isDandaSir

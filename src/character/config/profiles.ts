@@ -176,7 +176,7 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
   guddi: {
     id: "guddi",
     displayName: "गुड्डी हाथी",
-    originalModelUrl: "/models/guddi_elephant.glb?v=1",
+    originalModelUrl: "/models/guddi_elephant.glb?v=2",
     enhancedModelUrl: undefined,
     baseSkinRgb: [0.66, 0.77, 0.89],
     angrySkinRgb: [0.95, 0.76, 0.80],
