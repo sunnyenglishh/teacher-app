@@ -403,13 +403,19 @@ function resolveExpClip(charId: CharacterId, qId: number, lang: "hi" | "en"): st
   return `exp_${qId}`;
 }
 
-function resolveFarewellClip(charId: CharacterId, score: number, lang: "hi" | "en"): string | null {
+function resolveFarewellClip(
+  charId: CharacterId,
+  score: number,
+  total: number,
+  lang: "hi" | "en"
+): string | null {
   if (charId === "meethi_madam") {
     const id = lang === "en" ? "en_meethi_madam_farewell" : "meethi_farewell_1";
     return audioEngine.getEntry(id) ? id : null;
   }
   if (charId === "danda_sir") return "danda_farewell_1";
-  return score >= 4 ? "outro_high" : "outro_mid";
+  const pct = total > 0 ? score / total : 0;
+  return pct >= 0.7 ? "outro_high" : "outro_mid";
 }
 
 function resolveCountClip(charId: CharacterId, n: number, lang: "hi" | "en"): string | null {
@@ -644,39 +650,87 @@ function shuffleQuestionOptions(q: MathQuestion): MathQuestion {
   };
 }
 
-function pickRoundQuestions(
+function getRoundLength(difficulty: DifficultyLevel): number {
+  return difficulty === "easy" ? 5 : 7;
+}
+
+function getPoolForCategoryDifficulty(
   category: SubjectCategory,
-  difficulty: DifficultyLevel = "easy"
+  difficulty: DifficultyLevel
 ): MathQuestion[] {
   const all = allQuestions as MathQuestion[];
   const hardBank = hardQuestionsData as MathQuestion[];
-  let pool: MathQuestion[] = [];
-
   if (difficulty === "hard") {
-    // STRICT 8-10 yrs Hard Pool — use ONLY verified hard_questions.json (ZERO silent random runtime questions!)
-    pool =
-      category === "all"
-        ? [...hardBank]
-        : hardBank.filter((q) => q.category === category);
-  } else if (difficulty === "medium") {
-    // STRICT 6-8 yrs Medium Pool — NO toddler 1+1, NO A-for-Apple, NO क-से-कमल!
-    const base = category === "all" ? all : all.filter((q) => q.category === category);
-    pool = base.filter((q) => classifyBaseDifficulty(q) === "medium");
-  } else {
-    // STRICT 3-5 yrs Easy Pool — Toddler-friendly only!
-    const base = category === "all" ? all : all.filter((q) => q.category === category);
-    pool = base.filter((q) => classifyBaseDifficulty(q) === "easy");
+    return category === "all"
+      ? [...hardBank]
+      : hardBank.filter((q) => q.category === category);
+  }
+  const base = category === "all" ? all : all.filter((q) => q.category === category);
+  return base.filter((q) => classifyBaseDifficulty(q) === difficulty);
+}
+
+/**
+ * Persists a single question ID as "used" in the shuffle bag ONLY when actually shown to the child.
+ */
+function markQuestionShownInDeck(
+  category: SubjectCategory,
+  difficulty: DifficultyLevel,
+  qId: number
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    const deckKey = `teacher_app_deck_v1_${category}_${difficulty}`;
+    const raw = window.localStorage.getItem(deckKey);
+    let deck: Deck = emptyDeck;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.queue) && Array.isArray(parsed.used)) {
+        deck = parsed;
+      }
+    }
+    const idStr = String(qId);
+    const nextUsed = deck.used.includes(idStr) ? deck.used : [...deck.used, idStr];
+    const nextQueue = deck.queue.filter((x) => x !== idStr);
+    window.localStorage.setItem(
+      deckKey,
+      JSON.stringify({ queue: nextQueue, used: nextUsed, last: idStr } satisfies Deck)
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function pickRoundQuestions(
+  category: SubjectCategory,
+  difficulty: DifficultyLevel = "easy",
+  targetLength?: number
+): MathQuestion[] {
+  const pool = getPoolForCategoryDifficulty(category, difficulty);
+  if (pool.length === 0) return [];
+  const desired = Math.min(targetLength ?? getRoundLength(difficulty), pool.length);
+
+  // Dedupe pool by prompt / color swatch so a short round never contains duplicates (e.g. id 94 vs 5)
+  const uniquePool: MathQuestion[] = [];
+  const seenKeys = new Set<string>();
+  for (const q of pool) {
+    const key =
+      q.category === "colors" && q.colorSwatch
+        ? `color:${q.colorSwatch}`
+        : q.prompt.trim().toLowerCase();
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    uniquePool.push(q);
   }
 
-  // True CSPRNG shuffle-bag deck (persisted per category+difficulty — ZERO repeats until full pool used!)
-  const byId = new Map(pool.map((q) => [String(q.id), q]));
-  const poolIds = pool.map((q) => String(q.id));
+  const byId = new Map(uniquePool.map((q) => [String(q.id), q]));
+  const poolIds = uniquePool.map((q) => String(q.id));
   const picked: MathQuestion[] = [];
 
-  if (typeof window !== "undefined" && pool.length > 0) {
+  // Read existing shuffle-bag state without mutating "used" yet — questions are marked used ONLY when shown!
+  let deck: Deck = emptyDeck;
+  if (typeof window !== "undefined") {
     try {
       const deckKey = `teacher_app_deck_v1_${category}_${difficulty}`;
-      let deck: Deck = emptyDeck;
       const saved = window.localStorage.getItem(deckKey);
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -684,36 +738,22 @@ function pickRoundQuestions(
           deck = parsed;
         }
       }
-      for (let k = 0; k < pool.length; k++) {
-        const res = draw(deck, poolIds);
-        deck = res.deck;
-        if (res.id && byId.has(res.id)) picked.push(byId.get(res.id)!);
-      }
-      window.localStorage.setItem(deckKey, JSON.stringify(deck));
     } catch {
-      // Fallback to in-memory CSPRNG draw below
+      // Fallback to empty deck
     }
   }
 
-  if (picked.length === 0) {
-    let memDeck: Deck = emptyDeck;
-    for (let k = 0; k < pool.length; k++) {
-      const res = draw(memDeck, poolIds);
-      memDeck = res.deck;
-      if (res.id && byId.has(res.id)) picked.push(byId.get(res.id)!);
+  const pickedIds = new Set<string>();
+  const finalTarget = Math.min(desired, uniquePool.length);
+  for (let k = 0; k < uniquePool.length * 2 && picked.length < finalTarget; k++) {
+    const res = draw(deck, poolIds);
+    deck = res.deck;
+    if (res.id && !pickedIds.has(res.id) && byId.has(res.id)) {
+      pickedIds.add(res.id);
+      picked.push(shuffleQuestionOptions(byId.get(res.id)!));
     }
   }
-
-  // Shuffle each question's 4 options (aligned) and skip duplicate prompts (e.g. id 91..95 vs 1,5,9,10,12)
-  const seenPrompts = new Set<string>();
-  const deduped: MathQuestion[] = [];
-  for (const q of picked) {
-    const key = q.category === "colors" && q.colorSwatch ? `color:${q.colorSwatch}` : q.prompt.trim().toLowerCase();
-    if (seenPrompts.has(key)) continue;
-    seenPrompts.add(key);
-    deduped.push(shuffleQuestionOptions(q));
-  }
-  return deduped;
+  return picked;
 }
 
 function pickRandomDistinct(arr: string[], lastIdx: number): [string, number] {
@@ -934,6 +974,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       faceMood: "happy",
       subtitle: qText,
     });
+    markQuestionShownInDeck(cur.category, cur.difficulty, q.id);
     await audioEngine.loadShard(cur.characterId, curLang);
     if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     const nextQ = cur.roundQuestions[cur.currentIdx + 1];
@@ -995,6 +1036,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: qText,
     });
     saveProgressToStorage(get());
+    if (q) markQuestionShownInDeck(prev.category, prev.difficulty, q.id);
 
     // Load only the lightweight active shard (~106-184 KB instead of 1.39 MB!)
     await audioEngine.loadShard(charId, curLang);
@@ -1112,6 +1154,9 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: initialText,
     });
 
+    saveProgressToStorage(get());
+    markQuestionShownInDeck(get().category, get().difficulty, first.id);
+
     await audioEngine.loadShard(charId, curLang);
     if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     const qId = resolveQuestionClip(charId, first.id, curLang);
@@ -1188,7 +1233,12 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const nextIdx = state.currentIdx + 1;
     if (nextIdx >= state.roundQuestions.length) {
-      const outroId = resolveFarewellClip(state.characterId, state.score, state.lang);
+      const outroId = resolveFarewellClip(
+        state.characterId,
+        state.score,
+        state.roundQuestions.length,
+        state.lang
+      );
       const outroEntry = outroId ? audioEngine.getEntry(outroId) : undefined;
       const isDanda = state.characterId === "danda_sir";
       const dandaBye = dandaSirData.states.farewell[0];
@@ -1243,6 +1293,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
     });
     saveProgressToStorage(get());
+    markQuestionShownInDeck(state.category, state.difficulty, nextQ.id);
     const upcoming = state.roundQuestions[nextIdx + 1];
     const curLang = get().lang;
     const expId = resolveExpClip(state.characterId, nextQ.id, curLang);
@@ -1467,7 +1518,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       // Advance to next question or finish round
       const nextQuestionIdx = state.currentIdx + 1;
       if (nextQuestionIdx >= state.roundQuestions.length) {
-        const outroId = resolveFarewellClip(state.characterId, nextScore, state.lang);
+        const outroId = resolveFarewellClip(
+          state.characterId,
+          nextScore,
+          state.roundQuestions.length,
+          state.lang
+        );
         const outroEntry = outroId ? audioEngine.getEntry(outroId) : undefined;
         const dandaBye = dandaSirData.states.farewell[0];
         const isDanda = state.characterId === "danda_sir";
@@ -1511,6 +1567,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
       });
       saveProgressToStorage(get());
+      markQuestionShownInDeck(state.category, state.difficulty, nextQ.id);
       const afterNext = state.roundQuestions[nextQuestionIdx + 1];
       const curLangNext = get().lang;
       const nextExpId = resolveExpClip(state.characterId, nextQ.id, curLangNext);

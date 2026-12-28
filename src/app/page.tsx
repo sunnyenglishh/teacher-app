@@ -1058,14 +1058,14 @@ export default function VaigyanikUnclePage() {
                     onClick={restartRound}
                     className="toy-btn rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 [--toy-shadow:#b45309] py-3 font-black text-slate-950"
                   >
-                    फिर खेलें
+                    {lang === "hi" ? "फिर खेलें" : "Play Again"}
                   </button>
                   <button
                     type="button"
                     onClick={exitToMenu}
                     className="toy-btn rounded-2xl border border-white/15 bg-white/10 [--toy-shadow:#0f172a] py-3 font-black text-white"
                   >
-                    ← मेनू
+                    {lang === "hi" ? "← मेनू" : "← Menu"}
                   </button>
                 </div>
               </div>
