@@ -307,15 +307,24 @@ export function StartScreen({
   }, []);
 
   const currentLevel = LEVEL_INFO.find((l) => l.id === difficulty) ?? LEVEL_INFO[0];
+  const getPickUrl = (id: CharacterId, l: AppLanguage) => `/audio/pick_${id}_${l}.mp3`;
+
+  // Immediately warm all 5 teacher pick_* voices (~245-281 KB total) without waiting for manifest.json
+  useEffect(() => {
+    audioEngine.preloadDirectUrls(TEACHER_ORDER.map((id) => getPickUrl(id, lang)));
+  }, [lang]);
 
   const handleTeacherTap = (id: CharacterId) => {
-    onSelectTeacher(id);
     const info = TEACHER_INFO[id];
-    const url = getCharacterProfile(id).originalModelUrl;
-    void sharedAssetManager.preloadAndParse(url);
-    audioEngine.unlockAudio();
     const pickId = lang === "en" ? info.pickEn : info.pickHi;
-    void audioEngine.playClip(pickId).catch(() => {});
+    // Start audio unlock + playback FIRST before React re-render or GLB parsing competes for main thread
+    audioEngine.unlockAudio();
+    void audioEngine.playDirectUrl(pickId, getPickUrl(id, lang)).catch(() => {});
+    onSelectTeacher(id);
+    window.setTimeout(() => {
+      const url = getCharacterProfile(id).originalModelUrl;
+      void sharedAssetManager.preloadAndParse(url);
+    }, 0);
   };
 
   // ==================== PARENT SETTINGS SCREEN ====================
@@ -587,6 +596,7 @@ export function StartScreen({
                     key={id}
                     type="button"
                     aria-pressed={selected}
+                    onPointerDown={() => audioEngine.unlockAudio()}
                     onClick={() => handleTeacherTap(id)}
                     className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-1.5 py-2 text-center transition cursor-pointer ${
                       selected
@@ -611,6 +621,7 @@ export function StartScreen({
                     key={id}
                     type="button"
                     aria-pressed={selected}
+                    onPointerDown={() => audioEngine.unlockAudio()}
                     onClick={() => handleTeacherTap(id)}
                     className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-1.5 py-2 text-center transition cursor-pointer ${
                       selected
@@ -635,6 +646,7 @@ export function StartScreen({
                     key={id}
                     type="button"
                     aria-pressed={selected}
+                    onPointerDown={() => audioEngine.unlockAudio()}
                     onClick={() => handleTeacherTap(id)}
                     className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 px-2 py-3 text-center transition cursor-pointer ${
                       selected

@@ -135,6 +135,9 @@ class LabAudioEngine {
   private manifestPromise: Promise<AudioManifest> | null = null;
 
   // Bounded LRU cache of decoded AudioBuffers (instant replay, zero re-decode)
+  private rawAudioCache = new Map<string, ArrayBuffer>();
+  private inflightRaw = new Map<string, Promise<ArrayBuffer | null>>();
+  private pendingWarmUrls = new Set<string>();
   private bufferCache = new Map<string, AudioBuffer>();
   private inflightBuffers = new Map<string, Promise<AudioBuffer | null>>();
   private inflightPrefetch = new Map<string, Promise<void>>();
@@ -170,7 +173,7 @@ class LabAudioEngine {
 
   private static readonly ASSET_VERSION = "12";
   private static readonly FETCH_TIMEOUT_MS = 5000;
-  private static readonly MAX_BUFFERS = 24;
+  private static readonly MAX_BUFFERS = 48;
 
   constructor() {
     if (typeof window !== "undefined") {
@@ -357,6 +360,13 @@ class LabAudioEngine {
     if (ctx && ctx.state === "suspended") {
       void ctx.resume().catch(() => {});
     }
+    if (ctx && this.pendingWarmUrls.size > 0) {
+      const urls = Array.from(this.pendingWarmUrls);
+      this.pendingWarmUrls.clear();
+      for (const mp3Url of urls) {
+        void this.fetchBuffer(mp3Url);
+      }
+    }
   }
 
   unlockAndStartBgm(): void {
@@ -391,21 +401,31 @@ class LabAudioEngine {
     }
   }
 
-  private async fetchBuffer(mp3Url: string): Promise<AudioBuffer | null> {
-    const url = this.resolveUrl(mp3Url);
-    const cached = this.bufferCache.get(url);
-    if (cached) {
-      // Refresh LRU order
-      this.bufferCache.delete(url);
-      this.bufferCache.set(url, cached);
-      return cached;
+  /**
+   * Prefetches raw MP3 bytes directly by URL without waiting for manifest.json or AudioContext.
+   * When AudioContext is already created, also decodes into bufferCache for 0ms tap playback.
+   */
+  preloadDirectUrls(mp3Urls: string[]): void {
+    if (typeof window === "undefined" || !getNetworkProfile().allowPrefetch) return;
+    for (const mp3Url of mp3Urls) {
+      const url = this.resolveUrl(mp3Url);
+      if (this.bufferCache.has(url)) continue;
+      if (this.ctx) {
+        void this.fetchBuffer(mp3Url);
+      } else {
+        this.pendingWarmUrls.add(mp3Url);
+        void this.fetchRawBytes(mp3Url);
+      }
     }
+  }
 
-    const existing = this.inflightBuffers.get(url);
-    if (existing) return existing;
+  private async fetchRawBytes(mp3Url: string): Promise<ArrayBuffer | null> {
+    const url = this.resolveUrl(mp3Url);
+    const ramHit = this.rawAudioCache.get(url);
+    if (ramHit) return ramHit;
 
-    const ctx = this.ensureContext();
-    if (!ctx) return null;
+    const inflight = this.inflightRaw.get(url);
+    if (inflight) return inflight;
 
     const p = (async () => {
       try {
@@ -435,8 +455,43 @@ class LabAudioEngine {
           arr = await res.arrayBuffer();
           this.metrics.totalBytesPrefetched += arr.byteLength;
         }
+        if (!this.bufferCache.has(url)) {
+          this.rawAudioCache.set(url, arr);
+        }
+        return arr;
+      } catch {
+        return null;
+      } finally {
+        this.inflightRaw.delete(url);
+      }
+    })();
 
+    this.inflightRaw.set(url, p);
+    return p;
+  }
+
+  private async fetchBuffer(mp3Url: string): Promise<AudioBuffer | null> {
+    const url = this.resolveUrl(mp3Url);
+    const cached = this.bufferCache.get(url);
+    if (cached) {
+      // Refresh LRU order
+      this.bufferCache.delete(url);
+      this.bufferCache.set(url, cached);
+      return cached;
+    }
+
+    const existing = this.inflightBuffers.get(url);
+    if (existing) return existing;
+
+    const ctx = this.ensureContext();
+    if (!ctx) return null;
+
+    const p = (async () => {
+      try {
+        const arr = await this.fetchRawBytes(mp3Url);
+        if (!arr) return null;
         const decoded = await ctx.decodeAudioData(arr.slice(0));
+        this.rawAudioCache.delete(url);
         this.bufferCache.set(url, decoded);
         if (this.bufferCache.size > LabAudioEngine.MAX_BUFFERS) {
           const oldestKey = this.bufferCache.keys().next().value;
@@ -498,7 +553,7 @@ class LabAudioEngine {
   clearSceneCache(): void {
     this.stopVoice();
     for (const key of Array.from(this.bufferCache.keys())) {
-      if (!key.includes("count_")) {
+      if (!key.includes("count_") && !key.includes("pick_")) {
         this.bufferCache.delete(key);
       }
     }
@@ -567,7 +622,13 @@ class LabAudioEngine {
       this.activeRhubarbCues = null;
     }
 
-    const buf = await this.fetchBuffer(mp3Url);
+    const resolvedUrl = this.resolveUrl(mp3Url);
+    const cachedBuf = this.bufferCache.get(resolvedUrl);
+    if (cachedBuf) {
+      this.bufferCache.delete(resolvedUrl);
+      this.bufferCache.set(resolvedUrl, cachedBuf);
+    }
+    const buf = cachedBuf ?? (await this.fetchBuffer(mp3Url));
     if (this.voiceToken !== myToken) return;
     if (!buf) {
       this.metrics.failedCount++;
@@ -674,6 +735,17 @@ class LabAudioEngine {
     // Only use rhubarb URL when explicitly declared in shard/manifest (eliminates 404 storms!)
     const rhubarbUrl = entry.rhubarb ?? null;
     await this.playBufferClip(id, entry.file, rhubarbUrl, myToken, fallbackMs);
+  }
+
+  /**
+   * Direct zero-manifest playback for known static clips (e.g. StartScreen teacher pick_* voices).
+   * Eliminates the 1.42 MB manifest.json wait when a user taps before shards load.
+   */
+  async playDirectUrl(id: string, mp3Url: string, fallbackMs = 4500): Promise<void> {
+    const myToken = this.channelLock.begin();
+    this.voiceToken = myToken;
+    this.haltActiveSource();
+    await this.playBufferClip(id, mp3Url, null, myToken, fallbackMs);
   }
 
   private async fetchRhubarb(url: string): Promise<RhubarbMouthCue[] | null> {
