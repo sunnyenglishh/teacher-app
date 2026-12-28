@@ -71,7 +71,7 @@ const TEACHER_INFO: Record<
   guddi: {
     nameHi: "गुड्डी हाथी",
     nameEn: "Guddi",
-    modelUrl: "/models/guddi_elephant.glb?v=2",
+    modelUrl: "/models/guddi_elephant.glb?v=3",
     introHi: "meethi_welcome_1",
     introEn: "en_meethi_madam_welcome",
     pickHi: "pick_meethi_madam_hi",

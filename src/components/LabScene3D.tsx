@@ -544,18 +544,18 @@ function CharacterGLB({
               ? Math.sin(t * 3.8) * 0.22
               : clip === "counting"
                 ? 0.16 - countProgress * 0.32
-                : gazeTargetRef.current.x * 0.08 +
-                  pointerGazeRef.current.x * 0.06 +
-                  Math.sin(t * 0.7) * 0.025,
-            -0.28,
-            0.28
+                : gazeTargetRef.current.x * 0.035 +
+                  pointerGazeRef.current.x * 0.025 +
+                  Math.sin(t * 0.7) * 0.012,
+            -0.24,
+            0.24
           );
       const targetRotX = THREE.MathUtils.clamp(
         charFx === "dizzy"
           ? Math.cos(t * 5.2) * 0.06
-          : -gazeTargetRef.current.y * 0.03 + Math.sin(t * 1.1) * 0.015,
-        -0.10,
-        0.10
+          : -gazeTargetRef.current.y * 0.018 + Math.sin(t * 1.1) * 0.010,
+        -0.08,
+        0.08
       );
       // Keep Meethi Madam's body upright on wrong answers — only a gentle head tilt!
       const targetRotZ = isMeethi
@@ -739,30 +739,39 @@ function CharacterGLB({
         }
       }
 
-      // Natural Eye Saccades ("इधर-उधर देखना")
+      // Eye Contact First: keep teacher looking warmly AT THE CHILD ~88% of the time!
+      // Only take brief, subtle glances sideways/up (~12%), then return straight to eye contact.
       gazeTimerRef.current -= delta;
       if (gazeTimerRef.current <= 0) {
-        gazeTimerRef.current = 1.3 + Math.random() * 1.5;
         const r = Math.random();
-        if (r < 0.32) gazeTargetRef.current = { x: -1, y: 0 };
-        else if (r < 0.64) gazeTargetRef.current = { x: 1, y: 0 };
-        else if (r < 0.80) gazeTargetRef.current = { x: 0, y: 1 };
-        else gazeTargetRef.current = { x: 0, y: 0 };
+        if (r < 0.88) {
+          gazeTargetRef.current = { x: 0, y: 0 };
+          gazeTimerRef.current = 2.8 + Math.random() * 2.2;
+        } else if (r < 0.93) {
+          gazeTargetRef.current = { x: -0.45, y: 0 };
+          gazeTimerRef.current = 0.6 + Math.random() * 0.4;
+        } else if (r < 0.98) {
+          gazeTargetRef.current = { x: 0.45, y: 0 };
+          gazeTimerRef.current = 0.6 + Math.random() * 0.4;
+        } else {
+          gazeTargetRef.current = { x: 0, y: 0.40 };
+          gazeTimerRef.current = 0.6 + Math.random() * 0.4;
+        }
       }
       const gx = isMeethiCounting
         ? activeStickPos && !(tally.activeStickIndex != null && tally.activeStickIndex % 3 === 0)
-          ? 0.55
+          ? 0.40
           : 0
         : faceMood === "thinking"
-          ? 0.45
-          : gazeTargetRef.current.x * 0.6;
+          ? 0.28
+          : gazeTargetRef.current.x * 0.45;
       const gy = isMeethiCounting
         ? activeStickPos && activeStickPos[1] > 1.8
-          ? 0.35
+          ? 0.28
           : 0
         : faceMood === "thinking"
-          ? 0.45
-          : gazeTargetRef.current.y * 0.55;
+          ? 0.28
+          : gazeTargetRef.current.y * 0.40;
       dampKey(["look_left"], gx < -0.1 ? Math.abs(gx) : 0, 14);
       dampKey(["look_right"], gx > 0.1 ? gx : 0, 14);
       dampKey(["look_up"], gy > 0.1 ? gy : 0, 14);

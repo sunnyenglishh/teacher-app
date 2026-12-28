@@ -163,21 +163,20 @@ def create_trunk_mesh(name, mat):
     so the wide smiling mouth below is 100% unobstructed!).
     """
     bm = bmesh.new()
-    # Centerline points: (x, y, z, radius) — Blender Z-up, facing -Y
-    # Lifted slightly (+0.025 z) with a smooth 12-point curve + rounded hemisphere tip
+    # Smooth 12-point curve sweeping slightly LOWER & FURTHER OUT so BOTH eyes AND full smile stay 100% unobstructed!
     pts = [
-        (0.00, -0.32, 1.225, 0.080),
-        (0.015, -0.39, 1.220, 0.075),
-        (0.045, -0.455, 1.215, 0.070),
-        (0.095, -0.505, 1.215, 0.066),
-        (0.15, -0.530, 1.222, 0.062),
-        (0.205, -0.532, 1.238, 0.058),
-        (0.255, -0.520, 1.262, 0.054),
-        (0.292, -0.498, 1.292, 0.050),
-        (0.308, -0.478, 1.325, 0.045),
-        (0.306, -0.465, 1.352, 0.038),
-        (0.292, -0.458, 1.368, 0.028),
-        (0.278, -0.456, 1.374, 0.014),
+        (0.00, -0.32, 1.210, 0.080),
+        (0.02, -0.39, 1.195, 0.075),
+        (0.06, -0.455, 1.180, 0.070),
+        (0.12, -0.500, 1.175, 0.066),
+        (0.19, -0.520, 1.182, 0.062),
+        (0.255, -0.515, 1.198, 0.058),
+        (0.310, -0.495, 1.224, 0.054),
+        (0.348, -0.470, 1.258, 0.049),
+        (0.364, -0.448, 1.292, 0.044),
+        (0.358, -0.435, 1.320, 0.037),
+        (0.342, -0.428, 1.335, 0.027),
+        (0.326, -0.426, 1.340, 0.014),
     ]
     segs = 22
     rings = []
@@ -258,32 +257,26 @@ def create_ear_pair(mat_outer, mat_inner):
 
 
 def create_leaf_clip(mat_leaf):
-    """Cute double-leaf green hair clip seated cleanly on top-left of head (zero crown/tilak!)."""
-    stem = add_cone_frustum(
-        "leaf_clip_stem",
-        loc=(-0.15, -0.07, 1.565),
-        r1=0.016, r2=0.010, depth=0.09,
-        mat=mat_leaf, verts=10, rot=(0.15, 0.25, 0),
-    )
+    """Cute sculpted double-leaf green hair clip seated flat & snug against upper-right side of head (matches turnaround)."""
     l1 = add_uv_sphere(
         "leaf_clip_1",
-        loc=(-0.21, -0.085, 1.605),
-        scale=(0.098, 0.046, 0.022),
+        loc=(-0.225, -0.145, 1.505),
+        scale=(0.095, 0.025, 0.048),
         mat=mat_leaf,
         segments=14,
         rings=10,
-        rot=(0.20, -0.25, 0.25),
+        rot=(-0.18, 0.55, -0.45),
     )
     l2 = add_uv_sphere(
         "leaf_clip_2",
-        loc=(-0.115, -0.095, 1.615),
-        scale=(0.078, 0.036, 0.020),
+        loc=(-0.175, -0.185, 1.545),
+        scale=(0.068, 0.020, 0.036),
         mat=mat_leaf,
         segments=14,
         rings=10,
-        rot=(0.18, 0.32, -0.30),
+        rot=(-0.22, 0.25, -0.35),
     )
-    return [l1, l2, stem]
+    return [l1, l2]
 
 
 def build_armature():
@@ -309,10 +302,10 @@ def build_armature():
     bone("Ear_L", (0.28, 0.07, 1.29), (0.60, 0.14, 1.32), "Head")
     bone("Ear_R", (-0.28, 0.07, 1.29), (-0.60, 0.14, 1.32), "Head")
 
-    # 3 trunk bones matching smooth lifted playful curl
-    bone("Trunk_1", (0.0, -0.32, 1.225), (0.115, -0.515, 1.215), "Head")
-    bone("Trunk_2", (0.115, -0.515, 1.215), (0.255, -0.520, 1.262), "Trunk_1")
-    bone("Trunk_3", (0.255, -0.520, 1.262), (0.285, -0.458, 1.370), "Trunk_2")
+    # 3 trunk bones matching wide clear outward curl
+    bone("Trunk_1", (0.0, -0.32, 1.210), (0.14, -0.505, 1.178), "Head")
+    bone("Trunk_2", (0.14, -0.505, 1.178), (0.310, -0.495, 1.224), "Trunk_1")
+    bone("Trunk_3", (0.310, -0.495, 1.224), (0.335, -0.428, 1.335), "Trunk_2")
 
     # Two short chubby arms flared gently outward outside frock (A-pose)
     bone("Arm_L", (0.27, 0.0, 0.81), (0.56, -0.02, 0.62), "Spine")
@@ -665,42 +658,76 @@ def setup_studio_and_render(scene):
             bpy.data.objects.remove(obj, do_unlink=True)
 
 
-def create_happy_smile_mouth(mat_mouth, mat_tongue):
-    """
-    Sculpts a cute Pixar-style happy D-shaped smile (flat-arched top lip, curved happy lower lip,
-    lifted corners!) + soft centered pink tongue — way sweeter than a flat startled oval!
-    """
-    # Build mouth cavity mesh with curved smile profile via bmesh
+def create_curved_eyebrow(name, sgn, mat):
+    """Thin, softly arched happy eyebrow curving snugly over the forehead (no blocky floating bars!)."""
     bm = bmesh.new()
-    segs_x = 18
+    steps = 10
+    thick = 0.0085
+    top_row = []
+    bot_row = []
+    for i in range(steps + 1):
+        t = i / steps  # 0 inner -> 1 outer
+        x = sgn * (0.088 + t * 0.115)
+        # Cute high gentle arch peaking near middle
+        z = 1.402 + 0.028 * math.sin(math.pi * t) - 0.010 * t
+        # Exact ellipsoid surface for head (center (0,-0.02,1.26), radii (0.37,0.33,0.34))
+        dx = x / 0.37
+        dz = (z - 1.26) / 0.34
+        y = -0.02 - 0.33 * math.sqrt(max(0.05, 1.0 - dx * dx - dz * dz)) - 0.010
+        top_row.append(bm.verts.new((x, y, z + thick)))
+        bot_row.append(bm.verts.new((x, y, z - thick)))
+    for i in range(steps):
+        if sgn > 0:
+            bm.faces.new((top_row[i], bot_row[i], bot_row[i + 1], top_row[i + 1]))
+        else:
+            bm.faces.new((top_row[i + 1], bot_row[i + 1], bot_row[i], top_row[i]))
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    smooth(obj)
+    return obj
+
+
+def create_happy_smile_mouth(mat_mouth, mat_tongue, mat_lip_rim):
+    """
+    Matches guddi_elephant_turnaround_1798485653195.jpg:
+    Wide, joyful upturned smile on uniform powder-blue face (NO pale white chin egg!),
+    flush curved pink tongue inside (never poking out in side view), and soft smile rim!
+    """
+    bm = bmesh.new()
+    segs_x = 22
     segs_y = 8
     verts_grid = []
+    # Head front surface at y(x, z): head center (0, -0.02, 1.26), radii (0.37, 0.33, 0.34)
+    def head_y(x, z):
+        dx = x / 0.37
+        dz = (z - 1.26) / 0.34
+        val = max(0.05, 1.0 - dx * dx - dz * dz)
+        return -0.02 - 0.33 * math.sqrt(val)
+
     for iy in range(segs_y + 1):
-        v = iy / segs_y  # 0 = top edge, 1 = bottom edge
+        v = iy / segs_y
         row = []
         for ix in range(segs_x + 1):
-            u = (ix / segs_x) * 2.0 - 1.0  # -1..+1 left to right
-            # Happy smile width & corner lift (U-curve upward at outer corners!)
-            x = u * 0.118
-            smile_lift = 0.032 * (u * u)
-            # Top edge: gently arched straight across, lifting up at corners
-            z_top = 1.062 + smile_lift
-            # Bottom edge: deep happy semicircular curve in the middle, meeting corners cleanly
-            drop = 0.068 * math.sqrt(max(0.0, 1.0 - u * u))
+            u = (ix / segs_x) * 2.0 - 1.0  # -1..+1
+            x = u * 0.132
+            # Joyful upturned smile sweeping UP sharply into the cheeks!
+            lift = 0.064 * (u * u)
+            z_top = 1.064 + lift
+            # Deep sweet rounded smile opening at center, pinching softly to corners
+            drop = 0.088 * (max(0.0, 1.0 - u * u) ** 0.72)
             z_bot = z_top - drop
             z = z_top * (1.0 - v) + z_bot * v
-            # Wrap snugly right outside the curved pale muzzle front (muzzle front = -0.383 at center)
-            y = -0.388 + 0.042 * (u * u) + 0.012 * ((v - 0.5) * 2.0) ** 2
+            y = head_y(x, z) - 0.004  # Flush right on skin!
             row.append(bm.verts.new((x, y, z)))
         verts_grid.append(row)
 
     for iy in range(segs_y):
         for ix in range(segs_x):
-            v00 = verts_grid[iy][ix]
-            v10 = verts_grid[iy][ix + 1]
-            v11 = verts_grid[iy + 1][ix + 1]
-            v01 = verts_grid[iy + 1][ix]
-            bm.faces.new((v00, v01, v11, v10))
+            bm.faces.new((verts_grid[iy][ix], verts_grid[iy + 1][ix], verts_grid[iy + 1][ix + 1], verts_grid[iy][ix + 1]))
 
     mesh = bpy.data.meshes.new("mouth_cav")
     bm.to_mesh(mesh)
@@ -710,16 +737,55 @@ def create_happy_smile_mouth(mat_mouth, mat_tongue):
     mouth_obj.data.materials.append(mat_mouth)
     smooth(mouth_obj)
 
-    # Cute soft pink tongue tucked snugly inside lower center of smile
-    tongue = add_uv_sphere(
-        "tongue",
-        loc=(0.0, -0.391, 1.016),
-        scale=(0.056, 0.014, 0.019),
-        mat=mat_tongue,
-        segments=14,
-        rings=8,
-    )
-    return mouth_obj, tongue
+    # Flat curved rosy tongue resting flush INSIDE lower half of smile (zero side protrusion!)
+    bm_t = bmesh.new()
+    tg_x, tg_y = 14, 5
+    t_grid = []
+    for iy in range(tg_y + 1):
+        v = iy / tg_y
+        row = []
+        for ix in range(tg_x + 1):
+            u = (ix / tg_x) * 2.0 - 1.0
+            x = u * 0.068
+            z_top = 1.022 + 0.018 * (1.0 - u * u)
+            z_bot = 0.986 + 0.022 * (u * u)
+            z = z_top * (1.0 - v) + z_bot * v
+            y = head_y(x, z) - 0.0065
+            row.append(bm_t.verts.new((x, y, z)))
+        t_grid.append(row)
+    for iy in range(tg_y):
+        for ix in range(tg_x):
+            bm_t.faces.new((t_grid[iy][ix], t_grid[iy + 1][ix], t_grid[iy + 1][ix + 1], t_grid[iy][ix + 1]))
+    tm = bpy.data.meshes.new("tongue")
+    bm_t.to_mesh(tm)
+    bm_t.free()
+    tongue_obj = bpy.data.objects.new("tongue", tm)
+    bpy.context.collection.objects.link(tongue_obj)
+    tongue_obj.data.materials.append(mat_tongue)
+    smooth(tongue_obj)
+
+    # Soft thin upper smile line curving all the way across for crisp Pixar polish!
+    bm_l = bmesh.new()
+    l_top, l_bot = [], []
+    for ix in range(segs_x + 1):
+        u = (ix / segs_x) * 2.0 - 1.0
+        x = u * 0.146
+        z = 1.064 + 0.068 * (u * u)
+        y = head_y(x, z) - 0.007
+        w = 0.0055 * (1.0 - 0.35 * abs(u))
+        l_top.append(bm_l.verts.new((x, y, z + w)))
+        l_bot.append(bm_l.verts.new((x, y, z - w)))
+    for ix in range(segs_x):
+        bm_l.faces.new((l_top[ix], l_bot[ix], l_bot[ix + 1], l_top[ix + 1]))
+    lm = bpy.data.meshes.new("lip_rim")
+    bm_l.to_mesh(lm)
+    bm_l.free()
+    lip_obj = bpy.data.objects.new("lip_rim", lm)
+    bpy.context.collection.objects.link(lip_obj)
+    lip_obj.data.materials.append(mat_lip_rim)
+    smooth(lip_obj)
+
+    return mouth_obj, tongue_obj, lip_obj
 
 
 def main():
@@ -741,45 +807,45 @@ def main():
     m_leaf = make_mat("GuddiLeafShoes", "#4CAF50", roughness=0.58)
     m_brow = make_mat("GuddiBrows", "#4F6789", roughness=0.60)
 
-    # 1. Head + pale muzzle + smiling mouth + tongue (joined as 'head' for morph targets!)
-    head_base = add_uv_sphere("head_base", (0, -0.02, 1.26), (0.37, 0.33, 0.34), m_skin, segments=26, rings=18)
-    # Soft pale muzzle oval right below trunk root so smile stands out cleanly
-    muzzle = add_uv_sphere("muzzle", (0, -0.278, 1.062), (0.205, 0.105, 0.105), m_muzzle, segments=22, rings=14)
-    # Cute rosy cheeks (clear of trunk & muzzle)
-    cheek_l = add_uv_sphere("cheek_l", (0.245, -0.238, 1.158), (0.068, 0.028, 0.042), m_cheek, segments=14, rings=10, rot=(0, 0, -0.58))
-    cheek_r = add_uv_sphere("cheek_r", (-0.245, -0.238, 1.158), (0.068, 0.028, 0.042), m_cheek, segments=14, rings=10, rot=(0, 0, 0.58))
-    # Cute curved happy D-shaped smile + centered pink tongue!
-    mouth_cav, tongue = create_happy_smile_mouth(m_mouth, m_tongue)
-    head_obj = join_objects([head_base, muzzle, cheek_l, cheek_r, mouth_cav, tongue], "head")
+    # 1. Uniform smooth powder-blue head (NO pale white chin egg!) + rosy cheeks + Pixar upturned smile!
+    head_base = add_uv_sphere("head_base", (0, -0.02, 1.26), (0.37, 0.33, 0.34), m_skin, segments=28, rings=20)
+    # Soft rosy cheek blush discs hugging the lower cheeks cleanly (matches turnaround)
+    cheek_l = add_uv_sphere("cheek_l", (0.242, -0.228, 1.158), (0.078, 0.026, 0.056), m_cheek, segments=14, rings=10, rot=(0.05, 0, -0.62))
+    cheek_r = add_uv_sphere("cheek_r", (-0.242, -0.228, 1.158), (0.078, 0.026, 0.056), m_cheek, segments=14, rings=10, rot=(0.05, 0, 0.62))
+    # Cute Pixar upturned smile + flush inner pink tongue + crisp upper smile line
+    mouth_cav, tongue, lip_rim = create_happy_smile_mouth(m_mouth, m_tongue, m_brow)
+    head_obj = join_objects([head_base, cheek_l, cheek_r, mouth_cav, tongue, lip_rim], "head")
     add_head_morph_keys(head_obj)
 
-    # 2. Expressive eyes + catchlights (separate 'eyes_iris' with look morphs)
-    eye_l = add_uv_sphere("eye_l", (0.142, -0.315, 1.29), (0.062, 0.038, 0.074), m_eye, segments=16, rings=12)
-    eye_r = add_uv_sphere("eye_r", (-0.142, -0.315, 1.29), (0.062, 0.038, 0.074), m_eye, segments=16, rings=12)
-    hl_l1 = add_uv_sphere("hl_l1", (0.125, -0.346, 1.318), (0.020, 0.012, 0.022), m_white, segments=10, rings=8)
-    hl_l2 = add_uv_sphere("hl_l2", (0.158, -0.344, 1.268), (0.010, 0.008, 0.011), m_white, segments=8, rings=6)
-    hl_r1 = add_uv_sphere("hl_r1", (-0.158, -0.346, 1.318), (0.020, 0.012, 0.022), m_white, segments=10, rings=8)
-    hl_r2 = add_uv_sphere("hl_r2", (-0.125, -0.344, 1.268), (0.010, 0.008, 0.011), m_white, segments=8, rings=6)
-    eyes_iris = join_objects([eye_l, eye_r, hl_l1, hl_l2, hl_r1, hl_r2], "eyes_iris")
+    # 2. Expressive Pixar eyes (white sclera ring + glossy dark iris + double catchlights!)
+    scl_l = add_uv_sphere("scl_l", (0.145, -0.292, 1.288), (0.076, 0.042, 0.084), m_white, segments=16, rings=12)
+    scl_r = add_uv_sphere("scl_r", (-0.145, -0.292, 1.288), (0.076, 0.042, 0.084), m_white, segments=16, rings=12)
+    eye_l = add_uv_sphere("eye_l", (0.138, -0.318, 1.286), (0.056, 0.032, 0.066), m_eye, segments=16, rings=12)
+    eye_r = add_uv_sphere("eye_r", (-0.138, -0.318, 1.286), (0.056, 0.032, 0.066), m_eye, segments=16, rings=12)
+    hl_l1 = add_uv_sphere("hl_l1", (0.122, -0.345, 1.312), (0.019, 0.010, 0.021), m_white, segments=10, rings=8)
+    hl_l2 = add_uv_sphere("hl_l2", (0.152, -0.343, 1.266), (0.009, 0.007, 0.010), m_white, segments=8, rings=6)
+    hl_r1 = add_uv_sphere("hl_r1", (-0.154, -0.345, 1.312), (0.019, 0.010, 0.021), m_white, segments=10, rings=8)
+    hl_r2 = add_uv_sphere("hl_r2", (-0.124, -0.343, 1.266), (0.009, 0.007, 0.010), m_white, segments=8, rings=6)
+    eyes_iris = join_objects([scl_l, scl_r, eye_l, eye_r, hl_l1, hl_l2, hl_r1, hl_r2], "eyes_iris")
     add_simple_morphs(eyes_iris, {
-        "look_left": lambda c: Vector((c.x + 0.018, c.y, c.z)),
-        "look_right": lambda c: Vector((c.x - 0.018, c.y, c.z)),
-        "look_up": lambda c: Vector((c.x, c.y, c.z + 0.018)),
+        "look_left": lambda c: Vector((c.x + 0.014, c.y, c.z)),
+        "look_right": lambda c: Vector((c.x - 0.014, c.y, c.z)),
+        "look_up": lambda c: Vector((c.x, c.y, c.z + 0.014)),
     })
 
     # 3. Eyelids mesh for blink / angry / surprised (100% hidden inside head at rest!)
-    lid_l = add_uv_sphere("lid_l", (0.142, -0.255, 1.378), (0.068, 0.036, 0.020), m_skin, segments=14, rings=10)
-    lid_r = add_uv_sphere("lid_r", (-0.142, -0.255, 1.378), (0.068, 0.036, 0.020), m_skin, segments=14, rings=10)
+    lid_l = add_uv_sphere("lid_l", (0.145, -0.245, 1.385), (0.078, 0.036, 0.020), m_skin, segments=14, rings=10)
+    lid_r = add_uv_sphere("lid_r", (-0.145, -0.245, 1.385), (0.078, 0.036, 0.020), m_skin, segments=14, rings=10)
     eyelids = join_objects([lid_l, lid_r], "eyelids")
     add_simple_morphs(eyelids, {
-        "blink": lambda c: Vector((c.x, c.y - 0.072, 1.29 + (c.z - 1.378) * 3.1)),
-        "angry": lambda c: Vector((c.x, c.y - 0.056, c.z - (0.038 if abs(c.x) < 0.142 else 0.015))),
+        "blink": lambda c: Vector((c.x, c.y - 0.092, 1.288 + (c.z - 1.385) * 3.6)),
+        "angry": lambda c: Vector((c.x, c.y - 0.070, c.z - (0.042 if abs(c.x) < 0.145 else 0.016))),
         "surprised": lambda c: Vector((c.x, c.y, c.z + 0.018)),
     })
 
-    # 4. Soft eyebrows mesh (slightly sweeter/gentler arch)
-    br_l = add_uv_sphere("br_l", (0.145, -0.302, 1.410), (0.056, 0.018, 0.013), m_brow, segments=12, rings=8, rot=(0, 0.12, 0))
-    br_r = add_uv_sphere("br_r", (-0.145, -0.302, 1.410), (0.056, 0.018, 0.013), m_brow, segments=12, rings=8, rot=(0, -0.12, 0))
+    # 4. Thin curved happy eyebrow arches hugging the forehead
+    br_l = create_curved_eyebrow("br_l", 1.0, m_brow)
+    br_r = create_curved_eyebrow("br_r", -1.0, m_brow)
     brows = join_objects([br_l, br_r], "brows")
     add_simple_morphs(brows, {
         "happy": lambda c: Vector((c.x, c.y, c.z + 0.020)),

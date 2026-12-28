@@ -193,7 +193,7 @@ const TEACHER_META = {
     nameEn: "Guddi Elephant",
     tagline: "सूँड़ उठाओ, फिर से लगाओ!",
     taglineEn: "Trunks up, try again!",
-    modelUrl: "/models/guddi_elephant.glb?v=2",
+    modelUrl: "/models/guddi_elephant.glb?v=3",
     activeClass:
       "border-emerald-300/80 bg-emerald-400/15 text-emerald-100 shadow-[0_12px_30px_rgba(76,175,80,0.24)]",
     badgeClass: "bg-amber-400 text-slate-950",
