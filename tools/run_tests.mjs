@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -290,6 +291,34 @@ test("Meethi Madam isolation (no male fallback, no explanation loop, no beep, cl
     const t = v.text || "";
     assert.ok(!/\(CO\s*\)|\(O\s*\)/.test(t), `Broken chemical text in ${k}: "${t}"`);
   }
+});
+
+// 9. Per-Speaker Audio Isolation Gate (zero cross-speaker hashes or disallowed voice mixing)
+test("Audio speaker isolation: versioned public/audio/v/* obeys strict speaker folders & unique hashes", () => {
+  const versionedDir = path.join(ROOT, "public/audio/v");
+  const allowedSpeakers = new Set(["satvik", "meethi", "guddi", "gappu", "scientist", "aryabhata", "danda_sir"]);
+  if (fs.existsSync(versionedDir)) {
+    const hashOwner = new Map();
+    for (const speaker of fs.readdirSync(versionedDir)) {
+      const spDir = path.join(versionedDir, speaker);
+      if (!fs.statSync(spDir).isDirectory()) continue;
+      assert.ok(allowedSpeakers.has(speaker), `Disallowed speaker folder: public/audio/v/${speaker}`);
+      for (const lang of fs.readdirSync(spDir)) {
+        const langDir = path.join(spDir, lang);
+        if (!fs.statSync(langDir).isDirectory()) continue;
+        assert.ok(lang === "hi" || lang === "en", `Invalid lang folder: v/${speaker}/${lang}`);
+        for (const f of fs.readdirSync(langDir)) {
+          if (!f.endsWith(".mp3")) continue;
+          const bytes = fs.readFileSync(path.join(langDir, f));
+          const digest = crypto.createHash("sha256").update(bytes).digest("hex");
+          const prev = hashOwner.get(digest);
+          assert.ok(!prev || prev === speaker, `Cross-speaker duplicate audio detected: v/${speaker}/${lang}/${f} matches speaker "${prev}"`);
+          hashOwner.set(digest, speaker);
+        }
+      }
+    }
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, "tools/merge_audio_batch.mjs")), "Missing tools/merge_audio_batch.mjs");
 });
 
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);
