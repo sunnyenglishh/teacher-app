@@ -972,19 +972,17 @@ export const useGameStore = create<GameState>((set, get) => ({
       Array.from({ length: 10 }, (_, i) => (charId === "meethi_madam" ? `mcount_${i + 1}` : `count_${i + 1}`))
     );
 
-    // Play intro at most ONCE per day (and never block tapping options!)
-    if (shouldPlayIntroToday(charId)) {
-      const introId = resolveIntroClip(charId, curLang);
-      const introEntry = audioEngine.getEntry(introId);
-      set({
-        subtitle:
-          curLang === "en"
-            ? EN_WELCOME[charId]
-            : introEntry?.text ?? qText,
-      });
-      await Promise.race([audioEngine.playClip(introId), sleep(2000)]);
-      if (timelineToken !== myToken) return;
-    }
+    // Play complete teacher intro in cancellable background (options stay immediately tappable!)
+    const introId = resolveIntroClip(charId, curLang);
+    const introEntry = audioEngine.getEntry(introId);
+    set({
+      subtitle:
+        curLang === "en"
+          ? EN_WELCOME[charId]
+          : introEntry?.text ?? qText,
+    });
+    await audioEngine.playClip(introId);
+    if (timelineToken !== myToken) return;
 
     if (!q) return;
     const qId = resolveQuestionClip(charId, q.id, curLang);

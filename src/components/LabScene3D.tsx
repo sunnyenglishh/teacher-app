@@ -1036,6 +1036,17 @@ function ForestGurukulProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
           <meshStandardMaterial color="#b45309" roughness={0.9} />
         </mesh>
       </group>
+      {/* Gurukul Wooden-Framed Learning Board at exact z=-1.52 (surface -1.475) matching all other teachers */}
+      <group position={[0, 1.88, -1.52]}>
+        <mesh castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[3.5, 1.68, 0.08]} />
+          <meshStandardMaterial color="#92400e" roughness={0.68} />
+        </mesh>
+        <mesh position={[0, 0, 0.045]}>
+          <planeGeometry args={[3.28, 1.46]} />
+          <meshStandardMaterial color="#14532d" roughness={0.88} />
+        </mesh>
+      </group>
       <mesh position={[-1.45, 0.25, -0.55]} castShadow={shadowsEnabled}>
         <cylinderGeometry args={[0.38, 0.44, 0.5, 10]} />
         <meshStandardMaterial color="#a16207" roughness={0.8} />
