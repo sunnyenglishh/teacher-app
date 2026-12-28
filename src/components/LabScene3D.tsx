@@ -216,6 +216,7 @@ function CharacterGLB({
   const rareEvent = useGameStore((s) => s.rareEvent);
   const charFx = useGameStore((s) => s.charFx);
   const tally = useGameStore((s) => s.tally);
+  const started = useGameStore((s) => s.started);
   const activePrank = useGameStore((s) => s.activePrank);
   const triggerTouchReaction = useGameStore((s) => s.triggerTouchReaction);
   const touchBounceAt = useGameStore((s) => s.touchBounceAt);
@@ -491,6 +492,7 @@ function CharacterGLB({
 
     const isMeethi = characterId === "meethi_madam";
     const isMeethiCounting = tally.visible;
+    const showBoard = started || isMeethiCounting;
     const activeStickPos = isMeethiCounting ? getActiveStickWorldPos(tally) : null;
 
     if (groupRef.current) {
@@ -499,20 +501,22 @@ function CharacterGLB({
           ? Math.min(1, (tally.drawnA + tally.drawnB) / Math.max(1, tally.a + tally.b))
           : 0;
 
-      // During 3D counting, shift teacher left so sticks stay uncovered — keep closer on narrow portrait phones!
+      // Whenever board text OR 3D counting sticks show, stand on the LEFT so board stays 100% uncovered!
       const isNarrowPortrait = state.size.width / Math.max(1, state.size.height) < 0.75;
       const rawTargetZ = isMeethiCounting
         ? -0.60
-        : clip === "angry"
-          ? 0.18
-          : clip === "counting"
-            ? -0.08
-            : 0.0;
-      const targetZ = isMeethiCounting
+        : showBoard
+          ? -0.35
+          : clip === "angry"
+            ? 0.18
+            : clip === "counting"
+              ? -0.08
+              : 0.0;
+      const targetZ = showBoard
         ? rawTargetZ
         : THREE.MathUtils.clamp(rawTargetZ, -0.14, 0.22);
-      const rawTargetX = isMeethiCounting
-        ? (isNarrowPortrait ? -0.72 : -1.00)
+      const rawTargetX = showBoard
+        ? (isNarrowPortrait ? -0.72 : -0.96)
         : charFx === "fall"
           ? -0.10
           : clip === "counting"
@@ -520,7 +524,7 @@ function CharacterGLB({
             : charFx === "steam"
               ? Math.sin(t * 36) * 0.03
               : 0;
-      const targetX = isMeethiCounting
+      const targetX = showBoard
         ? rawTargetX
         : THREE.MathUtils.clamp(rawTargetX, -0.32, 0.32);
       const targetY =
@@ -567,14 +571,14 @@ function CharacterGLB({
           );
 
       const posAlpha = 1 - Math.exp(-8 * delta);
-      groupRef.current.position.z = isMeethiCounting
+      groupRef.current.position.z = showBoard
         ? THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, posAlpha)
         : THREE.MathUtils.clamp(
             THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, Math.min(delta * 5, 1)),
             -0.18,
             0.24
           );
-      groupRef.current.position.x = isMeethiCounting
+      groupRef.current.position.x = showBoard
         ? THREE.MathUtils.lerp(groupRef.current.position.x, targetX, posAlpha)
         : THREE.MathUtils.clamp(
             THREE.MathUtils.lerp(groupRef.current.position.x, targetX, Math.min(delta * 6, 1)),
@@ -1400,25 +1404,27 @@ function CameraRig() {
   const clip = useGameStore((s) => s.clip);
   const characterId = useGameStore((s) => s.characterId);
   const tallyVisible = useGameStore((s) => s.tally.visible);
+  const started = useGameStore((s) => s.started);
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     const isAngry = clip === "angry";
     const isMeethiCounting = tallyVisible;
-    // Frame full classroom, teacher, and all counting sticks cleanly above bottom option cards on phone & desktop
+    const showBoard = started || isMeethiCounting;
+    // Frame full classroom, teacher on left, and ALL board text/sticks cleanly above bottom option cards
     const aspect = size.width / Math.max(1, size.height);
     const isNarrow = aspect < 0.75;
-    const baseZ = isMeethiCounting
+    const baseZ = showBoard
       ? isNarrow
-        ? THREE.MathUtils.clamp(3.9 + (0.85 - aspect) * 6.8, 4.6, 7.6)
-        : 3.95
+        ? THREE.MathUtils.clamp(4.4 + (0.85 - aspect) * 6.8, 5.1, 7.9)
+        : 4.1
       : aspect < 0.85
         ? THREE.MathUtils.clamp(4.55 + (0.85 - aspect) * 1.9, 4.55, 5.5)
         : 4.55;
-    let cx = isMeethiCounting
-      ? isNarrow ? 0.14 : 0.08
+    let cx = showBoard
+      ? isNarrow ? 0.02 : 0.04
       : Math.sin(t * 0.45) * (isAngry ? 0.04 : 0.08);
-    let cy = isMeethiCounting
+    let cy = showBoard
       ? isNarrow ? 1.48 : 1.56
       : 1.46;
 
@@ -1431,9 +1437,9 @@ function CameraRig() {
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, cy, 0.14);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.12);
     camera.lookAt(
-      isMeethiCounting ? (isNarrow ? 0.14 : 0.08) : 0,
-      isMeethiCounting ? (isNarrow ? 1.28 : 1.48) : 1.24,
-      isMeethiCounting ? -0.95 : 0
+      showBoard ? (isNarrow ? 0.02 : 0.04) : 0,
+      showBoard ? (isNarrow ? 1.28 : 1.48) : 1.24,
+      showBoard ? -0.95 : 0
     );
   });
 
