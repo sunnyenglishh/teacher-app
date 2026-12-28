@@ -51,6 +51,14 @@ export interface AudioStatusSnapshot {
 type StatusListener = (snapshot: AudioStatusSnapshot) => void;
 
 const AUDIO_CACHE_NAME = "assets-v1";
+// Optional external ₹0 CDN (e.g. Cloudflare Pages or R2 custom domain). Empty = local /audio/*
+const AUDIO_BASE_URL = (process.env.NEXT_PUBLIC_AUDIO_BASE_URL ?? "").trim().replace(/\/+$/, "");
+
+function withAudioBase(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const normalized = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
+  return AUDIO_BASE_URL ? `${AUDIO_BASE_URL}${normalized}` : normalized;
+}
 
 /**
  * Monotonic single-channel playback lock.
@@ -197,8 +205,7 @@ class LabAudioEngine {
   }
 
   private resolveUrl(mp3Url: string): string {
-    const normalized = mp3Url.startsWith("/") ? mp3Url : `/${mp3Url}`;
-    return withVersion(normalized, LabAudioEngine.ASSET_VERSION);
+    return withVersion(withAudioBase(mp3Url), LabAudioEngine.ASSET_VERSION);
   }
 
   private emitStatus(): void {
@@ -283,7 +290,7 @@ class LabAudioEngine {
 
     const p = (async () => {
       try {
-        const res = await fetch(`/audio/shards/${key}.json?v=${LabAudioEngine.ASSET_VERSION}`, {
+        const res = await fetch(withAudioBase(`/audio/shards/${key}.json?v=${LabAudioEngine.ASSET_VERSION}`), {
           cache: "no-cache",
         });
         if (res.ok) {
@@ -311,7 +318,7 @@ class LabAudioEngine {
 
     this.manifestPromise = (async () => {
       try {
-        const res = await fetch(`/audio/manifest.json?v=${LabAudioEngine.ASSET_VERSION}`, {
+        const res = await fetch(withAudioBase(`/audio/manifest.json?v=${LabAudioEngine.ASSET_VERSION}`), {
           cache: "no-cache",
         });
         if (res.ok) {
@@ -796,7 +803,7 @@ class LabAudioEngine {
   private async fetchRhubarb(url: string): Promise<RhubarbMouthCue[] | null> {
     if (this.rhubarbCache.has(url)) return this.rhubarbCache.get(url) ?? null;
     try {
-      const res = await fetch(withVersion(url, LabAudioEngine.ASSET_VERSION), {
+      const res = await fetch(withVersion(withAudioBase(url), LabAudioEngine.ASSET_VERSION), {
         cache: "force-cache",
       });
       if (!res.ok) {
