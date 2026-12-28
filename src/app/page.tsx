@@ -33,7 +33,7 @@ import { BlackboardOverlay } from "@/components/BlackboardOverlay";
 import { LevelMap } from "@/components/LevelMap";
 import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
 import { StartScreen } from "@/components/StartScreen";
-import { getLevelDef, getLevelPath, type LevelDef } from "@/lib/levelProgress";
+import { TOTAL_LEVELS, getNextLevel, type LevelDef } from "@/lib/levelProgress";
 import { getCharacterProfile } from "@/character/config/profiles";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
@@ -537,6 +537,8 @@ export default function VaigyanikUnclePage() {
       <LevelMap
         lang={lang}
         difficulty={difficulty}
+        initialWorld={activeLevel?.worldNumber}
+        initialChapter={activeLevel?.chapterNumber}
         onBack={handleBackFromMap}
         onSelectLevel={handleSelectLevel}
       />
@@ -601,7 +603,9 @@ export default function VaigyanikUnclePage() {
 
             {activeLevel && (
               <span className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-black text-emerald-200 whitespace-nowrap">
-                {lang === "hi" ? `लेवल ${activeLevel.levelNumber}` : `Level ${activeLevel.levelNumber}`}
+                {lang === "hi"
+                  ? `लेवल ${activeLevel.globalNumber ?? activeLevel.levelNumber}`
+                  : `Level ${activeLevel.globalNumber ?? activeLevel.levelNumber}`}
               </span>
             )}
 
@@ -1133,12 +1137,9 @@ export default function VaigyanikUnclePage() {
 
           {/* Round / Level Complete Overlay */}
           {isFinished && (() => {
-            const nextLvl = activeLevel
-              ? getLevelDef(activeLevel.difficulty, activeLevel.levelNumber + 1)
-              : null;
-            const isPathDone = Boolean(
-              activeLevel && activeLevel.levelNumber >= getLevelPath(activeLevel.difficulty).length
-            );
+            const nextLvl = activeLevel ? getNextLevel(activeLevel) : null;
+            const displayLvlNum = activeLevel?.globalNumber ?? activeLevel?.levelNumber ?? 1;
+            const isPathDone = Boolean(activeLevel && !nextLvl && displayLvlNum >= TOTAL_LEVELS);
             return (
               <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm">
                 <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border border-amber-300/30 bg-slate-900/95 p-6 text-center shadow-2xl">
@@ -1146,12 +1147,12 @@ export default function VaigyanikUnclePage() {
                   <h2 className="text-2xl font-black text-amber-200">
                     {isPathDone
                       ? lang === "hi"
-                        ? "शाबाश! सभी लेवल पूरे!"
-                        : "Hooray! All Levels Done!"
+                        ? "शाबाश! सभी 300 लेवल पूरे!"
+                        : "Hooray! All 300 Levels Done!"
                       : activeLevel
                         ? lang === "hi"
-                          ? `लेवल ${activeLevel.levelNumber} पूरा!`
-                          : `Level ${activeLevel.levelNumber} Complete!`
+                          ? `लेवल ${displayLvlNum} पूरा!`
+                          : `Level ${displayLvlNum} Complete!`
                         : lang === "hi"
                           ? "आज बहुत अच्छी कोशिश की!"
                           : "Great effort today!"}

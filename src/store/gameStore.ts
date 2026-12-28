@@ -12,7 +12,7 @@ import gappuRobotData from "../../data/teachers/gappu_robot.json";
 import touchReactionsData from "../../data/touch_reactions.json";
 import { audioEngine } from "@/lib/audioEngine";
 import { getSavedChildName, syncChildProgressToBackend } from "@/lib/backendClient";
-import { computeLevelStars, saveLevelCompletion, type LevelDef } from "@/lib/levelProgress";
+import { computeLevelStars, saveWorldLevelCompletion, type LevelDef } from "@/lib/levelProgress";
 import { type Deck, draw, emptyDeck } from "@/lib/questionDeck";
 import {
   getDueReviewIds,
@@ -1360,7 +1360,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       tickReviewRound();
       const earnedStars = computeLevelStars(state.score, state.roundQuestions.length);
       if (state.activeLevel) {
-        saveLevelCompletion(state.activeLevel.difficulty, state.activeLevel.levelNumber, earnedStars);
+        saveWorldLevelCompletion(state.activeLevel, earnedStars);
       }
       const outroId = resolveFarewellClip(
         state.characterId,
@@ -1652,7 +1652,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         tickReviewRound();
         const earnedStars = computeLevelStars(nextScore, state.roundQuestions.length);
         if (state.activeLevel) {
-          saveLevelCompletion(state.activeLevel.difficulty, state.activeLevel.levelNumber, earnedStars);
+          saveWorldLevelCompletion(state.activeLevel, earnedStars);
         }
         const outroId = resolveFarewellClip(
           state.characterId,

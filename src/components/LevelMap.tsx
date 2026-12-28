@@ -1,23 +1,43 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, FlaskConical, Lock, Star } from "lucide-react";
+import {
+  ArrowLeft,
+  Award,
+  BookOpen,
+  Crown,
+  FlaskConical,
+  Lock,
+  Palette,
+  PartyPopper,
+  Sparkles,
+  Star,
+  Trophy,
+  X,
+} from "lucide-react";
 import { motion } from "motion/react";
 import {
-  getLevelPath,
-  loadLevelProgress,
+  ACHIEVEMENTS,
+  buildAchievementContext,
+  getKidTitle,
+  type AchievementDef,
+} from "@/lib/achievements";
+import {
+  TOTAL_LEVELS,
+  WORLDS,
+  getChapterLevels,
+  getDefaultWorldForDifficulty,
+  getTotalStarsEarned,
+  getWorldDef,
+  getWorldStarCount,
+  isLevelUnlocked,
+  loadWorldProgress,
   type LevelDef,
   type LevelSubject,
 } from "@/lib/levelProgress";
 import type { DifficultyLevel } from "@/store/gameStore";
 
 type AppLanguage = "hi" | "en";
-
-const DIFF_LABELS: Record<DifficultyLevel, { hi: string; en: string }> = {
-  easy: { hi: "आसान", en: "Easy" },
-  medium: { hi: "मध्यम", en: "Medium" },
-  hard: { hi: "कठिन", en: "Hard" },
-};
 
 const SUBJECT_NAMES: Record<LevelSubject, { hi: string; en: string }> = {
   math: { hi: "गणित", en: "Math" },
@@ -47,50 +67,89 @@ const X_OFFSETS = [0, -56, 0, 56];
 export interface LevelMapProps {
   lang: AppLanguage;
   difficulty: DifficultyLevel;
+  initialWorld?: number;
+  initialChapter?: number;
   onBack: () => void;
   onSelectLevel: (level: LevelDef) => void;
 }
 
-export function LevelMap({ lang, difficulty, onBack, onSelectLevel }: LevelMapProps) {
-  const path = useMemo(() => getLevelPath(difficulty), [difficulty]);
-  const [progress, setProgress] = useState(() => loadLevelProgress()[difficulty]);
+export function LevelMap({
+  lang,
+  difficulty,
+  initialWorld,
+  initialChapter,
+  onBack,
+  onSelectLevel,
+}: LevelMapProps) {
+  const [worldNum, setWorldNum] = useState<number>(
+    () => initialWorld ?? getDefaultWorldForDifficulty(difficulty)
+  );
+  const [chapterNum, setChapterNum] = useState<number>(() => initialChapter ?? 1);
+  const [progress, setProgress] = useState(() => loadWorldProgress());
   const [wiggleLevel, setWiggleLevel] = useState<number | null>(null);
+  const [badgesOpen, setBadgesOpen] = useState(false);
   const currentRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setProgress(loadLevelProgress()[difficulty]);
-  }, [difficulty]);
+    setProgress(loadWorldProgress());
+  }, [worldNum, chapterNum]);
 
-  // Display top-to-bottom visually so Level 1 starts at the bottom!
-  const reversed = useMemo(() => [...path].reverse(), [path]);
-
-  const totalStarsEarned = useMemo(
-    () => Object.values(progress.bestStars).reduce((acc, s) => acc + s, 0),
-    [progress.bestStars]
+  const world = useMemo(() => getWorldDef(worldNum), [worldNum]);
+  // Renders ONLY 10 nodes in DOM at a time (blazing fast on ₹10K Android phones!)
+  const chapterLevels = useMemo(
+    () => getChapterLevels(worldNum, chapterNum),
+    [worldNum, chapterNum]
   );
-  const maxStars = path.length * 3;
+  const reversed = useMemo(() => [...chapterLevels].reverse(), [chapterLevels]);
 
-  // Auto-scroll smoothly to the current unlocked level on mount
+  const totalStarsEarned = useMemo(() => getTotalStarsEarned(progress), [progress]);
+  const worldStars = useMemo(() => getWorldStarCount(worldNum, progress), [worldNum, progress]);
+  const achCtx = useMemo(() => buildAchievementContext(progress), [progress]);
+  const unlockedBadges = useMemo(
+    () => ACHIEVEMENTS.filter((a) => a.isUnlocked(achCtx)).length,
+    [achCtx]
+  );
+  const kidTitle = useMemo(() => getKidTitle(totalStarsEarned, lang), [totalStarsEarned, lang]);
+
+  const renderBadgeIcon = (icon: AchievementDef["icon"], unlocked: boolean) => {
+    const cls = `h-5 w-5 ${unlocked ? "text-amber-300" : "text-slate-500"}`;
+    if (icon === "crown") return <Crown className={cls} aria-hidden="true" />;
+    if (icon === "trophy") return <Trophy className={cls} aria-hidden="true" />;
+    if (icon === "award") return <Award className={cls} aria-hidden="true" />;
+    if (icon === "sparkles") return <Sparkles className={cls} aria-hidden="true" />;
+    if (icon === "flask") return <FlaskConical className={cls} aria-hidden="true" />;
+    if (icon === "palette") return <Palette className={cls} aria-hidden="true" />;
+    if (icon === "book") return <BookOpen className={cls} aria-hidden="true" />;
+    return <Star className={`${cls} ${unlocked ? "fill-amber-400" : ""}`} aria-hidden="true" />;
+  };
+
+  const firstUnlockedNotDone = useMemo(() => {
+    const next = chapterLevels.find(
+      (lvl) => isLevelUnlocked(lvl, progress) && !progress.completedIds[lvl.id]
+    );
+    return next?.id ?? null;
+  }, [chapterLevels, progress]);
+
   useEffect(() => {
     const tid = window.setTimeout(() => {
       currentRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 80);
     return () => window.clearTimeout(tid);
-  }, [difficulty, progress.unlockedUpTo]);
+  }, [worldNum, chapterNum]);
 
-  const handleLockedTap = (levelNum: number) => {
-    setWiggleLevel(levelNum);
+  const handleLockedTap = (globalNum: number) => {
+    setWiggleLevel(globalNum);
     window.setTimeout(() => {
-      setWiggleLevel((prev) => (prev === levelNum ? null : prev));
+      setWiggleLevel((prev) => (prev === globalNum ? null : prev));
     }, 420);
   };
 
-  // Precompute SVG polyline points linking consecutive nodes bottom->top
+  // Precompute SVG curve linking the 10 chapter nodes (bottom = L1, top = L10)
   const stepY = 104;
   const centerX = 160;
-  const svgHeight = path.length * stepY + 40;
-  const svgPoints = reversed.map((lvl, revIdx) => {
-    const originalIdx = path.length - 1 - revIdx;
+  const svgHeight = chapterLevels.length * stepY + 40;
+  const svgPoints = reversed.map((_, revIdx) => {
+    const originalIdx = chapterLevels.length - 1 - revIdx;
     const x = centerX + X_OFFSETS[originalIdx % X_OFFSETS.length];
     const y = revIdx * stepY + 56;
     return { x, y };
@@ -109,12 +168,12 @@ export function LevelMap({ lang, difficulty, onBack, onSelectLevel }: LevelMapPr
       className="flex h-[100dvh] w-full flex-col bg-[#0f1629] text-slate-100 select-none overflow-hidden"
       style={{
         paddingTop: "max(10px, env(safe-area-inset-top, 0px))",
-        paddingBottom: "max(12px, env(safe-area-inset-bottom, 0px))",
+        paddingBottom: "max(10px, env(safe-area-inset-bottom, 0px))",
         paddingLeft: "max(12px, env(safe-area-inset-left, 0px))",
         paddingRight: "max(12px, env(safe-area-inset-right, 0px))",
       }}
     >
-      {/* Top Bar matching StartScreen style tokens */}
+      {/* Top Bar */}
       <div className="mx-auto flex w-full max-w-md shrink-0 items-center justify-between gap-2 pb-2 pt-0.5">
         <button
           type="button"
@@ -129,23 +188,104 @@ export function LevelMap({ lang, difficulty, onBack, onSelectLevel }: LevelMapPr
         <div className="min-w-0 text-center">
           <h1 className="truncate text-base sm:text-lg font-black text-amber-400">
             {lang === "hi"
-              ? `${DIFF_LABELS[difficulty].hi} लेवल`
-              : `${DIFF_LABELS[difficulty].en} Levels`}
+              ? `दुनिया ${world.worldNumber}: ${world.titleHi}`
+              : `World ${world.worldNumber}: ${world.titleEn}`}
           </h1>
-          <p className="text-[11px] font-bold text-slate-400">
-            {lang === "hi" ? "आगे बढ़ने के लिए लेवल पूरा करें" : "Finish a level to unlock the next"}
+          <p className="text-[11px] font-bold text-slate-400 truncate">
+            {lang === "hi"
+              ? `${world.ageHi} • ${world.hostHi} • कुल ${TOTAL_LEVELS} लेवल`
+              : `${world.ageEn} • ${world.hostEn} • ${TOTAL_LEVELS} Levels`}
           </p>
         </div>
 
-        <div className="flex min-h-[48px] shrink-0 items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 text-xs font-black text-amber-300 tabular-nums">
+        <button
+          type="button"
+          onClick={() => setBadgesOpen(true)}
+          aria-label={lang === "hi" ? "मेरे बैज और स्टार" : "My Badges & Stars"}
+          className="flex min-h-[48px] shrink-0 items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 text-xs font-black text-amber-300 tabular-nums cursor-pointer"
+        >
           <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
-          <span>
-            {totalStarsEarned}/{maxStars}
-          </span>
-        </div>
+          <span>{totalStarsEarned}</span>
+          <Trophy className="ml-0.5 h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
+        </button>
       </div>
 
-      {/* Vertical Winding 2D Path (Level 1 at bottom) */}
+      {/* 10 Worlds Horizontal Selector (parents can jump to any age band!) */}
+      <div
+        className="mx-auto flex w-full max-w-md shrink-0 gap-1.5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="tablist"
+        aria-label={lang === "hi" ? "10 दुनिया चुनें" : "Select world"}
+      >
+        {WORLDS.map((w) => {
+          const active = w.worldNumber === worldNum;
+          const ws = getWorldStarCount(w.worldNumber, progress);
+          return (
+            <button
+              key={w.worldNumber}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                setWorldNum(w.worldNumber);
+                setChapterNum(1);
+              }}
+              className={`flex min-h-[48px] min-w-[54px] shrink-0 flex-col items-center justify-center rounded-2xl border-2 px-2 py-1 text-center transition cursor-pointer ${
+                active
+                  ? "border-amber-400 bg-amber-400/20 text-amber-200"
+                  : "border-slate-700/80 bg-[#172038] text-slate-300 hover:border-slate-500"
+              }`}
+            >
+              <span className="text-xs font-black tabular-nums leading-none">
+                {lang === "hi" ? `दु ${w.worldNumber}` : `W${w.worldNumber}`}
+              </span>
+              <span className="mt-0.5 text-[9px] font-bold opacity-80 leading-none">
+                {ws > 0 ? `★${ws}` : lang === "hi" ? w.ageHi.split(" ")[0] : w.ageEn.split(" ")[0]}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 3 Chapter Tabs for the active World */}
+      <div
+        className="mx-auto grid w-full max-w-md shrink-0 grid-cols-3 gap-1.5 pb-2"
+        role="tablist"
+        aria-label={lang === "hi" ? "चैप्टर चुनें" : "Select chapter"}
+      >
+        {[1, 2, 3].map((ch) => {
+          const active = ch === chapterNum;
+          return (
+            <button
+              key={ch}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setChapterNum(ch)}
+              className={`min-h-[48px] rounded-xl border-2 px-2 text-xs font-black transition cursor-pointer ${
+                active
+                  ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
+                  : "border-slate-700/80 bg-[#172038] text-slate-300 hover:border-slate-500"
+              }`}
+            >
+              {lang === "hi" ? `चैप्टर ${ch}` : `Chapter ${ch}`}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* World Star Bar */}
+      <div className="mx-auto mb-1 flex w-full max-w-md shrink-0 items-center justify-between px-1 text-[11px] font-bold text-slate-400">
+        <span>
+          {lang === "hi"
+            ? `लेवल ${chapterLevels[0].globalNumber}–${chapterLevels[chapterLevels.length - 1].globalNumber}`
+            : `Levels ${chapterLevels[0].globalNumber}–${chapterLevels[chapterLevels.length - 1].globalNumber}`}
+        </span>
+        <span className="tabular-nums text-amber-300">
+          {worldStars} / 90 ★
+        </span>
+      </div>
+
+      {/* Vertical Winding 2D Path — STRICTLY 10 nodes mounted in DOM */}
       <div className="mx-auto flex-1 w-full max-w-md overflow-y-auto overflow-x-hidden pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div
           className="relative mx-auto w-[320px] max-w-full"
@@ -167,19 +307,21 @@ export function LevelMap({ lang, difficulty, onBack, onSelectLevel }: LevelMapPr
           </svg>
 
           {reversed.map((lvl, revIdx) => {
-            const originalIdx = path.length - 1 - revIdx;
+            const originalIdx = chapterLevels.length - 1 - revIdx;
             const offsetX = X_OFFSETS[originalIdx % X_OFFSETS.length];
             const topY = revIdx * stepY + 14;
-            const stars = progress.bestStars[String(lvl.levelNumber)] ?? 0;
-            const isCompleted = stars > 0;
-            const isLocked = lvl.levelNumber > progress.unlockedUpTo;
-            const isCurrent = !isLocked && lvl.levelNumber === progress.unlockedUpTo;
-            const isWiggling = wiggleLevel === lvl.levelNumber;
+            const stars = progress.bestStarsById[lvl.id] ?? 0;
+            const isCompleted = Boolean(progress.completedIds[lvl.id]);
+            const unlocked = isLevelUnlocked(lvl, progress);
+            const isCurrent = unlocked && lvl.id === firstUnlockedNotDone;
+            const isWiggling = wiggleLevel === lvl.globalNumber;
             const subjectLabel = SUBJECT_NAMES[lvl.category][lang];
+            const isMela = lvl.kind === "mela";
+            const isBreak = lvl.kind === "play_break";
 
             return (
               <div
-                key={lvl.levelNumber}
+                key={lvl.id}
                 ref={isCurrent ? currentRef : undefined}
                 style={{
                   position: "absolute",
@@ -191,56 +333,60 @@ export function LevelMap({ lang, difficulty, onBack, onSelectLevel }: LevelMapPr
               >
                 <motion.button
                   type="button"
-                  animate={
-                    isWiggling
-                      ? { x: [0, -7, 7, -5, 5, 0] }
-                      : { x: 0 }
-                  }
+                  animate={isWiggling ? { x: [0, -7, 7, -5, 5, 0] } : { x: 0 }}
                   transition={{ duration: 0.35 }}
                   aria-label={
-                    isLocked
+                    !unlocked
                       ? lang === "hi"
-                        ? `लेवल ${lvl.levelNumber} बंद है`
-                        : `Level ${lvl.levelNumber} locked`
+                        ? `लेवल ${lvl.globalNumber} बंद है`
+                        : `Level ${lvl.globalNumber} locked`
                       : lang === "hi"
-                        ? `लेवल ${lvl.levelNumber} ${subjectLabel} (${stars} तारे)`
-                        : `Level ${lvl.levelNumber} ${subjectLabel} (${stars} stars)`
+                        ? `लेवल ${lvl.globalNumber} ${subjectLabel} (${stars} तारे)`
+                        : `Level ${lvl.globalNumber} ${subjectLabel} (${stars} stars)`
                   }
                   onClick={() => {
-                    if (isLocked) {
-                      handleLockedTap(lvl.levelNumber);
+                    if (!unlocked) {
+                      handleLockedTap(lvl.globalNumber);
                       return;
                     }
                     onSelectLevel(lvl);
                   }}
                   className={`toy-btn relative flex h-[76px] w-[76px] flex-col items-center justify-center gap-0.5 rounded-full border-[3px] text-center cursor-pointer ${
-                    isLocked
+                    !unlocked
                       ? "border-slate-600 bg-slate-800/90 [--toy-shadow:#0f172a] text-slate-400"
                       : isCompleted
                         ? "border-emerald-300 bg-emerald-500/20 [--toy-shadow:#0f766e] text-white"
                         : isCurrent
                           ? "border-amber-300 bg-gradient-to-b from-amber-400/35 to-[#172038] [--toy-shadow:#b45309] text-white ring-4 ring-amber-400/40 animate-pulse"
-                          : "border-slate-500 bg-[#172038] [--toy-shadow:#0f172a] text-white"
+                          : isMela
+                            ? "border-pink-400 bg-pink-500/20 [--toy-shadow:#9d174d] text-white"
+                            : "border-slate-500 bg-[#172038] [--toy-shadow:#0f172a] text-white"
                   }`}
                 >
-                  {isLocked ? (
+                  {!unlocked ? (
                     <>
                       <Lock className="h-5 w-5 text-slate-400" aria-hidden="true" />
                       <span className="text-[11px] font-black text-slate-400 tabular-nums">
-                        {lvl.levelNumber}
+                        {lvl.globalNumber}
                       </span>
                     </>
                   ) : (
                     <>
-                      <span className="text-lg font-black leading-none text-white tabular-nums">
-                        {lvl.levelNumber}
+                      <span className="text-base font-black leading-none text-white tabular-nums">
+                        {lvl.globalNumber}
                       </span>
-                      <NodeSubjectIcon id={lvl.category} />
+                      {isMela ? (
+                        <PartyPopper className="h-3.5 w-3.5 text-pink-300" aria-hidden="true" />
+                      ) : isBreak ? (
+                        <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+                      ) : (
+                        <NodeSubjectIcon id={lvl.category} />
+                      )}
                     </>
                   )}
                 </motion.button>
 
-                {/* 3 Star row below unlocked/completed nodes */}
+                {/* 3 Star row */}
                 <div className="flex items-center gap-0.5" aria-hidden="true">
                   {[1, 2, 3].map((s) => (
                     <Star
@@ -254,15 +400,70 @@ export function LevelMap({ lang, difficulty, onBack, onSelectLevel }: LevelMapPr
                   ))}
                 </div>
 
-                {/* Tiny subject pill */}
-                <span className="rounded-full bg-[#172038]/95 px-2 py-0.5 text-[10px] font-extrabold text-slate-300 border border-slate-700/70">
-                  {subjectLabel}
+                {/* Tiny pill */}
+                <span className="rounded-full bg-[#172038]/95 px-2 py-0.5 text-[10px] font-extrabold text-slate-300 border border-slate-700/70 whitespace-nowrap">
+                  {isMela
+                    ? lang === "hi" ? "मेला रिव्यू" : "Mela Review"
+                    : isBreak
+                      ? lang === "hi" ? "फन ब्रेक" : "Fun Break"
+                      : subjectLabel}
                 </span>
               </div>
             );
           })}
         </div>
       </div>
+
+      {/* Achievements / Badges Drawer (Good Kid, Super Star, Champion, etc.) */}
+      {badgesOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 backdrop-blur-sm">
+          <div className="flex max-h-[86dvh] w-full max-w-md flex-col rounded-3xl border border-amber-400/35 bg-[#131c33] p-4 shadow-2xl">
+            <div className="flex items-center justify-between gap-2 pb-3">
+              <div>
+                <h2 className="text-base font-black text-amber-300">
+                  {lang === "hi" ? `🏅 ${kidTitle}` : `🏅 ${kidTitle}`}
+                </h2>
+                <p className="text-[11px] font-bold text-slate-400">
+                  {lang === "hi"
+                    ? `${unlockedBadges}/${ACHIEVEMENTS.length} बैज • ${totalStarsEarned} स्टार`
+                    : `${unlockedBadges}/${ACHIEVEMENTS.length} Badges • ${totalStarsEarned} Stars`}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBadgesOpen(false)}
+                aria-label={lang === "hi" ? "बंद करें" : "Close"}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-[#172038] text-slate-200 cursor-pointer"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="grid flex-1 grid-cols-2 gap-2 overflow-y-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {ACHIEVEMENTS.map((a) => {
+                const unlocked = a.isUnlocked(achCtx);
+                return (
+                  <div
+                    key={a.id}
+                    className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2.5 text-center ${
+                      unlocked
+                        ? "border-amber-400/70 bg-amber-400/12 text-white"
+                        : "border-slate-700/70 bg-[#0f1629]/80 text-slate-400 opacity-70"
+                    }`}
+                  >
+                    {renderBadgeIcon(a.icon, unlocked)}
+                    <span className="text-xs font-black leading-tight">
+                      {lang === "hi" ? a.titleHi : a.titleEn}
+                    </span>
+                    <span className="text-[10px] font-semibold leading-tight opacity-85">
+                      {lang === "hi" ? a.descHi : a.descEn}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
