@@ -183,8 +183,11 @@ class LabAudioEngine {
   };
 
   private static readonly ASSET_VERSION = "12";
-  private static readonly STALL_TIMEOUT_MS = 7500;
-  private static readonly MAX_RETRIES = 2;
+  private static readonly STALL_TIMEOUT_MS = 3000;
+  private static readonly MAX_RETRIES = 1;
+  private static readonly SILENT_WAV_DATA_URI =
+    "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+  private voicePrimed = false;
   private lastSpamBeepAt = 0;
 
   constructor() {
@@ -296,19 +299,12 @@ class LabAudioEngine {
 
     this.manifestPromise = (async () => {
       try {
-        // Try live backend sliced manifest first (eliminates missing lipsync 404s); fall back to static manifest.json
-        const backendClips = await fetchBackendAudioManifest("meethi_madam", "hi");
+        // Load authoritative static manifest.json directly (avoid hardcoded meethi_madam/hi backend override)
         const res = await fetch(`/audio/manifest.json?v=${LabAudioEngine.ASSET_VERSION}`, {
           cache: "no-cache",
         });
         if (res.ok) {
-          const staticManifest = (await res.json()) as AudioManifest;
-          this.manifest = backendClips
-            ? { ...staticManifest, ...(backendClips as unknown as AudioManifest) }
-            : staticManifest;
-          this.manifestLoaded = true;
-        } else if (backendClips) {
-          this.manifest = backendClips as unknown as AudioManifest;
+          this.manifest = (await res.json()) as AudioManifest;
           this.manifestLoaded = true;
         }
       } catch {
@@ -399,12 +395,36 @@ class LabAudioEngine {
   }
 
   /**
-   * Unlocks AudioContext synchronously inside the user gesture (BGM permanently removed).
+   * Unlocks AudioContext and silently primes the reusable HTMLAudioElement synchronously
+   * inside the user gesture so mobile Safari/Chrome allow delayed playback after awaits.
    */
   unlockAndStartBgm(): void {
     void this.loadManifest();
     this.ensureContext();
-    this.ensureVoiceElement();
+    const el = this.ensureVoiceElement();
+    if (el && !this.voicePrimed && !this.isPlayingVoice) {
+      this.voicePrimed = true;
+      try {
+        const prevMuted = el.muted;
+        el.muted = true;
+        el.src = LabAudioEngine.SILENT_WAV_DATA_URI;
+        const p = el.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            el.pause();
+            el.currentTime = 0;
+            el.muted = prevMuted;
+          }).catch(() => {
+            this.voicePrimed = false;
+            el.muted = prevMuted;
+          });
+        } else {
+          el.muted = prevMuted;
+        }
+      } catch {
+        this.voicePrimed = false;
+      }
+    }
   }
 
   private async warmUrlCache(mp3Url: string): Promise<void> {
@@ -927,7 +947,7 @@ class LabAudioEngine {
       // Hard safety duration guard so a missed onended event never freezes the quiz loop
       this.activeSafetyTimer = setTimeout(
         settle,
-        Math.max(2500, fallbackMs + 4500)
+        Math.max(2000, fallbackMs + 2500)
       );
 
       audio.muted = this.mediaSourceNode ? false : this.voiceMuted;
@@ -964,7 +984,8 @@ class LabAudioEngine {
     const fallbackMs = Math.max(600, Math.round((entry?.duration ?? 1.2) * 1000));
 
     if (!entry) {
-      await this.waitCancelable(700, myToken);
+      console.warn(`[AudioEngine] Missing manifest entry for clip: ${id}`);
+      await this.waitCancelable(250, myToken);
       return;
     }
 

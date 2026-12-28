@@ -697,6 +697,15 @@ function pickRandomDistinct(arr: string[], lastIdx: number): [string, number] {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+function preloadQuestionAudio(charId: CharacterId, q: MathQuestion | undefined, lang: "hi" | "en") {
+  if (!q) return;
+  const ids = [
+    resolveQuestionClip(charId, q.id, lang),
+    ...q.options.map((_, i) => resolveOptionClip(charId, q, i, lang)),
+  ].filter((id): id is string => Boolean(id));
+  void audioEngine.prefetchClipIds(ids);
+}
+
 export const useGameStore = create<GameState>((set, get) => ({
   started: false,
   lang: "hi",
@@ -895,6 +904,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     await audioEngine.loadManifest();
     if (timelineToken !== myToken) return;
 
+    preloadQuestionAudio(get().characterId, get().roundQuestions[0], get().lang);
     set({ clip: "talking" });
 
     const charId = get().characterId;
@@ -974,6 +984,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       subtitle: qText,
     });
     const nextAfterFirst = get().roundQuestions[get().currentIdx + 1];
+    preloadQuestionAudio(charId, nextAfterFirst, get().lang);
     void audioEngine.prefetchClipIds([
       ...(charId === "meethi_madam" ? [`mexp_${q.id}`] : [`exp_${q.id}`]),
       ...(nextAfterFirst ? [charId === "meethi_madam" ? `mq_${nextAfterFirst.id}` : `q_${nextAfterFirst.id}`] : []),
@@ -983,8 +994,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     if (timelineToken !== myToken) return;
 
     // Allow kids to tap immediately while options are read aloud & highlighted one-by-one!
-    set({ isBusy: false });
-    set({ isBusy: true, highlightedOptionIdx: null, revealedOptionCount: 0 });
+    set({ isBusy: false, highlightedOptionIdx: null, revealedOptionCount: 0 });
     for (let i = 0; i < q.options.length; i++) {
       if (timelineToken !== myToken) return;
       const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
@@ -1195,6 +1205,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
     saveProgressToStorage(get());
     const upcoming = state.roundQuestions[nextIdx + 1];
+    preloadQuestionAudio(state.characterId, upcoming, get().lang);
     void audioEngine.prefetchClipIds([
       ...(state.characterId === "meethi_madam" ? [`mexp_${nextQ.id}`] : [`exp_${nextQ.id}`]),
       ...(upcoming ? [state.characterId === "meethi_madam" ? `mq_${upcoming.id}` : `q_${upcoming.id}`] : []),
@@ -1403,7 +1414,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         origin: { y: 0.65 },
       });
 
-      await audioEngine.playClip(clipId);
+      await Promise.race([audioEngine.playClip(clipId), sleep(4500)]);
       if (timelineToken !== myToken) return;
 
       set({ clip: "celebrate" });
@@ -1458,6 +1469,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       });
       saveProgressToStorage(get());
       const afterNext = state.roundQuestions[nextQuestionIdx + 1];
+      preloadQuestionAudio(state.characterId, afterNext, get().lang);
       void audioEngine.prefetchClipIds([
         ...(state.characterId === "meethi_madam" ? [`mexp_${nextQ.id}`] : [`exp_${nextQ.id}`]),
         ...(afterNext ? [state.characterId === "meethi_madam" ? `mq_${afterNext.id}` : `q_${afterNext.id}`] : []),
