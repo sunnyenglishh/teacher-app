@@ -159,65 +159,41 @@ def create_lathe_frock(name, mat):
 
 def create_trunk_mesh(name, mat):
     """
-    Smooth curved baby trunk starting between the eyes (-Y forward, sweeping up & slightly to +X
-    so the wide smiling mouth below is 100% unobstructed!).
+    Claude's exact quadratic Bezier baby trunk (R = 0.35, head center at (0, -0.02, 1.19)):
+    Short, centered, tapered (0.18R -> 0.10R) with a tiny joyful curl & round sphere tip!
+    100% clear of BOTH eyes, BOTH cheeks, AND the full smile!
     """
+    R = 0.35
+    head_c = Vector((0.0, -0.02, 1.19))
+    p0 = Vector((0.0, -0.92, -0.05)) * R + head_c
+    p1 = Vector((0.0, -1.28, -0.34)) * R + head_c
+    p2 = Vector((0.20, -1.30, -0.14)) * R + head_c
+
     bm = bmesh.new()
-    # Smooth 12-point curve sweeping slightly LOWER & FURTHER OUT so BOTH eyes AND full smile stay 100% unobstructed!
-    pts = [
-        (0.00, -0.32, 1.210, 0.080),
-        (0.02, -0.39, 1.195, 0.075),
-        (0.06, -0.455, 1.180, 0.070),
-        (0.12, -0.500, 1.175, 0.066),
-        (0.19, -0.520, 1.182, 0.062),
-        (0.255, -0.515, 1.198, 0.058),
-        (0.310, -0.495, 1.224, 0.054),
-        (0.348, -0.470, 1.258, 0.049),
-        (0.364, -0.448, 1.292, 0.044),
-        (0.358, -0.435, 1.320, 0.037),
-        (0.342, -0.428, 1.335, 0.027),
-        (0.326, -0.426, 1.340, 0.014),
-    ]
-    segs = 22
+    n = 16
+    seg = 20
     rings = []
-    for i, (cx, cy, cz, r) in enumerate(pts):
-        p = Vector((cx, cy, cz))
-        if i == 0:
-            tangent = (Vector(pts[1][:3]) - p).normalized()
-        elif i == len(pts) - 1:
-            tangent = (p - Vector(pts[i - 1][:3])).normalized()
-        else:
-            tangent = (Vector(pts[i + 1][:3]) - Vector(pts[i - 1][:3])).normalized()
-        up = Vector((0, 0, 1))
-        if abs(tangent.dot(up)) > 0.9:
-            up = Vector((1, 0, 0))
-        side = tangent.cross(up).normalized()
-        ortho = side.cross(tangent).normalized()
-        ring = []
-        for s in range(segs):
-            ang = 2.0 * math.pi * s / segs
-            v = p + (side * math.cos(ang) + ortho * math.sin(ang)) * r
-            ring.append(bm.verts.new(v))
-        rings.append(ring)
+    for i in range(n + 1):
+        t = i / n
+        p = ((1 - t) ** 2) * p0 + 2 * (1 - t) * t * p1 + (t ** 2) * p2
+        d = (2 * (1 - t) * (p1 - p0) + 2 * t * (p2 - p1)).normalized()
+        x = Vector((1.0, 0.0, 0.0))
+        u = (x - d * x.dot(d)).normalized()
+        r = (0.18 - 0.08 * t) * R
+        rings.append([bm.verts.new(p + Matrix.Rotation(2.0 * math.pi * j / seg, 3, d) @ u * r) for j in range(seg)])
 
-    for k in range(len(rings) - 1):
-        r0, r1 = rings[k], rings[k + 1]
-        for s in range(segs):
-            t = (s + 1) % segs
-            bm.faces.new((r0[s], r0[t], r1[t], r1[s]))
+    for a, b in zip(rings, rings[1:]):
+        for j in range(seg):
+            bm.faces.new((a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]))
 
-    # Smooth rounded dome tip cap
-    tip_center = bm.verts.new(Vector(pts[-1][:3]) + Vector((-0.006, 0.002, 0.006)))
-    for s in range(segs):
-        t = (s + 1) % segs
-        bm.faces.new((rings[-1][s], rings[-1][t], tip_center))
+    # Smooth rounded dome tip sphere at p2 (radius 0.10 * R)
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=10, radius=0.10 * R, matrix=Matrix.Translation(p2))
+    # Seal base inside head
+    b_center = bm.verts.new(p0 + Vector((0.0, 0.04, 0.0)))
+    for j in range(seg):
+        bm.faces.new((rings[0][(j + 1) % seg], rings[0][j], b_center))
 
-    # Back cap embedded in head
-    back_center = bm.verts.new(Vector(pts[0][:3]) + Vector((0, 0.04, 0)))
-    for s in range(segs):
-        t = (s + 1) % segs
-        bm.faces.new((rings[0][t], rings[0][s], back_center))
-
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
@@ -235,7 +211,7 @@ def create_ear_pair(mat_outer, mat_inner):
         # Outer fan ear
         outer = add_uv_sphere(
             f"ear_{side}",
-            loc=(sgn * 0.45, 0.08, 1.29),
+            loc=(sgn * 0.45, 0.08, 1.22),
             scale=(0.24, 0.075, 0.31),
             mat=mat_outer,
             segments=20,
@@ -245,7 +221,7 @@ def create_ear_pair(mat_outer, mat_inner):
         # Soft pink inner pad slightly forward on the ear
         inner = add_uv_sphere(
             f"ear_inner_{side}",
-            loc=(sgn * 0.435, 0.028, 1.275),
+            loc=(sgn * 0.435, 0.028, 1.205),
             scale=(0.175, 0.042, 0.23),
             mat=mat_inner,
             segments=16,
@@ -257,10 +233,10 @@ def create_ear_pair(mat_outer, mat_inner):
 
 
 def create_leaf_clip(mat_leaf):
-    """Cute sculpted double-leaf green hair clip seated flat & snug against upper-right side of head (matches turnaround)."""
+    """Cute sculpted double-leaf green hair clip seated flat & snug against upper-right side of head (lowered -0.07)."""
     l1 = add_uv_sphere(
         "leaf_clip_1",
-        loc=(-0.225, -0.145, 1.505),
+        loc=(-0.225, -0.145, 1.435),
         scale=(0.095, 0.025, 0.048),
         mat=mat_leaf,
         segments=14,
@@ -269,7 +245,7 @@ def create_leaf_clip(mat_leaf):
     )
     l2 = add_uv_sphere(
         "leaf_clip_2",
-        loc=(-0.175, -0.185, 1.545),
+        loc=(-0.175, -0.185, 1.475),
         scale=(0.068, 0.020, 0.036),
         mat=mat_leaf,
         segments=14,
@@ -296,16 +272,16 @@ def build_armature():
         return b
 
     root = bone("Root", (0, 0, 0.0), (0, 0, 0.36))
-    spine = bone("Spine", (0, 0, 0.36), (0, 0, 0.92), "Root")
-    head = bone("Head", (0, 0, 0.92), (0, 0, 1.58), "Spine")
+    spine = bone("Spine", (0, 0, 0.36), (0, 0, 0.89), "Root")
+    head = bone("Head", (0, 0, 0.89), (0, 0, 1.51), "Spine")
 
-    bone("Ear_L", (0.28, 0.07, 1.29), (0.60, 0.14, 1.32), "Head")
-    bone("Ear_R", (-0.28, 0.07, 1.29), (-0.60, 0.14, 1.32), "Head")
+    bone("Ear_L", (0.28, 0.07, 1.22), (0.60, 0.14, 1.25), "Head")
+    bone("Ear_R", (-0.28, 0.07, 1.22), (-0.60, 0.14, 1.25), "Head")
 
-    # 3 trunk bones matching wide clear outward curl
-    bone("Trunk_1", (0.0, -0.32, 1.210), (0.14, -0.505, 1.178), "Head")
-    bone("Trunk_2", (0.14, -0.505, 1.178), (0.310, -0.495, 1.224), "Trunk_1")
-    bone("Trunk_3", (0.310, -0.495, 1.224), (0.335, -0.428, 1.335), "Trunk_2")
+    # 3 trunk bones matching Claude's exact short Bezier trunk (head_c=(0,-0.02,1.19), R=0.35)
+    bone("Trunk_1", (0.0, -0.342, 1.172), (0.0, -0.468, 1.071), "Head")
+    bone("Trunk_2", (0.0, -0.468, 1.071), (0.035, -0.471, 1.106), "Trunk_1")
+    bone("Trunk_3", (0.035, -0.471, 1.106), (0.070, -0.475, 1.141), "Trunk_2")
 
     # Two short chubby arms flared gently outward outside frock (A-pose)
     bone("Arm_L", (0.27, 0.0, 0.81), (0.56, -0.02, 0.62), "Spine")
@@ -333,8 +309,8 @@ def bind_trunk_smooth(trunk_obj, arm_obj):
     vg2 = trunk_obj.vertex_groups.new(name="Trunk_2")
     vg3 = trunk_obj.vertex_groups.new(name="Trunk_3")
     for v in trunk_obj.data.vertices:
-        # Blend along x/y/z curl progress from root (0.0, -0.32) to tip (0.27, -0.45, 1.28)
-        t = max(0.0, min(1.0, (v.co.x / 0.28) * 0.78 + max(0.0, (v.co.z - 1.15) / 0.14) * 0.22))
+        # Blend smoothly from root (y=-0.34, x=0) forward & up to tip (x=0.07, y=-0.475)
+        t = max(0.0, min(1.0, ((-v.co.y - 0.34) / 0.15) * 0.65 + (max(0.0, v.co.x) / 0.07) * 0.35))
         if t < 0.42:
             w1 = 1.0 - (t / 0.42) * 0.5
             w2 = 1.0 - w1
@@ -380,11 +356,11 @@ def add_head_morph_keys(head_obj):
         sk.value = 0.0
         for i, v in enumerate(basis.data):
             x, y, z = v.co.x, v.co.y, v.co.z
-            # Affect lower-front pale muzzle & smile region ONLY (y < -0.20, 0.94 < z < 1.13)
-            if y < -0.18 and 0.94 < z < 1.13 and abs(x) < 0.22:
-                falloff = math.exp(-((x / 0.14) ** 2 + ((z - 1.03) / 0.065) ** 2))
+            # Affect lower-front smile region ONLY (head_c=(0,-0.02,1.19), mouth at z~0.998)
+            if y < -0.18 and 0.88 < z < 1.08 and abs(x) < 0.22:
+                falloff = math.exp(-((x / 0.14) ** 2 + ((z - 0.995) / 0.065) ** 2))
                 sx = dx_w * (1.0 if x >= 0 else -1.0) * min(1.0, abs(x) / 0.08)
-                jaw = 1.0 if z < 1.048 else 0.15
+                jaw = 1.0 if z < 1.00 else 0.15
                 if kname == "happy":
                     sk.data[i].co = Vector((x + sx * falloff, y + dy * falloff, z + dz * falloff * (abs(x) / 0.12)))
                 else:
@@ -668,11 +644,11 @@ def create_curved_eyebrow(name, sgn, mat):
     for i in range(steps + 1):
         t = i / steps  # 0 inner -> 1 outer
         x = sgn * (0.088 + t * 0.115)
-        # Cute high gentle arch peaking near middle
-        z = 1.402 + 0.028 * math.sin(math.pi * t) - 0.010 * t
-        # Exact ellipsoid surface for head (center (0,-0.02,1.26), radii (0.37,0.33,0.34))
+        # Cute high gentle arch peaking near middle (lowered -0.07 with head)
+        z = 1.335 + 0.026 * math.sin(math.pi * t) - 0.010 * t
+        # Exact ellipsoid surface for head (center (0,-0.02,1.19), radii (0.37,0.33,0.34))
         dx = x / 0.37
-        dz = (z - 1.26) / 0.34
+        dz = (z - 1.19) / 0.34
         y = -0.02 - 0.33 * math.sqrt(max(0.05, 1.0 - dx * dx - dz * dz)) - 0.010
         top_row.append(bm.verts.new((x, y, z + thick)))
         bot_row.append(bm.verts.new((x, y, z - thick)))
@@ -701,10 +677,10 @@ def create_happy_smile_mouth(mat_mouth, mat_tongue, mat_lip_rim):
     segs_x = 22
     segs_y = 8
     verts_grid = []
-    # Head front surface at y(x, z): head center (0, -0.02, 1.26), radii (0.37, 0.33, 0.34)
+    # Head center lowered by ~0.2R (0.07m) so chin kisses collar — zero neck stalk!
     def head_y(x, z):
         dx = x / 0.37
-        dz = (z - 1.26) / 0.34
+        dz = (z - 1.19) / 0.34
         val = max(0.05, 1.0 - dx * dx - dz * dz)
         return -0.02 - 0.33 * math.sqrt(val)
 
@@ -713,12 +689,11 @@ def create_happy_smile_mouth(mat_mouth, mat_tongue, mat_lip_rim):
         row = []
         for ix in range(segs_x + 1):
             u = (ix / segs_x) * 2.0 - 1.0  # -1..+1
-            x = u * 0.132
-            # Joyful upturned smile sweeping UP sharply into the cheeks!
-            lift = 0.064 * (u * u)
-            z_top = 1.064 + lift
-            # Deep sweet rounded smile opening at center, pinching softly to corners
-            drop = 0.088 * (max(0.0, 1.0 - u * u) ** 0.72)
+            x = u * 0.105  # Claude: ~0.30R half-width
+            # Joyful upturned smile at z = -0.55R (= 1.19 - 0.1925 = 0.9975) with fully visible top curve!
+            lift = 0.052 * (u * u)
+            z_top = 1.008 + lift
+            drop = 0.074 * (max(0.0, 1.0 - u * u) ** 0.72)
             z_bot = z_top - drop
             z = z_top * (1.0 - v) + z_bot * v
             y = head_y(x, z) - 0.004  # Flush right on skin!
@@ -746,9 +721,9 @@ def create_happy_smile_mouth(mat_mouth, mat_tongue, mat_lip_rim):
         row = []
         for ix in range(tg_x + 1):
             u = (ix / tg_x) * 2.0 - 1.0
-            x = u * 0.068
-            z_top = 1.022 + 0.018 * (1.0 - u * u)
-            z_bot = 0.986 + 0.022 * (u * u)
+            x = u * 0.058
+            z_top = 0.968 + 0.016 * (1.0 - u * u)
+            z_bot = 0.938 + 0.018 * (u * u)
             z = z_top * (1.0 - v) + z_bot * v
             y = head_y(x, z) - 0.0065
             row.append(bm_t.verts.new((x, y, z)))
@@ -769,10 +744,10 @@ def create_happy_smile_mouth(mat_mouth, mat_tongue, mat_lip_rim):
     l_top, l_bot = [], []
     for ix in range(segs_x + 1):
         u = (ix / segs_x) * 2.0 - 1.0
-        x = u * 0.146
-        z = 1.064 + 0.068 * (u * u)
+        x = u * 0.120
+        z = 1.008 + 0.056 * (u * u)
         y = head_y(x, z) - 0.007
-        w = 0.0055 * (1.0 - 0.35 * abs(u))
+        w = 0.005 * (1.0 - 0.35 * abs(u))
         l_top.append(bm_l.verts.new((x, y, z + w)))
         l_bot.append(bm_l.verts.new((x, y, z - w)))
     for ix in range(segs_x):
@@ -796,7 +771,7 @@ def main():
     m_skin = make_mat("GuddiSkin", "#A9C4E2", roughness=0.62)
     m_skin_shade = make_mat("GuddiSkinShade", "#8AA8CC", roughness=0.68)
     m_inner_ear = make_mat("GuddiInnerEar", "#F7B6C2", roughness=0.70)
-    m_cheek = make_mat("GuddiCheeks", "#F28FA0", roughness=0.74)
+    m_cheek = make_mat("GuddiCheeks", "#F59AA8", roughness=0.76)
     m_muzzle = make_mat("GuddiMuzzle", "#D5E3F3", roughness=0.64)
     m_eye = make_mat("GuddiEyes", "#2B2342", roughness=0.10, specular=0.85)
     m_white = make_mat("GuddiHighlight", "#FFFFFF", roughness=0.06, specular=0.90)
@@ -807,39 +782,39 @@ def main():
     m_leaf = make_mat("GuddiLeafShoes", "#4CAF50", roughness=0.58)
     m_brow = make_mat("GuddiBrows", "#4F6789", roughness=0.60)
 
-    # 1. Uniform smooth powder-blue head (NO pale white chin egg!) + rosy cheeks + Pixar upturned smile!
-    head_base = add_uv_sphere("head_base", (0, -0.02, 1.26), (0.37, 0.33, 0.34), m_skin, segments=28, rings=20)
-    # Soft rosy cheek blush discs hugging the lower cheeks cleanly (matches turnaround)
-    cheek_l = add_uv_sphere("cheek_l", (0.242, -0.228, 1.158), (0.078, 0.026, 0.056), m_cheek, segments=14, rings=10, rot=(0.05, 0, -0.62))
-    cheek_r = add_uv_sphere("cheek_r", (-0.242, -0.228, 1.158), (0.078, 0.026, 0.056), m_cheek, segments=14, rings=10, rot=(0.05, 0, 0.62))
-    # Cute Pixar upturned smile + flush inner pink tongue + crisp upper smile line
+    # 1. Head lowered by 0.2R (center z=1.19) so chin kisses collar — ZERO neck stalk!
+    R = 0.35
+    head_base = add_uv_sphere("head_base", (0, -0.02, 1.19), (0.37, 0.33, 0.34), m_skin, segments=28, rings=20)
+    # Claude: thin blush ovals (0.15x0.09R, depth 0.02R) at x=±0.62R, z=-0.28R in soft pink #F59AA8
+    cheek_l = add_uv_sphere("cheek_l", (0.62 * R, -0.252, 1.19 - 0.28 * R), (0.15 * R, 0.032 * R, 0.09 * R), m_cheek, segments=14, rings=10, rot=(0.08, 0, -0.68))
+    cheek_r = add_uv_sphere("cheek_r", (-0.62 * R, -0.252, 1.19 - 0.28 * R), (0.15 * R, 0.032 * R, 0.09 * R), m_cheek, segments=14, rings=10, rot=(0.08, 0, 0.68))
     mouth_cav, tongue, lip_rim = create_happy_smile_mouth(m_mouth, m_tongue, m_brow)
     head_obj = join_objects([head_base, cheek_l, cheek_r, mouth_cav, tongue, lip_rim], "head")
     add_head_morph_keys(head_obj)
 
-    # 2. Expressive Pixar eyes (white sclera ring + glossy dark iris + double catchlights!)
-    scl_l = add_uv_sphere("scl_l", (0.145, -0.292, 1.288), (0.076, 0.042, 0.084), m_white, segments=16, rings=12)
-    scl_r = add_uv_sphere("scl_r", (-0.145, -0.292, 1.288), (0.076, 0.042, 0.084), m_white, segments=16, rings=12)
-    eye_l = add_uv_sphere("eye_l", (0.138, -0.318, 1.286), (0.056, 0.032, 0.066), m_eye, segments=16, rings=12)
-    eye_r = add_uv_sphere("eye_r", (-0.138, -0.318, 1.286), (0.056, 0.032, 0.066), m_eye, segments=16, rings=12)
-    hl_l1 = add_uv_sphere("hl_l1", (0.122, -0.345, 1.312), (0.019, 0.010, 0.021), m_white, segments=10, rings=8)
-    hl_l2 = add_uv_sphere("hl_l2", (0.152, -0.343, 1.266), (0.009, 0.007, 0.010), m_white, segments=8, rings=6)
-    hl_r1 = add_uv_sphere("hl_r1", (-0.154, -0.345, 1.312), (0.019, 0.010, 0.021), m_white, segments=10, rings=8)
-    hl_r2 = add_uv_sphere("hl_r2", (-0.124, -0.343, 1.266), (0.009, 0.007, 0.010), m_white, segments=8, rings=6)
-    eyes_iris = join_objects([scl_l, scl_r, eye_l, eye_r, hl_l1, hl_l2, hl_r1, hl_r2], "eyes_iris")
+    # 2. Claude's softer lower eyes: x=±0.38R, z=+0.03R, sclera 0.21x0.25R, iris 0.17x0.21R, ONE big catchlight (0.055R)
+    ex = 0.38 * R
+    ez = 1.19 + 0.03 * R
+    scl_l = add_uv_sphere("scl_l", (ex, -0.292, ez), (0.21 * R, 0.042, 0.25 * R), m_white, segments=16, rings=12)
+    scl_r = add_uv_sphere("scl_r", (-ex, -0.292, ez), (0.21 * R, 0.042, 0.25 * R), m_white, segments=16, rings=12)
+    eye_l = add_uv_sphere("eye_l", (ex - 0.008, -0.318, ez - 0.004), (0.17 * R, 0.032, 0.21 * R), m_eye, segments=16, rings=12)
+    eye_r = add_uv_sphere("eye_r", (-ex + 0.008, -0.318, ez - 0.004), (0.17 * R, 0.032, 0.21 * R), m_eye, segments=16, rings=12)
+    hl_l1 = add_uv_sphere("hl_l1", (ex - 0.022, -0.345, ez + 0.026), (0.055 * R, 0.010, 0.055 * R), m_white, segments=10, rings=8)
+    hl_r1 = add_uv_sphere("hl_r1", (-ex - 0.008, -0.345, ez + 0.026), (0.055 * R, 0.010, 0.055 * R), m_white, segments=10, rings=8)
+    eyes_iris = join_objects([scl_l, scl_r, eye_l, eye_r, hl_l1, hl_r1], "eyes_iris")
     add_simple_morphs(eyes_iris, {
-        "look_left": lambda c: Vector((c.x + 0.014, c.y, c.z)),
-        "look_right": lambda c: Vector((c.x - 0.014, c.y, c.z)),
-        "look_up": lambda c: Vector((c.x, c.y, c.z + 0.014)),
+        "look_left": lambda c: Vector((c.x + 0.012, c.y, c.z)),
+        "look_right": lambda c: Vector((c.x - 0.012, c.y, c.z)),
+        "look_up": lambda c: Vector((c.x, c.y, c.z + 0.012)),
     })
 
     # 3. Eyelids mesh for blink / angry / surprised (100% hidden inside head at rest!)
-    lid_l = add_uv_sphere("lid_l", (0.145, -0.245, 1.385), (0.078, 0.036, 0.020), m_skin, segments=14, rings=10)
-    lid_r = add_uv_sphere("lid_r", (-0.145, -0.245, 1.385), (0.078, 0.036, 0.020), m_skin, segments=14, rings=10)
+    lid_l = add_uv_sphere("lid_l", (ex, -0.238, ez + 0.115), (0.215 * R, 0.038, 0.020), m_skin, segments=14, rings=10)
+    lid_r = add_uv_sphere("lid_r", (-ex, -0.238, ez + 0.115), (0.215 * R, 0.038, 0.020), m_skin, segments=14, rings=10)
     eyelids = join_objects([lid_l, lid_r], "eyelids")
     add_simple_morphs(eyelids, {
-        "blink": lambda c: Vector((c.x, c.y - 0.092, 1.288 + (c.z - 1.385) * 3.6)),
-        "angry": lambda c: Vector((c.x, c.y - 0.070, c.z - (0.042 if abs(c.x) < 0.145 else 0.016))),
+        "blink": lambda c: Vector((c.x, c.y - 0.098, ez + (c.z - (ez + 0.115)) * 4.2)),
+        "angry": lambda c: Vector((c.x, c.y - 0.072, c.z - (0.048 if abs(c.x) < ex else 0.016))),
         "surprised": lambda c: Vector((c.x, c.y, c.z + 0.018)),
     })
 
@@ -859,34 +834,40 @@ def main():
     ear_objs = {side: join_objects([outer, inner], f"ear_{side}") for side, outer, inner in ears}
     leaf_clip = join_objects(create_leaf_clip(m_leaf), "leaf_clip")
 
-    # 6. Frock + cream collar & hem trim + neck + stubby connected tail
+    # 6. Frock + cream collar & hem trim + stubby connected tail (Claude: NO neck stalk!)
     frock = create_lathe_frock("frock", m_frock)
-    collar = add_torus("collar", (0, 0, 0.905), 0.175, 0.034, m_trim, scale=(1.0, 0.88, 0.72))
+    collar = add_torus("collar", (0, 0, 0.905), 0.178, 0.034, m_trim, scale=(1.0, 0.88, 0.72))
     hem_trim = add_torus("hem_trim", (0, 0, 0.348), 0.392, 0.026, m_trim, scale=(1.0, 0.89, 0.85))
-    neck = add_cone_frustum("neck", (0, 0, 0.945), 0.15, 0.135, 0.12, m_skin, verts=18)
     tail = add_cone_frustum("tail", (0, 0.32, 0.46), 0.026, 0.014, 0.14, m_skin_shade, verts=10, rot=(-2.35, 0, 0))
     tail_tuft = add_uv_sphere("tail_tuft", (0, 0.37, 0.405), (0.028, 0.028, 0.032), m_brow, segments=10, rings=8)
-    body = join_objects([frock, collar, hem_trim, neck, tail, tail_tuft], "body")
+    body = join_objects([frock, collar, hem_trim, tail, tail_tuft], "body")
 
-    # 7. Two short chubby arms with puffed marigold sleeves & rounded mitten hands
+    # 7. Claude: single short puff per shoulder (1.0, 0.85, 0.75) tilted along arm + hugging cuff + tapered tube + mitten
     arm_objs = {}
     for side, sgn in (("L", 1.0), ("R", -1.0)):
-        sleeve = add_uv_sphere(f"sleeve_{side}", (sgn * 0.285, 0.0, 0.805), (0.105, 0.095, 0.095), m_frock, segments=14, rings=10)
+        sleeve = add_uv_sphere(
+            f"sleeve_{side}",
+            (sgn * 0.275, 0.0, 0.805),
+            (0.105, 0.089, 0.079),
+            m_frock,
+            segments=16, rings=12,
+            rot=(0.06, sgn * -0.78, 0),
+        )
         cuff = add_torus(
             f"cuff_{side}",
-            loc=(sgn * 0.348, -0.005, 0.760),
-            major_r=0.072, minor_r=0.018, mat=m_trim,
-            major_seg=18, minor_seg=8,
-            rot=(0.06, sgn * -0.86, 0),
+            loc=(sgn * 0.342, -0.005, 0.760),
+            major_r=0.068, minor_r=0.015, mat=m_trim,
+            major_seg=20, minor_seg=8,
+            rot=(0.06, sgn * -0.82, 0),
         )
         arm = add_cone_frustum(
             f"arm_tube_{side}",
-            loc=(sgn * 0.405, -0.01, 0.715),
-            r1=0.068, r2=0.072, depth=0.25,
-            mat=m_skin, verts=14,
-            rot=(0.06, sgn * -0.86, 0),
+            loc=(sgn * 0.410, -0.01, 0.710),
+            r1=0.058, r2=0.068, depth=0.26,
+            mat=m_skin, verts=16,
+            rot=(0.06, sgn * -0.82, 0),
         )
-        hand = add_uv_sphere(f"hand_{side}", (sgn * 0.515, -0.02, 0.625), (0.078, 0.072, 0.072), m_skin, segments=14, rings=10)
+        hand = add_uv_sphere(f"hand_{side}", (sgn * 0.515, -0.02, 0.625), (0.080, 0.074, 0.072), m_skin, segments=14, rings=10)
         arm_objs[side] = join_objects([sleeve, cuff, arm, hand], f"arm_{side}")
 
     # 8. Two short sturdy legs + cute chunky green shoes
