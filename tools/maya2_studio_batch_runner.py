@@ -19,10 +19,13 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import os
+import random
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 from typing import Optional
 
@@ -188,6 +191,10 @@ def main() -> None:
 
     from huggingface_hub import snapshot_download
     from maya3 import Maya3TTS
+    try:
+        import torch
+    except Exception:
+        torch = None
 
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
     items = [c for c in spec["clips"] if c.get("lang") == args.lang]
@@ -197,9 +204,11 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"Downloading maya-research/maya2-native@{args.revision} ...")
+    print(f"Downloading maya-research/maya2-native@{args.revision} ...", flush=True)
     model_path = snapshot_download("maya-research/maya2-native", revision=args.revision)
     tts = Maya3TTS.from_pretrained(model_path, max_seats=1)
+    gen_params = set(inspect.signature(tts.generate).parameters.keys())
+    print(f"TTS READY | generate params: {sorted(gen_params)}", flush=True)
     meter = pyln.Meter(SR)
 
     whisper_model = None
@@ -207,11 +216,35 @@ def main() -> None:
         from faster_whisper import WhisperModel
         whisper_model = WhisperModel("small", device="cuda", compute_type="float16")
 
+    def run_take(prompt: str, seed: int) -> np.ndarray:
+        random.seed(seed)
+        np.random.seed(seed)
+        if torch is not None:
+            torch.manual_seed(seed)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed)
+        kw = {}
+        if "lang" in gen_params:
+            kw["lang"] = args.lang
+        if "voice" in gen_params:
+            kw["voice"] = args.voice
+        if "normalize" in gen_params:
+            kw["normalize"] = False
+        if "seed" in gen_params:
+            kw["seed"] = seed
+        if "temperature" in gen_params:
+            kw["temperature"] = 0.6
+        if "top_p" in gen_params:
+            kw["top_p"] = 0.9
+        if "top_k" in gen_params:
+            kw["top_k"] = 50
+        return np.asarray(tts.generate(prompt, **kw), dtype=np.float32)
+
     ref_f0 = args.ref_f0 if args.ref_f0 > 0 else None
     batch_clips = []
     manual_review = []
 
-    for item in items:
+    for idx, item in enumerate(items, 1):
         key = item["key"]
         text = item["text"]
         use_carrier = bool(item.get("useCarrier", False))
@@ -219,17 +252,13 @@ def main() -> None:
 
         passing = []
         for seed in DEFAULT_SEEDS:
-            audio = tts.generate(
-                prompt,
-                lang=args.lang,
-                voice=args.voice,
-                normalize=False,
-                seed=seed,
-                temperature=0.6,
-                top_p=0.9,
-                top_k=50,
-            )
-            y_full = np.asarray(audio, dtype=np.float32)
+            try:
+                y_full = run_take(prompt, seed)
+            except Exception as e:
+                print(f"  SEED_ERR {key} seed={seed}: {e}", flush=True)
+                continue
+            if len(y_full) < int(0.1 * SR):
+                continue
 
             # 1) Clipped tail check BEFORE trim (last 30 ms < -35 dBFS)
             tail_n = int(0.03 * SR)
@@ -293,7 +322,7 @@ def main() -> None:
             "duration": dur_sec,
             "replace": bool(item.get("replace", False)),
         })
-        print(f"  OK    {key} ({dur_sec:.2f}s, {out_mp3.stat().st_size}B)")
+        print(f"  OK    [{idx}/{len(items)}] {key} ({dur_sec:.2f}s, {out_mp3.stat().st_size}B)", flush=True)
 
     batch_manifest = {
         "batchId": out_dir.name,
@@ -308,7 +337,26 @@ def main() -> None:
         json.dumps(batch_manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"\nDONE: {len(batch_clips)} mastered, {len(manual_review)} manual review -> {out_dir / 'batch.json'}")
+
+    if os.path.isdir("/kaggle/working"):
+        zip_path = Path(f"/kaggle/working/{out_dir.name}.zip")
+    elif os.path.isdir("/content"):
+        zip_path = Path(f"/content/{out_dir.name}.zip")
+    else:
+        zip_path = out_dir.parent / f"{out_dir.name}.zip"
+
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.write(out_dir / "batch.json", "batch.json")
+        for c in batch_clips:
+            mp3_p = out_dir / c["file"]
+            if mp3_p.exists():
+                zf.write(mp3_p, c["file"])
+
+    print(
+        f"\nDONE [{idx}/{len(items)}]: {len(batch_clips)} mastered, "
+        f"{len(manual_review)} manual review -> {zip_path} ({zip_path.stat().st_size} bytes)",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

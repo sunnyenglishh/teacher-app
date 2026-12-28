@@ -1,0 +1,764 @@
+{
+  "name": "2027-01-batch1-meethi-en",
+  "speaker": "meethi",
+  "voice": "Ahana",
+  "lang": "en",
+  "clips": [
+    {
+      "key": "en_mcount_0",
+      "lang": "en",
+      "text": "zero",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_1",
+      "lang": "en",
+      "text": "one",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_2",
+      "lang": "en",
+      "text": "two",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_3",
+      "lang": "en",
+      "text": "three",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_4",
+      "lang": "en",
+      "text": "four",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_5",
+      "lang": "en",
+      "text": "five",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_6",
+      "lang": "en",
+      "text": "six",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_7",
+      "lang": "en",
+      "text": "seven",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_8",
+      "lang": "en",
+      "text": "eight",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_9",
+      "lang": "en",
+      "text": "nine",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_10",
+      "lang": "en",
+      "text": "ten",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "en_mcount_11",
+      "lang": "en",
+      "text": "eleven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_12",
+      "lang": "en",
+      "text": "twelve",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_13",
+      "lang": "en",
+      "text": "thirteen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_14",
+      "lang": "en",
+      "text": "fourteen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_15",
+      "lang": "en",
+      "text": "fifteen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_16",
+      "lang": "en",
+      "text": "sixteen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_17",
+      "lang": "en",
+      "text": "seventeen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_18",
+      "lang": "en",
+      "text": "eighteen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_19",
+      "lang": "en",
+      "text": "nineteen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_20",
+      "lang": "en",
+      "text": "twenty",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_21",
+      "lang": "en",
+      "text": "twenty one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_22",
+      "lang": "en",
+      "text": "twenty two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_23",
+      "lang": "en",
+      "text": "twenty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_24",
+      "lang": "en",
+      "text": "twenty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_25",
+      "lang": "en",
+      "text": "twenty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_26",
+      "lang": "en",
+      "text": "twenty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_27",
+      "lang": "en",
+      "text": "twenty seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_28",
+      "lang": "en",
+      "text": "twenty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_29",
+      "lang": "en",
+      "text": "twenty nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_30",
+      "lang": "en",
+      "text": "thirty",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_31",
+      "lang": "en",
+      "text": "thirty one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_32",
+      "lang": "en",
+      "text": "thirty two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_33",
+      "lang": "en",
+      "text": "thirty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_34",
+      "lang": "en",
+      "text": "thirty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_35",
+      "lang": "en",
+      "text": "thirty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_36",
+      "lang": "en",
+      "text": "thirty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_37",
+      "lang": "en",
+      "text": "thirty seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_38",
+      "lang": "en",
+      "text": "thirty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_39",
+      "lang": "en",
+      "text": "thirty nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_40",
+      "lang": "en",
+      "text": "forty",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_41",
+      "lang": "en",
+      "text": "forty one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_42",
+      "lang": "en",
+      "text": "forty two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_43",
+      "lang": "en",
+      "text": "forty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_44",
+      "lang": "en",
+      "text": "forty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_45",
+      "lang": "en",
+      "text": "forty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_46",
+      "lang": "en",
+      "text": "forty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_47",
+      "lang": "en",
+      "text": "forty seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_48",
+      "lang": "en",
+      "text": "forty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_49",
+      "lang": "en",
+      "text": "forty nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_50",
+      "lang": "en",
+      "text": "fifty",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_51",
+      "lang": "en",
+      "text": "fifty one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_52",
+      "lang": "en",
+      "text": "fifty two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_53",
+      "lang": "en",
+      "text": "fifty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_54",
+      "lang": "en",
+      "text": "fifty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_55",
+      "lang": "en",
+      "text": "fifty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_56",
+      "lang": "en",
+      "text": "fifty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_57",
+      "lang": "en",
+      "text": "fifty seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_58",
+      "lang": "en",
+      "text": "fifty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_59",
+      "lang": "en",
+      "text": "fifty nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_60",
+      "lang": "en",
+      "text": "sixty",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_61",
+      "lang": "en",
+      "text": "sixty one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_62",
+      "lang": "en",
+      "text": "sixty two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_63",
+      "lang": "en",
+      "text": "sixty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_64",
+      "lang": "en",
+      "text": "sixty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_65",
+      "lang": "en",
+      "text": "sixty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_66",
+      "lang": "en",
+      "text": "sixty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_67",
+      "lang": "en",
+      "text": "sixty seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_68",
+      "lang": "en",
+      "text": "sixty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_69",
+      "lang": "en",
+      "text": "sixty nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_70",
+      "lang": "en",
+      "text": "seventy",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_71",
+      "lang": "en",
+      "text": "seventy one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_72",
+      "lang": "en",
+      "text": "seventy two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_73",
+      "lang": "en",
+      "text": "seventy three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_74",
+      "lang": "en",
+      "text": "seventy four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_75",
+      "lang": "en",
+      "text": "seventy five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_76",
+      "lang": "en",
+      "text": "seventy six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_77",
+      "lang": "en",
+      "text": "seventy seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_78",
+      "lang": "en",
+      "text": "seventy eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_79",
+      "lang": "en",
+      "text": "seventy nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_80",
+      "lang": "en",
+      "text": "eighty",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_81",
+      "lang": "en",
+      "text": "eighty one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_82",
+      "lang": "en",
+      "text": "eighty two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_83",
+      "lang": "en",
+      "text": "eighty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_84",
+      "lang": "en",
+      "text": "eighty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_85",
+      "lang": "en",
+      "text": "eighty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_86",
+      "lang": "en",
+      "text": "eighty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_87",
+      "lang": "en",
+      "text": "eighty seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_88",
+      "lang": "en",
+      "text": "eighty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_89",
+      "lang": "en",
+      "text": "eighty nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_90",
+      "lang": "en",
+      "text": "ninety",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_91",
+      "lang": "en",
+      "text": "ninety one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_92",
+      "lang": "en",
+      "text": "ninety two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_93",
+      "lang": "en",
+      "text": "ninety three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_94",
+      "lang": "en",
+      "text": "ninety four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_95",
+      "lang": "en",
+      "text": "ninety five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_96",
+      "lang": "en",
+      "text": "ninety six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_97",
+      "lang": "en",
+      "text": "ninety seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_98",
+      "lang": "en",
+      "text": "ninety eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_99",
+      "lang": "en",
+      "text": "ninety nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mcount_100",
+      "lang": "en",
+      "text": "one hundred",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_124",
+      "lang": "en",
+      "text": "Which one can fly in the sky?",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "en_mq_211",
+      "lang": "en",
+      "text": "Pick the color of a ripe tomato.",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "en_mq_213",
+      "lang": "en",
+      "text": "Pick the color of garden grass.",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "en_mq_215",
+      "lang": "en",
+      "text": "Pick the color of fresh milk.",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "en_mexp_215",
+      "lang": "en",
+      "text": "The right answer is White. Milk is white.",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "en_mq_216",
+      "lang": "en",
+      "text": "Pick the color of a ripe carrot.",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "en_mexp_216",
+      "lang": "en",
+      "text": "The right answer is Orange. Carrots are orange.",
+      "useCarrier": false,
+      "replace": true
+    }
+  ]
+}

@@ -1,0 +1,736 @@
+{
+  "name": "2027-01-batch1-satvik-hi",
+  "speaker": "satvik",
+  "voice": "Satvik",
+  "lang": "hi",
+  "clips": [
+    {
+      "key": "count_0",
+      "lang": "hi",
+      "text": "शून्य",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_1",
+      "lang": "hi",
+      "text": "एक",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_2",
+      "lang": "hi",
+      "text": "दो",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_3",
+      "lang": "hi",
+      "text": "तीन",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_4",
+      "lang": "hi",
+      "text": "चार",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_5",
+      "lang": "hi",
+      "text": "पाँच",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_6",
+      "lang": "hi",
+      "text": "छह",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_7",
+      "lang": "hi",
+      "text": "सात",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_8",
+      "lang": "hi",
+      "text": "आठ",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_9",
+      "lang": "hi",
+      "text": "नौ",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_10",
+      "lang": "hi",
+      "text": "दस",
+      "useCarrier": true,
+      "replace": true
+    },
+    {
+      "key": "count_11",
+      "lang": "hi",
+      "text": "ग्यारह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_12",
+      "lang": "hi",
+      "text": "बारह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_13",
+      "lang": "hi",
+      "text": "तेरह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_14",
+      "lang": "hi",
+      "text": "चौदह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_15",
+      "lang": "hi",
+      "text": "पंद्रह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_16",
+      "lang": "hi",
+      "text": "सोलह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_17",
+      "lang": "hi",
+      "text": "सत्रह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_18",
+      "lang": "hi",
+      "text": "अठारह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_19",
+      "lang": "hi",
+      "text": "उन्नीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_20",
+      "lang": "hi",
+      "text": "बीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_21",
+      "lang": "hi",
+      "text": "इक्कीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_22",
+      "lang": "hi",
+      "text": "बाईस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_23",
+      "lang": "hi",
+      "text": "तेईस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_24",
+      "lang": "hi",
+      "text": "चौबीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_25",
+      "lang": "hi",
+      "text": "पच्चीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_26",
+      "lang": "hi",
+      "text": "छब्बीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_27",
+      "lang": "hi",
+      "text": "सत्ताईस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_28",
+      "lang": "hi",
+      "text": "अट्ठाईस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_29",
+      "lang": "hi",
+      "text": "उनतीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_30",
+      "lang": "hi",
+      "text": "तीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_31",
+      "lang": "hi",
+      "text": "इकतीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_32",
+      "lang": "hi",
+      "text": "बत्तीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_33",
+      "lang": "hi",
+      "text": "तैंतीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_34",
+      "lang": "hi",
+      "text": "चौंतीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_35",
+      "lang": "hi",
+      "text": "पैंतीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_36",
+      "lang": "hi",
+      "text": "छत्तीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_37",
+      "lang": "hi",
+      "text": "सैंतीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_38",
+      "lang": "hi",
+      "text": "अड़तीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_39",
+      "lang": "hi",
+      "text": "उनतालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_40",
+      "lang": "hi",
+      "text": "चालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_41",
+      "lang": "hi",
+      "text": "इकतालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_42",
+      "lang": "hi",
+      "text": "बयालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_43",
+      "lang": "hi",
+      "text": "तैंतालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_44",
+      "lang": "hi",
+      "text": "चवालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_45",
+      "lang": "hi",
+      "text": "पैंतालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_46",
+      "lang": "hi",
+      "text": "छियालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_47",
+      "lang": "hi",
+      "text": "सैंतालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_48",
+      "lang": "hi",
+      "text": "अड़तालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_49",
+      "lang": "hi",
+      "text": "उनचास",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_50",
+      "lang": "hi",
+      "text": "पचास",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_51",
+      "lang": "hi",
+      "text": "इक्यावन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_52",
+      "lang": "hi",
+      "text": "बावन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_53",
+      "lang": "hi",
+      "text": "तिरपन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_54",
+      "lang": "hi",
+      "text": "चौवन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_55",
+      "lang": "hi",
+      "text": "पचपन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_56",
+      "lang": "hi",
+      "text": "छप्पन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_57",
+      "lang": "hi",
+      "text": "सत्तावन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_58",
+      "lang": "hi",
+      "text": "अट्ठावन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_59",
+      "lang": "hi",
+      "text": "उनसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_60",
+      "lang": "hi",
+      "text": "साठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_61",
+      "lang": "hi",
+      "text": "इकसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_62",
+      "lang": "hi",
+      "text": "बासठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_63",
+      "lang": "hi",
+      "text": "तिरसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_64",
+      "lang": "hi",
+      "text": "चौंसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_65",
+      "lang": "hi",
+      "text": "पैंसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_66",
+      "lang": "hi",
+      "text": "छियासठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_67",
+      "lang": "hi",
+      "text": "सड़सठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_68",
+      "lang": "hi",
+      "text": "अड़सठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_69",
+      "lang": "hi",
+      "text": "उनहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_70",
+      "lang": "hi",
+      "text": "सत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_71",
+      "lang": "hi",
+      "text": "इकहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_72",
+      "lang": "hi",
+      "text": "बहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_73",
+      "lang": "hi",
+      "text": "तिहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_74",
+      "lang": "hi",
+      "text": "चौहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_75",
+      "lang": "hi",
+      "text": "पचहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_76",
+      "lang": "hi",
+      "text": "छिहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_77",
+      "lang": "hi",
+      "text": "सतहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_78",
+      "lang": "hi",
+      "text": "अठहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_79",
+      "lang": "hi",
+      "text": "उनासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_80",
+      "lang": "hi",
+      "text": "अस्सी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_81",
+      "lang": "hi",
+      "text": "इक्यासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_82",
+      "lang": "hi",
+      "text": "बयासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_83",
+      "lang": "hi",
+      "text": "तिरासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_84",
+      "lang": "hi",
+      "text": "चौरासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_85",
+      "lang": "hi",
+      "text": "पचासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_86",
+      "lang": "hi",
+      "text": "छियासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_87",
+      "lang": "hi",
+      "text": "सतासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_88",
+      "lang": "hi",
+      "text": "अठासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_89",
+      "lang": "hi",
+      "text": "नवासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_90",
+      "lang": "hi",
+      "text": "नब्बे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_91",
+      "lang": "hi",
+      "text": "इक्यानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_92",
+      "lang": "hi",
+      "text": "बानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_93",
+      "lang": "hi",
+      "text": "तिरानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_94",
+      "lang": "hi",
+      "text": "चौरानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_95",
+      "lang": "hi",
+      "text": "पचानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_96",
+      "lang": "hi",
+      "text": "छियानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_97",
+      "lang": "hi",
+      "text": "सतानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_98",
+      "lang": "hi",
+      "text": "अठानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_99",
+      "lang": "hi",
+      "text": "निन्यानवे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "count_100",
+      "lang": "hi",
+      "text": "सौ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "q_215",
+      "lang": "hi",
+      "text": "बताओ, ताज़े दूध और रुई का रंग कौन सा होता है?",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "exp_215",
+      "lang": "hi",
+      "text": "सही जवाब है सफ़ेद, यानी व्हाइट। दूध और रुई सफ़ेद होते हैं।",
+      "useCarrier": false,
+      "replace": true
+    },
+    {
+      "key": "gappu_welcome_1",
+      "lang": "hi",
+      "text": "बीप-बीप। मैं हूँ गप्पू रोबोट। क्या तुम मेरे टीचर बनोगे? चलो साथ खेलते हैं।",
+      "useCarrier": false,
+      "replace": false
+    }
+  ]
+}
