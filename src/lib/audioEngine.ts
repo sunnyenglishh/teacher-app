@@ -487,6 +487,11 @@ class LabAudioEngine {
               : undefined;
           const res = await fetch(url, { cache: "force-cache", signal });
           if (!res.ok) return null;
+          // Reject SPA HTML 200 fallbacks or opaque responses (protects Cache API on Cloudflare Pages!)
+          const ct = (res.headers.get("content-type") ?? "").toLowerCase();
+          if (res.type === "opaque" || (ct && !ct.includes("audio/") && !ct.includes("octet-stream"))) {
+            return null;
+          }
           if (typeof window !== "undefined" && "caches" in window && res.status === 200) {
             void window.caches
               .open(AUDIO_CACHE_NAME)

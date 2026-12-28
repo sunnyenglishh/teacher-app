@@ -14,6 +14,12 @@ import { audioEngine } from "@/lib/audioEngine";
 import { getSavedChildName, syncChildProgressToBackend } from "@/lib/backendClient";
 import { computeLevelStars, saveLevelCompletion, type LevelDef } from "@/lib/levelProgress";
 import { type Deck, draw, emptyDeck } from "@/lib/questionDeck";
+import {
+  getDueReviewIds,
+  recordMasteredQuestion,
+  recordMissedQuestion,
+  tickReviewRound,
+} from "@/lib/spacedReview";
 
 export type TouchZone = "nose" | "head" | "body";
 interface TouchReactionSpec {
@@ -752,6 +758,20 @@ function pickRoundQuestions(
 
   const pickedIds = new Set<string>();
   const finalTarget = Math.min(desired, uniquePool.length);
+
+  // Friendly spaced review (Free Play only): gently weave in up to 1 due missed question
+  if (!targetLength) {
+    const dueIds = getDueReviewIds(category, difficulty, 1);
+    for (const revId of dueIds) {
+      const idStr = String(revId);
+      const revQ = byId.get(idStr);
+      if (revQ && !pickedIds.has(idStr) && picked.length < finalTarget) {
+        pickedIds.add(idStr);
+        picked.push(shuffleQuestionOptions(revQ));
+      }
+    }
+  }
+
   for (let k = 0; k < uniquePool.length * 2 && picked.length < finalTarget; k++) {
     const res = draw(deck, poolIds);
     deck = res.deck;
@@ -1337,6 +1357,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const nextIdx = state.currentIdx + 1;
     if (nextIdx >= state.roundQuestions.length) {
+      tickReviewRound();
       const earnedStars = computeLevelStars(state.score, state.roundQuestions.length);
       if (state.activeLevel) {
         saveLevelCompletion(state.activeLevel.difficulty, state.activeLevel.levelNumber, earnedStars);
@@ -1535,6 +1556,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     // ==================== CORRECT ANSWER FLOW ====================
     if (value === q.answer) {
       const firstTry = !state.hadWrongOnCurrent;
+      if (firstTry) recordMasteredQuestion(q.id);
       const nextScore = firstTry ? state.score + 1 : state.score;
       const nextStreak = firstTry ? state.streak + 1 : 0;
       const isSuperStreak = nextStreak >= 3 && nextStreak % 3 === 0;
@@ -1627,6 +1649,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       // Advance to next question or finish round
       const nextQuestionIdx = state.currentIdx + 1;
       if (nextQuestionIdx >= state.roundQuestions.length) {
+        tickReviewRound();
         const earnedStars = computeLevelStars(nextScore, state.roundQuestions.length);
         if (state.activeLevel) {
           saveLevelCompletion(state.activeLevel.difficulty, state.activeLevel.levelNumber, earnedStars);
@@ -1716,6 +1739,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     // ==================== WRONG ANSWER VIRAL COMEDY LOOP ====================
     // Uses a 22-reaction shuffle-bag so the character NEVER repeats the same line back-to-back!
+    recordMissedQuestion(q.id, q.category, state.difficulty);
     const nextConsecutiveWrongs = state.consecutiveWrongs + 1;
     const nextWrongAttempts = state.wrongAttemptsOnCurrent + 1;
     const isDandaWrong = state.characterId === "danda_sir";
