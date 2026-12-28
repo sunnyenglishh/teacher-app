@@ -53,6 +53,7 @@ function Fallback2DTeacherStage({
     danda_sir: { bg: "from-violet-900 via-amber-900 to-slate-900", label: "जादू सर", emoji: "🪄", accent: "border-violet-300/40" },
     meethi_madam: { bg: "from-pink-900 via-fuchsia-900 to-slate-900", label: "मीठी मैडम", emoji: "👩‍🏫", accent: "border-pink-300/40" },
     gappu_robot: { bg: "from-sky-900 via-blue-900 to-slate-900", label: "गप्पू रोबोट", emoji: "🤖", accent: "border-sky-300/40" },
+    guddi: { bg: "from-sky-700 via-emerald-800 to-green-950", label: "गुड्डी हाथी", emoji: "🐘", accent: "border-amber-300/50" },
   };
   const info = palette[characterId] ?? palette.scientist;
   return (
@@ -285,6 +286,7 @@ function CharacterGLB({
             getCharacterProfile("danda_sir").originalModelUrl,
             getCharacterProfile("meethi_madam").originalModelUrl,
             getCharacterProfile("gappu_robot").originalModelUrl,
+            getCharacterProfile("guddi").originalModelUrl,
             "/models/lab.glb",
           ].filter((u) => u !== modelUrl);
           sharedAssetManager.preloadInBackground(others);
@@ -1609,7 +1611,8 @@ export function LabScene3D() {
   const isDandaSir = characterId === "danda_sir";
   const isMeethiMadam = characterId === "meethi_madam";
   const isGappuRobot = characterId === "gappu_robot";
-  const isScientist = !isAryabhata && !isDandaSir && !isMeethiMadam && !isGappuRobot;
+  const isGuddi = characterId === "guddi";
+  const isScientist = !isAryabhata && !isDandaSir && !isMeethiMadam && !isGappuRobot && !isGuddi;
 
   const profile = getCharacterProfile(characterId);
   // Low-end ₹10K phones get ultra-light 554-649KB Meshopt GLBs; mid/high get enhanced 711-817KB Meshopt GLBs!
@@ -1645,7 +1648,7 @@ export function LabScene3D() {
             : isDandaSir
               ? "#fef9c3"
               : "#fef3c7";
-  const floorColor = sceneEnvFx === "snow" ? "#e2e8f0" : isAryabhata ? "#4ade80" : "#92400e";
+  const floorColor = sceneEnvFx === "snow" ? "#e2e8f0" : isGuddi ? "#7CC65A" : isAryabhata ? "#4ade80" : "#92400e";
 
   return (
     <div
@@ -1664,9 +1667,11 @@ export function LabScene3D() {
         width: "100%",
         height: "100%",
         overflow: "hidden",
-        background: isAryabhata
-          ? "linear-gradient(180deg, #7dd3fc 0%, #fef08a 58%, #22c55e 100%)"
-          : "linear-gradient(180deg, #dbeafe 0%, #fef3c7 65%, #92400e 100%)",
+        background: isGuddi
+          ? "linear-gradient(180deg, #BDE8FF 0%, #8FD16A 64%, #7CC65A 100%)"
+          : isAryabhata
+            ? "linear-gradient(180deg, #7dd3fc 0%, #fef08a 58%, #22c55e 100%)"
+            : "linear-gradient(180deg, #dbeafe 0%, #fef3c7 65%, #92400e 100%)",
       }}
     >
       {(!hasWebGL || webglLost) ? (

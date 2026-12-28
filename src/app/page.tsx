@@ -188,6 +188,16 @@ const TEACHER_META = {
       "border-sky-300/80 bg-sky-400/15 text-sky-100 shadow-[0_12px_30px_rgba(56,189,248,0.24)]",
     badgeClass: "bg-sky-300 text-slate-950",
   },
+  guddi: {
+    name: "गुड्डी हाथी",
+    nameEn: "Guddi Elephant",
+    tagline: "सूँड़ उठाओ, फिर से लगाओ!",
+    taglineEn: "Trunks up, try again!",
+    modelUrl: "/models/guddi_elephant.glb?v=1",
+    activeClass:
+      "border-emerald-300/80 bg-emerald-400/15 text-emerald-100 shadow-[0_12px_30px_rgba(76,175,80,0.24)]",
+    badgeClass: "bg-amber-400 text-slate-950",
+  },
 } as const;
 
 export default function VaigyanikUnclePage() {
@@ -281,7 +291,7 @@ export default function VaigyanikUnclePage() {
     hydrateFromStorage();
     try {
       const savedChar = window.localStorage.getItem("teacher_app_char_v1") as typeof characterId | null;
-      if (savedChar && ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot"].includes(savedChar)) {
+      if (savedChar && ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot", "guddi"].includes(savedChar)) {
         setCharacterId(savedChar);
       }
       const savedCat = window.localStorage.getItem("teacher_app_cat_v1") as SubjectCategory | null;
@@ -408,7 +418,7 @@ export default function VaigyanikUnclePage() {
           ? lang === "en" ? "en_danda_sir_welcome" : "danda_welcome_1"
           : characterId === "aryabhata"
             ? lang === "en" ? "en_aryabhata_welcome" : "intro_aryabhata"
-            : characterId === "meethi_madam"
+            : characterId === "meethi_madam" || characterId === "guddi"
               ? lang === "en" ? "en_meethi_madam_welcome" : "meethi_welcome_1"
               : lang === "en" ? "en_scientist_welcome" : "intro";
     const prof = detectDeviceProfile();

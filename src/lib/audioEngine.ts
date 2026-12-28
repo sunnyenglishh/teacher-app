@@ -284,7 +284,9 @@ class LabAudioEngine {
    * Shares one in-flight promise per shard key; falls back to manifest.json ONLY if shard fetch fails.
    */
   async loadShard(teacherId: string, lang: "hi" | "en"): Promise<AudioManifest> {
-    const key = `${teacherId}_${lang}`;
+    // Guddi shares Meethi Madam's Ahana voice shard cleanly (zero male fallback, zero 1.4 MB manifest fetch)
+    const effectiveTeacher = teacherId === "guddi" ? "meethi_madam" : teacherId;
+    const key = `${effectiveTeacher}_${lang}`;
     if (this.loadedShards.has(key)) return this.manifest;
     const inflight = this.shardPromises.get(key);
     if (inflight) return inflight;

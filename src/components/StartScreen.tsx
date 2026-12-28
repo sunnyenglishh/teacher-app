@@ -16,6 +16,7 @@ const TEACHER_ORDER: readonly CharacterId[] = [
   "danda_sir",
   "meethi_madam",
   "gappu_robot",
+  "guddi",
 ];
 
 const TEACHER_INFO: Record<
@@ -66,6 +67,15 @@ const TEACHER_INFO: Record<
     introEn: "en_scientist_intro",
     pickHi: "pick_gappu_robot_hi",
     pickEn: "pick_gappu_robot_en",
+  },
+  guddi: {
+    nameHi: "गुड्डी हाथी",
+    nameEn: "Guddi",
+    modelUrl: "/models/guddi_elephant.glb?v=1",
+    introHi: "meethi_welcome_1",
+    introEn: "en_meethi_madam_welcome",
+    pickHi: "pick_meethi_madam_hi",
+    pickEn: "pick_meethi_madam_en",
   },
 };
 
@@ -152,6 +162,31 @@ function TeacherAvatar({ id }: { id: CharacterId }) {
         <circle cx="34" cy="35" r="1" fill="#ffffff" />
         <circle cx="48" cy="35" r="1" fill="#ffffff" />
         <path d="M34 45 Q40 50 46 45" fill="none" stroke="#be123c" strokeWidth="2.4" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (id === "guddi") {
+    return (
+      <svg viewBox="0 0 80 80" className="h-12 w-12 sm:h-14 sm:w-14 shrink-0" aria-hidden="true">
+        <ellipse cx="20" cy="36" rx="12" ry="15" fill="#A9C4E2" />
+        <ellipse cx="21" cy="36" rx="8" ry="10" fill="#F7B6C2" />
+        <ellipse cx="60" cy="36" rx="12" ry="15" fill="#A9C4E2" />
+        <ellipse cx="59" cy="36" rx="8" ry="10" fill="#F7B6C2" />
+        <path d="M22 76 C22 57 30 52 40 52 C50 52 58 57 58 76 Z" fill="#FFA51F" stroke="#FFF1C7" strokeWidth="2.5" />
+        <circle cx="40" cy="36" r="19" fill="#A9C4E2" />
+        <ellipse cx="40" cy="45" rx="11" ry="6.5" fill="#D5E3F3" />
+        <path d="M34 45 Q40 51 46 45 Z" fill="#7A2E45" />
+        <ellipse cx="40" cy="48" rx="3.5" ry="1.8" fill="#F06C7F" />
+        <path d="M38 35 Q45 41 53 33" fill="none" stroke="#8AA8CC" strokeWidth="6" strokeLinecap="round" />
+        <path d="M38 35 Q45 41 53 33" fill="none" stroke="#A9C4E2" strokeWidth="4.2" strokeLinecap="round" />
+        <ellipse cx="32" cy="31" rx="3.2" ry="4" fill="#2B2342" />
+        <ellipse cx="48" cy="31" rx="3.2" ry="4" fill="#2B2342" />
+        <circle cx="31" cy="29.5" r="1.2" fill="#FFFFFF" />
+        <circle cx="47" cy="29.5" r="1.2" fill="#FFFFFF" />
+        <circle cx="27" cy="40" r="3" fill="#F28FA0" opacity="0.85" />
+        <circle cx="53" cy="40" r="3" fill="#F28FA0" opacity="0.85" />
+        <ellipse cx="31" cy="17" rx="5.5" ry="2.6" transform="rotate(-24 31 17)" fill="#4CAF50" />
+        <ellipse cx="39" cy="16.5" rx="4.5" ry="2.2" transform="rotate(24 39 16.5)" fill="#4CAF50" />
       </svg>
     );
   }
@@ -614,8 +649,8 @@ export function StartScreen({
                 );
               })}
             </div>
-            <div className="mx-auto grid w-[68%] grid-cols-2 gap-2 lg:hidden">
-              {TEACHER_ORDER.slice(3, 5).map((id) => {
+            <div className="grid grid-cols-3 gap-2 lg:hidden">
+              {TEACHER_ORDER.slice(3, 6).map((id) => {
                 const info = TEACHER_INFO[id];
                 const selected = characterId === id;
                 return (
@@ -639,7 +674,7 @@ export function StartScreen({
                 );
               })}
             </div>
-            <div className="hidden lg:grid lg:grid-cols-5 lg:gap-3">
+            <div className="hidden lg:grid lg:grid-cols-6 lg:gap-3">
               {TEACHER_ORDER.map((id) => {
                 const info = TEACHER_INFO[id];
                 const selected = characterId === id;

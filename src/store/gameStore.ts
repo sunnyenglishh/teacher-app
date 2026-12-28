@@ -47,7 +47,7 @@ function resolveOptionClip(
   idx: number,
   lang: "hi" | "en"
 ): string | undefined {
-  const isFemale = charId === "meethi_madam";
+  const isFemale = charId === "meethi_madam" || charId === "guddi";
   if (lang === "en") {
     const enLabel = q.optionsEn?.[idx] ?? q.options[idx];
     return isFemale
@@ -78,7 +78,7 @@ export interface MathQuestion {
   answer: string;
 }
 
-export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot";
+export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot" | "guddi";
 
 export type ScientistClip =
   | "idle"
@@ -393,7 +393,7 @@ const MEETHI_HAPPY_IDS = ["meethi_correct_1", "meethi_correct_2", "meethi_correc
 const MEETHI_ANGRY_IDS = ["meethi_wrong_1", "meethi_wrong_2", "meethi_wrong_3"];
 
 function resolveQuestionClip(charId: CharacterId, qId: number, lang: "hi" | "en"): string | null {
-  if (charId === "meethi_madam") {
+  if (charId === "meethi_madam" || charId === "guddi") {
     const id = lang === "en" ? `en_mq_${qId}` : `mq_${qId}`;
     if (audioEngine.getEntry(id)) return id;
     console.warn(`[Meethi Madam] Missing audio clip: ${id} (staying silent, no fallback)`);
@@ -406,7 +406,7 @@ function resolveQuestionClip(charId: CharacterId, qId: number, lang: "hi" | "en"
 }
 
 function resolveExpClip(charId: CharacterId, qId: number, lang: "hi" | "en"): string | null {
-  if (charId === "meethi_madam") {
+  if (charId === "meethi_madam" || charId === "guddi") {
     const id = lang === "en" ? `en_mexp_${qId}` : `mexp_${qId}`;
     if (audioEngine.getEntry(id)) return id;
     console.warn(`[Meethi Madam] Missing explanation clip: ${id} (staying silent, no fallback)`);
@@ -422,7 +422,7 @@ function resolveFarewellClip(
   total: number,
   lang: "hi" | "en"
 ): string | null {
-  if (charId === "meethi_madam") {
+  if (charId === "meethi_madam" || charId === "guddi") {
     const id = lang === "en" ? "en_meethi_madam_farewell" : "meethi_farewell_1";
     return audioEngine.getEntry(id) ? id : null;
   }
@@ -432,8 +432,12 @@ function resolveFarewellClip(
 }
 
 function resolveCountClip(charId: CharacterId, n: number, lang: "hi" | "en"): string | null {
-  // Never play a male voice under Meethi Madam while counting!
+  // Never play a male voice under Meethi Madam or Guddi while counting!
   if (charId === "meethi_madam") {
+    const femaleId = lang === "en" ? `en_mcount_${n}` : `mcount_${n}`;
+    return audioEngine.getEntry(femaleId) ? femaleId : null;
+  }
+  if (charId === "guddi") {
     const femaleId = lang === "en" ? `en_mcount_${n}` : `mcount_${n}`;
     return audioEngine.getEntry(femaleId) ? femaleId : null;
   }
@@ -455,7 +459,7 @@ function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
     ? audioEngine.getEntry("pick_gappu_robot_hi")
       ? "pick_gappu_robot_hi"
       : "intro"
-    : charId === "meethi_madam"
+    : charId === "meethi_madam" || charId === "guddi"
       ? "meethi_welcome_1"
       : charId === "danda_sir"
         ? "danda_welcome_1"
@@ -483,6 +487,7 @@ const EN_WELCOME: Record<CharacterId, string> = {
   danda_sir: "Attention class! I'm Jadu Sir! Answer sharply and earn golden stars!",
   meethi_madam: "Hello sweethearts! I'm Sweet Madam! Let's learn and play together!",
   gappu_robot: "Beep-beep! I'm Gappu Robot! Will you be my teacher and play with me?",
+  guddi: "Trunks up! I'm Guddi the Elephant! Let's play and learn together!",
 };
 
 const EN_CORRECT: Record<CharacterId, string[]> = {
@@ -511,6 +516,11 @@ const EN_CORRECT: Record<CharacterId, string[]> = {
     "Yay! My battery is smiling brightly now!",
     "You are the very best teacher, friend!",
   ],
+  guddi: [
+    "Trunks up! Happy little dance — awesome answer!",
+    "Yay! My ears are flapping for you, friend!",
+    "Wonderful job! Golden star for my best buddy!",
+  ],
 };
 
 const EN_WRONG_SATIRE: Record<CharacterId, string[]> = {
@@ -538,6 +548,11 @@ const EN_WRONG_SATIRE: Record<CharacterId, string[]> = {
     "Hmm, shall we count it together, friend?",
     "My bolt wiggled a little — let's check once more!",
     "So close! Let's find the right answer as a team!",
+  ],
+  guddi: [
+    "Trunks up, try again! You've got this, friend!",
+    "Almost! Let's wiggle our ears and check once more!",
+    "No worries at all — let's try it together!",
   ],
 };
 
@@ -1512,10 +1527,10 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     if (audioEngine.getEntry(clipId)) {
       await audioEngine.playClip(clipId);
-    } else if (state.characterId !== "meethi_madam" && zone === "nose" && audioEngine.getEntry("sneeze")) {
+    } else if (state.characterId !== "guddi" && state.characterId !== "meethi_madam" && zone === "nose" && audioEngine.getEntry("sneeze")) {
       await audioEngine.playClip("sneeze");
     } else {
-      if (state.characterId === "meethi_madam") {
+      if (state.characterId === "meethi_madam" || state.characterId === "guddi") {
         console.warn(`[Meethi Madam] Missing touch clip: ${clipId} (staying silent, no fallback)`);
       }
       await sleep(1100);
@@ -1569,7 +1584,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       const isDanda = state.characterId === "danda_sir";
       const isArya = state.characterId === "aryabhata";
-      const isMeethi = state.characterId === "meethi_madam";
+      const isMeethi = state.characterId === "meethi_madam" || state.characterId === "guddi";
       const [happyId, nextIdx] = pickRandomDistinct(
         isMeethi ? MEETHI_HAPPY_IDS : isDanda ? DANDA_HAPPY_IDS : isArya ? ARYA_HAPPY_IDS : HAPPY_IDS,
         lastHappyIdx
@@ -1744,7 +1759,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const nextWrongAttempts = state.wrongAttemptsOnCurrent + 1;
     const isDandaWrong = state.characterId === "danda_sir";
     const isAryaWrong = state.characterId === "aryabhata";
-    const isMeethiWrong = state.characterId === "meethi_madam";
+    const isMeethiWrong = state.characterId === "meethi_madam" || state.characterId === "guddi";
     const angryId = isMeethiWrong
       ? MEETHI_ANGRY_IDS[nextConsecutiveWrongs % MEETHI_ANGRY_IDS.length]
       : isDandaWrong
@@ -1940,7 +1955,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const ansLabelEn = (q.optionsEn?.[ansIdx] ?? q.answer);
     set((s) => ({
       clip: "talking",
-      faceMood: state.characterId === "meethi_madam" ? "thinking" : "surprised",
+      faceMood: state.characterId === "meethi_madam" || state.characterId === "guddi" ? "thinking" : "surprised",
       subtitle:
         state.lang === "en"
           ? expEntry?.text ?? `The right answer is ${ansLabelEn}!`

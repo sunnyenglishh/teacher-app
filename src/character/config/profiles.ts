@@ -173,6 +173,31 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
     cameraBaseY: 1.70,
     cameraBaseZ: 4.18,
   },
+  guddi: {
+    id: "guddi",
+    displayName: "गुड्डी हाथी",
+    originalModelUrl: "/models/guddi_elephant.glb?v=1",
+    enhancedModelUrl: undefined,
+    baseSkinRgb: [0.66, 0.77, 0.89],
+    angrySkinRgb: [0.95, 0.76, 0.80],
+    boneMap: SHARED_BONE_MAP,
+    morphMap: SHARED_MORPH_MAP,
+    personality: {
+      warmth: 1.0,
+      energy: 0.90,
+      strictness: 0.04,
+      humor: 0.96,
+      breathRateHz: 0.24,
+      blinkIntervalSec: [2.2, 4.0],
+      saccadeIntervalSec: [1.4, 2.7],
+      gestureAmplitude: 1.06,
+      headNodAmplitude: 1.12,
+      idleVariationSec: [2.6, 5.0],
+    },
+    noseHitboxOffset: [0, 1.21, 0.45],
+    cameraBaseY: 1.22,
+    cameraBaseZ: 3.45,
+  },
 };
 
 export function getCharacterProfile(id: CharacterProfile["id"]): CharacterProfile {

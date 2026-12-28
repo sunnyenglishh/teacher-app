@@ -1,4 +1,4 @@
-export type SafeTintTeacher = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot";
+export type SafeTintTeacher = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot" | "guddi";
 export type SafeTintMood = "normal" | "wrong";
 
 export interface SafeFaceTint {
@@ -26,7 +26,7 @@ export function getSafeFaceTint(
   if (mood !== "wrong") {
     return { colorHex: "#ffffff", intensity: 0 };
   }
-  if (teacher === "meethi_madam" || teacher === "aryabhata") {
+  if (teacher === "meethi_madam" || teacher === "aryabhata" || teacher === "guddi") {
     return { colorHex: "#ffe4dc", intensity: 0.12 };
   }
   return { colorHex: "#ffd8cc", intensity: 0.18 };
