@@ -1,0 +1,31 @@
+# Hostinger (Apache / LiteSpeed) rules for serving teacher-app audio cleanly
+Options -Indexes
+
+<IfModule mod_mime.c>
+  AddType audio/mpeg .mp3
+  AddType application/json .json
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Allow Vercel frontend & Capacitor WebView to load & cache audio via CORS
+  Header always set Access-Control-Allow-Origin "*"
+  Header always set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+  Header always set Access-Control-Allow-Headers "Range, Content-Type"
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Legacy flat MP3s (not content-hashed): short cache so regenerated clips update cleanly
+  <FilesMatch "\.mp3$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+
+  # Manifests, shards & lipsync JSON: stay fresh
+  <FilesMatch "\.json$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
+
+# Content-hashed versioned clips under /v/{speaker}/{lang}/{key}.{hash8}.mp3 can be cached forever
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "/v/[^/]+/[^/]+/.+\.[0-9a-f]{8}\.mp3$" IS_HASHED_MP3=1
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IS_HASHED_MP3
+</IfModule>
