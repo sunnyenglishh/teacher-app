@@ -72,10 +72,10 @@ const TEACHER_INFO: Record<
     nameHi: "गुड्डी हाथी",
     nameEn: "Guddi",
     modelUrl: "/models/guddi_elephant.glb?v=4",
-    introHi: "meethi_welcome_1",
-    introEn: "en_meethi_madam_welcome",
-    pickHi: "pick_meethi_madam_hi",
-    pickEn: "pick_meethi_madam_en",
+    introHi: "guddi_welcome_1",
+    introEn: "en_guddi_welcome",
+    pickHi: "pick_guddi_hi",
+    pickEn: "pick_guddi_en",
   },
 };
 
@@ -349,11 +349,13 @@ export function StartScreen({
 
   const currentLevel = LEVEL_INFO.find((l) => l.id === difficulty) ?? LEVEL_INFO[0];
   const getPickUrl = (id: CharacterId, l: AppLanguage) =>
-    id === "guddi" ? `/audio/pick_meethi_madam_${l}.mp3` : `/audio/pick_${id}_${l}.mp3`;
+    id === "guddi" ? null : `/audio/pick_${id}_${l}.mp3`;
 
-  // Immediately warm all 5 teacher pick_* voices (~245-281 KB total) without waiting for manifest.json
+  // Immediately warm legacy teacher pick_* voices without waiting for manifest.json, and preload Guddi's shard
   useEffect(() => {
-    audioEngine.preloadDirectUrls(TEACHER_ORDER.map((id) => getPickUrl(id, lang)));
+    const urls = TEACHER_ORDER.map((id) => getPickUrl(id, lang)).filter(Boolean) as string[];
+    audioEngine.preloadDirectUrls(urls);
+    void audioEngine.loadShard("guddi", lang);
   }, [lang]);
 
   const handleTeacherTap = (id: CharacterId) => {
@@ -361,7 +363,15 @@ export function StartScreen({
     const pickId = lang === "en" ? info.pickEn : info.pickHi;
     // Start audio unlock + playback FIRST before React re-render or GLB parsing competes for main thread
     audioEngine.unlockAudio();
-    void audioEngine.playDirectUrl(pickId, getPickUrl(id, lang)).catch(() => {});
+    const directUrl = getPickUrl(id, lang);
+    if (directUrl) {
+      void audioEngine.playDirectUrl(pickId, directUrl).catch(() => {});
+    } else {
+      void audioEngine
+        .loadShard(id, lang)
+        .then(() => audioEngine.playClip(pickId))
+        .catch(() => {});
+    }
     onSelectTeacher(id);
     window.setTimeout(() => {
       const url = getCharacterProfile(id).originalModelUrl;
@@ -798,7 +808,7 @@ export function StartScreen({
                     {lang === "hi" ? "सुलेख (लिखना सीखें)" : "Writing (Trace & Learn)"}
                   </div>
                   <div className="text-[11px] font-bold text-emerald-300/90 leading-tight mt-0.5 truncate">
-                    1 · 2 · 3 · A · B · C · अ · आ
+                    {lang === "hi" ? "0–9 · A–Z · अ–ज्ञ (63 अक्षर)" : "0–9 · A–Z · अ–ज्ञ (63 glyphs)"}
                   </div>
                 </div>
               </div>

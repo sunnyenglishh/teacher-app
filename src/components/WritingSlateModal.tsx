@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TeacherAvatar } from "@/components/StartScreen";
+import { audioEngine } from "@/lib/audioEngine";
 import type { CharacterId } from "@/store/gameStore";
+import { GLYPHS, type GlyphCategory, type Pt } from "@/lib/writingGlyphs";
 
 export type SlateAgeBand = "3-4" | "5-6" | "7-8" | "9-10";
 export type SlateLang = "hi" | "en";
@@ -20,17 +22,6 @@ export interface WritingSlateModalProps {
   onClose: () => void;
 }
 
-interface Pt {
-  x: number;
-  y: number;
-}
-
-interface GlyphDef {
-  id: string;
-  label: string;
-  strokes: Pt[][];
-}
-
 const BAND_CONFIG: Record<SlateAgeBand, { tolerance: number; coverage: number }> = {
   "3-4": { tolerance: 20, coverage: 0.55 },
   "5-6": { tolerance: 16, coverage: 0.65 },
@@ -39,228 +30,12 @@ const BAND_CONFIG: Record<SlateAgeBand, { tolerance: number; coverage: number }>
 };
 
 const OFF_PATH_ERASE_DISTANCE = 15; // continuous units in 100×100 coordinate space
-const RESAMPLE_STEP = 2.5;
 const MAX_TRIES_BEFORE_RETRY = 3; // > 3 tries => onNeedsRetry
 
-function resamplePolyline(points: Pt[], step = RESAMPLE_STEP): Pt[] {
-  if (points.length <= 1) return [...points];
-  const out: Pt[] = [points[0]];
-  let carry = 0;
-
-  for (let i = 1; i < points.length; i++) {
-    let prev = points[i - 1];
-    const curr = points[i];
-    let segLen = Math.hypot(curr.x - prev.x, curr.y - prev.y);
-    if (segLen < 1e-4) continue;
-
-    while (carry + segLen >= step) {
-      const remain = step - carry;
-      const t = remain / segLen;
-      const nx = prev.x + (curr.x - prev.x) * t;
-      const ny = prev.y + (curr.y - prev.y) * t;
-      const sample = { x: nx, y: ny };
-      out.push(sample);
-      prev = sample;
-      segLen = Math.hypot(curr.x - prev.x, curr.y - prev.y);
-      carry = 0;
-    }
-    carry += segLen;
-  }
-
-  const last = points[points.length - 1];
-  const tail = out[out.length - 1];
-  if (Math.hypot(last.x - tail.x, last.y - tail.y) > 0.25) {
-    out.push(last);
-  }
-  return out;
-}
-
-function makeGlyph(id: string, rawStrokes: Pt[][]): GlyphDef {
-  return {
-    id,
-    label: id,
-    strokes: rawStrokes.map((stroke) => resamplePolyline(stroke, RESAMPLE_STEP)),
-  };
-}
-
-// Ordered MVP glyphs in 100×100 coordinate space: 1, 2, 3, A, B, C, अ, आ
-const GLYPHS: GlyphDef[] = [
-  makeGlyph("1", [
-    [
-      { x: 35, y: 30 },
-      { x: 50, y: 16 },
-    ],
-    [
-      { x: 50, y: 16 },
-      { x: 50, y: 84 },
-    ],
-    [
-      { x: 33, y: 84 },
-      { x: 67, y: 84 },
-    ],
-  ]),
-  makeGlyph("2", [
-    [
-      { x: 28, y: 34 },
-      { x: 34, y: 21 },
-      { x: 50, y: 16 },
-      { x: 66, y: 21 },
-      { x: 72, y: 34 },
-      { x: 66, y: 48 },
-      { x: 48, y: 64 },
-      { x: 27, y: 82 },
-    ],
-    [
-      { x: 27, y: 82 },
-      { x: 74, y: 82 },
-    ],
-  ]),
-  makeGlyph("3", [
-    [
-      { x: 30, y: 27 },
-      { x: 43, y: 16 },
-      { x: 61, y: 17 },
-      { x: 71, y: 30 },
-      { x: 63, y: 44 },
-      { x: 43, y: 48 },
-    ],
-    [
-      { x: 43, y: 48 },
-      { x: 64, y: 51 },
-      { x: 75, y: 66 },
-      { x: 65, y: 81 },
-      { x: 45, y: 84 },
-      { x: 28, y: 74 },
-    ],
-  ]),
-  makeGlyph("A", [
-    [
-      { x: 50, y: 16 },
-      { x: 22, y: 84 },
-    ],
-    [
-      { x: 50, y: 16 },
-      { x: 78, y: 84 },
-    ],
-    [
-      { x: 33, y: 58 },
-      { x: 67, y: 58 },
-    ],
-  ]),
-  makeGlyph("B", [
-    [
-      { x: 30, y: 16 },
-      { x: 30, y: 84 },
-    ],
-    [
-      { x: 30, y: 16 },
-      { x: 56, y: 16 },
-      { x: 68, y: 24 },
-      { x: 69, y: 34 },
-      { x: 61, y: 45 },
-      { x: 50, y: 48 },
-      { x: 30, y: 48 },
-    ],
-    [
-      { x: 30, y: 48 },
-      { x: 58, y: 48 },
-      { x: 72, y: 56 },
-      { x: 74, y: 68 },
-      { x: 66, y: 80 },
-      { x: 54, y: 84 },
-      { x: 30, y: 84 },
-    ],
-  ]),
-  makeGlyph("C", [
-    [
-      { x: 74, y: 28 },
-      { x: 60, y: 18 },
-      { x: 42, y: 19 },
-      { x: 29, y: 32 },
-      { x: 25, y: 50 },
-      { x: 29, y: 68 },
-      { x: 42, y: 81 },
-      { x: 60, y: 82 },
-      { x: 74, y: 72 },
-    ],
-  ]),
-  makeGlyph("अ", [
-    // Upper left curl
-    [
-      { x: 22, y: 32 },
-      { x: 32, y: 23 },
-      { x: 44, y: 26 },
-      { x: 47, y: 38 },
-      { x: 41, y: 48 },
-      { x: 32, y: 50 },
-    ],
-    // Lower left curl
-    [
-      { x: 32, y: 50 },
-      { x: 45, y: 52 },
-      { x: 50, y: 64 },
-      { x: 45, y: 77 },
-      { x: 31, y: 81 },
-      { x: 19, y: 72 },
-      { x: 16, y: 59 },
-    ],
-    // Horizontal connector bar
-    [
-      { x: 47, y: 52 },
-      { x: 68, y: 52 },
-    ],
-    // Vertical standing bar (खड़ी पाई)
-    [
-      { x: 68, y: 25 },
-      { x: 68, y: 82 },
-    ],
-    // Top bar (शिरोरेखा)
-    [
-      { x: 54, y: 25 },
-      { x: 82, y: 25 },
-    ],
-  ]),
-  makeGlyph("आ", [
-    // Upper left curl
-    [
-      { x: 16, y: 32 },
-      { x: 25, y: 23 },
-      { x: 37, y: 26 },
-      { x: 40, y: 38 },
-      { x: 34, y: 48 },
-      { x: 26, y: 50 },
-    ],
-    // Lower left curl
-    [
-      { x: 26, y: 50 },
-      { x: 39, y: 52 },
-      { x: 44, y: 64 },
-      { x: 39, y: 77 },
-      { x: 25, y: 81 },
-      { x: 14, y: 72 },
-      { x: 12, y: 59 },
-    ],
-    // Horizontal connector bar
-    [
-      { x: 41, y: 52 },
-      { x: 59, y: 52 },
-    ],
-    // First vertical bar
-    [
-      { x: 59, y: 25 },
-      { x: 59, y: 82 },
-    ],
-    // Second vertical bar (आ की मात्रा)
-    [
-      { x: 77, y: 25 },
-      { x: 77, y: 82 },
-    ],
-    // Top bar (शिरोरेखा)
-    [
-      { x: 46, y: 25 },
-      { x: 88, y: 25 },
-    ],
-  ]),
+const CATEGORY_TABS: Array<{ id: GlyphCategory; labelHi: string; labelEn: string }> = [
+  { id: "num", labelHi: "0–9 गिनती", labelEn: "0–9 Numbers" },
+  { id: "en", labelHi: "A–Z अंग्रेज़ी", labelEn: "A–Z English" },
+  { id: "hi", labelHi: "अ–ज्ञ हिंदी", labelEn: "अ–ज्ञ Hindi" },
 ];
 
 function distanceToPolyline(pt: Pt, polyline: Pt[]): { dist: number; index: number } {
@@ -359,7 +134,7 @@ function WritingSlateInner({
     if (initialGlyphId && GLYPHS.some((g) => g.id === initialGlyphId)) {
       return initialGlyphId;
     }
-    return "A";
+    return "1";
   });
   const [avatarFailed, setAvatarFailed] = useState(false);
 
@@ -368,19 +143,45 @@ function WritingSlateInner({
     [glyphId]
   );
   const glyph = GLYPHS[glyphIndex];
+  const activeCategory: GlyphCategory = glyph.category;
+  const visibleGlyphs = useMemo(
+    () => GLYPHS.filter((g) => g.category === activeCategory),
+    [activeCategory]
+  );
 
   const [completedStrokes, setCompletedStrokes] = useState<Pt[][][]>([]);
   const [missCount, setMissCount] = useState(0);
   const [finishStatus, setFinishStatus] = useState<"none" | "mastered" | "retry">("none");
   const [speechText, setSpeechText] = useState<string>(() => {
-    const startGlyph =
-      GLYPHS.find((g) => g.id === initialGlyphId) ??
-      GLYPHS.find((g) => g.id === "A") ??
-      GLYPHS[0];
+    const startGlyph = GLYPHS.find((g) => g.id === glyphId) ?? GLYPHS[0];
     return isHi
-      ? `चलो '${startGlyph.label}' बनाओ!`
-      : `Let's draw '${startGlyph.label}'!`;
+      ? `हरे बिंदु से '${startGlyph.label}' बनाओ!`
+      : `Trace '${startGlyph.label}' from the green dot!`;
   });
+
+  const playSlateVoice = useCallback(
+    (kind: "start" | "good" | "retry") => {
+      const speaker =
+        characterId === "guddi"
+          ? "guddi"
+          : characterId === "meethi_madam"
+            ? "meethi"
+            : "satvik";
+      const clipId = `slate_${speaker}_${kind}_${lang}`;
+      audioEngine.unlockAudio();
+      audioEngine.stopVoice();
+      void audioEngine
+        .loadShard(characterId, lang)
+        .then(() => {
+          if (audioEngine.getEntry(clipId)) {
+            return audioEngine.playClip(clipId);
+          }
+          return undefined;
+        })
+        .catch(() => {});
+    },
+    [characterId, lang]
+  );
   const [eraseFlash, setEraseFlash] = useState(false);
   const [teacherCheer, setTeacherCheer] = useState(false);
   const [demoRunning, setDemoRunning] = useState(false);
@@ -444,9 +245,9 @@ function WritingSlateInner({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
 
-      // Subtle slate ruled lines
+      // Subtle green-board chalk ruled lines (4-line notebook feel)
       ctx.translate(offsetX, offsetY);
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+      ctx.strokeStyle = "rgba(248, 244, 227, 0.16)";
       ctx.lineWidth = 1;
       [16, 50, 84].forEach((yVal, i) => {
         ctx.beginPath();
@@ -458,27 +259,13 @@ function WritingSlateInner({
       });
       ctx.setLineDash([]);
 
-      // Draw each glyph stroke guide
+      // Draw each glyph stroke guide (crisp chalk dotted guide — NO ugly thick gray blob!)
       glyph.strokes.forEach((stroke, sIdx) => {
         if (stroke.length < 2) return;
         const done = sIdx < activeStrokeIdx;
         const current = sIdx === activeStrokeIdx && !isComplete;
 
-        // Soft tolerance halo for active stroke
-        if (current) {
-          ctx.beginPath();
-          ctx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
-          for (let i = 1; i < stroke.length; i++) {
-            ctx.lineTo(stroke[i].x * scale, stroke[i].y * scale);
-          }
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.strokeStyle = "rgba(251, 191, 36, 0.11)";
-          ctx.lineWidth = bandCfg.tolerance * 1.4 * scale;
-          ctx.stroke();
-        }
-
-        // Broad ghost letter track
+        // Subtle soft chalk shadow track
         ctx.beginPath();
         ctx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
         for (let i = 1; i < stroke.length; i++) {
@@ -487,44 +274,47 @@ function WritingSlateInner({
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.strokeStyle = done
-          ? "rgba(52, 211, 153, 0.25)"
+          ? "rgba(255, 226, 122, 0.22)"
           : current
-            ? "rgba(248, 250, 252, 0.22)"
-            : "rgba(148, 163, 184, 0.16)";
-        ctx.lineWidth = 10 * scale * 0.42;
+            ? "rgba(248, 244, 227, 0.15)"
+            : "rgba(248, 244, 227, 0.09)";
+        ctx.lineWidth = Math.max(4, 2.4 * scale);
         ctx.stroke();
 
-        // Ordered dashed centerline for active / upcoming strokes
+        // Crisp dotted chalk centerline for active / upcoming strokes
         if (!done) {
           ctx.beginPath();
           ctx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
           for (let i = 1; i < stroke.length; i++) {
             ctx.lineTo(stroke[i].x * scale, stroke[i].y * scale);
           }
-          ctx.setLineDash([4 * scale * 0.5, 4 * scale * 0.5]);
+          ctx.setLineDash([3.5 * scale * 0.55, 3.8 * scale * 0.55]);
           ctx.strokeStyle = current
-            ? "rgba(251, 191, 36, 0.85)"
-            : "rgba(148, 163, 184, 0.4)";
-          ctx.lineWidth = Math.max(1.8, 0.9 * scale);
+            ? "rgba(255, 226, 122, 0.92)"
+            : "rgba(248, 244, 227, 0.38)";
+          ctx.lineWidth = Math.max(2, 1.05 * scale);
           ctx.stroke();
           ctx.setLineDash([]);
         }
 
-        // Start dot with stroke order number on current stroke
+        // Bright green start dot with stroke order number on current stroke
         if (current) {
           const start = stroke[0];
-          const r = Math.max(10, 4.2 * scale);
+          const r = Math.max(10, 4.1 * scale);
           ctx.beginPath();
-          ctx.arc(start.x * scale, start.y * scale, r * 1.45, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(251, 191, 36, 0.2)";
+          ctx.arc(start.x * scale, start.y * scale, r * 1.48, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(52, 211, 153, 0.28)";
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(start.x * scale, start.y * scale, r, 0, Math.PI * 2);
-          ctx.fillStyle = "#fbbf24";
+          ctx.fillStyle = "#34d399";
+          ctx.strokeStyle = "#f8f4e3";
+          ctx.lineWidth = 2;
           ctx.fill();
+          ctx.stroke();
 
-          ctx.fillStyle = "#0f172a";
+          ctx.fillStyle = "#052e16";
           ctx.font = `900 ${Math.round(r * 1.15)}px system-ui, sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -544,7 +334,7 @@ function WritingSlateInner({
           ctx.lineTo(-arrowR * 0.8, -arrowR * 0.7);
           ctx.lineTo(-arrowR * 0.8, arrowR * 0.7);
           ctx.closePath();
-          ctx.fillStyle = "#fde68a";
+          ctx.fillStyle = "#ffe27a";
           ctx.fill();
           ctx.restore();
         }
@@ -626,21 +416,29 @@ function WritingSlateInner({
 
     const mainWidth = Math.max(7, 3.2 * scale);
 
-    // Completed strokes (each stroke preserves separate hops with no stray jumps)
+    // Completed strokes in crisp bright golden-white chalk
     completedStrokes.forEach((strokeHops) => {
       strokeHops.forEach((hop) => {
-        drawStrokePath(hop, "#34d399", mainWidth);
+        drawStrokePath(hop, finishStatus === "mastered" ? "#FFE27A" : "#F8F4E3", mainWidth);
       });
     });
 
-    // Safe partial stroke hops kept from earlier lift / selective erase (no jump lines!)
+    // Safe partial stroke hops kept from earlier lift
     savedPartialStrokesRef.current.forEach((hop) => {
-      drawStrokePath(hop, "#fde68a", mainWidth);
+      drawStrokePath(hop, "#FFE27A", mainWidth);
     });
 
-    // Active stroke in warm bright chalk
+    // Active stroke in warm chalk white + subtle chalk dust dots
     if (activeStrokePtsRef.current.length > 0) {
-      drawStrokePath(activeStrokePtsRef.current, "#fef3c7", mainWidth);
+      drawStrokePath(activeStrokePtsRef.current, "#F8F4E3", mainWidth);
+      ctx.fillStyle = "rgba(248, 244, 227, 0.35)";
+      const pts = activeStrokePtsRef.current;
+      for (let i = 0; i < pts.length; i += 3) {
+        const pt = pts[i];
+        const jx = ((i * 17) % 7) - 3;
+        const jy = ((i * 29) % 7) - 3;
+        ctx.fillRect(pt.x * scale + jx, pt.y * scale + jy, 2, 2);
+      }
     }
 
     // Brief soft ghost fade of the selectively erased off-path tail (amber, NOT red!)
@@ -723,23 +521,28 @@ function WritingSlateInner({
       setEraseFlash(false);
       setTeacherCheer(false);
       setSpeechText(
-        isHi ? `चलो '${next.label}' बनाओ!` : `Let's draw '${next.label}'!`
+        isHi ? `हरे बिंदु से '${next.label}' बनाओ!` : `Trace '${next.label}' from the green dot!`
       );
+      playSlateVoice("start");
     },
-    [isHi, resetCanvasRefs, stopDemo]
+    [isHi, resetCanvasRefs, stopDemo, playSlateVoice]
   );
 
-  // Auto-play animated stroke-order demo shortly after opening or switching glyphs
+  // Auto-play animated stroke-order demo ONLY when opening or switching glyphs (NEVER after every stroke!)
+  const demoRef = useRef(startDemo);
+  useEffect(() => {
+    demoRef.current = startDemo;
+  });
   useEffect(() => {
     if (!open || reducedMotion) return;
     const t = setTimeout(() => {
-      startDemo(null);
+      demoRef.current(null);
     }, 180);
     return () => {
       clearTimeout(t);
       stopDemo(false);
     };
-  }, [open, glyph.id, reducedMotion, startDemo, stopDemo]);
+  }, [open, glyph.id, reducedMotion, stopDemo]);
 
   // Escape closes modal safely
   useEffect(() => {
@@ -821,6 +624,7 @@ function WritingSlateInner({
     flashTimerRef.current = setTimeout(() => setEraseFlash(false), 360);
 
     setMissCount(nextMisses);
+    playSlateVoice("retry");
 
     if (nextMisses >= 2 && activeStrokeIdx < glyph.strokes.length) {
       setSpeechText(
@@ -830,8 +634,8 @@ function WritingSlateInner({
     } else {
       setSpeechText(
         isHi
-          ? "कोई बात नहीं, यहीं से दोबारा करो!"
-          : "No worries, try again from right here!"
+          ? "ओहो, चॉक फिसल गया! हरे बिंदु से फिर करो!"
+          : "Oops, the chalk slipped! Try again from the green dot!"
       );
     }
   };
@@ -906,13 +710,21 @@ function WritingSlateInner({
       return;
     }
 
-    // Keep only points close enough to contribute cleanly to this stroke
+    // Prevent scribble-everywhere cheating: require BOTH path precision (onPath >= 0.7) AND valid start point!
     const savedFlat = savedPartialStrokesRef.current.flat();
     const combined = [...savedFlat, ...currentPts];
     const coverage = computeCoverage(combined, targetStroke, bandCfg.tolerance);
     const strokeCoverageNow = computeCoverage(currentPts, targetStroke, bandCfg.tolerance);
+    const onPathCount = currentPts.filter(
+      (pt) => distanceToPolyline(pt, targetStroke).dist <= bandCfg.tolerance
+    ).length;
+    const onPath = currentPts.length > 0 ? onPathCount / currentPts.length : 0;
+    const startOk =
+      savedFlat.length > 0 ||
+      Math.hypot(currentPts[0].x - targetStroke[0].x, currentPts[0].y - targetStroke[0].y) <=
+        bandCfg.tolerance * 1.5;
 
-    if (coverage >= bandCfg.coverage) {
+    if (coverage >= bandCfg.coverage && onPath >= 0.7 && startOk) {
       // Stroke mastered! Commit cleanly preserving separate hops
       const strokeHops = [...savedPartialStrokesRef.current, currentPts];
       const updatedCompleted = [...completedStrokes, strokeHops];
@@ -924,6 +736,7 @@ function WritingSlateInner({
 
       if (updatedCompleted.length >= glyph.strokes.length) {
         const tries = missCount + 1;
+        playSlateVoice("good");
         if (tries > MAX_TRIES_BEFORE_RETRY) {
           setFinishStatus("retry");
           setSpeechText(
@@ -937,7 +750,7 @@ function WritingSlateInner({
           }
         } else {
           setFinishStatus("mastered");
-          setSpeechText(isHi ? "शाबाश!" : "Awesome!");
+          setSpeechText(isHi ? "शाबाश! कितना सुंदर लिखा!" : "Awesome! Beautiful writing!");
           if (!reportedResultRef.current) {
             reportedResultRef.current = true;
             onMastered?.(glyph.id);
@@ -946,11 +759,11 @@ function WritingSlateInner({
       } else {
         setSpeechText(
           isHi
-            ? `बहुत बढ़िया! अब अगला निशान बनाओ।`
-            : `Nice! Now trace the next stroke.`
+            ? `बहुत बढ़िया! अब अगले हरे बिंदु से बनाओ।`
+            : `Nice! Now trace from the next green dot.`
         );
       }
-    } else if (strokeCoverageNow >= 0.2 && offPathDistRef.current < OFF_PATH_ERASE_DISTANCE) {
+    } else if (strokeCoverageNow >= 0.2 && onPath >= 0.7 && startOk && offPathDistRef.current < OFF_PATH_ERASE_DISTANCE) {
       // Partial valid progress saved as a separate hop so kids can lift their finger mid-stroke!
       savedPartialStrokesRef.current = [
         ...savedPartialStrokesRef.current,
@@ -1019,11 +832,11 @@ function WritingSlateInner({
 
   return (
     <div
-      className="flex h-[100dvh] w-full flex-col bg-[#0f1629] text-slate-50 select-none overflow-hidden"
+      className="flex h-[100dvh] w-full flex-col text-amber-50 select-none overflow-hidden"
       style={{
         height: "100dvh",
         width: "100%",
-        backgroundColor: "#0f1629",
+        background: "linear-gradient(180deg, #5c3a1e 0%, #3e2512 100%)",
         paddingTop: "max(8px, env(safe-area-inset-top, 0px))",
         paddingBottom: "max(8px, env(safe-area-inset-bottom, 0px))",
         paddingLeft: "max(8px, env(safe-area-inset-left, 0px))",
@@ -1048,8 +861,11 @@ function WritingSlateInner({
         }
       `}</style>
 
-      {/* Top header: title + glyph picker pills + close */}
-      <div className="flex shrink-0 flex-col gap-2 border-b border-white/10 bg-[#0d152a] px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+      {/* Top wooden header: title + category tabs + glyph picker + close */}
+      <div
+        className="flex shrink-0 flex-col gap-2 border-b-2 border-[#a9713f]/60 px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-4"
+        style={{ background: "linear-gradient(180deg, #6d4423 0%, #523218 100%)" }}
+      >
         <div className="flex items-center justify-between gap-2">
           <h2 id="ws-title" className="text-base font-black text-amber-200 sm:text-lg">
             {isHi ? `स्लेट पर '${glyph.label}' लिखो` : `Trace '${glyph.label}'`}
@@ -1071,34 +887,59 @@ function WritingSlateInner({
           </button>
         </div>
 
-        {/* Glyph picker pills: 1 2 3 A B C अ आ */}
-        <div
-          className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0"
-          role="tablist"
-          aria-label={isHi ? "अक्षर चुनें" : "Choose letter or number"}
-        >
-          {GLYPHS.map((g) => {
-            const active = g.id === glyph.id;
-            return (
-              <button
-                key={g.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => selectGlyph(g.id)}
-                className="flex h-10 min-w-[40px] shrink-0 items-center justify-center rounded-xl border px-2 text-base font-black transition-colors"
-                style={{
-                  borderColor: active ? "#fbbf24" : "rgba(255,255,255,0.14)",
-                  backgroundColor: active
-                    ? "rgba(251,191,36,0.22)"
-                    : "rgba(30,41,59,0.7)",
-                  color: active ? "#fef08a" : "#e2e8f0",
-                }}
-              >
-                {g.label}
-              </button>
-            );
-          })}
+        {/* Category Tabs (0–9 · A–Z · अ–स) + Scrollable Glyph Picker Pills */}
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className="flex items-center gap-1.5">
+            {CATEGORY_TABS.map((tab) => {
+              const isCatActive = tab.id === activeCategory;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    const firstInCat = GLYPHS.find((g) => g.category === tab.id);
+                    if (firstInCat) selectGlyph(firstInCat.id);
+                  }}
+                  className="rounded-lg border px-2.5 py-1 text-xs font-black transition-colors cursor-pointer"
+                  style={{
+                    borderColor: isCatActive ? "#34d399" : "rgba(255,255,255,0.12)",
+                    backgroundColor: isCatActive ? "rgba(16,185,129,0.22)" : "rgba(30,41,59,0.65)",
+                    color: isCatActive ? "#a7f3d0" : "#cbd5e1",
+                  }}
+                >
+                  {isHi ? tab.labelHi : tab.labelEn}
+                </button>
+              );
+            })}
+          </div>
+          <div
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            role="tablist"
+            aria-label={isHi ? "अक्षर चुनें" : "Choose letter or number"}
+          >
+            {visibleGlyphs.map((g) => {
+              const active = g.id === glyph.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => selectGlyph(g.id)}
+                  className="flex h-10 min-w-[40px] shrink-0 items-center justify-center rounded-xl border px-2 text-base font-black transition-colors cursor-pointer"
+                  style={{
+                    borderColor: active ? "#fbbf24" : "rgba(255,255,255,0.14)",
+                    backgroundColor: active
+                      ? "rgba(251,191,36,0.22)"
+                      : "rgba(30,41,59,0.7)",
+                    color: active ? "#fef08a" : "#e2e8f0",
+                  }}
+                >
+                  {g.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <button
@@ -1120,22 +961,22 @@ function WritingSlateInner({
 
       {/* Main layout: Full-width Slate + Bottom Selected Teacher Companion */}
       <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col gap-2 p-2 sm:gap-3 sm:p-3">
-        {/* Dual-Canvas Slate */}
+        {/* Warm Wooden-Framed Green Chalkboard Dual-Canvas Slate */}
         <div
-          className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl border-2 transition-colors"
+          className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl transition-colors"
           style={{
-            borderColor: eraseFlash
-              ? "#fbbf24"
-              : finishStatus === "mastered"
-                ? "#34d399"
-                : finishStatus === "retry"
-                  ? "#7dd3fc"
-                  : "rgba(255,255,255,0.14)",
+            border: `8px solid ${
+              eraseFlash
+                ? "#f59e0b"
+                : finishStatus === "mastered"
+                  ? "#fbbf24"
+                  : "#A9713F"
+            }`,
             background:
-              "radial-gradient(circle at 50% 30%, #17253d 0%, #0f172a 72%, #0a1020 100%)",
+              "radial-gradient(circle at 50% 35%, #235943 0%, #1F4D3A 62%, #163a2b 100%)",
             boxShadow: eraseFlash
-              ? "inset 0 0 36px rgba(251,191,36,0.28)"
-              : "inset 0 0 24px rgba(0,0,0,0.45)",
+              ? "inset 0 0 36px rgba(251,191,36,0.32), 0 8px 24px rgba(0,0,0,0.45)"
+              : "inset 0 0 28px rgba(0,0,0,0.42), 0 8px 24px rgba(0,0,0,0.45)",
           }}
         >
           {/* Stroke progress dots */}
@@ -1218,10 +1059,10 @@ function WritingSlateInner({
           )}
         </div>
 
-        {/* Bottom Selected Teacher Dock (real chosen teacher, CSS bounce, full-width slate above!) */}
+        {/* Bottom Selected Teacher Dock (warm wooden chalk ledge!) */}
         <div
-          className="flex shrink-0 items-center gap-3 rounded-2xl border border-amber-300/25 px-3 py-2"
-          style={{ backgroundColor: "#172038" }}
+          className="flex shrink-0 items-center gap-3 rounded-2xl border-2 border-[#a9713f]/70 px-3 py-2 shadow-md"
+          style={{ background: "linear-gradient(180deg, #5d391c 0%, #462a14 100%)" }}
           aria-live="polite"
         >
           <div
@@ -1262,10 +1103,10 @@ function WritingSlateInner({
         </div>
       </div>
 
-      {/* Bottom controls: Undo, Clear, Demo */}
+      {/* Bottom wooden chalk-ledge controls: Undo, Clear, Demo */}
       <div
-        className="flex shrink-0 items-center justify-center gap-2 border-t border-white/10 bg-[#0d152a] px-2.5 py-2 sm:gap-3 sm:px-4 sm:py-2.5"
-        style={{ backgroundColor: "#0d152a" }}
+        className="flex shrink-0 items-center justify-center gap-2 border-t-2 border-[#a9713f]/70 px-2.5 py-2 sm:gap-3 sm:px-4 sm:py-2.5"
+        style={{ background: "linear-gradient(180deg, #684122 0%, #4a2c15 100%)" }}
       >
         <button
           type="button"

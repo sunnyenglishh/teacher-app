@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -30,14 +30,19 @@ import {
   X,
 } from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
-import { InteractiveTeachModal } from "@/components/InteractiveTeachModal";
+import { CountTray } from "@/components/CountTray";
 import { LevelMap } from "@/components/LevelMap";
 import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
 import { ParentReportCard } from "@/components/ParentReportCard";
 import { StartScreen } from "@/components/StartScreen";
 import { WritingSlateModal } from "@/components/WritingSlateModal";
 import { ACHIEVEMENTS, buildAchievementContext } from "@/lib/achievements";
-import { loadChildProfile } from "@/lib/adaptiveScheduler";
+import {
+  getLocalDayNumber,
+  loadChildProfile,
+  recordAnswer as recordAdaptiveAnswer,
+  saveChildProfile,
+} from "@/lib/adaptiveScheduler";
 import { TOTAL_LEVELS, getNextLevel, getTotalStarsEarned, loadWorldProgress, type LevelDef } from "@/lib/levelProgress";
 import { getCharacterProfile } from "@/character/config/profiles";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
@@ -46,6 +51,14 @@ import { toggleReducedMotion, useReducedMotion } from "@/character/core/reducedM
 import { audioEngine, type AudioStatusSnapshot } from "@/lib/audioEngine";
 import { getSavedChildName, saveChildName } from "@/lib/backendClient";
 import { useMicAnswer } from "@/lib/useMicAnswer";
+import {
+  canUseCountTray,
+  createTeachState,
+  getTeachBoardProgress,
+  isTeachDone,
+  tapApple,
+  type TeachState,
+} from "@/lib/teachMachine";
 import { useGameStore, type DifficultyLevel, type SubjectCategory } from "@/store/gameStore";
 
 const LabScene3D = dynamic(
@@ -217,6 +230,7 @@ export default function VaigyanikUnclePage() {
     streak,
     selectedOption,
     lastWrongOption,
+    hadWrongOnCurrent,
     highlightedOptionIdx,
     revealedOptionCount,
     isBusy,
@@ -245,6 +259,8 @@ export default function VaigyanikUnclePage() {
     skipToNext,
     replayQuestion,
     triggerPrankReward,
+    syncInteractiveTally,
+    celebrateInteractiveCount,
     toggleVoiceMute,
     toggleBgmMute,
   } = useGameStore();
@@ -252,8 +268,13 @@ export default function VaigyanikUnclePage() {
   const [lang, setLang] = useState<AppLanguage>("hi");
   const [slateOpen, setSlateOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
-  const [teachOpen, setTeachOpen] = useState(false);
-  const [teachWrongPick, setTeachWrongPick] = useState<number>(5);
+  const [teachState, setTeachState] = useState<TeachState | null>(null);
+  const teachCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wrongAttemptsRef = useRef<{ qId: number | null; count: number; autoOpened: boolean }>({
+    qId: null,
+    count: 0,
+    autoOpened: false,
+  });
   const [audioStatus, setAudioStatus] = useState<AudioStatusSnapshot>(() =>
     audioEngine.getPlaybackState()
   );
@@ -447,6 +468,125 @@ export default function VaigyanikUnclePage() {
   }, [started, hydrated, characterId, lang]);
 
   const currentQ = roundQuestions[currentIdx];
+  const canInteractiveCount = currentQ ? canUseCountTray(currentQ.a, currentQ.b) : false;
+
+  const openCountTray = (aVal: number, bVal: number) => {
+    if (!canUseCountTray(aVal, bVal)) return;
+    if (teachCloseTimerRef.current) {
+      clearTimeout(teachCloseTimerRef.current);
+      teachCloseTimerRef.current = null;
+    }
+    setTeachState(createTeachState(aVal, bVal));
+    syncInteractiveTally(
+      {
+        visible: true,
+        a: aVal,
+        b: bVal,
+        drawnA: 0,
+        drawnB: 0,
+        showPlus: false,
+        activeStickIndex: null,
+        answer: aVal + bVal,
+      },
+      lang === "hi" ? "चलो, एक-एक सेब छूकर गिनो!" : "Tap each apple to count together!"
+    );
+  };
+
+  const closeCountTray = () => {
+    if (teachCloseTimerRef.current) {
+      clearTimeout(teachCloseTimerRef.current);
+      teachCloseTimerRef.current = null;
+    }
+    setTeachState(null);
+    syncInteractiveTally({ visible: false, activeStickIndex: null });
+  };
+
+  const handleCountTrayTap = (idx: number) => {
+    if (!teachState) return;
+    const next = tapApple(teachState, idx);
+    if (next === teachState) return;
+    setTeachState(next);
+    const prog = getTeachBoardProgress(next);
+    const isFemale = characterId === "meethi_madam" || characterId === "guddi";
+    const cid = isFemale
+      ? lang === "en"
+        ? `en_mcount_${prog.totalCounted}`
+        : `mcount_${prog.totalCounted}`
+      : lang === "en"
+        ? `en_count_${prog.totalCounted}`
+        : `count_${prog.totalCounted}`;
+    audioEngine.unlockAudio();
+    audioEngine.stopVoice();
+    void audioEngine.playClip(cid);
+
+    syncInteractiveTally(
+      {
+        visible: true,
+        a: next.a,
+        b: next.b,
+        drawnA: prog.drawnA,
+        drawnB: prog.drawnB,
+        showPlus: prog.showPlus,
+        activeStickIndex: prog.activeStickIndex,
+        answer: next.a + next.b,
+      },
+      lang === "hi" ? `गिनती: ${prog.totalCounted}` : `Count: ${prog.totalCounted}`
+    );
+
+    if (isTeachDone(next)) {
+      celebrateInteractiveCount(
+        lang === "hi" ? "शाबाश! अब सही जवाब चुनो!" : "Awesome! Now pick the right answer!"
+      );
+      if (teachCloseTimerRef.current) clearTimeout(teachCloseTimerRef.current);
+      teachCloseTimerRef.current = setTimeout(() => {
+        setTeachState(null);
+        teachCloseTimerRef.current = null;
+      }, 900);
+    }
+  };
+
+  // Reset in-scene CountTray whenever question changes or round ends
+  useEffect(() => {
+    const qId = currentQ?.id ?? null;
+    if (wrongAttemptsRef.current.qId !== qId) {
+      wrongAttemptsRef.current = { qId, count: 0, autoOpened: false };
+      setTeachState(null);
+    }
+  }, [currentQ?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (teachCloseTimerRef.current) clearTimeout(teachCloseTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!started || !currentQ || !lastWrongOption || phase !== "explaining") return;
+    if (wrongAttemptsRef.current.qId !== currentQ.id) {
+      wrongAttemptsRef.current = { qId: currentQ.id, count: 1, autoOpened: false };
+    } else {
+      wrongAttemptsRef.current.count += 1;
+    }
+  }, [started, currentQ, lastWrongOption, phase]);
+
+  // Auto-slide in the live 3D CountTray right after a child misses a small addition question (a+b <= 10)
+  useEffect(() => {
+    if (
+      !started ||
+      !currentQ ||
+      teachState !== null ||
+      phase !== "asking" ||
+      isBusy ||
+      !hadWrongOnCurrent ||
+      !canUseCountTray(currentQ.a, currentQ.b)
+    ) {
+      return;
+    }
+    if (wrongAttemptsRef.current.count >= 1 && !wrongAttemptsRef.current.autoOpened) {
+      wrongAttemptsRef.current.autoOpened = true;
+      openCountTray(currentQ.a!, currentQ.b!);
+    }
+  }, [started, currentQ, teachState, phase, isBusy, hadWrongOnCurrent]);
   const mic = useMicAnswer();
 
   // Always cancel active mic listening when question changes or teacher starts speaking
@@ -557,39 +697,17 @@ export default function VaigyanikUnclePage() {
     const recentBadges = ACHIEVEMENTS.filter((a) => a.isUnlocked(achCtx))
       .slice(-3)
       .map(({ titleHi, titleEn }) => ({ titleHi, titleEn }));
-    const activeTeachQ = currentQ && typeof currentQ.a === "number" && typeof currentQ.b === "number" ? currentQ : null;
-    const isFemale = characterId === "meethi_madam" || characterId === "guddi";
     return (
-      <>
-        <ParentReportCard
-          open={reportOpen}
-          lang={lang}
-          profile={prof}
-          stars={getTotalStarsEarned(wp)}
-          levelsCompleted={achCtx.completedCount}
-          daysPractised={Math.max(1, Object.keys(prof.days).length)}
-          recentBadges={recentBadges}
-          onClose={() => setReportOpen(false)}
-        />
-        {activeTeachQ && (
-          <InteractiveTeachModal
-            open={teachOpen}
-            lang={lang}
-            a={activeTeachQ.a!}
-            b={activeTeachQ.b!}
-            wrongPick={teachWrongPick}
-            answer={Number(activeTeachQ.answer)}
-            playCountAudio={(n) => {
-              const cid = isFemale
-                ? lang === "en" ? `en_mcount_${n}` : `mcount_${n}`
-                : lang === "en" ? `en_count_${n}` : `count_${n}`;
-              void audioEngine.playClip(cid);
-            }}
-            onComplete={() => setTeachOpen(false)}
-            onClose={() => setTeachOpen(false)}
-          />
-        )}
-      </>
+      <ParentReportCard
+        open={reportOpen}
+        lang={lang}
+        profile={{ ...prof, nickname: childName.trim() || prof.nickname }}
+        stars={getTotalStarsEarned(wp)}
+        levelsCompleted={achCtx.completedCount}
+        daysPractised={Math.max(1, Object.keys(prof.days).length)}
+        recentBadges={recentBadges}
+        onClose={() => setReportOpen(false)}
+      />
     );
   };
 
@@ -603,6 +721,26 @@ export default function VaigyanikUnclePage() {
         ageBand={prof.band}
         characterId={characterId}
         teacherName={lang === "hi" ? activeTeacher.name : activeTeacher.nameEn}
+        onMastered={(glyphId) => {
+          const cur = loadChildProfile("p1", prof.band);
+          saveChildProfile(
+            recordAdaptiveAnswer(
+              cur,
+              { itemId: `slate:${glyphId}`, skillId: "writing", firstTryUnhinted: true, wasDueReview: false },
+              getLocalDayNumber()
+            )
+          );
+        }}
+        onNeedsRetry={(glyphId) => {
+          const cur = loadChildProfile("p1", prof.band);
+          saveChildProfile(
+            recordAdaptiveAnswer(
+              cur,
+              { itemId: `slate:${glyphId}`, skillId: "writing", firstTryUnhinted: false, wasDueReview: false },
+              getLocalDayNumber()
+            )
+          );
+        }}
         onClose={() => setSlateOpen(false)}
       />
     );
@@ -995,33 +1133,22 @@ export default function VaigyanikUnclePage() {
                         </span>
                       </button>
                     )}
-                    {typeof currentQ.a === "number" && typeof currentQ.b === "number" && (
+                    {canInteractiveCount && phase !== "solved" && (
                       <button
                         type="button"
                         onClick={() => {
-                          const parsedWrong = Number(lastWrongOption);
-                          const ansNum = Number(currentQ.answer);
-                          setTeachWrongPick(
-                            Number.isFinite(parsedWrong) && parsedWrong > 0 && parsedWrong !== ansNum
-                              ? parsedWrong
-                              : 0
-                          );
-                          setTeachOpen(true);
+                          if (teachState) {
+                            closeCountTray();
+                          } else if (currentQ.a !== undefined && currentQ.b !== undefined) {
+                            openCountTray(currentQ.a, currentQ.b);
+                          }
                         }}
-                        className="inline-flex items-center gap-1 rounded-full border border-rose-300/50 bg-rose-500/20 px-2.5 py-1 text-xs font-extrabold text-rose-100 hover:bg-rose-500/30 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full border border-amber-300/60 bg-amber-400/20 px-2.5 py-1 text-xs font-extrabold text-amber-100 hover:bg-amber-400/30 cursor-pointer"
                       >
                         <span aria-hidden="true">🍎</span>
-                        <span>{lang === "hi" ? "सीखो" : "Learn"}</span>
+                        <span>{teachState ? (lang === "hi" ? "विकल्प" : "Choices") : (lang === "hi" ? "गिनें" : "Count")}</span>
                       </button>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => setSlateOpen(true)}
-                      className="inline-flex items-center gap-1 rounded-full border border-emerald-300/45 bg-emerald-500/20 px-2.5 py-1 text-xs font-extrabold text-emerald-100 hover:bg-emerald-500/30 cursor-pointer"
-                    >
-                      <span aria-hidden="true">✍️</span>
-                      <span>{lang === "hi" ? "स्लेट" : "Slate"}</span>
-                    </button>
                     {phase === "solved" && (
                       <button
                         type="button"
@@ -1035,6 +1162,24 @@ export default function VaigyanikUnclePage() {
                   </div>
                 </div>
               </div>
+              {/* Compact 1-tap Interactive CountTray pill after a wrong Math answer (hidden once tray is open or a+b > 10) */}
+              {hadWrongOnCurrent &&
+                !teachState &&
+                phase !== "solved" &&
+                canInteractiveCount && (
+                  <button
+                    type="button"
+                    onClick={() => openCountTray(currentQ.a!, currentQ.b!)}
+                    className="pointer-events-auto inline-flex items-center gap-2 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 px-4 py-1.5 text-xs sm:text-sm font-black text-slate-950 shadow-[0_6px_22px_rgba(251,191,36,0.45)] hover:brightness-105 cursor-pointer"
+                  >
+                    <span aria-hidden="true">🍎</span>
+                    <span>
+                      {lang === "hi"
+                        ? "सेब छूकर खुद गिनें →"
+                        : "Tap Apples to Count →"}
+                    </span>
+                  </button>
+                )}
             </div>
           )}
 
@@ -1111,7 +1256,18 @@ export default function VaigyanikUnclePage() {
                 </div>
               )}
 
-              {revealedOptionCount === 0 ? (
+              {teachState && phase !== "solved" ? (
+                <div className="mx-auto flex w-full justify-center">
+                  <CountTray
+                    a={teachState.a}
+                    b={teachState.b}
+                    tapped={teachState.tapped}
+                    lang={lang}
+                    onTapApple={handleCountTrayTap}
+                    onCancel={closeCountTray}
+                  />
+                </div>
+              ) : revealedOptionCount === 0 ? (
                 <div className="mx-auto flex max-w-xs items-center justify-center gap-2 rounded-full border border-white/25 bg-slate-950/75 px-4 py-2.5 text-sm font-extrabold text-amber-200 shadow-lg backdrop-blur-sm">
                   <Volume2 className="h-4 w-4 text-amber-300" aria-hidden="true" />
                   <span>{lang === "hi" ? "ध्यान से सुनो..." : "Listen carefully..."}</span>

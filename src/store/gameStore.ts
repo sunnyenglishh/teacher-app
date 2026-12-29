@@ -15,6 +15,13 @@ import { getSavedChildName, syncChildProgressToBackend } from "@/lib/backendClie
 import { computeLevelStars, saveWorldLevelCompletion, type LevelDef } from "@/lib/levelProgress";
 import { type Deck, draw, emptyDeck } from "@/lib/questionDeck";
 import {
+  getLocalDayNumber,
+  loadChildProfile,
+  recordAnswer as recordAdaptiveAnswer,
+  saveChildProfile,
+  startNewSession as startAdaptiveSession,
+} from "@/lib/adaptiveScheduler";
+import {
   getDueReviewIds,
   recordMasteredQuestion,
   recordMissedQuestion,
@@ -324,6 +331,8 @@ interface GameState {
   triggerNoseTap: () => Promise<void>;
   triggerTouchReaction: (zone: TouchZone) => Promise<void>;
   triggerPrankReward: (kind: "balloon" | "joker_hat") => void;
+  syncInteractiveTally: (tally: Partial<TallyState> & { visible: boolean }, subtitle?: string) => void;
+  celebrateInteractiveCount: (subtitle: string) => void;
   replayQuestion: () => Promise<void>;
   toggleVoiceMute: () => void;
   toggleBgmMute: () => void;
@@ -401,6 +410,8 @@ const DANDA_HAPPY_IDS = ["danda_correct_1", "danda_happy_2", "danda_happy_3"];
 const DANDA_ANGRY_IDS = ["danda_wrong_1", "danda_wrong_2", "danda_wrong_3"];
 const MEETHI_HAPPY_IDS = ["meethi_correct_1", "meethi_correct_2", "meethi_correct_3"];
 const MEETHI_ANGRY_IDS = ["meethi_wrong_1", "meethi_wrong_2", "meethi_wrong_3"];
+const GUDDI_HAPPY_IDS = ["guddi_correct_1", "guddi_correct_2"];
+const GUDDI_ANGRY_IDS = ["guddi_wrong_1", "guddi_wrong_2"];
 
 function resolveQuestionClip(charId: CharacterId, qId: number, lang: "hi" | "en"): string | null {
   if (charId === "meethi_madam" || charId === "guddi") {
@@ -469,13 +480,17 @@ function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
     ? audioEngine.getEntry("pick_gappu_robot_hi")
       ? "pick_gappu_robot_hi"
       : "intro"
-    : charId === "meethi_madam" || charId === "guddi"
-      ? "meethi_welcome_1"
-      : charId === "danda_sir"
-        ? "danda_welcome_1"
-        : charId === "aryabhata"
-          ? "intro_aryabhata"
-          : "intro";
+    : charId === "guddi"
+      ? audioEngine.getEntry("guddi_welcome_1")
+        ? "guddi_welcome_1"
+        : "meethi_welcome_1"
+      : charId === "meethi_madam"
+        ? "meethi_welcome_1"
+        : charId === "danda_sir"
+          ? "danda_welcome_1"
+          : charId === "aryabhata"
+            ? "intro_aryabhata"
+            : "intro";
 }
 
 function shouldPlayIntroToday(charId: CharacterId): boolean {
@@ -1693,7 +1708,25 @@ export const useGameStore = create<GameState>((set, get) => ({
     // ==================== CORRECT ANSWER FLOW ====================
     if (value === q.answer) {
       const firstTry = !state.hadWrongOnCurrent;
-      if (firstTry) recordMasteredQuestion(q.id);
+      if (firstTry) {
+        recordMasteredQuestion(q.id);
+        const prof = loadChildProfile(
+          "p1",
+          state.difficulty === "easy" ? "3-4" : state.difficulty === "hard" ? "7-8" : "5-6"
+        );
+        saveChildProfile(
+          recordAdaptiveAnswer(
+            prof,
+            {
+              itemId: `${q.category}:${q.id}`,
+              skillId: q.category,
+              firstTryUnhinted: true,
+              wasDueReview: false,
+            },
+            getLocalDayNumber()
+          )
+        );
+      }
       const nextScore = firstTry ? state.score + 1 : state.score;
       const nextStreak = firstTry ? state.streak + 1 : 0;
       const isSuperStreak = nextStreak >= 3 && nextStreak % 3 === 0;
@@ -1706,26 +1739,41 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       const isDanda = state.characterId === "danda_sir";
       const isArya = state.characterId === "aryabhata";
-      const isMeethi = state.characterId === "meethi_madam" || state.characterId === "guddi";
+      const isGuddi = state.characterId === "guddi";
+      const isMeethi = state.characterId === "meethi_madam";
       const [happyId, nextIdx] = pickRandomDistinct(
-        isMeethi ? MEETHI_HAPPY_IDS : isDanda ? DANDA_HAPPY_IDS : isArya ? ARYA_HAPPY_IDS : HAPPY_IDS,
+        isGuddi
+          ? GUDDI_HAPPY_IDS
+          : isMeethi
+            ? MEETHI_HAPPY_IDS
+            : isDanda
+              ? DANDA_HAPPY_IDS
+              : isArya
+                ? ARYA_HAPPY_IDS
+                : HAPPY_IDS,
         lastHappyIdx
       );
       lastHappyIdx = nextIdx;
       const hiClipId = isSuperStreak
-        ? isMeethi
-          ? "meethi_streak_1"
-          : !isDanda && !isArya
-            ? "streak_3"
-            : happyId
+        ? isGuddi
+          ? happyId
+          : isMeethi
+            ? "meethi_streak_1"
+            : !isDanda && !isArya
+              ? "streak_3"
+              : happyId
         : happyId;
       const enClipCandidate = isSuperStreak
         ? audioEngine.getEntry(`en_${state.characterId}_streak`)
           ? `en_${state.characterId}_streak`
-          : `en_${state.characterId}_happy_1`
-        : audioEngine.getEntry(`en_${state.characterId}_ok_${(nextIdx % 3) + 1}`)
-          ? `en_${state.characterId}_ok_${(nextIdx % 3) + 1}`
-          : `en_${state.characterId}_happy_1`;
+          : audioEngine.getEntry(`en_${state.characterId}_ok_1`)
+            ? `en_${state.characterId}_ok_1`
+            : `en_${state.characterId}_happy_1`
+        : audioEngine.getEntry(`en_${state.characterId}_ok_${(nextIdx % 2) + 1}`)
+          ? `en_${state.characterId}_ok_${(nextIdx % 2) + 1}`
+          : audioEngine.getEntry(`en_${state.characterId}_ok_${(nextIdx % 3) + 1}`)
+            ? `en_${state.characterId}_ok_${(nextIdx % 3) + 1}`
+            : `en_${state.characterId}_happy_1`;
       const savedSlug = getSavedChildName().toLowerCase().replace(/[^a-z0-9]/g, "");
       const personalNameClip = savedSlug ? `name_${savedSlug}_${state.characterId}_${state.lang}` : "";
       const usePersonalName =
@@ -1901,18 +1949,39 @@ export const useGameStore = create<GameState>((set, get) => ({
     // ==================== WRONG ANSWER VIRAL COMEDY LOOP ====================
     // Uses a 22-reaction shuffle-bag so the character NEVER repeats the same line back-to-back!
     recordMissedQuestion(q.id, q.category, state.difficulty);
+    if (!state.hadWrongOnCurrent) {
+      const prof = loadChildProfile(
+        "p1",
+        state.difficulty === "easy" ? "3-4" : state.difficulty === "hard" ? "7-8" : "5-6"
+      );
+      saveChildProfile(
+        recordAdaptiveAnswer(
+          prof,
+          {
+            itemId: `${q.category}:${q.id}`,
+            skillId: q.category,
+            firstTryUnhinted: false,
+            wasDueReview: false,
+          },
+          getLocalDayNumber()
+        )
+      );
+    }
     const nextConsecutiveWrongs = state.consecutiveWrongs + 1;
     const nextWrongAttempts = state.wrongAttemptsOnCurrent + 1;
     const isDandaWrong = state.characterId === "danda_sir";
     const isAryaWrong = state.characterId === "aryabhata";
-    const isMeethiWrong = state.characterId === "meethi_madam" || state.characterId === "guddi";
-    const angryId = isMeethiWrong
-      ? MEETHI_ANGRY_IDS[nextConsecutiveWrongs % MEETHI_ANGRY_IDS.length]
-      : isDandaWrong
-        ? DANDA_ANGRY_IDS[nextConsecutiveWrongs % DANDA_ANGRY_IDS.length]
-        : isAryaWrong
-          ? ARYA_ANGRY_IDS[nextConsecutiveWrongs % ARYA_ANGRY_IDS.length]
-          : nextUniqueAngryId();
+    const isGuddiWrong = state.characterId === "guddi";
+    const isMeethiWrong = state.characterId === "meethi_madam" || isGuddiWrong;
+    const angryId = isGuddiWrong
+      ? GUDDI_ANGRY_IDS[nextConsecutiveWrongs % GUDDI_ANGRY_IDS.length]
+      : isMeethiWrong
+        ? MEETHI_ANGRY_IDS[nextConsecutiveWrongs % MEETHI_ANGRY_IDS.length]
+        : isDandaWrong
+          ? DANDA_ANGRY_IDS[nextConsecutiveWrongs % DANDA_ANGRY_IDS.length]
+          : isAryaWrong
+            ? ARYA_ANGRY_IDS[nextConsecutiveWrongs % ARYA_ANGRY_IDS.length]
+            : nextUniqueAngryId();
     let rareEvent: RareEvent = "none";
     let reactionClip: ScientistClip = "angry";
     let reactionMood: FaceMood = "angry";
@@ -2085,10 +2154,10 @@ export const useGameStore = create<GameState>((set, get) => ({
         anticipateLeadSec: 0.25,
       });
       if (!okCount || timelineToken !== myToken) return;
-      // Counting done: release pointer back to rest pose and show final result on board
+      // Counting done: release pointer back to rest pose WITHOUT spoiling `= answer` on board before child solves!
       set((s) => ({
-        tally: { ...s.tally, activeStickIndex: null, showResult: true },
-        subtitle: `${q.a} + ${q.b} = ${q.answer}`,
+        tally: { ...s.tally, activeStickIndex: null, showResult: false },
+        subtitle: state.lang === "en" ? "Now tap the right answer!" : "अब सही जवाब चुनो!",
       }));
       await sleep(220);
       if (timelineToken !== myToken) return;
@@ -2192,6 +2261,24 @@ export const useGameStore = create<GameState>((set, get) => ({
           : `सही जवाब ${ansLabelGuide} पर टैप करो!`
         : retryQText,
     });
+  },
+
+  syncInteractiveTally: (partial, subtitle) => {
+    set((s) => ({
+      clip: partial.visible ? "counting" : "idle",
+      faceMood: "happy",
+      tally: { ...s.tally, ...partial, showResult: false },
+      ...(subtitle !== undefined ? { subtitle } : {}),
+    }));
+  },
+
+  celebrateInteractiveCount: (subtitle) => {
+    set((s) => ({
+      clip: "happy_jump",
+      faceMood: "happy",
+      tally: { ...s.tally, activeStickIndex: null, showResult: false },
+      subtitle,
+    }));
   },
 
   triggerPrankReward: (kind: "balloon" | "joker_hat") => {

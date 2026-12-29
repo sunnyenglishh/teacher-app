@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node tools/run_tests.mjs",
-    "audit:cutoffs": "node tools/audit_audio_cutoffs.mjs"
+    "audit:cutoffs": "node tools/audit_audio_cutoffs.mjs",
+    "verify:all": "node tools/verify_all.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

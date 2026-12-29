@@ -1,55 +1,65 @@
 {
-  "version": "v12",
+  "version": "v13",
   "shards": {
     "scientist_hi": {
       "path": "/audio/shards/scientist_hi.json",
-      "count": 1243,
-      "bytes": 173129
+      "count": 1254,
+      "bytes": 175401
     },
     "scientist_en": {
       "path": "/audio/shards/scientist_en.json",
-      "count": 1161,
-      "bytes": 118104
+      "count": 1153,
+      "bytes": 116885
     },
     "aryabhata_hi": {
       "path": "/audio/shards/aryabhata_hi.json",
-      "count": 1251,
-      "bytes": 175341
+      "count": 1262,
+      "bytes": 177558
     },
     "aryabhata_en": {
       "path": "/audio/shards/aryabhata_en.json",
-      "count": 1161,
-      "bytes": 118108
+      "count": 1155,
+      "bytes": 117240
     },
     "danda_sir_hi": {
       "path": "/audio/shards/danda_sir_hi.json",
-      "count": 1255,
-      "bytes": 176025
+      "count": 1266,
+      "bytes": 178171
     },
     "danda_sir_en": {
       "path": "/audio/shards/danda_sir_en.json",
-      "count": 1161,
-      "bytes": 118117
+      "count": 1157,
+      "bytes": 117588
     },
     "meethi_madam_hi": {
       "path": "/audio/shards/meethi_madam_hi.json",
-      "count": 1695,
-      "bytes": 199238
+      "count": 1705,
+      "bytes": 201356
     },
     "meethi_madam_en": {
       "path": "/audio/shards/meethi_madam_en.json",
-      "count": 1604,
-      "bytes": 161372
+      "count": 1616,
+      "bytes": 163375
     },
     "gappu_robot_hi": {
       "path": "/audio/shards/gappu_robot_hi.json",
-      "count": 1243,
-      "bytes": 173049
+      "count": 1254,
+      "bytes": 175291
     },
     "gappu_robot_en": {
       "path": "/audio/shards/gappu_robot_en.json",
-      "count": 1161,
-      "bytes": 118111
+      "count": 1156,
+      "bytes": 117441
+    },
+    "guddi_hi": {
+      "path": "/audio/shards/guddi_hi.json",
+      "count": 1698,
+      "bytes": 198840
+    },
+    "guddi_en": {
+      "path": "/audio/shards/guddi_en.json",
+      "count": 1610,
+      "bytes": 162185
     }
   }
 }

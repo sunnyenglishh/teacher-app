@@ -1,12 +1,23 @@
 import assert from "node:assert/strict";
-import {
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const tsSrc = fs.readFileSync(path.resolve(__dirname, "../src/lib/adaptiveScheduler.ts"), "utf-8");
+const jsOut = ts.transpileModule(tsSrc, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const mod = await import(`data:text/javascript;base64,${Buffer.from(jsOut).toString("base64")}`);
+const {
   REVIEW_INTERVAL_DAYS,
   createEmptyProfile,
   getSkillMasteryPct,
   nextQuestion,
   recordAnswer,
   startNewSession,
-} from "../src/lib/adaptiveScheduler.ts";
+} = mod;
 
 // Deterministic RNG helper
 const fixedRng = () => 0;

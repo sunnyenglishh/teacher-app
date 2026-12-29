@@ -49,11 +49,18 @@ function AppleSvg({
   size = 40,
   counted = false,
   muted = false,
+  group = "a",
 }: {
   size?: number;
   counted?: boolean;
   muted?: boolean;
+  group?: "a" | "b";
 }) {
+  const bodyFill = counted
+    ? "#f59e0b"
+    : group === "b"
+      ? "#4ade80"
+      : "#fb923c";
   return (
     <svg
       width={size}
@@ -66,7 +73,7 @@ function AppleSvg({
       {/* Leaf */}
       <path
         d="M33 16C34 9 41 6 47 7C46 13 40 17 33 16Z"
-        fill={counted ? "#34d399" : "#22c55e"}
+        fill={counted ? "#34d399" : group === "b" ? "#16a34a" : "#22c55e"}
       />
       {/* Stem */}
       <path
@@ -75,10 +82,10 @@ function AppleSvg({
         strokeWidth="3.5"
         strokeLinecap="round"
       />
-      {/* Warm amber-coral apple body (avoids harsh negative red tone) */}
+      {/* Warm coral (Group A) / crisp green (Group B) apple body */}
       <path
         d="M32 20C27 16 14 18 12 31C10 44 19 56 27 56C29.5 56 30.8 54.5 32 54.5C33.2 54.5 34.5 56 37 56C45 56 54 44 52 31C50 18 37 16 32 20Z"
-        fill={counted ? "#f59e0b" : "#fb923c"}
+        fill={bodyFill}
       />
       {/* Soft highlight */}
       <ellipse
@@ -243,12 +250,13 @@ function InteractiveTeachInner({
   const activeGroup: "a" | "b" | null =
     remainingA > 0 ? "a" : remainingB > 0 ? "b" : null;
 
-  const totalSlotsActual = Math.max(safeWrong, safeAnswer, placed.length);
+  const hasWrongPick = safeWrong > 0 && safeWrong !== safeAnswer;
+  const totalSlotsActual = Math.max(hasWrongPick ? safeWrong : 0, safeAnswer, placed.length);
   const visibleSlotsCount = Math.min(totalSlotsActual, MAX_RENDERED_SLOTS);
   const hiddenSlotCount = Math.max(0, totalSlotsActual - MAX_RENDERED_SLOTS);
 
-  const emptyWrongSlots = Math.max(0, safeWrong - placed.length);
-  const extraBeyondWrong = Math.max(0, placed.length - safeWrong);
+  const emptyWrongSlots = hasWrongPick ? Math.max(0, safeWrong - placed.length) : 0;
+  const extraBeyondWrong = hasWrongPick ? Math.max(0, placed.length - safeWrong) : 0;
 
   const placeOneApple = (group: "a" | "b") => {
     setPlaced((prev) => {
@@ -393,8 +401,13 @@ function InteractiveTeachInner({
     ? `${placed.length} भरे, ${extraBeyondWrong} और!`
     : `${placed.length} filled, ${extraBeyondWrong} more!`;
 
-  const summaryBanner =
-    extraBeyondWrong > 0 ? moreThanPickLabel : filledLabel;
+  const summaryBanner = !hasWrongPick
+    ? isHi
+      ? `कुल ${placed.length} सेब!`
+      : `${placed.length} apples total!`
+    : extraBeyondWrong > 0
+      ? moreThanPickLabel
+      : filledLabel;
 
   const stepLabels = isHi
     ? ["देखो", "रखो", "गिनो", "नया सवाल"]
@@ -448,7 +461,7 @@ function InteractiveTeachInner({
             pointerEvents: "none",
           }}
         >
-          <AppleSvg size={56} />
+          <AppleSvg size={56} group={draggingGroup} />
         </div>
       )}
 
@@ -462,7 +475,7 @@ function InteractiveTeachInner({
         {/* Top bar: 4-step ladder pills + Close button */}
         <div className="flex items-center justify-between gap-2">
           <div
-            className="flex flex-1 items-center gap-1.5 overflow-hidden"
+            className="flex flex-1 items-center gap-1.5"
             aria-label={isHi ? "सीखने के कदम" : "Learning steps"}
           >
             {([1, 2, 3, 4] as Step[]).map((idx) => {
@@ -484,7 +497,7 @@ function InteractiveTeachInner({
                     }}
                   />
                   <span
-                    className="truncate text-[11px] font-bold leading-none"
+                    className="max-w-full truncate py-0.5 text-[11px] font-bold leading-normal"
                     style={{
                       color: active ? "#fde68a" : done ? "#6ee7b7" : "#94a3b8",
                     }}
@@ -549,9 +562,13 @@ function InteractiveTeachInner({
           </h2>
           <p className="mt-1 text-sm font-semibold text-slate-200">
             {step === 1 &&
-              (isHi
-                ? "कोई बात नहीं, चलो साथ में देखें!"
-                : "No worries, let's see together!")}
+              (hasWrongPick
+                ? isHi
+                  ? "कोई बात नहीं, चलो साथ में देखें!"
+                  : "No worries, let's see together!"
+                : isHi
+                  ? "पहले सेब टोकरी में रखो, फिर एक-एक करके गिनो!"
+                  : "First put apples in the basket, then count one by one!")}
             {step === 2 &&
               (isHi
                 ? `पहले ${safeA} सेब, फिर ${safeB} सेब — एक-एक करके टैप या ड्रैग करो।`
@@ -625,12 +642,24 @@ function InteractiveTeachInner({
             <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold text-slate-300">
               <span>
                 {step === 1
-                  ? isHi
-                    ? `${safeWrong} खाली जगहें`
-                    : `${safeWrong} empty outlines`
-                  : isHi
-                    ? `टोकरी: ${placed.length} सेब`
-                    : `Basket: ${placed.length} apples`}
+                  ? hasWrongPick
+                    ? isHi
+                      ? `${safeWrong} खाली जगहें`
+                      : `${safeWrong} empty outlines`
+                    : isHi
+                      ? "सेब रखने की टोकरी"
+                      : "Apple basket"
+                  : step === 2
+                    ? isHi
+                      ? `टोकरी में: ${placedA} + ${placedB}`
+                      : `In basket: ${placedA} + ${placedB}`
+                    : countingFinished
+                      ? isHi
+                        ? `टोकरी में कुल ${placed.length} सेब!`
+                        : `Total in basket: ${placed.length} apples!`
+                      : isHi
+                        ? `गिने गए: ${nextCount - 1}`
+                        : `Counted: ${nextCount - 1}`}
               </span>
               {step === 3 && countingFinished && (
                 <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-amber-200">
@@ -645,7 +674,7 @@ function InteractiveTeachInner({
             <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
               {Array.from({ length: visibleSlotsCount }).map((_, idx) => {
                 const apple = placed[idx];
-                const isWithinWrongPick = idx < safeWrong;
+                const isWithinWrongPick = hasWrongPick && idx < safeWrong;
                 const slotIsEmptyAfterCount =
                   step === 3 && countingFinished && !apple && isWithinWrongPick;
 
@@ -665,7 +694,7 @@ function InteractiveTeachInner({
                             ? "गिनने के लिए सेब छूओ"
                             : "Tap apple to count"
                       }
-                      className={`relative flex h-14 w-14 flex-col items-center justify-center rounded-2xl border-2 transition-transform ${
+                      className={`relative flex h-14 w-14 flex-col items-center justify-center rounded-2xl border-2 transition-transform cursor-pointer ${
                         !isCounted && !reducedMotion ? "itm-pulse" : ""
                       }`}
                       style={{
@@ -677,7 +706,7 @@ function InteractiveTeachInner({
                           : "rgba(251,191,36,0.12)",
                       }}
                     >
-                      <AppleSvg size={42} counted={isCounted} />
+                      <AppleSvg size={42} counted={isCounted} group={apple.group} />
                       {isCounted && (
                         <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400 text-xs font-black text-slate-950 shadow">
                           {apple.countedNumber}
@@ -705,12 +734,12 @@ function InteractiveTeachInner({
                             : "rgba(52,211,153,0.12)",
                       }}
                     >
-                      <AppleSvg size={42} />
+                      <AppleSvg size={42} group={apple.group} />
                     </div>
                   );
                 }
 
-                // Empty dashed slot (emphasizes the picked count vs actually filled!)
+                // Empty dashed slot: only number slots up to wrongPick (never spoil the real answer count!)
                 return (
                   <div
                     key={`slot-${idx}`}
@@ -730,7 +759,7 @@ function InteractiveTeachInner({
                     }}
                     aria-label={isHi ? "खाली जगह" : "Empty slot"}
                   >
-                    <span>{idx + 1}</span>
+                    <span>{hasWrongPick ? idx + 1 : "?"}</span>
                     {slotIsEmptyAfterCount && (
                       <span className="text-[9px] font-bold uppercase leading-none">
                         {isHi ? "खाली" : "empty"}

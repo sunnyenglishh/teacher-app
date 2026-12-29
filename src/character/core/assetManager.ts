@@ -2,7 +2,7 @@ import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js"
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type * as THREE from "three";
 
-const GLB_CACHE_NAME = "teacher-glb-cache-v2";
+const GLB_CACHE_NAME = "teacher-glb-cache-v3";
 
 // Clean up stale GLB caches asynchronously so kids' low-storage phones stay lean.
 function cleanupStaleCaches(): void {

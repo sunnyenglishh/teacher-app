@@ -966,8 +966,9 @@ function LabRoomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
     labScene.traverse((obj) => {
       if (obj.name === "GlobeSphere") globeRef.current = obj;
       if (obj.name === "WallClock" || obj.name === "WallClockRim") obj.visible = false;
-      // Hide lab.glb's forward BlackboardFrame (z=-0.35) which hid CountingBoard3D (-1.40) and BoardView (-1.465)
+      // Hide lab.glb's forward BlackboardFrame (z=-0.35) & legacy BlackboardSurface (z=-1.29) which hid CountingBoard3D (-1.40) and BoardView (-1.465)
       if (obj.name === "BlackboardFrame") obj.visible = false;
+      if (obj.name === "BlackboardSurface" || /blackboard/i.test(obj.name)) obj.visible = false;
       if ((obj as THREE.Mesh).isMesh) {
         obj.castShadow = shadowsEnabled;
         obj.receiveShadow = shadowsEnabled;
@@ -1009,6 +1010,41 @@ function LabRoomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
           <planeGeometry args={[3.28, 1.46]} />
           <meshStandardMaterial color="#0f5132" roughness={0.86} />
         </mesh>
+      </group>
+      {/* Procedural Lab Desks (keeps right & left benches crisp after hiding lab.glb's merged BlackboardFrame!) */}
+      <group position={[1.55, 0, 0.35]}>
+        <mesh position={[0, 0.72, 0]} castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[1.22, 0.08, 0.66]} />
+          <meshStandardMaterial color="#c69c6d" roughness={0.68} />
+        </mesh>
+        {[
+          [-0.52, 0.35, -0.26],
+          [0.52, 0.35, -0.26],
+          [-0.52, 0.35, 0.26],
+          [0.52, 0.35, 0.26],
+        ].map(([lx, ly, lz], idx) => (
+          <mesh key={idx} position={[lx, ly, lz]} castShadow={shadowsEnabled}>
+            <boxGeometry args={[0.07, 0.7, 0.07]} />
+            <meshStandardMaterial color="#9c7248" roughness={0.75} />
+          </mesh>
+        ))}
+      </group>
+      <group position={[-1.55, 0, 0.35]}>
+        <mesh position={[0, 0.72, 0]} castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[1.1, 0.08, 0.64]} />
+          <meshStandardMaterial color="#c69c6d" roughness={0.68} />
+        </mesh>
+        {[
+          [-0.46, 0.35, -0.24],
+          [0.46, 0.35, -0.24],
+          [-0.46, 0.35, 0.24],
+          [0.46, 0.35, 0.24],
+        ].map(([lx, ly, lz], idx) => (
+          <mesh key={idx} position={[lx, ly, lz]} castShadow={shadowsEnabled}>
+            <boxGeometry args={[0.07, 0.7, 0.07]} />
+            <meshStandardMaterial color="#9c7248" roughness={0.75} />
+          </mesh>
+        ))}
       </group>
       <group ref={atomRef} position={[-1.78, 2.25, -1.25]}>
         <mesh>

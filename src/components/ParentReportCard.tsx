@@ -931,6 +931,7 @@ function ParentReportCardModal({
   const [gateInput, setGateInput] = useState("");
   const [gateError, setGateError] = useState(false);
   const [challenge, setChallenge] = useState<ParentGateChallenge>(() => createGateChallenge());
+  const [customNickname, setCustomNickname] = useState(() => profile?.nickname ?? "");
   const [includeNickname, setIncludeNickname] = useState(false); // OFF by default (DPDP-safe!)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewFailed, setPreviewFailed] = useState(false);
@@ -940,7 +941,7 @@ function ParentReportCardModal({
   const blobRef = useRef<Blob | null>(null);
   const previewUrlRef = useRef<string | null>(null);
 
-  const safeNickname = useMemo(() => sanitizeNickname(profile?.nickname), [profile?.nickname]);
+  const safeNickname = useMemo(() => sanitizeNickname(customNickname), [customNickname]);
   const masteryRows = useMemo(() => buildMasteryRows(profile), [profile]);
   const isGenerating = gateUnlocked && !previewUrl && !previewFailed;
 
@@ -1264,40 +1265,59 @@ function ParentReportCardModal({
               </div>
             </div>
 
-            {/* Optional nickname toggle — strictly OFF by default */}
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5">
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-slate-100">
-                  {lang === "hi" ? "निकनेम दिखाएँ (वैकल्पिक)" : "Show nickname (optional)"}
-                </p>
-                <p className="truncate text-[11px] font-medium text-slate-400">
-                  {safeNickname
-                    ? lang === "hi"
-                      ? `केवल "${safeNickname}" दिखेगा — पूरा नाम नहीं`
-                      : `Shows "${safeNickname}" only — no full name`
-                    : lang === "hi"
-                      ? "कोई निकनेम सेव नहीं है (डिफ़ॉल्ट बंद)"
-                      : "No nickname saved (off by default)"}
-                </p>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={includeNickname && Boolean(safeNickname)}
-                disabled={!safeNickname}
-                onClick={handleToggleNickname}
-                className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
-                  includeNickname && safeNickname
-                    ? "border-emerald-300/60 bg-emerald-500"
-                    : "border-white/15 bg-slate-700"
-                }`}
-              >
-                <span
-                  className={`absolute top-0.5 h-5.5 w-5.5 rounded-full bg-white shadow transition-transform ${
-                    includeNickname && safeNickname ? "translate-x-5.5" : "translate-x-0.5"
+            {/* Optional nickname input + toggle — strictly OFF by default */}
+            <div className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-100">
+                    {lang === "hi" ? "निकनेम दिखाएँ (वैकल्पिक)" : "Show nickname (optional)"}
+                  </p>
+                  <p className="truncate text-[11px] font-medium text-slate-400">
+                    {safeNickname
+                      ? lang === "hi"
+                        ? `केवल "${safeNickname}" दिखेगा — पूरा नाम नहीं`
+                        : `Shows "${safeNickname}" only — no full name`
+                      : lang === "hi"
+                        ? "नीचे छोटा निकनेम लिखकर चालू करें"
+                        : "Type a short nickname below to enable"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={includeNickname && Boolean(safeNickname)}
+                  disabled={!safeNickname}
+                  onClick={handleToggleNickname}
+                  className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                    includeNickname && safeNickname
+                      ? "border-emerald-300/60 bg-emerald-500"
+                      : "border-white/15 bg-slate-700"
                   }`}
-                />
-              </button>
+                >
+                  <span
+                    className={`absolute top-0.5 h-5.5 w-5.5 rounded-full bg-white shadow transition-transform ${
+                      includeNickname && safeNickname ? "translate-x-5.5" : "translate-x-0.5"
+                    }`}
+                  />
+                </button>
+              </div>
+              <input
+                type="text"
+                maxLength={16}
+                value={customNickname}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setCustomNickname(val);
+                  if (!val.trim()) setIncludeNickname(false);
+                  else {
+                    revokePreview();
+                    setPreviewUrl(null);
+                  }
+                }}
+                placeholder={lang === "hi" ? "प्यारा निकनेम (जैसे: चिंटू)" : "Short nickname (e.g., Chintu)"}
+                aria-label={lang === "hi" ? "छोटा निकनेम" : "Short nickname"}
+                className="w-full rounded-xl border border-white/15 bg-slate-900/90 px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-amber-300"
+              />
             </div>
 
             {/* DPDP Privacy Assurance */}
@@ -1313,8 +1333,8 @@ function ParentReportCardModal({
               </div>
             ) : null}
 
-            {/* Action Buttons */}
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
+            {/* Action Buttons (sticky at bottom so Share & Save PNG stay always visible!) */}
+            <div className="sticky bottom-0 z-10 -mx-4 grid grid-cols-2 gap-2.5 border-t border-white/10 bg-slate-900/95 px-4 py-3 backdrop-blur sm:-mx-5 sm:px-5">
               <button
                 type="button"
                 disabled={!previewUrl || isGenerating}

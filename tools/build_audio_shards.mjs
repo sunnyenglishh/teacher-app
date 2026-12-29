@@ -8,7 +8,7 @@ const LIPSYNC_DIR = path.join(ROOT, "public/audio/lipsync");
 const SHARDS_DIR = path.join(ROOT, "public/audio/shards");
 const INDEX_PATH = path.join(ROOT, "public/audio/index.json");
 
-const TEACHERS = ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot"];
+const TEACHERS = ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot", "guddi"];
 const LANGS = ["hi", "en"];
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
@@ -27,14 +27,15 @@ const optMaps = {
 
 fs.mkdirSync(SHARDS_DIR, { recursive: true });
 
-const version = "v12";
+const version = "v13";
 const index = { version, shards: {} };
 
 for (const teacher of TEACHERS) {
-  const isMeethi = teacher === "meethi_madam";
+  const isFemale = teacher === "meethi_madam" || teacher === "guddi";
+  const isGuddi = teacher === "guddi";
   for (const lang of LANGS) {
     const shard = {};
-    const optMap = optMaps[`${isMeethi ? "female" : "male"}_${lang}`];
+    const optMap = optMaps[`${isFemale ? "female" : "male"}_${lang}`];
     const optIds = new Set(Object.values(optMap));
 
     for (const [id, entry] of Object.entries(manifest)) {
@@ -44,8 +45,15 @@ for (const teacher of TEACHERS) {
       if (lang === "en" && !isEn && !optIds.has(id)) continue;
       if (lang === "hi" && isEn && !optIds.has(id)) continue;
 
+      // Teacher-specific subject intros & slate guidance stay isolated per speaker/teacher
+      if (id.startsWith("subintro_") && !id.startsWith(`subintro_${teacher}_`)) continue;
+      if (id.startsWith("slate_")) {
+        const wantSlate = isGuddi ? "slate_guddi_" : isFemale ? "slate_meethi_" : "slate_satvik_";
+        if (!id.startsWith(wantSlate)) continue;
+      }
+
       // Keep teacher-specific isolation (zero unused clips in shard!)
-      if (isMeethi) {
+      if (isFemale) {
         if (
           id.startsWith("q_") ||
           id.startsWith("exp_") ||
@@ -62,8 +70,10 @@ for (const teacher of TEACHERS) {
         ) {
           continue;
         }
-        if (id.startsWith("touch_") && !id.startsWith("touch_meethi_madam_")) continue;
-        if (id.startsWith("pick_") && !id.startsWith("pick_meethi_madam_")) continue;
+        if (id.startsWith("touch_") && !id.startsWith(`touch_${teacher}_`)) continue;
+        if (id.startsWith("pick_") && !id.startsWith(`pick_${teacher}_`)) continue;
+        if (!isGuddi && (id.startsWith("guddi_") || id.startsWith("en_guddi_"))) continue;
+        if (isGuddi && (id.startsWith("meethi_") || id.startsWith("en_meethi_"))) continue;
         if (id.startsWith("en_q_") || id.startsWith("en_exp_") || id.startsWith("en_count_")) continue;
       } else {
         if (
@@ -71,6 +81,9 @@ for (const teacher of TEACHERS) {
           id.startsWith("mexp_") ||
           id.startsWith("mcount_") ||
           id.startsWith("meethi_") ||
+          id.startsWith("en_meethi_") ||
+          id.startsWith("guddi_") ||
+          id.startsWith("en_guddi_") ||
           id.startsWith("hi_opt_f_") ||
           id.startsWith("en_mq_") ||
           id.startsWith("en_mexp_") ||

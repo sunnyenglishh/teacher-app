@@ -128,5 +128,31 @@
       "fx": "hearts",
       "emoji": "💛"
     }
+  },
+  "guddi": {
+    "nose": {
+      "hi": "हाहा! मेरी सूँड़ पर गुदगुदी हो गई! चलो सवाल खेलें!",
+      "en": "Hehe! That tickled my trunk! Let us solve the question!",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "confetti",
+      "emoji": "🐘"
+    },
+    "head": {
+      "hi": "अरे वाह! मेरे सिर की पत्तियाँ हिलने लगीं! शाबाश दोस्त!",
+      "en": "Oh yay! My little head leaves wiggled! Good job friend!",
+      "mood": "happy",
+      "clip": "talking",
+      "fx": "hearts",
+      "emoji": "🌿"
+    },
+    "body": {
+      "hi": "हिही! मुझे बहुत हँसी आ रही है! अब सही जवाब ढूँढो!",
+      "en": "Giggle! That tickles so much! Now pick the right answer!",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "hearts",
+      "emoji": "💛"
+    }
   }
 }
