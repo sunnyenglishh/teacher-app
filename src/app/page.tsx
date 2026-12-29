@@ -30,10 +30,15 @@ import {
   X,
 } from "lucide-react";
 import { BlackboardOverlay } from "@/components/BlackboardOverlay";
+import { InteractiveTeachModal } from "@/components/InteractiveTeachModal";
 import { LevelMap } from "@/components/LevelMap";
 import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
+import { ParentReportCard } from "@/components/ParentReportCard";
 import { StartScreen } from "@/components/StartScreen";
-import { TOTAL_LEVELS, getNextLevel, type LevelDef } from "@/lib/levelProgress";
+import { WritingSlateModal } from "@/components/WritingSlateModal";
+import { ACHIEVEMENTS, buildAchievementContext } from "@/lib/achievements";
+import { loadChildProfile } from "@/lib/adaptiveScheduler";
+import { TOTAL_LEVELS, getNextLevel, getTotalStarsEarned, loadWorldProgress, type LevelDef } from "@/lib/levelProgress";
 import { getCharacterProfile } from "@/character/config/profiles";
 import { detectDeviceProfile } from "@/character/core/deviceProfile";
 import { sharedAssetManager } from "@/character/core/assetManager";
@@ -245,6 +250,10 @@ export default function VaigyanikUnclePage() {
   } = useGameStore();
   const reducedMotion = useReducedMotion();
   const [lang, setLang] = useState<AppLanguage>("hi");
+  const [slateOpen, setSlateOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [teachOpen, setTeachOpen] = useState(false);
+  const [teachWrongPick, setTeachWrongPick] = useState<number>(5);
   const [audioStatus, setAudioStatus] = useState<AudioStatusSnapshot>(() =>
     audioEngine.getPlaybackState()
   );
@@ -541,45 +550,112 @@ export default function VaigyanikUnclePage() {
     return <div className="h-[100dvh] w-full bg-[#0f1629]" aria-busy="true" />;
   }
 
+  const renderSharedModals = () => {
+    const wp = loadWorldProgress();
+    const achCtx = buildAchievementContext(wp);
+    const prof = loadChildProfile("p1", difficulty === "easy" ? "3-4" : difficulty === "hard" ? "7-8" : "5-6");
+    const recentBadges = ACHIEVEMENTS.filter((a) => a.isUnlocked(achCtx))
+      .slice(-3)
+      .map(({ titleHi, titleEn }) => ({ titleHi, titleEn }));
+    const activeTeachQ = currentQ && typeof currentQ.a === "number" && typeof currentQ.b === "number" ? currentQ : null;
+    const isFemale = characterId === "meethi_madam" || characterId === "guddi";
+    return (
+      <>
+        <ParentReportCard
+          open={reportOpen}
+          lang={lang}
+          profile={prof}
+          stars={getTotalStarsEarned(wp)}
+          levelsCompleted={achCtx.completedCount}
+          daysPractised={Math.max(1, Object.keys(prof.days).length)}
+          recentBadges={recentBadges}
+          onClose={() => setReportOpen(false)}
+        />
+        {activeTeachQ && (
+          <InteractiveTeachModal
+            open={teachOpen}
+            lang={lang}
+            a={activeTeachQ.a!}
+            b={activeTeachQ.b!}
+            wrongPick={teachWrongPick}
+            answer={Number(activeTeachQ.answer)}
+            playCountAudio={(n) => {
+              const cid = isFemale
+                ? lang === "en" ? `en_mcount_${n}` : `mcount_${n}`
+                : lang === "en" ? `en_count_${n}` : `count_${n}`;
+              void audioEngine.playClip(cid);
+            }}
+            onComplete={() => setTeachOpen(false)}
+            onClose={() => setTeachOpen(false)}
+          />
+        )}
+      </>
+    );
+  };
+
+  // ==================== DEDICATED FULL-PAGE WRITING / SULEKH SCREEN (zero bleed-through, 3D paused!) ====================
+  if (slateOpen) {
+    const prof = loadChildProfile("p1", difficulty === "easy" ? "3-4" : difficulty === "hard" ? "7-8" : "5-6");
+    return (
+      <WritingSlateModal
+        open={true}
+        lang={lang}
+        ageBand={prof.band}
+        characterId={characterId}
+        teacherName={lang === "hi" ? activeTeacher.name : activeTeacher.nameEn}
+        onClose={() => setSlateOpen(false)}
+      />
+    );
+  }
+
   // ==================== LEVEL MAP SCREEN (3D rendering 100% paused!) ====================
   if (!started && mapOpen) {
     return (
-      <LevelMap
-        lang={lang}
-        difficulty={difficulty}
-        initialWorld={activeLevel?.worldNumber}
-        initialChapter={activeLevel?.chapterNumber}
-        onBack={handleBackFromMap}
-        onSelectLevel={handleSelectLevel}
-      />
+      <>
+        <LevelMap
+          lang={lang}
+          difficulty={difficulty}
+          initialWorld={activeLevel?.worldNumber}
+          initialChapter={activeLevel?.chapterNumber}
+          onBack={handleBackFromMap}
+          onSelectLevel={handleSelectLevel}
+          onOpenReport={() => setReportOpen(true)}
+        />
+        {renderSharedModals()}
+      </>
     );
   }
 
   // ==================== FULL-SCREEN MOBILE-FIRST START / SELECTION SCREEN ====================
   if (!started) {
     return (
-      <StartScreen
-        lang={lang}
-        onChangeLang={changeLanguage}
-        characterId={characterId}
-        onSelectTeacher={handleSelectTeacher}
-        category={category}
-        onSelectCategory={handleSelectCategory}
-        difficulty={difficulty}
-        onSelectDifficulty={handleSelectDifficulty}
-        childName={childName}
-        onChangeChildName={setChildName}
-        micEnabled={mic.micEnabled}
-        onToggleMic={mic.setMicEnabled}
-        hasMicConsent={mic.hasParentConsent}
-        consentOpen={mic.consentOpen}
-        onCloseConsent={() => mic.setConsentOpen(false)}
-        onGrantConsent={mic.grantParentConsent}
-        onPlay={handlePlay}
-        onOpenLevels={handleOpenLevels}
-        canResume={canResume}
-        onResume={handleResume}
-      />
+      <>
+        <StartScreen
+          lang={lang}
+          onChangeLang={changeLanguage}
+          characterId={characterId}
+          onSelectTeacher={handleSelectTeacher}
+          category={category}
+          onSelectCategory={handleSelectCategory}
+          difficulty={difficulty}
+          onSelectDifficulty={handleSelectDifficulty}
+          childName={childName}
+          onChangeChildName={setChildName}
+          micEnabled={mic.micEnabled}
+          onToggleMic={mic.setMicEnabled}
+          hasMicConsent={mic.hasParentConsent}
+          consentOpen={mic.consentOpen}
+          onCloseConsent={() => mic.setConsentOpen(false)}
+          onGrantConsent={mic.grantParentConsent}
+          onPlay={handlePlay}
+          onOpenLevels={handleOpenLevels}
+          onOpenSlate={() => setSlateOpen(true)}
+          onOpenReport={() => setReportOpen(true)}
+          canResume={canResume}
+          onResume={handleResume}
+        />
+        {renderSharedModals()}
+      </>
     );
   }
 
@@ -919,6 +995,33 @@ export default function VaigyanikUnclePage() {
                         </span>
                       </button>
                     )}
+                    {typeof currentQ.a === "number" && typeof currentQ.b === "number" && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const parsedWrong = Number(lastWrongOption);
+                          const ansNum = Number(currentQ.answer);
+                          setTeachWrongPick(
+                            Number.isFinite(parsedWrong) && parsedWrong > 0 && parsedWrong !== ansNum
+                              ? parsedWrong
+                              : 0
+                          );
+                          setTeachOpen(true);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-full border border-rose-300/50 bg-rose-500/20 px-2.5 py-1 text-xs font-extrabold text-rose-100 hover:bg-rose-500/30 cursor-pointer"
+                      >
+                        <span aria-hidden="true">🍎</span>
+                        <span>{lang === "hi" ? "सीखो" : "Learn"}</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSlateOpen(true)}
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald-300/45 bg-emerald-500/20 px-2.5 py-1 text-xs font-extrabold text-emerald-100 hover:bg-emerald-500/30 cursor-pointer"
+                    >
+                      <span aria-hidden="true">✍️</span>
+                      <span>{lang === "hi" ? "स्लेट" : "Slate"}</span>
+                    </button>
                     {phase === "solved" && (
                       <button
                         type="button"
@@ -1260,6 +1363,7 @@ export default function VaigyanikUnclePage() {
             );
           })()}
         </main>
+        {renderSharedModals()}
     </motion.div>
   );
 }

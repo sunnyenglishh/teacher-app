@@ -2145,32 +2145,52 @@ export const useGameStore = create<GameState>((set, get) => ({
           ? (q.promptEn ?? q.prompt)
           : q.prompt,
     });
-    for (let i = 0; i < q.options.length; i++) {
-      if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
-      const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
-      if (optClip) {
-        await audioEngine.playClip(optClip);
-      } else {
-        await sleep(280);
-      }
-      if (timelineToken !== myToken) return;
-      await sleep(140);
-      if (timelineToken !== myToken) return;
+    const retryCurLang = get().lang;
+    const retryQId = !lockGuide ? resolveQuestionClip(get().characterId, q.id, retryCurLang) : null;
+    const retryQText = retryCurLang === "en" ? (q.promptEn ?? q.prompt) : q.prompt;
+    const retrySteps: Array<{
+      id: string | null;
+      gapAfterSec?: number;
+      fallbackSec?: number;
+      onStart?: () => void;
+    }> = [];
+    if (!lockGuide && retryQId) {
+      retrySteps.push({
+        id: retryQId,
+        gapAfterSec: 0.45,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken) {
+            set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: retryQText });
+          }
+        },
+      });
     }
-    if (timelineToken !== myToken) return;
+    for (let i = 0; i < q.options.length; i++) {
+      const optClip = resolveOptionClip(get().characterId, q, i, retryCurLang);
+      const optLabel = retryCurLang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
+      retrySteps.push({
+        id: optClip ?? null,
+        gapAfterSec: i === q.options.length - 1 ? 0 : 0.3,
+        fallbackSec: 0.28,
+        onStart: () => {
+          if (timelineToken === myToken) {
+            set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
+          }
+        },
+      });
+    }
+    const okRetry = await audioEngine.playSequence(retrySteps, { initialLeadSec: 0.04 });
+    if (!okRetry || timelineToken !== myToken) return;
     set({
       clip: "idle",
       faceMood: "happy",
       highlightedOptionIdx: lockGuide && ansIdxGuide >= 0 ? ansIdxGuide : null,
       subtitle: lockGuide
-        ? state.lang === "en"
+        ? retryCurLang === "en"
           ? `Tap ${ansLabelGuide}!`
           : `सही जवाब ${ansLabelGuide} पर टैप करो!`
-        : state.lang === "en"
-          ? (q.promptEn ?? q.prompt)
-          : q.prompt,
+        : retryQText,
     });
   },
 

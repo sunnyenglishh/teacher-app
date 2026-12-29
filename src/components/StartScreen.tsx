@@ -94,7 +94,7 @@ const SUBJECT_TILES: { id: SubjectCategory; labelHi: string; labelEn: string }[]
   { id: "colors", labelHi: "रंग", labelEn: "Colors" },
 ];
 
-function TeacherAvatar({ id }: { id: CharacterId }) {
+export function TeacherAvatar({ id }: { id: CharacterId }) {
   if (id === "scientist") {
     return (
       <svg viewBox="0 0 80 80" className="h-12 w-12 sm:h-14 sm:w-14 shrink-0" aria-hidden="true">
@@ -244,6 +244,8 @@ export interface StartScreenProps {
   onGrantConsent: () => void;
   onPlay: () => void;
   onOpenLevels?: () => void;
+  onOpenSlate?: () => void;
+  onOpenReport?: () => void;
   canResume?: boolean;
   onResume?: () => void;
 }
@@ -267,6 +269,8 @@ export function StartScreen({
   onGrantConsent,
   onPlay,
   onOpenLevels,
+  onOpenSlate,
+  onOpenReport,
   canResume = false,
   onResume,
 }: StartScreenProps) {
@@ -344,7 +348,8 @@ export function StartScreen({
   }, []);
 
   const currentLevel = LEVEL_INFO.find((l) => l.id === difficulty) ?? LEVEL_INFO[0];
-  const getPickUrl = (id: CharacterId, l: AppLanguage) => `/audio/pick_${id}_${l}.mp3`;
+  const getPickUrl = (id: CharacterId, l: AppLanguage) =>
+    id === "guddi" ? `/audio/pick_meethi_madam_${l}.mp3` : `/audio/pick_${id}_${l}.mp3`;
 
   // Immediately warm all 5 teacher pick_* voices (~245-281 KB total) without waiting for manifest.json
   useEffect(() => {
@@ -595,6 +600,19 @@ export function StartScreen({
               </button>
             </div>
 
+            <div className="flex items-center gap-1.5">
+              {onOpenReport && (
+                <button
+                  type="button"
+                  onClick={onOpenReport}
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-sky-400/50 bg-sky-500/15 px-3 py-1 text-[11px] font-black text-sky-200 hover:bg-sky-500/25 cursor-pointer whitespace-nowrap"
+                >
+                  <span aria-hidden="true">📊</span>
+                  <span>{lang === "hi" ? "रिपोर्ट" : "Report"}</span>
+                </button>
+              )}
+            </div>
+
             <div className="relative">
               <button
                 type="button"
@@ -763,6 +781,32 @@ export function StartScreen({
               );
             })}
           </div>
+          {onOpenSlate && (
+            <button
+              type="button"
+              onClick={onOpenSlate}
+              className="mt-2 flex min-h-[54px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-emerald-400/55 bg-emerald-500/12 px-4 py-2 text-left transition hover:bg-emerald-500/20 cursor-pointer"
+              style={{
+                backgroundColor: "rgba(16, 185, 129, 0.14)",
+                borderColor: "rgba(52, 211, 153, 0.55)",
+              }}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="text-2xl leading-none" aria-hidden="true">✍️</span>
+                <div className="min-w-0">
+                  <div className="text-sm font-black text-emerald-100 leading-tight">
+                    {lang === "hi" ? "सुलेख (लिखना सीखें)" : "Writing (Trace & Learn)"}
+                  </div>
+                  <div className="text-[11px] font-bold text-emerald-300/90 leading-tight mt-0.5 truncate">
+                    1 · 2 · 3 · A · B · C · अ · आ
+                  </div>
+                </div>
+              </div>
+              <span className="shrink-0 rounded-full bg-emerald-400 px-3 py-1 text-[11px] font-black text-slate-950">
+                {lang === "hi" ? "खोलो →" : "Open →"}
+              </span>
+            </button>
+          )}
         </div>
 
         {/* Pinned Bottom Area: Current level text + Large Play ("खेलो") CTA */}

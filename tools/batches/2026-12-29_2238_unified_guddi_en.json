@@ -1,0 +1,120 @@
+{
+  "name": "2026-12-29_2238_unified_guddi_en",
+  "voice": "Ahana",
+  "outFolder": "v/guddi/en",
+  "items": [
+    {
+      "id": "en_guddi_welcome",
+      "text": "Trunks up! I am Guddi the Elephant! Let us play and learn together!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "pick_guddi_en",
+      "text": "Yay friend! I am Guddi the Elephant, ready to play with you!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_farewell",
+      "text": "Great job friend! We had so much fun, see you soon!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_ok_1",
+      "text": "Trunks up! Happy little dance, awesome answer!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_ok_2",
+      "text": "Yay! You got it right, superstar friend!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_no_1",
+      "text": "No worries friend, let us check together!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_no_2",
+      "text": "Trunks up, try again! You have got this!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_math_en",
+      "text": "Let us play fun math with Guddi!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_english_en",
+      "text": "Let us learn fun English words with Guddi!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_hindi_en",
+      "text": "Let us learn cheerful Hindi with Guddi!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_science_en",
+      "text": "Let us explore science together with Guddi!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_colors_en",
+      "text": "Let us explore colorful worlds with Guddi!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_writing_en",
+      "text": "Let us trace and write together with Guddi!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_guddi_start_en",
+      "text": "Take your time and draw the whole letter!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_guddi_retry_en",
+      "text": "No worries, try that stroke one more time!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_guddi_good_en",
+      "text": "Awesome! Beautifully traced!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    }
+  ],
+  "createdAt": "2026-12-29T17:08:43.125Z"
+}

@@ -1,0 +1,120 @@
+{
+  "name": "2026-12-29_2238_unified_guddi_hi",
+  "voice": "Ahana",
+  "outFolder": "v/guddi/hi",
+  "items": [
+    {
+      "id": "guddi_welcome_1",
+      "text": "सूँड़ उठाओ! मैं गुड्डी हाथी हूँ! चलो खेलते-खेलते सीखें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "pick_guddi_hi",
+      "text": "चलो दोस्त! मैं गुड्डी हाथी तुम्हारे साथ खेलूँगी!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "guddi_farewell_1",
+      "text": "शाबाश दोस्त! आज बहुत मज़ा आया, फिर मिलते हैं!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "guddi_correct_1",
+      "text": "वाह! सूँड़ उठाकर डांस! बिल्कुल सही जवाब!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "guddi_correct_2",
+      "text": "शाबाश दोस्त! तुमने तो कमाल कर दिया!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "guddi_wrong_1",
+      "text": "कोई बात नहीं दोस्त, चलो साथ में फिर से देखें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "guddi_wrong_2",
+      "text": "सूँड़ हिलाओ और एक बार फिर कोशिश करो!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_math_hi",
+      "text": "गुड्डी हाथी के साथ अब गणित का जादू खेलें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_english_hi",
+      "text": "आओ गुड्डी हाथी के साथ अंग्रेज़ी के शब्द सीखें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_hindi_hi",
+      "text": "चलो गुड्डी हाथी के साथ प्यारी हिंदी पढ़ें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_science_hi",
+      "text": "गुड्डी हाथी के साथ आज विज्ञान की खोज करें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_colors_hi",
+      "text": "आओ गुड्डी हाथी के साथ रंगों की दुनिया देखें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_guddi_writing_hi",
+      "text": "चलो गुड्डी हाथी के साथ सुलेख लिखना सीखें!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_guddi_start_hi",
+      "text": "आराम से पूरा अक्षर बनाओ, फिर देखते हैं!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_guddi_retry_hi",
+      "text": "कोई बात नहीं, एक बार फिर से ट्राई करो!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_guddi_good_hi",
+      "text": "शाबाश! बहुत सुंदर लिखा!",
+      "lang": "hi",
+      "speaker": "guddi",
+      "type": "sentence"
+    }
+  ],
+  "createdAt": "2026-12-29T17:08:43.125Z"
+}

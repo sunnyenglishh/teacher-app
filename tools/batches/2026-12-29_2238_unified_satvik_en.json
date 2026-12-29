@@ -1,0 +1,260 @@
+{
+  "name": "2026-12-29_2238_unified_satvik_en",
+  "voice": "Satvik",
+  "outFolder": "v/satvik/en",
+  "items": [
+    {
+      "id": "en_q_211",
+      "text": "Which animal says meow?",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_exp_216",
+      "text": "Green light means go safely on the road!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_welcome",
+      "text": "Beep boop! Hello friend, I am Gappu Robot! Let us play and learn!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_streak",
+      "text": "Turbo beep! Three in a row! You charged my superpower battery!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_ok_1",
+      "text": "Beep boop! Correct answer! High five!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_ok_2",
+      "text": "Awesome job! My circuits are dancing!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_ok_3",
+      "text": "Super smart! You nailed it!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_no_1",
+      "text": "Oops, my bolt wiggled! Let us try once more!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_no_3",
+      "text": "No worries friend! Let us check carefully together!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_scientist_math_en",
+      "text": "Let us play fun math with Scientist Uncle!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_scientist_english_en",
+      "text": "Let us learn fun English words with Scientist Uncle!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_scientist_hindi_en",
+      "text": "Let us learn cheerful Hindi with Scientist Uncle!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_scientist_science_en",
+      "text": "Let us explore science together with Scientist Uncle!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_scientist_colors_en",
+      "text": "Let us explore colorful worlds with Scientist Uncle!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_scientist_writing_en",
+      "text": "Let us trace and write together with Scientist Uncle!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_aryabhata_math_en",
+      "text": "Let us play fun math with Aryabhata Ji!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_aryabhata_english_en",
+      "text": "Let us learn fun English words with Aryabhata Ji!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_aryabhata_hindi_en",
+      "text": "Let us learn cheerful Hindi with Aryabhata Ji!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_aryabhata_science_en",
+      "text": "Let us explore science together with Aryabhata Ji!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_aryabhata_colors_en",
+      "text": "Let us explore colorful worlds with Aryabhata Ji!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_aryabhata_writing_en",
+      "text": "Let us trace and write together with Aryabhata Ji!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_danda_sir_math_en",
+      "text": "Let us play fun math with Jadu Sir!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_danda_sir_english_en",
+      "text": "Let us learn fun English words with Jadu Sir!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_danda_sir_hindi_en",
+      "text": "Let us learn cheerful Hindi with Jadu Sir!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_danda_sir_science_en",
+      "text": "Let us explore science together with Jadu Sir!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_danda_sir_colors_en",
+      "text": "Let us explore colorful worlds with Jadu Sir!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_danda_sir_writing_en",
+      "text": "Let us trace and write together with Jadu Sir!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_gappu_robot_math_en",
+      "text": "Let us play fun math with Gappu Robot!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_gappu_robot_english_en",
+      "text": "Let us learn fun English words with Gappu Robot!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_gappu_robot_hindi_en",
+      "text": "Let us learn cheerful Hindi with Gappu Robot!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_gappu_robot_science_en",
+      "text": "Let us explore science together with Gappu Robot!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_gappu_robot_colors_en",
+      "text": "Let us explore colorful worlds with Gappu Robot!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_gappu_robot_writing_en",
+      "text": "Let us trace and write together with Gappu Robot!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_satvik_start_en",
+      "text": "Take your time and draw the whole letter!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_satvik_retry_en",
+      "text": "No worries, try that stroke one more time!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_satvik_good_en",
+      "text": "Awesome! Beautifully traced!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    }
+  ],
+  "createdAt": "2026-12-29T17:08:43.125Z"
+}

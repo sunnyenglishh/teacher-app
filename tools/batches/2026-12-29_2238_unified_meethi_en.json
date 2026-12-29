@@ -1,0 +1,78 @@
+{
+  "name": "2026-12-29_2238_unified_meethi_en",
+  "voice": "Ahana",
+  "outFolder": "v/meethi/en",
+  "items": [
+    {
+      "id": "en_mcount_11",
+      "text": "eleven",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "word"
+    },
+    {
+      "id": "subintro_meethi_madam_math_en",
+      "text": "Let us play fun math with Sweet Madam!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_meethi_madam_english_en",
+      "text": "Let us learn fun English words with Sweet Madam!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_meethi_madam_hindi_en",
+      "text": "Let us learn cheerful Hindi with Sweet Madam!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_meethi_madam_science_en",
+      "text": "Let us explore science together with Sweet Madam!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_meethi_madam_colors_en",
+      "text": "Let us explore colorful worlds with Sweet Madam!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "subintro_meethi_madam_writing_en",
+      "text": "Let us trace and write together with Sweet Madam!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_meethi_start_en",
+      "text": "Take your time and draw the whole letter!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_meethi_retry_en",
+      "text": "No worries, try that stroke one more time!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    },
+    {
+      "id": "slate_meethi_good_en",
+      "text": "Awesome! Beautifully traced!",
+      "lang": "en",
+      "speaker": "meethi",
+      "type": "sentence"
+    }
+  ],
+  "createdAt": "2026-12-29T17:08:43.125Z"
+}

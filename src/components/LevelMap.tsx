@@ -73,6 +73,7 @@ export interface LevelMapProps {
   initialChapter?: number;
   onBack: () => void;
   onSelectLevel: (level: LevelDef) => void;
+  onOpenReport?: () => void;
 }
 
 export function LevelMap({
@@ -82,6 +83,7 @@ export function LevelMap({
   initialChapter,
   onBack,
   onSelectLevel,
+  onOpenReport,
 }: LevelMapProps) {
   const reducedMotion = useReducedMotion();
   const [worldNum, setWorldNum] = useState<number>(
@@ -305,7 +307,15 @@ export function LevelMap({
             {worldStars} / 90 ★
           </span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800/90 border border-slate-700/60">
+        <div
+          className="h-2 w-full overflow-hidden rounded-full bg-slate-800/90 border border-slate-700/60"
+          style={{
+            height: 8,
+            backgroundColor: "rgba(30, 41, 59, 0.9)",
+            border: "1px solid rgba(51, 65, 85, 0.65)",
+            borderRadius: 9999,
+          }}
+        >
           <div
             className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-pink-400 transition-[width] duration-300"
             style={{ width: `${Math.round((completedInChapter / Math.max(1, chapterLevels.length)) * 100)}%` }}
@@ -397,7 +407,14 @@ export function LevelMap({
                     }
                     onSelectLevel(lvl);
                   }}
-                  className={`toy-btn relative flex h-[78px] w-[78px] flex-col items-center justify-center gap-0.5 rounded-full border-[3px] text-center cursor-pointer transition-transform active:scale-95 ${
+                  style={{
+                    width: 78,
+                    height: 78,
+                    minWidth: 78,
+                    minHeight: 78,
+                    borderRadius: 9999,
+                  }}
+                  className={`toy-btn relative flex h-[78px] w-[78px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full border-[3px] text-center cursor-pointer transition-transform active:scale-95 ${
                     !unlocked
                       ? "border-slate-600 bg-slate-800/90 [--toy-shadow:#0f172a] text-slate-400"
                       : isCompleted
@@ -487,14 +504,29 @@ export function LevelMap({
                     : `${unlockedBadges}/${ACHIEVEMENTS.length} Badges • ${totalStarsEarned} Stars`}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setBadgesOpen(false)}
-                aria-label={lang === "hi" ? "बंद करें" : "Close"}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-[#172038] text-slate-200 cursor-pointer"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2">
+                {onOpenReport && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBadgesOpen(false);
+                      onOpenReport();
+                    }}
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-sky-400/50 bg-sky-500/20 px-3 text-[11px] font-black text-sky-200 hover:bg-sky-500/30 cursor-pointer whitespace-nowrap"
+                  >
+                    <span aria-hidden="true">📊</span>
+                    <span>{lang === "hi" ? "रिपोर्ट कार्ड" : "Report Card"}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setBadgesOpen(false)}
+                  aria-label={lang === "hi" ? "बंद करें" : "Close"}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-[#172038] text-slate-200 cursor-pointer"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
             <div className="grid flex-1 grid-cols-2 gap-2 overflow-y-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {ACHIEVEMENTS.map((a) => {
