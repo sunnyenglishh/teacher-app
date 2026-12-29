@@ -22,6 +22,7 @@ import hashlib
 import inspect
 import json
 import os
+os.environ.setdefault("TRANSFORMERS_NO_TORCHVISION", "1")
 import random
 import subprocess
 import tempfile
@@ -35,7 +36,7 @@ import pyloudnorm as pyln
 import soundfile as sf
 
 SR = 24000
-DEFAULT_SEEDS = [101, 202, 303, 404, 505, 606, 707, 808]
+DEFAULT_SEEDS = [101, 202, 303, 404, 505, 606, 707, 808, 909, 1010]
 CARRIERS = {
     "hi": "अब सुनिए, {text}।",
     "en": "Now listen, {text}.",
@@ -240,7 +241,8 @@ def main() -> None:
             kw["top_k"] = 50
         return np.asarray(tts.generate(prompt, **kw), dtype=np.float32)
 
-    ref_f0 = args.ref_f0 if args.ref_f0 > 0 else None
+    ref_f0_word = args.ref_f0 if args.ref_f0 > 0 else None
+    ref_f0_sent = None
     batch_clips = []
     manual_review = []
 
@@ -249,6 +251,9 @@ def main() -> None:
         text = item["text"]
         use_carrier = bool(item.get("useCarrier", False))
         prompt = CARRIERS[args.lang].format(text=text) if use_carrier else text
+        cur_ref_f0 = ref_f0_word if use_carrier else ref_f0_sent
+        # Sentences naturally have wider expressive pitch range than single carrier words
+        f0_tol = 2.5 if use_carrier else 4.0
 
         passing = []
         for seed in DEFAULT_SEEDS:
@@ -270,9 +275,9 @@ def main() -> None:
             if seg is None:
                 continue
 
-            # 3) F0 median stability check vs approved reference (±1.5 semitones)
+            # 3) F0 median stability check vs matching category reference (word vs sentence!)
             f0 = median_f0_hz(seg)
-            if ref_f0 is not None and f0 is not None and semitone_diff(f0, ref_f0) > 1.5:
+            if cur_ref_f0 is not None and f0 is not None and semitone_diff(f0, cur_ref_f0) > f0_tol:
                 continue
 
             # 4) Optional Whisper text check
@@ -292,8 +297,8 @@ def main() -> None:
                 break
 
         if not passing:
-            manual_review.append({"key": key, "text": text, "reason": "no_passing_take_in_8_seeds"})
-            print(f"  WARN  {key}: no passing take — queued for manual review")
+            manual_review.append({"key": key, "text": text, "reason": "no_passing_take_in_10_seeds"})
+            print(f"  WARN  {key}: no passing take — queued for manual review", flush=True)
             continue
 
         # Pick take closest to median duration & reference F0
@@ -303,13 +308,16 @@ def main() -> None:
             in_rate,
             key=lambda p: (
                 abs(p[4] - med_dur),
-                semitone_diff(p[3], ref_f0) if (ref_f0 and p[3]) else 0.0,
+                semitone_diff(p[3], cur_ref_f0) if (cur_ref_f0 and p[3]) else 0.0,
             ),
         )
         _, best_full, best_seg, best_f0, _ = best
-        if ref_f0 is None and best_f0 is not None:
-            ref_f0 = best_f0
-            print(f"  INFO  Locked reference F0 from {key}: {ref_f0:.1f} Hz")
+        if use_carrier and ref_f0_word is None and best_f0 is not None:
+            ref_f0_word = best_f0
+            print(f"  INFO  Locked word reference F0 from {key}: {ref_f0_word:.1f} Hz", flush=True)
+        elif not use_carrier and ref_f0_sent is None and best_f0 is not None:
+            ref_f0_sent = best_f0
+            print(f"  INFO  Locked sentence reference F0 from {key}: {ref_f0_sent:.1f} Hz", flush=True)
 
         fname = f"{key}.mp3"
         out_mp3 = out_dir / fname
@@ -351,6 +359,14 @@ def main() -> None:
             mp3_p = out_dir / c["file"]
             if mp3_p.exists():
                 zf.write(mp3_p, c["file"])
+
+    # Backup copy to Google Drive if mounted (never lose Colab outputs on disconnect!)
+    gdrive_dir = Path("/content/drive/MyDrive/teacher_app_audio")
+    if Path("/content/drive/MyDrive").is_dir():
+        import shutil
+        gdrive_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(zip_path, gdrive_dir / zip_path.name)
+        print(f"  BACKUP -> {gdrive_dir / zip_path.name}", flush=True)
 
     print(
         f"\nDONE [{idx}/{len(items)}]: {len(batch_clips)} mastered, "
