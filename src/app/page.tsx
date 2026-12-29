@@ -597,14 +597,19 @@ export default function VaigyanikUnclePage() {
       {/* Fluid Container-Aware Header */}
       <header className="lab-header">
         <div className="lab-header-inner">
-          <div className="flex min-w-0 items-center gap-[clamp(5px,1.2vw,16px)]">
+          <div className="flex min-w-0 items-center gap-[clamp(4px,1vw,14px)] overflow-hidden">
             <button
               type="button"
               onClick={activeLevel ? handleExitToMap : handleExitToMenu}
-              className="header-back-btn inline-flex items-center gap-1.5 border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] text-slate-100"
+              aria-label={
+                activeLevel
+                  ? lang === "hi" ? "मैप" : "Map"
+                  : lang === "hi" ? "मेनू" : "Menu"
+              }
+              className="header-back-btn inline-flex shrink-0 items-center gap-1 border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] text-slate-100"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden min-[390px]:inline">
                 {activeLevel
                   ? lang === "hi" ? "मैप" : "Map"
                   : lang === "hi" ? "मेनू" : "Menu"}
@@ -612,10 +617,13 @@ export default function VaigyanikUnclePage() {
             </button>
 
             {activeLevel && (
-              <span className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-black text-emerald-200 whitespace-nowrap">
-                {lang === "hi"
-                  ? `लेवल ${activeLevel.globalNumber ?? activeLevel.levelNumber}`
-                  : `Level ${activeLevel.globalNumber ?? activeLevel.levelNumber}`}
+              <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-black text-emerald-200 whitespace-nowrap">
+                <span className="min-[440px]:hidden">L{activeLevel.globalNumber ?? activeLevel.levelNumber}</span>
+                <span className="hidden min-[440px]:inline">
+                  {lang === "hi"
+                    ? `लेवल ${activeLevel.globalNumber ?? activeLevel.levelNumber}`
+                    : `Level ${activeLevel.globalNumber ?? activeLevel.levelNumber}`}
+                </span>
               </span>
             )}
 
@@ -623,9 +631,9 @@ export default function VaigyanikUnclePage() {
               {lang === "hi" ? activeTeacher.name : activeTeacher.nameEn}
             </span>
 
-            <div className="header-stats">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-gradient-to-r from-amber-400/20 to-yellow-500/15 px-2.5 py-0.5 text-amber-300 shadow-sm">
-                <Award className="h-4 w-4 stroke-[2.4] text-amber-300" aria-hidden="true" />
+            <div className="header-stats shrink-0">
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/40 bg-gradient-to-r from-amber-400/20 to-yellow-500/15 px-2 py-0.5 text-amber-300 shadow-sm">
+                <Award className="h-3.5 w-3.5 stroke-[2.4] text-amber-300 shrink-0" aria-hidden="true" />
                 <span className="font-extrabold tabular-nums">{score}</span>
               </span>
               {streak >= 2 && (
@@ -707,9 +715,9 @@ export default function VaigyanikUnclePage() {
                   <path d="M5 11.5 A7 7 0 0 0 19 11.5" fill="none" stroke="#e2e8f0" strokeWidth="1.6" strokeLinecap="round" />
                   <line x1="12" y1="18.5" x2="12" y2="21.5" stroke="#e2e8f0" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
-                {/* 5 colorful live VU bars or compact Disconnected badge (hides long text on <420px so header never crowds!) */}
+                {/* 5 colorful live VU bars or compact Disconnected badge (icon-only on phones <640px so NEVER overlaps!) */}
                 {mic.micConn !== "connected" && mic.micState !== "listening" ? (
-                  <span className="hidden min-[420px]:inline text-[10px] font-black text-amber-200 whitespace-nowrap">
+                  <span className="hidden sm:inline text-[10px] font-black text-amber-200 whitespace-nowrap">
                     {mic.micConn === "offline"
                       ? lang === "hi" ? "ऑफ़लाइन" : "Offline"
                       : mic.micConn === "denied"
