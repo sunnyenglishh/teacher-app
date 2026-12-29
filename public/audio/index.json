@@ -3,53 +3,53 @@
   "shards": {
     "scientist_hi": {
       "path": "/audio/shards/scientist_hi.json",
-      "count": 1153,
-      "bytes": 163088
+      "count": 1243,
+      "bytes": 173129
     },
     "scientist_en": {
       "path": "/audio/shards/scientist_en.json",
-      "count": 1069,
-      "bytes": 108063
+      "count": 1161,
+      "bytes": 118104
     },
     "aryabhata_hi": {
       "path": "/audio/shards/aryabhata_hi.json",
-      "count": 1161,
-      "bytes": 165300
+      "count": 1251,
+      "bytes": 175341
     },
     "aryabhata_en": {
       "path": "/audio/shards/aryabhata_en.json",
-      "count": 1069,
-      "bytes": 108067
+      "count": 1161,
+      "bytes": 118108
     },
     "danda_sir_hi": {
       "path": "/audio/shards/danda_sir_hi.json",
-      "count": 1165,
-      "bytes": 165984
+      "count": 1255,
+      "bytes": 176025
     },
     "danda_sir_en": {
       "path": "/audio/shards/danda_sir_en.json",
-      "count": 1069,
-      "bytes": 108076
+      "count": 1161,
+      "bytes": 118117
     },
     "meethi_madam_hi": {
       "path": "/audio/shards/meethi_madam_hi.json",
-      "count": 1604,
-      "bytes": 188899
+      "count": 1695,
+      "bytes": 199238
     },
     "meethi_madam_en": {
       "path": "/audio/shards/meethi_madam_en.json",
-      "count": 1513,
-      "bytes": 151172
+      "count": 1604,
+      "bytes": 161372
     },
     "gappu_robot_hi": {
       "path": "/audio/shards/gappu_robot_hi.json",
-      "count": 1153,
-      "bytes": 163008
+      "count": 1243,
+      "bytes": 173049
     },
     "gappu_robot_en": {
       "path": "/audio/shards/gappu_robot_en.json",
-      "count": 1069,
-      "bytes": 108070
+      "count": 1161,
+      "bytes": 118111
     }
   }
 }
