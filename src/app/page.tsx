@@ -597,7 +597,7 @@ export default function VaigyanikUnclePage() {
       {/* Fluid Container-Aware Header */}
       <header className="lab-header">
         <div className="lab-header-inner">
-          <div className="flex min-w-0 items-center gap-[clamp(8px,1.5vw,18px)]">
+          <div className="flex min-w-0 items-center gap-[clamp(5px,1.2vw,16px)]">
             <button
               type="button"
               onClick={activeLevel ? handleExitToMap : handleExitToMenu}
@@ -707,9 +707,9 @@ export default function VaigyanikUnclePage() {
                   <path d="M5 11.5 A7 7 0 0 0 19 11.5" fill="none" stroke="#e2e8f0" strokeWidth="1.6" strokeLinecap="round" />
                   <line x1="12" y1="18.5" x2="12" y2="21.5" stroke="#e2e8f0" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
-                {/* 5 colorful live VU bars or Disconnected badge */}
+                {/* 5 colorful live VU bars or compact Disconnected badge (hides long text on <420px so header never crowds!) */}
                 {mic.micConn !== "connected" && mic.micState !== "listening" ? (
-                  <span className="text-[10px] font-black text-amber-200 whitespace-nowrap">
+                  <span className="hidden min-[420px]:inline text-[10px] font-black text-amber-200 whitespace-nowrap">
                     {mic.micConn === "offline"
                       ? lang === "hi" ? "ऑफ़लाइन" : "Offline"
                       : mic.micConn === "denied"
@@ -832,8 +832,8 @@ export default function VaigyanikUnclePage() {
           {!isFinished && currentQ && (
             <div className="pointer-events-none absolute inset-x-0 top-2 sm:top-3 z-20 flex flex-col items-center gap-1.5 px-3">
               <div className="pointer-events-auto w-full max-w-2xl rounded-2xl border-[3px] border-amber-600/90 bg-emerald-950/92 px-3.5 py-2 sm:px-5 sm:py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex flex-col min-w-0">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col min-w-0 w-full">
                     <div className="flex items-center gap-2.5 min-w-0">
                       {currentQ.colorSwatch && phase === "solved" && (
                         <span
@@ -849,12 +849,12 @@ export default function VaigyanikUnclePage() {
                       </h2>
                     </div>
                     {subtitle && subtitle !== currentQ.prompt && subtitle !== currentQ.promptEn && (
-                      <p className="mt-0.5 truncate text-[clamp(0.72rem,2.1vw,0.88rem)] font-bold text-amber-200/90">
+                      <p className="mt-0.5 line-clamp-2 text-[clamp(0.74rem,2.1vw,0.88rem)] font-bold leading-snug text-amber-200/90">
                         {subtitle}
                       </p>
                     )}
                   </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
                     <button
                       type="button"
                       onClick={() => {
