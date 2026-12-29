@@ -1,0 +1,1829 @@
+{
+  "file": "batch2_meethi_en.json",
+  "name": "2027-01-batch2-hard50-meethi-en",
+  "speaker": "meethi",
+  "voice": "Ahana",
+  "lang": "en",
+  "clips": [
+    {
+      "key": "en_mq_8057",
+      "lang": "en",
+      "text": "By what process do green plants make their own food?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8057",
+      "lang": "en",
+      "text": "Plants make food using sunlight through photosynthesis.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_3d07949f7f",
+      "lang": "en",
+      "text": "Photosynthesis",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ec0738a115",
+      "lang": "en",
+      "text": "Respiration",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_9f7100210f",
+      "lang": "en",
+      "text": "Evaporation",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_c7783fa3ff",
+      "lang": "en",
+      "text": "Digestion",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8058",
+      "lang": "en",
+      "text": "Which star does Earth travel around every year?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8058",
+      "lang": "en",
+      "text": "Earth orbits around the Sun, taking one full year.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ef6572e4cd",
+      "lang": "en",
+      "text": "Sun",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_d502a50ed9",
+      "lang": "en",
+      "text": "Moon",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_71f76d30fa",
+      "lang": "en",
+      "text": "Polaris",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_671f028142",
+      "lang": "en",
+      "text": "Mars",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8059",
+      "lang": "en",
+      "text": "What is it called when liquid water turns into vapor?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8059",
+      "lang": "en",
+      "text": "When warm water turns into vapor, it is called evaporation.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_64a54c31b5",
+      "lang": "en",
+      "text": "Freezing",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_d6b59dee49",
+      "lang": "en",
+      "text": "Condensation",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_bf43769cf2",
+      "lang": "en",
+      "text": "Melting",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8060",
+      "lang": "en",
+      "text": "How many chambers does a human heart have?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8060",
+      "lang": "en",
+      "text": "A healthy human heart has four chambers.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_981b8fcee4",
+      "lang": "en",
+      "text": "Four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_aada29daee",
+      "lang": "en",
+      "text": "Two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ca8a2087e5",
+      "lang": "en",
+      "text": "Three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_e5d9de39f7",
+      "lang": "en",
+      "text": "Five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8061",
+      "lang": "en",
+      "text": "Which is the smallest planet in our Solar System?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8061",
+      "lang": "en",
+      "text": "Mercury is the smallest planet and closest to the Sun.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_34dae487e3",
+      "lang": "en",
+      "text": "Mercury",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0bdc508a17",
+      "lang": "en",
+      "text": "Venus",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_233ea1805d",
+      "lang": "en",
+      "text": "Saturn",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8062",
+      "lang": "en",
+      "text": "Which organ filters waste out of our blood?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8062",
+      "lang": "en",
+      "text": "Our kidneys filter waste to keep our blood clean.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_4ff2bbcf4f",
+      "lang": "en",
+      "text": "Kidney",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_efb2b0bf48",
+      "lang": "en",
+      "text": "Lung",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_9313566fe1",
+      "lang": "en",
+      "text": "Skin",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_d790f0e772",
+      "lang": "en",
+      "text": "Bone",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8063",
+      "lang": "en",
+      "text": "Where can sound not travel at all?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8063",
+      "lang": "en",
+      "text": "Sound needs air, water, or a solid, so it cannot travel in a vacuum.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_6cd4b7d03b",
+      "lang": "en",
+      "text": "Vacuum",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_27634ff800",
+      "lang": "en",
+      "text": "Water",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_71c546fa61",
+      "lang": "en",
+      "text": "Air",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_cefa8a9606",
+      "lang": "en",
+      "text": "Iron",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8064",
+      "lang": "en",
+      "text": "Which gas do plants absorb from the air to make food?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8064",
+      "lang": "en",
+      "text": "Plants absorb carbon dioxide during photosynthesis.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_a1578a9f1d",
+      "lang": "en",
+      "text": "Carbon dioxide",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_baa8b7cbfd",
+      "lang": "en",
+      "text": "Helium",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_1e9ef3ba49",
+      "lang": "en",
+      "text": "Nitrogen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_7a5ea03d40",
+      "lang": "en",
+      "text": "Neon",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8065",
+      "lang": "en",
+      "text": "Which vitamin does our body make from sunlight?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8065",
+      "lang": "en",
+      "text": "Sunlight helps our skin make Vitamin D for strong bones.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0b2acdc858",
+      "lang": "en",
+      "text": "Vitamin D",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_55cf085e60",
+      "lang": "en",
+      "text": "Vitamin A",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_52c7bb74f8",
+      "lang": "en",
+      "text": "Vitamin B",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_c7a44543d2",
+      "lang": "en",
+      "text": "Vitamin C",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8066",
+      "lang": "en",
+      "text": "Which planet is famous for its wide, bright rings?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8066",
+      "lang": "en",
+      "text": "Saturn is famous for its wide rings of ice and rock.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_5cdd21c97f",
+      "lang": "en",
+      "text": "Earth",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8067",
+      "lang": "en",
+      "text": "What is twelve times six?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8067",
+      "lang": "en",
+      "text": "Twelve times six equals seventy two.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_24e9da0a82",
+      "lang": "en",
+      "text": "seventy two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_a9dd2ac771",
+      "lang": "en",
+      "text": "sixty two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_f92e5b0180",
+      "lang": "en",
+      "text": "sixty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_60bc132ca6",
+      "lang": "en",
+      "text": "eighty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8068",
+      "lang": "en",
+      "text": "What is nine times eight?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8068",
+      "lang": "en",
+      "text": "Nine times eight equals seventy two.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_28d668624b",
+      "lang": "en",
+      "text": "sixty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_d5e7e900e7",
+      "lang": "en",
+      "text": "eighty one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_9f5ff05b01",
+      "lang": "en",
+      "text": "sixty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8069",
+      "lang": "en",
+      "text": "What is one hundred minus thirty seven?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8069",
+      "lang": "en",
+      "text": "One hundred minus thirty seven equals sixty three.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_389b435b7a",
+      "lang": "en",
+      "text": "seventy three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_bd8c596e05",
+      "lang": "en",
+      "text": "sixty seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_eacece460c",
+      "lang": "en",
+      "text": "fifty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8070",
+      "lang": "en",
+      "text": "What is forty eight divided by six?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8070",
+      "lang": "en",
+      "text": "Forty eight divided by six equals eight.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_24d27c169c",
+      "lang": "en",
+      "text": "eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_f52b5e449a",
+      "lang": "en",
+      "text": "six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_bb3aec0fdc",
+      "lang": "en",
+      "text": "seven",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_c785e1ed29",
+      "lang": "en",
+      "text": "nine",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8071",
+      "lang": "en",
+      "text": "What is fifteen plus twenty nine?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8071",
+      "lang": "en",
+      "text": "Fifteen plus twenty nine equals forty four.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_b2d14fe3cc",
+      "lang": "en",
+      "text": "forty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ff2fe7fe41",
+      "lang": "en",
+      "text": "thirty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_118d6aac64",
+      "lang": "en",
+      "text": "forty three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_2edbbecc10",
+      "lang": "en",
+      "text": "forty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8072",
+      "lang": "en",
+      "text": "What is seven times nine?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8072",
+      "lang": "en",
+      "text": "Seven times nine equals sixty three.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_1e2f74495a",
+      "lang": "en",
+      "text": "fifty four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_dcf8dd03ed",
+      "lang": "en",
+      "text": "fifty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8073",
+      "lang": "en",
+      "text": "What is eighty one divided by nine?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8073",
+      "lang": "en",
+      "text": "Eighty one divided by nine equals nine.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_b1b9a972cc",
+      "lang": "en",
+      "text": "ten",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8074",
+      "lang": "en",
+      "text": "What is twenty five times three?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8074",
+      "lang": "en",
+      "text": "Twenty five times three equals seventy five.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_8c40dc7360",
+      "lang": "en",
+      "text": "seventy five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ea5a234f16",
+      "lang": "en",
+      "text": "sixty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_5456a19d6c",
+      "lang": "en",
+      "text": "seventy",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_4b4bd456e0",
+      "lang": "en",
+      "text": "eighty five",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8075",
+      "lang": "en",
+      "text": "What is sixty four minus twenty eight?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8075",
+      "lang": "en",
+      "text": "Sixty four minus twenty eight equals thirty six.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_41c9fdbd66",
+      "lang": "en",
+      "text": "thirty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_8a27408145",
+      "lang": "en",
+      "text": "forty six",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_e08f72a100",
+      "lang": "en",
+      "text": "thirty eight",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8076",
+      "lang": "en",
+      "text": "What do the angles inside a triangle add up to?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8076",
+      "lang": "en",
+      "text": "The angles inside every triangle add up to one hundred eighty degrees.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_9813159d26",
+      "lang": "en",
+      "text": "one hundred eighty degrees",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_025983bbab",
+      "lang": "en",
+      "text": "ninety degrees",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_b17ada61c4",
+      "lang": "en",
+      "text": "three hundred sixty degrees",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_dab8733473",
+      "lang": "en",
+      "text": "one hundred twenty degrees",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8077",
+      "lang": "en",
+      "text": "What is the opposite of ancient?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8077",
+      "lang": "en",
+      "text": "Ancient means very old, so its opposite is modern.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ad1c9cd3e7",
+      "lang": "en",
+      "text": "Modern",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_c7268757fb",
+      "lang": "en",
+      "text": "Old",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_f9ffe67a20",
+      "lang": "en",
+      "text": "Heavy",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_efa5397985",
+      "lang": "en",
+      "text": "Slow",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8078",
+      "lang": "en",
+      "text": "What is the plural form of child?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8078",
+      "lang": "en",
+      "text": "More than one child is called children.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_64e4aca429",
+      "lang": "en",
+      "text": "Children",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_30febb446f",
+      "lang": "en",
+      "text": "Childs",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_b90dc035c4",
+      "lang": "en",
+      "text": "Childes",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_2faf27eb51",
+      "lang": "en",
+      "text": "Childrens",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8079",
+      "lang": "en",
+      "text": "Which word means the same as brave?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8079",
+      "lang": "en",
+      "text": "Brave means showing courage, so courageous means the same.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_a7d0e43cbc",
+      "lang": "en",
+      "text": "Courageous",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_389d3b8373",
+      "lang": "en",
+      "text": "Timid",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_145a58a80c",
+      "lang": "en",
+      "text": "Sleepy",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_383c05bda6",
+      "lang": "en",
+      "text": "Tiny",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8080",
+      "lang": "en",
+      "text": "Which spelling is correct for a pretty thing?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8080",
+      "lang": "en",
+      "text": "The correct spelling is beautiful.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_e4764fb573",
+      "lang": "en",
+      "text": "Beautiful, option one",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_f962177f34",
+      "lang": "en",
+      "text": "Beutiful, option two",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0a89152265",
+      "lang": "en",
+      "text": "Bautiful, option three",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_2b1d4b700d",
+      "lang": "en",
+      "text": "Beautifull, option four",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8081",
+      "lang": "en",
+      "text": "Pick the right word: she blank to school every day.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8081",
+      "lang": "en",
+      "text": "With she, we use the verb goes.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_89fe7b5ca5",
+      "lang": "en",
+      "text": "goes",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_34d1f91fb2",
+      "lang": "en",
+      "text": "go",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_f2bab06044",
+      "lang": "en",
+      "text": "going",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_50c1f58be7",
+      "lang": "en",
+      "text": "gone",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8082",
+      "lang": "en",
+      "text": "What is the plural of mouse?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8082",
+      "lang": "en",
+      "text": "More than one mouse is called mice.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_7c17e37c77",
+      "lang": "en",
+      "text": "Mice",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_affe99feb4",
+      "lang": "en",
+      "text": "Mouses",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_408be16cd3",
+      "lang": "en",
+      "text": "Meese",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_311e41dc8c",
+      "lang": "en",
+      "text": "Mices",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8083",
+      "lang": "en",
+      "text": "What is the opposite of generous?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8083",
+      "lang": "en",
+      "text": "Generous means happy to share, so the opposite is selfish.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_05983da67d",
+      "lang": "en",
+      "text": "Selfish",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_d626102cfc",
+      "lang": "en",
+      "text": "Kind",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_3c5db24474",
+      "lang": "en",
+      "text": "Helpful",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_e4396ac193",
+      "lang": "en",
+      "text": "Gentle",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8084",
+      "lang": "en",
+      "text": "What is the past tense of go?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8084",
+      "lang": "en",
+      "text": "The past tense of go is went.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0b9299ab98",
+      "lang": "en",
+      "text": "Went",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_6af055caf2",
+      "lang": "en",
+      "text": "Goed",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0b497b33b1",
+      "lang": "en",
+      "text": "Gone",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ebc6cdb1c4",
+      "lang": "en",
+      "text": "Going",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8085",
+      "lang": "en",
+      "text": "Which letter is silent in the word honest?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8085",
+      "lang": "en",
+      "text": "The letter H is silent when we say honest.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_c1d9f50f86",
+      "lang": "en",
+      "text": "H",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_f186217753",
+      "lang": "en",
+      "text": "O",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_8d9c307cb7",
+      "lang": "en",
+      "text": "N",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_b9ece18c95",
+      "lang": "en",
+      "text": "T",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8086",
+      "lang": "en",
+      "text": "Which word means the same as quiet?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8086",
+      "lang": "en",
+      "text": "Quiet means making no noise, just like silent.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_1e3332b2cd",
+      "lang": "en",
+      "text": "Silent",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_954e3a7b3f",
+      "lang": "en",
+      "text": "Loud",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_7504386448",
+      "lang": "en",
+      "text": "Noisy",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_dc81f161d8",
+      "lang": "en",
+      "text": "Wild",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8087",
+      "lang": "en",
+      "text": "What is the Hindi opposite of darkness?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8087",
+      "lang": "en",
+      "text": "The opposite of darkness in Hindi is ujala, meaning light.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_45cccf8714",
+      "lang": "en",
+      "text": "Ujala",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0bca1fff61",
+      "lang": "en",
+      "text": "Raat",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_cdde63520e",
+      "lang": "en",
+      "text": "Kaala",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_2789cf3c0d",
+      "lang": "en",
+      "text": "Chhaya",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8088",
+      "lang": "en",
+      "text": "Which Hindi word means the same as Sun?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8088",
+      "lang": "en",
+      "text": "Bhanu is another Hindi name for the Sun.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_663108c145",
+      "lang": "en",
+      "text": "Bhanu",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_413fdd9085",
+      "lang": "en",
+      "text": "Shashi",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_9d32883d50",
+      "lang": "en",
+      "text": "Pawan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0a0aa985b7",
+      "lang": "en",
+      "text": "Salil",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8089",
+      "lang": "en",
+      "text": "What does the Hindi idiom nau do gyarah hona mean?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8089",
+      "lang": "en",
+      "text": "It means to run away quickly.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_a8aa7bc679",
+      "lang": "en",
+      "text": "Run away quickly",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_e5dbd255bb",
+      "lang": "en",
+      "text": "Learn counting",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_9a84f3ea3b",
+      "lang": "en",
+      "text": "Go to sleep",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_39ce479e92",
+      "lang": "en",
+      "text": "Eat food",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8090",
+      "lang": "en",
+      "text": "What is the plural of the Hindi word for river?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8090",
+      "lang": "en",
+      "text": "The plural of nadi is nadiyan.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_cee105d33a",
+      "lang": "en",
+      "text": "Nadiyan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0dad1807da",
+      "lang": "en",
+      "text": "Nadeyan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_791f8c5edd",
+      "lang": "en",
+      "text": "Nadiya",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_075db222f7",
+      "lang": "en",
+      "text": "Nade",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8091",
+      "lang": "en",
+      "text": "What is the Hindi opposite of brave?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8091",
+      "lang": "en",
+      "text": "The opposite of veer in Hindi is kayar, meaning timid.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_cb51e4bbf5",
+      "lang": "en",
+      "text": "Kayar",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_c31f7cc678",
+      "lang": "en",
+      "text": "Sahasi",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_88fd99aab0",
+      "lang": "en",
+      "text": "Mahan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_8002496014",
+      "lang": "en",
+      "text": "Balwan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8092",
+      "lang": "en",
+      "text": "Which Hindi word means the same as wind?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8092",
+      "lang": "en",
+      "text": "Pawan is another Hindi word for wind.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_5112de7fe0",
+      "lang": "en",
+      "text": "Agni",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_a136c34172",
+      "lang": "en",
+      "text": "Jal",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_250b0f92ef",
+      "lang": "en",
+      "text": "Dhara",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8093",
+      "lang": "en",
+      "text": "What do we call a person who paints pictures in Hindi?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8093",
+      "lang": "en",
+      "text": "A painter is called chitrakar in Hindi.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_79be7cfbb6",
+      "lang": "en",
+      "text": "Chitrakar",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_05ec09ebe8",
+      "lang": "en",
+      "text": "Gayak",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_29bae3a16e",
+      "lang": "en",
+      "text": "Lekhak",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_0cc391264b",
+      "lang": "en",
+      "text": "Kisan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8094",
+      "lang": "en",
+      "text": "What is the plural of book in Hindi?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8094",
+      "lang": "en",
+      "text": "The plural of kitab is kitaben.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_5df2212b56",
+      "lang": "en",
+      "text": "Kitaben",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_d9017a13ce",
+      "lang": "en",
+      "text": "Kitabon",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_224292e257",
+      "lang": "en",
+      "text": "Kitaba",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_a85913f0b7",
+      "lang": "en",
+      "text": "Kitabiya",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8095",
+      "lang": "en",
+      "text": "What is the Hindi opposite of ancient?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8095",
+      "lang": "en",
+      "text": "The opposite of pracheen is naveen, meaning new.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_81d824ec51",
+      "lang": "en",
+      "text": "Naveen",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_2564c3b5c8",
+      "lang": "en",
+      "text": "Purana",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_8234523aea",
+      "lang": "en",
+      "text": "Gahra",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_6b2ee50c0f",
+      "lang": "en",
+      "text": "Ooncha",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8096",
+      "lang": "en",
+      "text": "Which Hindi word means the same as eye?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8096",
+      "lang": "en",
+      "text": "Nayan is another Hindi word for eye.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_4010f46942",
+      "lang": "en",
+      "text": "Nayan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_c4c3c6737e",
+      "lang": "en",
+      "text": "Kaan",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_35785d7a7a",
+      "lang": "en",
+      "text": "Naak",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_10325b0ef6",
+      "lang": "en",
+      "text": "Haath",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8097",
+      "lang": "en",
+      "text": "What color do you get when you mix red and blue?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8097",
+      "lang": "en",
+      "text": "Mixing red and blue makes purple.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_b9ba865fec",
+      "lang": "en",
+      "text": "Purple",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_d382816a3c",
+      "lang": "en",
+      "text": "Green",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_909cea0c97",
+      "lang": "en",
+      "text": "Orange",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_51e6cd92b6",
+      "lang": "en",
+      "text": "Yellow",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8098",
+      "lang": "en",
+      "text": "What color is made by mixing yellow and blue?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8098",
+      "lang": "en",
+      "text": "Mixing yellow and blue creates green.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_8dc5344bc0",
+      "lang": "en",
+      "text": "Pink",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8099",
+      "lang": "en",
+      "text": "Which color comes from mixing red and yellow?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8099",
+      "lang": "en",
+      "text": "Red and yellow mix together to make orange.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_9594eec95b",
+      "lang": "en",
+      "text": "Blue",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_e90dfb84e3",
+      "lang": "en",
+      "text": "Black",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8100",
+      "lang": "en",
+      "text": "What soft color do you get by mixing red and white?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8100",
+      "lang": "en",
+      "text": "Red mixed with white makes pink.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ed63fc9150",
+      "lang": "en",
+      "text": "Brown",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8101",
+      "lang": "en",
+      "text": "Which color forms when black and white mix?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8101",
+      "lang": "en",
+      "text": "Black and white mix together to form gray.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_994ae1d973",
+      "lang": "en",
+      "text": "Gray",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_ee38e4d5dd",
+      "lang": "en",
+      "text": "Red",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8102",
+      "lang": "en",
+      "text": "Which color is on the very top arch of a rainbow?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8102",
+      "lang": "en",
+      "text": "Red sits at the very top of a rainbow.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_80f1187112",
+      "lang": "en",
+      "text": "Violet",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8103",
+      "lang": "en",
+      "text": "Which color is on the bottom edge of a rainbow?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8103",
+      "lang": "en",
+      "text": "Violet is at the bottom of a rainbow.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8104",
+      "lang": "en",
+      "text": "Which of these is not a primary paint color?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8104",
+      "lang": "en",
+      "text": "Red, yellow, and blue are primary, while green is secondary.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8105",
+      "lang": "en",
+      "text": "Which traffic light color tells cars to stop?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8105",
+      "lang": "en",
+      "text": "The red traffic light means stop.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mq_8106",
+      "lang": "en",
+      "text": "What covers most of Earth to make it look blue from space?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_mexp_8106",
+      "lang": "en",
+      "text": "Huge oceans of water make Earth look blue from space.",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "en_opt_cec7ca178e",
+      "lang": "en",
+      "text": "Sand",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_5cdfbc0ea6",
+      "lang": "en",
+      "text": "Rocks",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "en_opt_97ff0f9d58",
+      "lang": "en",
+      "text": "Trees",
+      "useCarrier": true,
+      "replace": false
+    }
+  ]
+}

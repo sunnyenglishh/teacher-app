@@ -1,0 +1,1801 @@
+{
+  "file": "batch2_meethi_hi.json",
+  "name": "2027-01-batch2-hard50-meethi-hi",
+  "speaker": "meethi",
+  "voice": "Ahana",
+  "lang": "hi",
+  "clips": [
+    {
+      "key": "mq_8057",
+      "lang": "hi",
+      "text": "पौधे अपना भोजन किस प्रक्रिया से बनाते हैं?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8057",
+      "lang": "hi",
+      "text": "पौधे सूर्य के प्रकाश में प्रकाश संश्लेषण से अपना भोजन बनाते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_246dfa93c3",
+      "lang": "hi",
+      "text": "प्रकाश संश्लेषण",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_247334ab7a",
+      "lang": "hi",
+      "text": "श्वसन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_ce8acf2073",
+      "lang": "hi",
+      "text": "वाष्पीकरण",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_7650d5f094",
+      "lang": "hi",
+      "text": "पाचन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8058",
+      "lang": "hi",
+      "text": "हमारी पृथ्वी किस तारे के चारों ओर घूमती है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8058",
+      "lang": "hi",
+      "text": "पृथ्वी सूर्य के चारों ओर घूमती है, जिससे एक वर्ष पूरा होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_e8df788f5a",
+      "lang": "hi",
+      "text": "सूर्य",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_afb9982bd1",
+      "lang": "hi",
+      "text": "चंद्रमा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_f98e13c981",
+      "lang": "hi",
+      "text": "ध्रुव तारा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_e6f1bb5ab2",
+      "lang": "hi",
+      "text": "मंगल",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8059",
+      "lang": "hi",
+      "text": "पानी के भाप बनकर उड़ने की प्रक्रिया क्या कहलाती है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8059",
+      "lang": "hi",
+      "text": "गर्मी से पानी का भाप बन जाना वाष्पीकरण कहलाता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_226044e4a9",
+      "lang": "hi",
+      "text": "हिमीकरण",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_a2c8048d4c",
+      "lang": "hi",
+      "text": "संघनन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_40a9c59d94",
+      "lang": "hi",
+      "text": "गलन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8060",
+      "lang": "hi",
+      "text": "मनुष्य के दिल में कुल कितने कक्ष होते हैं?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8060",
+      "lang": "hi",
+      "text": "मानव हृदय में कुल चार कक्ष होते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0fc9bbf576",
+      "lang": "hi",
+      "text": "चार",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_6ea9546aa7",
+      "lang": "hi",
+      "text": "दो",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_3363261439",
+      "lang": "hi",
+      "text": "तीन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_24aee72d02",
+      "lang": "hi",
+      "text": "पाँच",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8061",
+      "lang": "hi",
+      "text": "सौरमंडल का सबसे छोटा ग्रह कौन सा है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8061",
+      "lang": "hi",
+      "text": "बुध सौरमंडल का सबसे छोटा और सूर्य के सबसे पास का ग्रह है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_eb26349277",
+      "lang": "hi",
+      "text": "बुध",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_3ffe23d225",
+      "lang": "hi",
+      "text": "शुक्र",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c07aeaf245",
+      "lang": "hi",
+      "text": "शनि",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8062",
+      "lang": "hi",
+      "text": "कौन सा अंग शरीर में खून को साफ़ करता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8062",
+      "lang": "hi",
+      "text": "किडनी यानि गुर्दा खून से गंदगी को छानकर साफ़ करता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_9dc75a627c",
+      "lang": "hi",
+      "text": "गुर्दा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_086b7ddca1",
+      "lang": "hi",
+      "text": "फेफड़ा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_48a9ea0799",
+      "lang": "hi",
+      "text": "त्वचा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_24b56d96e5",
+      "lang": "hi",
+      "text": "हड्डी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8063",
+      "lang": "hi",
+      "text": "ध्वनि किस चीज़ में यात्रा नहीं कर सकती?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8063",
+      "lang": "hi",
+      "text": "ध्वनि को चलने के लिए माध्यम चाहिए, इसलिए वह निर्वात में नहीं चल सकती।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_a47cf681b5",
+      "lang": "hi",
+      "text": "निर्वात",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_fb730d8e7c",
+      "lang": "hi",
+      "text": "पानी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_a7adafd9db",
+      "lang": "hi",
+      "text": "हवा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_a7f5e2c07a",
+      "lang": "hi",
+      "text": "लोहा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8064",
+      "lang": "hi",
+      "text": "पौधे हवा से कौन सी गैस अंदर लेते हैं?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8064",
+      "lang": "hi",
+      "text": "पौधे भोजन बनाने के लिए कार्बन डाइऑक्साइड गैस लेते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_84bfc22fa0",
+      "lang": "hi",
+      "text": "कार्बन डाइऑक्साइड",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_45f5aca6b4",
+      "lang": "hi",
+      "text": "हीलियम",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_e1cb65f633",
+      "lang": "hi",
+      "text": "नाइट्रोजन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_b2cd5418a7",
+      "lang": "hi",
+      "text": "नियॉन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8065",
+      "lang": "hi",
+      "text": "सूर्य की रोशनी से हमें कौन सा विटामिन मिलता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8065",
+      "lang": "hi",
+      "text": "धूप से हमारी त्वचा विटामिन डी बनाती है, जो हड्डियों को मज़बूत करता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_1e888b8ce4",
+      "lang": "hi",
+      "text": "विटामिन डी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c0f864298f",
+      "lang": "hi",
+      "text": "विटामिन ए",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_8bcece63e7",
+      "lang": "hi",
+      "text": "विटामिन बी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c9a4471318",
+      "lang": "hi",
+      "text": "विटामिन सी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8066",
+      "lang": "hi",
+      "text": "किस ग्रह के चारों ओर सबसे बड़े और चमकदार छल्ले हैं?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8066",
+      "lang": "hi",
+      "text": "शनि ग्रह के चारों ओर बर्फ़ और चट्टानों के सुंदर छल्ले होते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_b5aba9b5d7",
+      "lang": "hi",
+      "text": "पृथ्वी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8067",
+      "lang": "hi",
+      "text": "बारह गुणा छह कितना होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8067",
+      "lang": "hi",
+      "text": "बारह गुणा छह बहत्तर होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_542419c129",
+      "lang": "hi",
+      "text": "बहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_da6c604126",
+      "lang": "hi",
+      "text": "बासठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_58df67c9a2",
+      "lang": "hi",
+      "text": "अड़सठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_67cb27c8fc",
+      "lang": "hi",
+      "text": "चौरासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8068",
+      "lang": "hi",
+      "text": "नौ गुणा आठ कितना होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8068",
+      "lang": "hi",
+      "text": "नौ गुणा आठ बहत्तर होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_53d61168ef",
+      "lang": "hi",
+      "text": "चौंसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_515a4a3a61",
+      "lang": "hi",
+      "text": "इक्यासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_5a760cff49",
+      "lang": "hi",
+      "text": "तिरसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8069",
+      "lang": "hi",
+      "text": "सौ में से सैंतीस घटाने पर क्या बचेगा?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8069",
+      "lang": "hi",
+      "text": "सौ घटा सैंतीस तिरसठ होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_43965f378b",
+      "lang": "hi",
+      "text": "तिहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_7fe956f018",
+      "lang": "hi",
+      "text": "सड़सठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_2af413ca66",
+      "lang": "hi",
+      "text": "तिरपन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8070",
+      "lang": "hi",
+      "text": "अड़तालीस को छह से भाग देने पर क्या आएगा?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8070",
+      "lang": "hi",
+      "text": "अड़तालीस भाग छह आठ होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_8f51369085",
+      "lang": "hi",
+      "text": "आठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_53b6634d04",
+      "lang": "hi",
+      "text": "छह",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_644e5c9ac4",
+      "lang": "hi",
+      "text": "सात",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d5b4f28e9d",
+      "lang": "hi",
+      "text": "नौ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8071",
+      "lang": "hi",
+      "text": "पंद्रह जोड़ उनतीस कितना होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8071",
+      "lang": "hi",
+      "text": "पंद्रह और उनतीस मिलकर चवालीस होते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_9d5a234e0c",
+      "lang": "hi",
+      "text": "चवालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0b63d82af0",
+      "lang": "hi",
+      "text": "चौंतीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_b0eca555f4",
+      "lang": "hi",
+      "text": "तैंतालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_2eca3c098d",
+      "lang": "hi",
+      "text": "पैंतालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8072",
+      "lang": "hi",
+      "text": "सात गुणा नौ कितना होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8072",
+      "lang": "hi",
+      "text": "सात गुणा नौ तिरसठ होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_e814cde7f5",
+      "lang": "hi",
+      "text": "चौवन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_24e50ac33d",
+      "lang": "hi",
+      "text": "छप्पन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8073",
+      "lang": "hi",
+      "text": "इक्यासी को नौ से भाग देने पर क्या मिलेगा?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8073",
+      "lang": "hi",
+      "text": "इक्यासी भाग नौ नौ होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d09cfd0138",
+      "lang": "hi",
+      "text": "दस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8074",
+      "lang": "hi",
+      "text": "पच्चीस गुणा तीन कितना होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8074",
+      "lang": "hi",
+      "text": "पच्चीस गुणा तीन पचहत्तर होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c051f3feb7",
+      "lang": "hi",
+      "text": "पचहत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_15b954c736",
+      "lang": "hi",
+      "text": "पैंसठ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d11fcd7225",
+      "lang": "hi",
+      "text": "सत्तर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_dbd1387a6b",
+      "lang": "hi",
+      "text": "पचासी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8075",
+      "lang": "hi",
+      "text": "चौंसठ में से अट्ठाईस घटाएँ तो क्या बचेगा?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8075",
+      "lang": "hi",
+      "text": "चौंसठ घटा अट्ठाईस छत्तीस होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_dd250fcea2",
+      "lang": "hi",
+      "text": "छत्तीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c3aff2df33",
+      "lang": "hi",
+      "text": "छियालीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_f8475e0f94",
+      "lang": "hi",
+      "text": "अड़तीस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8076",
+      "lang": "hi",
+      "text": "एक त्रिभुज के सभी कोणों का जोड़ कितना होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8076",
+      "lang": "hi",
+      "text": "किसी भी त्रिभुज के तीनों कोणों का जोड़ एक सौ अस्सी अंश होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c36876e73d",
+      "lang": "hi",
+      "text": "एक सौ अस्सी अंश",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_fffd7ba42b",
+      "lang": "hi",
+      "text": "नब्बे अंश",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_739f7e452d",
+      "lang": "hi",
+      "text": "तीन सौ साठ अंश",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_6cba8c032b",
+      "lang": "hi",
+      "text": "एक सौ बीस अंश",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8077",
+      "lang": "hi",
+      "text": "एन्शियेंट का विलोम शब्द कौन सा है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8077",
+      "lang": "hi",
+      "text": "एन्शियेंट मतलब बहुत पुराना, इसका उल्टा मॉडर्न यानि आधुनिक होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0b3e5bd93b",
+      "lang": "hi",
+      "text": "मॉडर्न",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_dc0272f9eb",
+      "lang": "hi",
+      "text": "ओल्ड",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_61e16437e6",
+      "lang": "hi",
+      "text": "हेवी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_cd38f8730f",
+      "lang": "hi",
+      "text": "स्लो",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8078",
+      "lang": "hi",
+      "text": "चाइल्ड का बहुवचन क्या होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8078",
+      "lang": "hi",
+      "text": "एक बच्चे को चाइल्ड और कई बच्चों को चिल्ड्रेन कहते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_428d53944b",
+      "lang": "hi",
+      "text": "चिल्ड्रेन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_60387c2f6f",
+      "lang": "hi",
+      "text": "चाइल्ड्स",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_3e4fd2ab22",
+      "lang": "hi",
+      "text": "चाइल्डेस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0ae8c70b2b",
+      "lang": "hi",
+      "text": "चिल्ड्रेन्स",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8079",
+      "lang": "hi",
+      "text": "ब्रेव का समानार्थी शब्द कौन सा है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8079",
+      "lang": "hi",
+      "text": "ब्रेव मतलब बहादुर, इसका समान अर्थ करेजियस यानि साहसी होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d90bc8c682",
+      "lang": "hi",
+      "text": "करेजियस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c02a073c0a",
+      "lang": "hi",
+      "text": "टिमिड",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_2407c89389",
+      "lang": "hi",
+      "text": "स्लीपी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_20e29d9187",
+      "lang": "hi",
+      "text": "टाइनी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8080",
+      "lang": "hi",
+      "text": "इनमें से सही स्पेलिंग चुनिए!",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8080",
+      "lang": "hi",
+      "text": "ब्यूटीफुल की सही स्पेलिंग बी ई ए यू टी आई एफ यू एल होती है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_a9d79db5cb",
+      "lang": "hi",
+      "text": "ब्यूटीफुल सही",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_baaa14dfa6",
+      "lang": "hi",
+      "text": "ब्यूटीफुल गलत एक",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_f9d88dbad9",
+      "lang": "hi",
+      "text": "ब्यूटीफुल गलत दो",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_ac90013364",
+      "lang": "hi",
+      "text": "ब्यूटीफुल गलत तीन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8081",
+      "lang": "hi",
+      "text": "शी डैश टू स्कूल एवरी डे में सही शब्द भरें।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8081",
+      "lang": "hi",
+      "text": "शी एकवचन है, इसलिए गोज़ सही शब्द होगा।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_051c4745c0",
+      "lang": "hi",
+      "text": "गोज़",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_ec0d1d9a17",
+      "lang": "hi",
+      "text": "गो",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_23e682ab5a",
+      "lang": "hi",
+      "text": "गोइंग",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_9a271c39df",
+      "lang": "hi",
+      "text": "गॉन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8082",
+      "lang": "hi",
+      "text": "माउस का बहुवचन क्या होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8082",
+      "lang": "hi",
+      "text": "एक से ज़्यादा चूहों को अंग्रेज़ी में माइस कहते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_fd2a7fce6e",
+      "lang": "hi",
+      "text": "माइस",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c9326ec68e",
+      "lang": "hi",
+      "text": "माउसेज़",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_7d26011032",
+      "lang": "hi",
+      "text": "मीज़",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_1f83950618",
+      "lang": "hi",
+      "text": "माइसेज़",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8083",
+      "lang": "hi",
+      "text": "जेनेरस का विलोम क्या है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8083",
+      "lang": "hi",
+      "text": "जेनेरस का मतलब उदार और इसका उल्टा सेल्फ़िश यानि स्वार्थी होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_2d1eddc948",
+      "lang": "hi",
+      "text": "सेल्फ़िश",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d29023bbad",
+      "lang": "hi",
+      "text": "काइंड",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0323ef6c19",
+      "lang": "hi",
+      "text": "हेल्पफुल",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d617c1ecfa",
+      "lang": "hi",
+      "text": "जेंटल",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8084",
+      "lang": "hi",
+      "text": "गो का पास्ट टेंस क्या होता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8084",
+      "lang": "hi",
+      "text": "गो का पास्ट टेंस वेंट होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d429f3bce2",
+      "lang": "hi",
+      "text": "वेंट",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0e0ee8c2ed",
+      "lang": "hi",
+      "text": "गोड",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8085",
+      "lang": "hi",
+      "text": "ऑनेस्ट शब्द में कौन सा अक्षर साइलेंट है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8085",
+      "lang": "hi",
+      "text": "ऑनेस्ट में पहला अक्षर एच बोला नहीं जाता, वह मौन है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_4bafe61a72",
+      "lang": "hi",
+      "text": "एच",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_3add83361b",
+      "lang": "hi",
+      "text": "ओ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c7a2790aa3",
+      "lang": "hi",
+      "text": "एन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_6ce73075f7",
+      "lang": "hi",
+      "text": "टी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8086",
+      "lang": "hi",
+      "text": "क्वाइट का समानार्थी शब्द कौन सा है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8086",
+      "lang": "hi",
+      "text": "क्वाइट का मतलब शांत होता है, इसलिए साइलेंट सही जवाब है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_290806d00b",
+      "lang": "hi",
+      "text": "साइलेंट",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_b76a759857",
+      "lang": "hi",
+      "text": "लाउड",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_1d8743885e",
+      "lang": "hi",
+      "text": "नॉइज़ी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_15c5a66def",
+      "lang": "hi",
+      "text": "वाइल्ड",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8087",
+      "lang": "hi",
+      "text": "अँधेरा का विलोम शब्द क्या है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8087",
+      "lang": "hi",
+      "text": "अँधेरा का उल्टा शब्द उजाला होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_4a2c802710",
+      "lang": "hi",
+      "text": "उजाला",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_511737eee1",
+      "lang": "hi",
+      "text": "रात",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_713211c9b8",
+      "lang": "hi",
+      "text": "काला",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_ee1af327a4",
+      "lang": "hi",
+      "text": "छाया",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8088",
+      "lang": "hi",
+      "text": "सूरज का पर्यायवाची शब्द चुनिए।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8088",
+      "lang": "hi",
+      "text": "सूरज को भानु, दिनकर और रवि भी कहते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_dd881772c5",
+      "lang": "hi",
+      "text": "भानु",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c90cf6af68",
+      "lang": "hi",
+      "text": "शशि",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_1d43cce7fa",
+      "lang": "hi",
+      "text": "पवन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_17449c0fab",
+      "lang": "hi",
+      "text": "सलिल",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8089",
+      "lang": "hi",
+      "text": "नौ दो ग्यारह होना मुहावरे का अर्थ क्या है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8089",
+      "lang": "hi",
+      "text": "इस मुहावरे का मतलब तुरंत भाग जाना होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_6fab593041",
+      "lang": "hi",
+      "text": "भाग जाना",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_768d02df44",
+      "lang": "hi",
+      "text": "गिनती सीखना",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0c86cf9220",
+      "lang": "hi",
+      "text": "सो जाना",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_3da66e127e",
+      "lang": "hi",
+      "text": "खाना खाना",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8090",
+      "lang": "hi",
+      "text": "नदी शब्द का बहुवचन क्या है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8090",
+      "lang": "hi",
+      "text": "एक से अधिक नदी के लिए नदियाँ लिखा जाता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_365cf2fd3b",
+      "lang": "hi",
+      "text": "नदियाँ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_cd7e8b43cb",
+      "lang": "hi",
+      "text": "नदीयाँ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_37c45f1394",
+      "lang": "hi",
+      "text": "नदिया",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_e2cf5afaeb",
+      "lang": "hi",
+      "text": "नदे",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8091",
+      "lang": "hi",
+      "text": "वीर का विलोम शब्द कौन सा है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8091",
+      "lang": "hi",
+      "text": "वीर यानि बहादुर का विलोम कायर होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_d176e60dec",
+      "lang": "hi",
+      "text": "कायर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_17c1a7a6cf",
+      "lang": "hi",
+      "text": "साहसी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_534971a466",
+      "lang": "hi",
+      "text": "महान",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_6dd9e890ab",
+      "lang": "hi",
+      "text": "बलवान",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8092",
+      "lang": "hi",
+      "text": "हवा का पर्यायवाची शब्द क्या है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8092",
+      "lang": "hi",
+      "text": "हवा को पवन, वायु और समीर भी कहते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_c94db25636",
+      "lang": "hi",
+      "text": "अग्नि",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_038086a6ad",
+      "lang": "hi",
+      "text": "जल",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_519ef35718",
+      "lang": "hi",
+      "text": "धरा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8093",
+      "lang": "hi",
+      "text": "जो चित्र बनाता हो उसे क्या कहते हैं?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8093",
+      "lang": "hi",
+      "text": "चित्र बनाने वाले को चित्रकार कहा जाता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_25c6b9f591",
+      "lang": "hi",
+      "text": "चित्रकार",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_46e3b2f3e4",
+      "lang": "hi",
+      "text": "गायक",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_a0069cbf75",
+      "lang": "hi",
+      "text": "लेखक",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_af930664e1",
+      "lang": "hi",
+      "text": "किसान",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8094",
+      "lang": "hi",
+      "text": "किताब का सही बहुवचन चुनिए।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8094",
+      "lang": "hi",
+      "text": "एक से ज़्यादा किताब के लिए किताबें कहा जाता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_52273b7341",
+      "lang": "hi",
+      "text": "किताबें",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_be76662505",
+      "lang": "hi",
+      "text": "किताबों",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_5bd875d5cf",
+      "lang": "hi",
+      "text": "किताबा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_03b94e56e3",
+      "lang": "hi",
+      "text": "किताबिया",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8095",
+      "lang": "hi",
+      "text": "प्राचीन शब्द का विलोम क्या है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8095",
+      "lang": "hi",
+      "text": "प्राचीन यानि पुराना का विलोम नवीन यानि नया होता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_76054c2062",
+      "lang": "hi",
+      "text": "नवीन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_7f93229a9c",
+      "lang": "hi",
+      "text": "पुराना",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0314b441f2",
+      "lang": "hi",
+      "text": "गहरा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_6e1f144252",
+      "lang": "hi",
+      "text": "ऊँचा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8096",
+      "lang": "hi",
+      "text": "आँख का पर्यायवाची शब्द चुनिए।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8096",
+      "lang": "hi",
+      "text": "आँख को नयन, नेत्र और लोचन भी कहते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_57fd75039c",
+      "lang": "hi",
+      "text": "नयन",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_36baea8fbf",
+      "lang": "hi",
+      "text": "कान",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_224509fef2",
+      "lang": "hi",
+      "text": "नाक",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_4aac0dab9f",
+      "lang": "hi",
+      "text": "हाथ",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8097",
+      "lang": "hi",
+      "text": "लाल और नीला रंग मिलाने से कौन सा रंग बनता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8097",
+      "lang": "hi",
+      "text": "लाल और नीले को मिलाने पर बैंगनी यानि पर्पल रंग बनता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_9fb0aba0b6",
+      "lang": "hi",
+      "text": "बैंगनी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_af70ca068b",
+      "lang": "hi",
+      "text": "हरा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_cf5bf4e97f",
+      "lang": "hi",
+      "text": "नारंगी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_b8959dae30",
+      "lang": "hi",
+      "text": "पीला",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8098",
+      "lang": "hi",
+      "text": "पीला और नीला रंग मिलाएँ तो क्या बनेगा?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8098",
+      "lang": "hi",
+      "text": "पीले और नीले रंग को मिलाने से हरा रंग बनता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_0a1794d435",
+      "lang": "hi",
+      "text": "गुलाबी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8099",
+      "lang": "hi",
+      "text": "लाल और पीला रंग मिलाने पर कौन सा रंग बनता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8099",
+      "lang": "hi",
+      "text": "लाल और पीले से सुंदर नारंगी रंग बनता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_3d411ee512",
+      "lang": "hi",
+      "text": "नीला",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8100",
+      "lang": "hi",
+      "text": "लाल और सफ़ेद रंग मिलाने पर कौन सा रंग बनता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8100",
+      "lang": "hi",
+      "text": "लाल और सफ़ेद रंग मिलाकर गुलाबी यानि पिंक बनाते हैं।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_1ca4af14ed",
+      "lang": "hi",
+      "text": "भूरा",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8101",
+      "lang": "hi",
+      "text": "काला और सफ़ेद रंग मिलाने से कौन सा रंग बनता है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8101",
+      "lang": "hi",
+      "text": "काले और सफ़ेद रंग से स्लेटी यानि ग्रे रंग बनता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_f5a7df6e77",
+      "lang": "hi",
+      "text": "स्लेटी",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_3edb721998",
+      "lang": "hi",
+      "text": "लाल",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "mq_8102",
+      "lang": "hi",
+      "text": "इंद्रधनुष की सबसे ऊपर वाली पट्टी किस रंग की होती है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8102",
+      "lang": "hi",
+      "text": "इंद्रधनुष की सबसे ऊपरी पट्टी लाल रंग की होती है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mq_8103",
+      "lang": "hi",
+      "text": "इंद्रधनुष की सबसे नीचे वाली पट्टी किस रंग की होती है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8103",
+      "lang": "hi",
+      "text": "इंद्रधनुष की सबसे निचली पट्टी बैंगनी रंग की होती है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mq_8104",
+      "lang": "hi",
+      "text": "इनमें से कौन सा प्राथमिक रंग नहीं है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8104",
+      "lang": "hi",
+      "text": "लाल, नीला और पीला प्राथमिक रंग हैं; हरा इन्हें मिलाकर बनता है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mq_8105",
+      "lang": "hi",
+      "text": "ट्रैफ़िक सिग्नल की कौन सी लाइट रुकने के लिए होती है?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8105",
+      "lang": "hi",
+      "text": "लाल लाइट रुकने का संकेत देती है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mq_8106",
+      "lang": "hi",
+      "text": "पृथ्वी को अंतरिक्ष से नीला ग्रह क्यों कहते हैं?",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "mexp_8106",
+      "lang": "hi",
+      "text": "हमारी पृथ्वी पर बहुत ज़्यादा पानी होने से यह अंतरिक्ष से नीली दिखती है।",
+      "useCarrier": false,
+      "replace": false
+    },
+    {
+      "key": "opt_f_f425d8be0e",
+      "lang": "hi",
+      "text": "रेत",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_2192e93ed0",
+      "lang": "hi",
+      "text": "पत्थर",
+      "useCarrier": true,
+      "replace": false
+    },
+    {
+      "key": "opt_f_903731fde8",
+      "lang": "hi",
+      "text": "पेड़",
+      "useCarrier": true,
+      "replace": false
+    }
+  ]
+}

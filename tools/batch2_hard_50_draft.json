@@ -1,0 +1,1002 @@
+[
+  {
+    "id": 8057,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "पौधे अपना भोजन किस प्रक्रिया से बनाते हैं?",
+    "promptEn": "By what process do green plants make their own food?",
+    "options": [
+      "प्रकाश संश्लेषण",
+      "श्वसन",
+      "वाष्पीकरण",
+      "पाचन"
+    ],
+    "optionsEn": [
+      "Photosynthesis",
+      "Respiration",
+      "Evaporation",
+      "Digestion"
+    ],
+    "answer": "प्रकाश संश्लेषण"
+  },
+  {
+    "id": 8058,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "हमारी पृथ्वी किस तारे के चारों ओर घूमती है?",
+    "promptEn": "Which star does Earth travel around every year?",
+    "options": [
+      "सूर्य (Sun)",
+      "चंद्रमा (Moon)",
+      "ध्रुव तारा",
+      "मंगल (Mars)"
+    ],
+    "optionsEn": [
+      "Sun",
+      "Moon",
+      "Polaris",
+      "Mars"
+    ],
+    "answer": "सूर्य (Sun)"
+  },
+  {
+    "id": 8059,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "पानी के भाप बनकर उड़ने की प्रक्रिया क्या कहलाती है?",
+    "promptEn": "What is it called when liquid water turns into vapor?",
+    "options": [
+      "वाष्पीकरण",
+      "हिमीकरण",
+      "संघनन",
+      "गलन"
+    ],
+    "optionsEn": [
+      "Evaporation",
+      "Freezing",
+      "Condensation",
+      "Melting"
+    ],
+    "answer": "वाष्पीकरण"
+  },
+  {
+    "id": 8060,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "मनुष्य के दिल में कुल कितने कक्ष होते हैं?",
+    "promptEn": "How many chambers does a human heart have?",
+    "options": [
+      "चार (4)",
+      "दो (2)",
+      "तीन (3)",
+      "पाँच (5)"
+    ],
+    "optionsEn": [
+      "Four",
+      "Two",
+      "Three",
+      "Five"
+    ],
+    "answer": "चार (4)"
+  },
+  {
+    "id": 8061,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "सौरमंडल का सबसे छोटा ग्रह कौन सा है?",
+    "promptEn": "Which is the smallest planet in our Solar System?",
+    "options": [
+      "बुध (Mercury)",
+      "शुक्र (Venus)",
+      "मंगल (Mars)",
+      "शनि (Saturn)"
+    ],
+    "optionsEn": [
+      "Mercury",
+      "Venus",
+      "Mars",
+      "Saturn"
+    ],
+    "answer": "बुध (Mercury)"
+  },
+  {
+    "id": 8062,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "कौन सा अंग शरीर में खून को साफ़ करता है?",
+    "promptEn": "Which organ filters waste out of our blood?",
+    "options": [
+      "गुर्दा (Kidney)",
+      "फेफड़ा (Lung)",
+      "त्वचा (Skin)",
+      "हड्डी (Bone)"
+    ],
+    "optionsEn": [
+      "Kidney",
+      "Lung",
+      "Skin",
+      "Bone"
+    ],
+    "answer": "गुर्दा (Kidney)"
+  },
+  {
+    "id": 8063,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "ध्वनि किस चीज़ में यात्रा नहीं कर सकती?",
+    "promptEn": "Where can sound NOT travel at all?",
+    "options": [
+      "निर्वात (Vacuum)",
+      "पानी (Water)",
+      "हवा (Air)",
+      "लोहा (Iron)"
+    ],
+    "optionsEn": [
+      "Vacuum",
+      "Water",
+      "Air",
+      "Iron"
+    ],
+    "answer": "निर्वात (Vacuum)"
+  },
+  {
+    "id": 8064,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "पौधे हवा से कौन सी गैस अंदर लेते हैं?",
+    "promptEn": "Which gas do plants absorb from the air to make food?",
+    "options": [
+      "कार्बन डाइऑक्साइड",
+      "हीलियम",
+      "नाइट्रोजन",
+      "नियॉन"
+    ],
+    "optionsEn": [
+      "Carbon dioxide",
+      "Helium",
+      "Nitrogen",
+      "Neon"
+    ],
+    "answer": "कार्बन डाइऑक्साइड"
+  },
+  {
+    "id": 8065,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "सूर्य की रोशनी से हमें कौन सा विटामिन मिलता है?",
+    "promptEn": "Which vitamin does our body make from sunlight?",
+    "options": [
+      "विटामिन डी",
+      "विटामिन ए",
+      "विटामिन बी",
+      "विटामिन सी"
+    ],
+    "optionsEn": [
+      "Vitamin D",
+      "Vitamin A",
+      "Vitamin B",
+      "Vitamin C"
+    ],
+    "answer": "विटामिन डी"
+  },
+  {
+    "id": 8066,
+    "category": "science",
+    "difficulty": "hard",
+    "prompt": "किस ग्रह के चारों ओर सबसे बड़े और चमकदार छल्ले हैं?",
+    "promptEn": "Which planet is famous for its wide, bright rings?",
+    "options": [
+      "शनि (Saturn)",
+      "बुध (Mercury)",
+      "शुक्र (Venus)",
+      "पृथ्वी (Earth)"
+    ],
+    "optionsEn": [
+      "Saturn",
+      "Mercury",
+      "Venus",
+      "Earth"
+    ],
+    "answer": "शनि (Saturn)"
+  },
+  {
+    "id": 8067,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "12 × 6 = ?",
+    "promptEn": "What is 12 times 6?",
+    "options": [
+      "72",
+      "62",
+      "68",
+      "84"
+    ],
+    "optionsEn": [
+      "72",
+      "62",
+      "68",
+      "84"
+    ],
+    "answer": "72"
+  },
+  {
+    "id": 8068,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "9 × 8 = ?",
+    "promptEn": "What is 9 times 8?",
+    "options": [
+      "72",
+      "64",
+      "81",
+      "63"
+    ],
+    "optionsEn": [
+      "72",
+      "64",
+      "81",
+      "63"
+    ],
+    "answer": "72"
+  },
+  {
+    "id": 8069,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "100 − 37 = ?",
+    "promptEn": "What is 100 minus 37?",
+    "options": [
+      "63",
+      "73",
+      "67",
+      "53"
+    ],
+    "optionsEn": [
+      "63",
+      "73",
+      "67",
+      "53"
+    ],
+    "answer": "63"
+  },
+  {
+    "id": 8070,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "48 ÷ 6 = ?",
+    "promptEn": "What is 48 divided by 6?",
+    "options": [
+      "8",
+      "6",
+      "7",
+      "9"
+    ],
+    "optionsEn": [
+      "8",
+      "6",
+      "7",
+      "9"
+    ],
+    "answer": "8"
+  },
+  {
+    "id": 8071,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "15 + 29 = ?",
+    "promptEn": "What is 15 plus 29?",
+    "options": [
+      "44",
+      "34",
+      "43",
+      "45"
+    ],
+    "optionsEn": [
+      "44",
+      "34",
+      "43",
+      "45"
+    ],
+    "answer": "44"
+  },
+  {
+    "id": 8072,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "7 × 9 = ?",
+    "promptEn": "What is 7 times 9?",
+    "options": [
+      "63",
+      "54",
+      "56",
+      "72"
+    ],
+    "optionsEn": [
+      "63",
+      "54",
+      "56",
+      "72"
+    ],
+    "answer": "63"
+  },
+  {
+    "id": 8073,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "81 ÷ 9 = ?",
+    "promptEn": "What is 81 divided by 9?",
+    "options": [
+      "9",
+      "7",
+      "8",
+      "10"
+    ],
+    "optionsEn": [
+      "9",
+      "7",
+      "8",
+      "10"
+    ],
+    "answer": "9"
+  },
+  {
+    "id": 8074,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "25 × 3 = ?",
+    "promptEn": "What is 25 times 3?",
+    "options": [
+      "75",
+      "65",
+      "70",
+      "85"
+    ],
+    "optionsEn": [
+      "75",
+      "65",
+      "70",
+      "85"
+    ],
+    "answer": "75"
+  },
+  {
+    "id": 8075,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "64 − 28 = ?",
+    "promptEn": "What is 64 minus 28?",
+    "options": [
+      "36",
+      "46",
+      "34",
+      "38"
+    ],
+    "optionsEn": [
+      "36",
+      "46",
+      "34",
+      "38"
+    ],
+    "answer": "36"
+  },
+  {
+    "id": 8076,
+    "category": "math",
+    "difficulty": "hard",
+    "prompt": "एक त्रिभुज के सभी कोणों का जोड़ कितना होता है?",
+    "promptEn": "What do the angles inside a triangle add up to?",
+    "options": [
+      "180°",
+      "90°",
+      "360°",
+      "120°"
+    ],
+    "optionsEn": [
+      "180°",
+      "90°",
+      "360°",
+      "120°"
+    ],
+    "answer": "180°"
+  },
+  {
+    "id": 8077,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Ancient' का विलोम (Opposite) शब्द कौन सा है?",
+    "promptEn": "What is the opposite of 'Ancient'?",
+    "options": [
+      "Modern",
+      "Old",
+      "Heavy",
+      "Slow"
+    ],
+    "optionsEn": [
+      "Modern",
+      "Old",
+      "Heavy",
+      "Slow"
+    ],
+    "answer": "Modern"
+  },
+  {
+    "id": 8078,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Child' का बहुवचन (Plural) क्या होता है?",
+    "promptEn": "What is the plural form of 'Child'?",
+    "options": [
+      "Children",
+      "Childs",
+      "Childes",
+      "Childrens"
+    ],
+    "optionsEn": [
+      "Children",
+      "Childs",
+      "Childes",
+      "Childrens"
+    ],
+    "answer": "Children"
+  },
+  {
+    "id": 8079,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Brave' का समानार्थी (Synonym) शब्द कौन सा है?",
+    "promptEn": "Which word means the same as 'Brave'?",
+    "options": [
+      "Courageous",
+      "Timid",
+      "Sleepy",
+      "Tiny"
+    ],
+    "optionsEn": [
+      "Courageous",
+      "Timid",
+      "Sleepy",
+      "Tiny"
+    ],
+    "answer": "Courageous"
+  },
+  {
+    "id": 8080,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "इनमें से सही वर्तनी (Spelling) चुनिए!",
+    "promptEn": "Which spelling is correct for a pretty thing?",
+    "options": [
+      "Beautiful",
+      "Beutiful",
+      "Bautiful",
+      "Beautifull"
+    ],
+    "optionsEn": [
+      "Beautiful",
+      "Beutiful",
+      "Bautiful",
+      "Beautifull"
+    ],
+    "answer": "Beautiful"
+  },
+  {
+    "id": 8081,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'She ___ to school every day.' में सही शब्द भरें।",
+    "promptEn": "Pick the right word: 'She ___ to school every day.'",
+    "options": [
+      "goes",
+      "go",
+      "going",
+      "gone"
+    ],
+    "optionsEn": [
+      "goes",
+      "go",
+      "going",
+      "gone"
+    ],
+    "answer": "goes"
+  },
+  {
+    "id": 8082,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Mouse' का बहुवचन (Plural) क्या होता है?",
+    "promptEn": "What is the plural of 'Mouse'?",
+    "options": [
+      "Mice",
+      "Mouses",
+      "Meese",
+      "Mices"
+    ],
+    "optionsEn": [
+      "Mice",
+      "Mouses",
+      "Meese",
+      "Mices"
+    ],
+    "answer": "Mice"
+  },
+  {
+    "id": 8083,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Generous' का विलोम (Opposite) क्या है?",
+    "promptEn": "What is the opposite of 'Generous'?",
+    "options": [
+      "Selfish",
+      "Kind",
+      "Helpful",
+      "Gentle"
+    ],
+    "optionsEn": [
+      "Selfish",
+      "Kind",
+      "Helpful",
+      "Gentle"
+    ],
+    "answer": "Selfish"
+  },
+  {
+    "id": 8084,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Go' का भूतकाल (Past Tense) क्या होता है?",
+    "promptEn": "What is the past tense of 'Go'?",
+    "options": [
+      "Went",
+      "Goed",
+      "Gone",
+      "Going"
+    ],
+    "optionsEn": [
+      "Went",
+      "Goed",
+      "Gone",
+      "Going"
+    ],
+    "answer": "Went"
+  },
+  {
+    "id": 8085,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Honest' शब्द में कौन सा अक्षर मौन (Silent) है?",
+    "promptEn": "Which letter is silent in the word 'Honest'?",
+    "options": [
+      "H",
+      "O",
+      "N",
+      "T"
+    ],
+    "optionsEn": [
+      "H",
+      "O",
+      "N",
+      "T"
+    ],
+    "answer": "H"
+  },
+  {
+    "id": 8086,
+    "category": "english",
+    "difficulty": "hard",
+    "prompt": "'Quiet' का समानार्थी शब्द कौन सा है?",
+    "promptEn": "Which word means the same as 'Quiet'?",
+    "options": [
+      "Silent",
+      "Loud",
+      "Noisy",
+      "Wild"
+    ],
+    "optionsEn": [
+      "Silent",
+      "Loud",
+      "Noisy",
+      "Wild"
+    ],
+    "answer": "Silent"
+  },
+  {
+    "id": 8087,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'अँधेरा' का विलोम शब्द क्या है?",
+    "promptEn": "What is the Hindi opposite of 'Andhera' (darkness)?",
+    "options": [
+      "उजाला",
+      "रात",
+      "काला",
+      "छाया"
+    ],
+    "optionsEn": [
+      "Ujala (Light)",
+      "Raat (Night)",
+      "Kaala (Black)",
+      "Chhaya (Shadow)"
+    ],
+    "answer": "उजाला"
+  },
+  {
+    "id": 8088,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'सूरज' का पर्यायवाची शब्द चुनिए।",
+    "promptEn": "Which Hindi word means the same as 'Suraj' (Sun)?",
+    "options": [
+      "भानु",
+      "शशि",
+      "पवन",
+      "सलिल"
+    ],
+    "optionsEn": [
+      "Bhanu",
+      "Shashi",
+      "Pawan",
+      "Salil"
+    ],
+    "answer": "भानु"
+  },
+  {
+    "id": 8089,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?",
+    "promptEn": "What does the Hindi idiom 'nau do gyarah hona' mean?",
+    "options": [
+      "भाग जाना",
+      "गिनती सीखना",
+      "सो जाना",
+      "खाना खाना"
+    ],
+    "optionsEn": [
+      "Run away quickly",
+      "Learn counting",
+      "Go to sleep",
+      "Eat food"
+    ],
+    "answer": "भाग जाना"
+  },
+  {
+    "id": 8090,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'नदी' शब्द का बहुवचन क्या है?",
+    "promptEn": "What is the plural of the Hindi word 'Nadi' (river)?",
+    "options": [
+      "नदियाँ",
+      "नदीयाँ",
+      "नदिया",
+      "नदे"
+    ],
+    "optionsEn": [
+      "Nadiyan",
+      "Nadeyan",
+      "Nadiya",
+      "Nade"
+    ],
+    "answer": "नदियाँ"
+  },
+  {
+    "id": 8091,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'वीर' का विलोम शब्द कौन सा है?",
+    "promptEn": "What is the Hindi opposite of 'Veer' (brave)?",
+    "options": [
+      "कायर",
+      "साहसी",
+      "महान",
+      "बलवान"
+    ],
+    "optionsEn": [
+      "Kayar (Timid)",
+      "Sahasi (Bold)",
+      "Mahan (Great)",
+      "Balwan (Strong)"
+    ],
+    "answer": "कायर"
+  },
+  {
+    "id": 8092,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'हवा' का पर्यायवाची शब्द क्या है?",
+    "promptEn": "Which Hindi word means the same as 'Hawa' (wind)?",
+    "options": [
+      "पवन",
+      "अग्नि",
+      "जल",
+      "धरा"
+    ],
+    "optionsEn": [
+      "Pawan",
+      "Agni",
+      "Jal",
+      "Dhara"
+    ],
+    "answer": "पवन"
+  },
+  {
+    "id": 8093,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "जो चित्र बनाता हो उसे क्या कहते हैं?",
+    "promptEn": "What do we call a person who paints pictures in Hindi?",
+    "options": [
+      "चित्रकार",
+      "गायक",
+      "लेखक",
+      "किसान"
+    ],
+    "optionsEn": [
+      "Chitrakar",
+      "Gayak",
+      "Lekhak",
+      "Kisan"
+    ],
+    "answer": "चित्रकार"
+  },
+  {
+    "id": 8094,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'किताब' का सही बहुवचन चुनिए।",
+    "promptEn": "What is the plural of 'Kitab' (book) in Hindi?",
+    "options": [
+      "किताबें",
+      "किताबों",
+      "किताबा",
+      "किताबिया"
+    ],
+    "optionsEn": [
+      "Kitaben",
+      "Kitabon",
+      "Kitaba",
+      "Kitabiya"
+    ],
+    "answer": "किताबें"
+  },
+  {
+    "id": 8095,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'प्राचीन' शब्द का विलोम क्या है?",
+    "promptEn": "What is the Hindi opposite of 'Pracheen' (ancient)?",
+    "options": [
+      "नवीन",
+      "पुराना",
+      "गहरा",
+      "ऊँचा"
+    ],
+    "optionsEn": [
+      "Naveen (New)",
+      "Purana (Old)",
+      "Gahra (Deep)",
+      "Ooncha (High)"
+    ],
+    "answer": "नवीन"
+  },
+  {
+    "id": 8096,
+    "category": "hindi",
+    "difficulty": "hard",
+    "prompt": "'आँख' का पर्यायवाची शब्द चुनिए।",
+    "promptEn": "Which Hindi word means the same as 'Aankh' (eye)?",
+    "options": [
+      "नयन",
+      "कान",
+      "नाक",
+      "हाथ"
+    ],
+    "optionsEn": [
+      "Nayan",
+      "Kaan",
+      "Naak",
+      "Haath"
+    ],
+    "answer": "नयन"
+  },
+  {
+    "id": 8097,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "लाल और नीला रंग मिलाने से कौन सा रंग बनता है?",
+    "promptEn": "What color do you get when you mix red and blue?",
+    "options": [
+      "बैंगनी (Purple)",
+      "हरा (Green)",
+      "नारंगी (Orange)",
+      "पीला (Yellow)"
+    ],
+    "optionsEn": [
+      "Purple",
+      "Green",
+      "Orange",
+      "Yellow"
+    ],
+    "answer": "बैंगनी (Purple)"
+  },
+  {
+    "id": 8098,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "पीला और नीला रंग मिलाएँ तो क्या बनेगा?",
+    "promptEn": "What color is made by mixing yellow and blue?",
+    "options": [
+      "हरा (Green)",
+      "बैंगनी (Purple)",
+      "नारंगी (Orange)",
+      "गुलाबी (Pink)"
+    ],
+    "optionsEn": [
+      "Green",
+      "Purple",
+      "Orange",
+      "Pink"
+    ],
+    "answer": "हरा (Green)"
+  },
+  {
+    "id": 8099,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "लाल और पीला रंग मिलाने पर कौन सा रंग बनता है?",
+    "promptEn": "Which color comes from mixing red and yellow?",
+    "options": [
+      "नारंगी (Orange)",
+      "हरा (Green)",
+      "नीला (Blue)",
+      "काला (Black)"
+    ],
+    "optionsEn": [
+      "Orange",
+      "Green",
+      "Blue",
+      "Black"
+    ],
+    "answer": "नारंगी (Orange)"
+  },
+  {
+    "id": 8100,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "लाल और सफ़ेद रंग मिलाने पर कौन सा रंग बनता है?",
+    "promptEn": "What soft color do you get by mixing red and white?",
+    "options": [
+      "गुलाबी (Pink)",
+      "हरा (Green)",
+      "भूरा (Brown)",
+      "काला (Black)"
+    ],
+    "optionsEn": [
+      "Pink",
+      "Green",
+      "Brown",
+      "Black"
+    ],
+    "answer": "गुलाबी (Pink)"
+  },
+  {
+    "id": 8101,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "काला और सफ़ेद रंग मिलाने से कौन सा रंग बनता है?",
+    "promptEn": "Which color forms when black and white mix?",
+    "options": [
+      "स्लेटी (Gray)",
+      "लाल (Red)",
+      "नीला (Blue)",
+      "पीला (Yellow)"
+    ],
+    "optionsEn": [
+      "Gray",
+      "Red",
+      "Blue",
+      "Yellow"
+    ],
+    "answer": "स्लेटी (Gray)"
+  },
+  {
+    "id": 8102,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "इंद्रधनुष की सबसे ऊपर वाली पट्टी किस रंग की होती है?",
+    "promptEn": "Which color is on the very top arch of a rainbow?",
+    "options": [
+      "लाल (Red)",
+      "बैंगनी (Violet)",
+      "नीला (Blue)",
+      "हरा (Green)"
+    ],
+    "optionsEn": [
+      "Red",
+      "Violet",
+      "Blue",
+      "Green"
+    ],
+    "answer": "लाल (Red)"
+  },
+  {
+    "id": 8103,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "इंद्रधनुष की सबसे नीचे वाली पट्टी किस रंग की होती है?",
+    "promptEn": "Which color is on the bottom edge of a rainbow?",
+    "options": [
+      "बैंगनी (Violet)",
+      "लाल (Red)",
+      "पीला (Yellow)",
+      "नारंगी (Orange)"
+    ],
+    "optionsEn": [
+      "Violet",
+      "Red",
+      "Yellow",
+      "Orange"
+    ],
+    "answer": "बैंगनी (Violet)"
+  },
+  {
+    "id": 8104,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "इनमें से कौन सा प्राथमिक (Primary) रंग नहीं है?",
+    "promptEn": "Which of these is NOT a primary paint color?",
+    "options": [
+      "हरा (Green)",
+      "लाल (Red)",
+      "नीला (Blue)",
+      "पीला (Yellow)"
+    ],
+    "optionsEn": [
+      "Green",
+      "Red",
+      "Blue",
+      "Yellow"
+    ],
+    "answer": "हरा (Green)"
+  },
+  {
+    "id": 8105,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "ट्रैफ़िक सिग्नल की कौन सी लाइट 'रुकने' के लिए होती है?",
+    "promptEn": "Which traffic light color tells cars to stop?",
+    "options": [
+      "लाल (Red)",
+      "हरा (Green)",
+      "नीला (Blue)",
+      "पीला (Yellow)"
+    ],
+    "optionsEn": [
+      "Red",
+      "Green",
+      "Blue",
+      "Yellow"
+    ],
+    "answer": "लाल (Red)"
+  },
+  {
+    "id": 8106,
+    "category": "colors",
+    "difficulty": "hard",
+    "prompt": "पृथ्वी को अंतरिक्ष से 'नीला ग्रह' क्यों कहते हैं?",
+    "promptEn": "What covers most of Earth to make it look blue from space?",
+    "options": [
+      "पानी (Water)",
+      "रेत (Sand)",
+      "पत्थर (Rocks)",
+      "पेड़ (Trees)"
+    ],
+    "optionsEn": [
+      "Water",
+      "Sand",
+      "Rocks",
+      "Trees"
+    ],
+    "answer": "पानी (Water)"
+  }
+]
