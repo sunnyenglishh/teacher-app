@@ -47,6 +47,16 @@ function resolveOptionClip(
   idx: number,
   lang: "hi" | "en"
 ): string | undefined {
+  // Use clean Batch 1 spelled-out Maya 2 count clips (0..100) for pure numeric options
+  // instead of legacy corrupted digit clips (e.g. en_opt_m_e4da3b7fbb / en_opt_m_1679091c5a).
+  const rawLabel = (lang === "en" ? (q.optionsEn?.[idx] ?? q.options[idx]) : q.options[idx]).trim();
+  if (/^\d{1,3}$/.test(rawLabel)) {
+    const n = Number(rawLabel);
+    if (n >= 0 && n <= 100) {
+      const countClip = resolveCountClip(charId, n, lang);
+      if (countClip && audioEngine.getEntry(countClip)) return countClip;
+    }
+  }
   const isFemale = charId === "meethi_madam" || charId === "guddi";
   if (lang === "en") {
     const enLabel = q.optionsEn?.[idx] ?? q.options[idx];
@@ -1099,32 +1109,53 @@ export const useGameStore = create<GameState>((set, get) => ({
     // Play complete teacher intro in cancellable background (options stay immediately tappable!)
     const introId = resolveIntroClip(charId, curLang);
     const introEntry = audioEngine.getEntry(introId);
-    set({
-      subtitle:
-        curLang === "en"
-          ? EN_WELCOME[charId]
-          : introEntry?.text ?? qText,
-    });
-    await audioEngine.playClip(introId);
-    if (timelineToken !== myToken) return;
-
-    if (!q) return;
-    const qId = resolveQuestionClip(charId, q.id, curLang);
-    set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qText });
-    if (qId) await audioEngine.playClip(qId);
-    if (timelineToken !== myToken) return;
-
-    for (let i = 0; i < q.options.length; i++) {
-      if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
-      const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
-      if (optClip) await audioEngine.playClip(optClip);
-      if (timelineToken !== myToken) return;
-      await sleep(90);
-      if (timelineToken !== myToken) return;
+    const introText = curLang === "en" ? EN_WELCOME[charId] : (introEntry?.text ?? qText);
+    const qId = q ? resolveQuestionClip(charId, q.id, curLang) : null;
+    const seqSteps: Array<{
+      id: string | null;
+      gapAfterSec?: number;
+      fallbackSec?: number;
+      onStart?: () => void;
+    }> = [
+      {
+        id: introId,
+        gapAfterSec: 0.4,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken && myEpoch === sessionEpoch) {
+            set({ clip: "talking", faceMood: "happy", highlightedOptionIdx: null, subtitle: introText });
+          }
+        },
+      },
+    ];
+    if (q) {
+      seqSteps.push({
+        id: qId,
+        gapAfterSec: 0.45,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken && myEpoch === sessionEpoch) {
+            set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qText });
+          }
+        },
+      });
+      for (let i = 0; i < q.options.length; i++) {
+        const optClip = resolveOptionClip(charId, q, i, curLang);
+        const optLabel = curLang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
+        seqSteps.push({
+          id: optClip ?? null,
+          gapAfterSec: i === q.options.length - 1 ? 0 : 0.3,
+          fallbackSec: 0.3,
+          onStart: () => {
+            if (timelineToken === myToken && myEpoch === sessionEpoch) {
+              set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+            }
+          },
+        });
+      }
     }
-    if (timelineToken !== myToken) return;
+    const ok = await audioEngine.playSequence(seqSteps, { initialLeadSec: 0.04 });
+    if (!ok || timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
   },
 
@@ -1190,29 +1221,53 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const introId = resolveIntroClip(charId, curLang);
     const introEntry = audioEngine.getEntry(introId);
-    set({
-      subtitle: curLang === "en" ? EN_WELCOME[charId] : introEntry?.text ?? qText,
-    });
-    await audioEngine.playClip(introId);
-    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
-
-    if (!q) return;
-    const qId = resolveQuestionClip(charId, q.id, curLang);
-    set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qText });
-    if (qId) await audioEngine.playClip(qId);
-    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
-
-    for (let i = 0; i < q.options.length; i++) {
-      if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
-      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
-      const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
-      if (optClip) await audioEngine.playClip(optClip);
-      if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
-      await sleep(90);
-      if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+    const introText = curLang === "en" ? EN_WELCOME[charId] : (introEntry?.text ?? qText);
+    const qId = q ? resolveQuestionClip(charId, q.id, curLang) : null;
+    const seqSteps: Array<{
+      id: string | null;
+      gapAfterSec?: number;
+      fallbackSec?: number;
+      onStart?: () => void;
+    }> = [
+      {
+        id: introId,
+        gapAfterSec: 0.4,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken && myEpoch === sessionEpoch) {
+            set({ clip: "talking", faceMood: "happy", highlightedOptionIdx: null, subtitle: introText });
+          }
+        },
+      },
+    ];
+    if (q) {
+      seqSteps.push({
+        id: qId,
+        gapAfterSec: 0.45,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken && myEpoch === sessionEpoch) {
+            set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qText });
+          }
+        },
+      });
+      for (let i = 0; i < q.options.length; i++) {
+        const optClip = resolveOptionClip(charId, q, i, curLang);
+        const optLabel = curLang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
+        seqSteps.push({
+          id: optClip ?? null,
+          gapAfterSec: i === q.options.length - 1 ? 0 : 0.3,
+          fallbackSec: 0.3,
+          onStart: () => {
+            if (timelineToken === myToken && myEpoch === sessionEpoch) {
+              set({ clip: "talking", highlightedOptionIdx: i, subtitle: optLabel });
+            }
+          },
+        });
+      }
     }
-    if (timelineToken !== myToken || myEpoch !== sessionEpoch) return;
+    const ok = await audioEngine.playSequence(seqSteps, { initialLeadSec: 0.04 });
+    if (!ok || timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
   },
 
@@ -1308,23 +1363,45 @@ export const useGameStore = create<GameState>((set, get) => ({
     if (firstExpId) void audioEngine.prefetchClipIds([firstExpId]);
     preloadCountAudio(charId, curLang, myEpoch);
 
-    if (qId) await audioEngine.playClip(qId);
-    else await sleep(600);
-    if (timelineToken !== myToken) return;
-
-    set({ isBusy: false });
-    for (let i = 0; i < first.options.length; i++) {
-      if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(get().characterId, first, i, get().lang);
-      const optLabel = get().lang === "en" ? (first.optionsEn?.[i] ?? first.options[i]) : first.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
-      if (optClip) await audioEngine.playClip(optClip);
-      else await sleep(260);
-      if (timelineToken !== myToken) return;
-      await sleep(160);
-      if (timelineToken !== myToken) return;
-    }
-    if (timelineToken !== myToken) return;
+    const restartSteps: Array<{
+      id: string | null;
+      gapAfterSec?: number;
+      fallbackSec?: number;
+      onStart?: () => void;
+    }> = [
+      {
+        id: qId,
+        gapAfterSec: 0.45,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken && myEpoch === sessionEpoch) {
+            set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qText });
+          }
+        },
+      },
+      ...first.options.map((_, i) => {
+        const optClip = resolveOptionClip(charId, first, i, curLang);
+        const optLabel = curLang === "en" ? (first.optionsEn?.[i] ?? first.options[i]) : first.options[i];
+        return {
+          id: optClip ?? null,
+          gapAfterSec: i === first.options.length - 1 ? 0 : 0.3,
+          fallbackSec: 0.28,
+          onStart: () => {
+            if (timelineToken === myToken && myEpoch === sessionEpoch) {
+              set({
+                isBusy: false,
+                clip: "talking",
+                highlightedOptionIdx: i,
+                revealedOptionCount: i + 1,
+                subtitle: optLabel,
+              });
+            }
+          },
+        };
+      }),
+    ];
+    const okRestart = await audioEngine.playSequence(restartSteps, { initialLeadSec: 0.04 });
+    if (!okRestart || timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, isBusy: false, revealedOptionCount: first.options.length, subtitle: qText });
   },
 
@@ -1345,23 +1422,45 @@ export const useGameStore = create<GameState>((set, get) => ({
       highlightedOptionIdx: null,
       subtitle: qTextReplay,
     });
-    if (qId) await audioEngine.playClip(qId);
-    else await sleep(600);
-    if (timelineToken !== myToken) return;
-
-    set({ isBusy: false });
-    for (let i = 0; i < q.options.length; i++) {
-      if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(get().characterId, q, i, get().lang);
-      const optLabel = get().lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
-      if (optClip) await audioEngine.playClip(optClip);
-      else await sleep(260);
-      if (timelineToken !== myToken) return;
-      await sleep(160);
-      if (timelineToken !== myToken) return;
-    }
-    if (timelineToken !== myToken) return;
+    const replaySteps: Array<{
+      id: string | null;
+      gapAfterSec?: number;
+      fallbackSec?: number;
+      onStart?: () => void;
+    }> = [
+      {
+        id: qId,
+        gapAfterSec: 0.45,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken) {
+            set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: qTextReplay });
+          }
+        },
+      },
+      ...q.options.map((_, i) => {
+        const optClip = resolveOptionClip(state.characterId, q, i, state.lang);
+        const optLabel = state.lang === "en" ? (q.optionsEn?.[i] ?? q.options[i]) : q.options[i];
+        return {
+          id: optClip ?? null,
+          gapAfterSec: i === q.options.length - 1 ? 0 : 0.3,
+          fallbackSec: 0.28,
+          onStart: () => {
+            if (timelineToken === myToken) {
+              set({
+                isBusy: false,
+                clip: "talking",
+                highlightedOptionIdx: i,
+                revealedOptionCount: i + 1,
+                subtitle: optLabel,
+              });
+            }
+          },
+        };
+      }),
+    ];
+    const okReplay = await audioEngine.playSequence(replaySteps, { initialLeadSec: 0.04 });
+    if (!okReplay || timelineToken !== myToken) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, isBusy: false, revealedOptionCount: q.options.length, subtitle: qTextReplay });
   },
 
@@ -1444,30 +1543,53 @@ export const useGameStore = create<GameState>((set, get) => ({
     const expId = resolveExpClip(state.characterId, nextQ.id, curLang);
     preloadQuestionAudio(state.characterId, upcoming, curLang, sessionEpoch);
     if (expId) void audioEngine.prefetchClipIds([expId]);
-    if (nextQId) await audioEngine.playClip(nextQId);
-    else await sleep(600);
-    if (timelineToken !== myToken) return;
-
-    set({ isBusy: false });
-    for (let i = 0; i < nextQ.options.length; i++) {
-      if (timelineToken !== myToken) return;
-      const optClip = resolveOptionClip(state.characterId, nextQ, i, get().lang);
-      const optLabel = get().lang === "en" ? (nextQ.optionsEn?.[i] ?? nextQ.options[i]) : nextQ.options[i];
-      set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
-      if (optClip) await audioEngine.playClip(optClip);
-      else await sleep(260);
-      if (timelineToken !== myToken) return;
-      await sleep(160);
-      if (timelineToken !== myToken) return;
-    }
-    if (timelineToken !== myToken) return;
+    const skipNextText = curLang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText;
+    const skipSteps: Array<{
+      id: string | null;
+      gapAfterSec?: number;
+      fallbackSec?: number;
+      onStart?: () => void;
+    }> = [
+      {
+        id: nextQId,
+        gapAfterSec: 0.45,
+        fallbackSec: 0.6,
+        onStart: () => {
+          if (timelineToken === myToken) {
+            set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: skipNextText });
+          }
+        },
+      },
+      ...nextQ.options.map((_, i) => {
+        const optClip = resolveOptionClip(state.characterId, nextQ, i, curLang);
+        const optLabel = curLang === "en" ? (nextQ.optionsEn?.[i] ?? nextQ.options[i]) : nextQ.options[i];
+        return {
+          id: optClip ?? null,
+          gapAfterSec: i === nextQ.options.length - 1 ? 0 : 0.3,
+          fallbackSec: 0.28,
+          onStart: () => {
+            if (timelineToken === myToken) {
+              set({
+                isBusy: false,
+                clip: "talking",
+                highlightedOptionIdx: i,
+                revealedOptionCount: i + 1,
+                subtitle: optLabel,
+              });
+            }
+          },
+        };
+      }),
+    ];
+    const okSkip = await audioEngine.playSequence(skipSteps, { initialLeadSec: 0.04 });
+    if (!okSkip || timelineToken !== myToken) return;
     set({
       clip: "idle",
       faceMood: "happy",
       highlightedOptionIdx: null,
       isBusy: false,
       revealedOptionCount: nextQ.options.length,
-      subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
+      subtitle: skipNextText,
     });
   },
 
@@ -1725,29 +1847,53 @@ export const useGameStore = create<GameState>((set, get) => ({
       const nextExpId = resolveExpClip(state.characterId, nextQ.id, curLangNext);
       preloadQuestionAudio(state.characterId, afterNext, curLangNext, sessionEpoch);
       if (nextExpId) void audioEngine.prefetchClipIds([nextExpId]);
-      if (nextQId) await audioEngine.playClip(nextQId);
-      else await sleep(600);
-      if (timelineToken !== myToken) return;
-
-      set({ isBusy: false });
-      for (let i = 0; i < nextQ.options.length; i++) {
-        if (timelineToken !== myToken) return;
-        const optClip = resolveOptionClip(state.characterId, nextQ, i, get().lang);
-        const optLabel = get().lang === "en" ? (nextQ.optionsEn?.[i] ?? nextQ.options[i]) : nextQ.options[i];
-        set({ clip: "talking", highlightedOptionIdx: i, revealedOptionCount: i + 1, subtitle: optLabel });
-        if (optClip) await audioEngine.playClip(optClip);
-        if (timelineToken !== myToken) return;
-        await sleep(160);
-        if (timelineToken !== myToken) return;
-      }
-      if (timelineToken !== myToken) return;
+      const nextQDisplay = curLangNext === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText;
+      const nextSteps: Array<{
+        id: string | null;
+        gapAfterSec?: number;
+        fallbackSec?: number;
+        onStart?: () => void;
+      }> = [
+        {
+          id: nextQId,
+          gapAfterSec: 0.45,
+          fallbackSec: 0.6,
+          onStart: () => {
+            if (timelineToken === myToken) {
+              set({ clip: "talking", faceMood: "thinking", highlightedOptionIdx: null, subtitle: nextQDisplay });
+            }
+          },
+        },
+        ...nextQ.options.map((_, i) => {
+          const optClip = resolveOptionClip(state.characterId, nextQ, i, curLangNext);
+          const optLabel = curLangNext === "en" ? (nextQ.optionsEn?.[i] ?? nextQ.options[i]) : nextQ.options[i];
+          return {
+            id: optClip ?? null,
+            gapAfterSec: i === nextQ.options.length - 1 ? 0 : 0.3,
+            fallbackSec: 0.28,
+            onStart: () => {
+              if (timelineToken === myToken) {
+                set({
+                  isBusy: false,
+                  clip: "talking",
+                  highlightedOptionIdx: i,
+                  revealedOptionCount: i + 1,
+                  subtitle: optLabel,
+                });
+              }
+            },
+          };
+        }),
+      ];
+      const okNext = await audioEngine.playSequence(nextSteps, { initialLeadSec: 0.04 });
+      if (!okNext || timelineToken !== myToken) return;
       set({
         clip: "idle",
         faceMood: "happy",
         highlightedOptionIdx: null,
         isBusy: false,
         revealedOptionCount: nextQ.options.length,
-        subtitle: get().lang === "en" ? (nextQ.promptEn ?? nextQ.prompt) : nextQText,
+        subtitle: nextQDisplay,
       });
       return;
     }
@@ -1888,57 +2034,63 @@ export const useGameStore = create<GameState>((set, get) => ({
         },
       }));
 
+      const countSteps: Array<{
+        id: string | null;
+        gapAfterSec?: number;
+        fallbackSec?: number;
+        onAnticipate?: () => void;
+        onStart?: () => void;
+      }> = [];
       for (let i = 1; i <= q.a; i++) {
         const cid = resolveCountClip(state.characterId, i, state.lang);
-        // Single synchronized event: reveal stick + glow + IK pointer target + clean "=" equation
-        set((s) => ({
-          subtitle: state.lang === "en" ? `Count: ${i}` : `गिनती: ${i}`,
-          tally: { ...s.tally, drawnA: i, activeStickIndex: i },
-        }));
-        // Hand & pointer arrive ~0.2s BEFORE audio starts
-        await sleep(200);
-        if (timelineToken !== myToken) return;
-        if (cid) {
-          await audioEngine.playClip(cid);
-        } else {
-          await sleep(520);
-        }
-        if (timelineToken !== myToken) return;
-        await sleep(160);
-        if (timelineToken !== myToken) return;
+        const isLastA = i === q.a;
+        countSteps.push({
+          id: cid,
+          gapAfterSec: isLastA ? 0.55 : 0.3,
+          fallbackSec: 0.52,
+          // Pointer & stick arrive ~250 ms BEFORE each spoken number!
+          onAnticipate: () => {
+            if (timelineToken !== myToken) return;
+            set((s) => ({
+              subtitle: state.lang === "en" ? `Count: ${i}` : `गिनती: ${i}`,
+              tally: { ...s.tally, drawnA: i, activeStickIndex: i },
+            }));
+          },
+        });
       }
-
-      set((s) => ({
-        tally: { ...s.tally, showPlus: true },
-      }));
-      await sleep(280);
-      if (timelineToken !== myToken) return;
-
       for (let j = 1; j <= q.b; j++) {
         const totalSoFar = q.a + j;
         const cid = resolveCountClip(state.characterId, totalSoFar, state.lang);
-        set((s) => ({
-          subtitle: state.lang === "en" ? `Count: ${totalSoFar}` : `गिनती: ${totalSoFar}`,
-          tally: { ...s.tally, drawnB: j, activeStickIndex: totalSoFar },
-        }));
-        // Hand & pointer arrive ~0.2s BEFORE audio starts
-        await sleep(200);
-        if (timelineToken !== myToken) return;
-        if (cid) {
-          await audioEngine.playClip(cid);
-        } else {
-          await sleep(520);
-        }
-        if (timelineToken !== myToken) return;
-        await sleep(160);
-        if (timelineToken !== myToken) return;
+        const isFirstB = j === 1;
+        countSteps.push({
+          id: cid,
+          gapAfterSec: j === q.b ? 0.25 : 0.3,
+          fallbackSec: 0.52,
+          onAnticipate: () => {
+            if (timelineToken !== myToken) return;
+            set((s) => ({
+              subtitle: state.lang === "en" ? `Count: ${totalSoFar}` : `गिनती: ${totalSoFar}`,
+              tally: {
+                ...s.tally,
+                showPlus: isFirstB ? true : s.tally.showPlus,
+                drawnB: j,
+                activeStickIndex: totalSoFar,
+              },
+            }));
+          },
+        });
       }
+      const okCount = await audioEngine.playSequence(countSteps, {
+        initialLeadSec: 0.35,
+        anticipateLeadSec: 0.25,
+      });
+      if (!okCount || timelineToken !== myToken) return;
       // Counting done: release pointer back to rest pose and show final result on board
       set((s) => ({
         tally: { ...s.tally, activeStickIndex: null, showResult: true },
         subtitle: `${q.a} + ${q.b} = ${q.answer}`,
       }));
-      await sleep(260);
+      await sleep(220);
       if (timelineToken !== myToken) return;
     } else {
       set((s) => ({

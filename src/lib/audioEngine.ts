@@ -156,6 +156,16 @@ class LabAudioEngine {
 
   private activeSource: AudioBufferSourceNode | null = null;
   private activeSourceGain: GainNode | null = null;
+  private activeSeqItems: Array<{
+    id: string;
+    src: AudioBufferSourceNode;
+    gain: GainNode;
+    at: number;
+    offset: number;
+    dur: number;
+    rhubarbCues: RhubarbMouthCue[] | null;
+  }> = [];
+  private trimCache = new WeakMap<AudioBuffer, { offset: number; dur: number }>();
   private activeResolve: (() => void) | null = null;
   private activeFallbackTimer: ReturnType<typeof setTimeout> | null = null;
   private activeSafetyTimer: ReturnType<typeof setTimeout> | null = null;
@@ -574,23 +584,47 @@ class LabAudioEngine {
     }
   }
 
+  private getTrimmedBounds(buf: AudioBuffer): { offset: number; dur: number } {
+    const cached = this.trimCache.get(buf);
+    if (cached) return cached;
+    const ch = buf.numberOfChannels > 0 ? buf.getChannelData(0) : null;
+    if (!ch || ch.length === 0 || buf.duration <= 0.12) {
+      const full = { offset: 0, dur: buf.duration };
+      this.trimCache.set(buf, full);
+      return full;
+    }
+    const threshold = 0.004;
+    let first = 0;
+    let last = ch.length - 1;
+    while (first < ch.length && Math.abs(ch[first]) < threshold) first++;
+    while (last > first && Math.abs(ch[last]) < threshold) last--;
+    if (first >= last) {
+      const full = { offset: 0, dur: buf.duration };
+      this.trimCache.set(buf, full);
+      return full;
+    }
+    const sr = buf.sampleRate;
+    // Keep ~30 ms lead-in and ~60 ms tail so consonant attacks & ends never clip
+    const startSec = Math.max(0, first / sr - 0.03);
+    const endSec = Math.min(buf.duration, last / sr + 0.06);
+    const bounds = { offset: startSec, dur: Math.max(0.05, endSec - startSec) };
+    this.trimCache.set(buf, bounds);
+    return bounds;
+  }
+
   private haltActiveSource(): void {
     this.clearVoiceTimers();
     this.channelLock.cancelAll();
-    if (this.activeSource) {
-      const src = this.activeSource;
-      const srcGain = this.activeSourceGain;
-      this.activeSource = null;
-      this.activeSourceGain = null;
+    const fadeStop = (src: AudioBufferSourceNode, srcGain: GainNode | null) => {
       try {
         src.onended = null;
         if (srcGain && this.ctx && this.ctx.state === "running") {
-          // Smooth 10 ms fade-out before stop() to kill click/cut artifacts between clips!
+          // Smooth 15 ms fade-out before stop() to kill click/cut artifacts!
           const t = this.ctx.currentTime;
           srcGain.gain.cancelScheduledValues(t);
-          srcGain.gain.setValueAtTime(srcGain.gain.value, t);
-          srcGain.gain.linearRampToValueAtTime(0, t + 0.01);
-          src.stop(t + 0.012);
+          srcGain.gain.setValueAtTime(Math.max(0, srcGain.gain.value), t);
+          srcGain.gain.linearRampToValueAtTime(0, t + 0.015);
+          src.stop(t + 0.018);
           window.setTimeout(() => {
             try {
               src.disconnect();
@@ -598,14 +632,28 @@ class LabAudioEngine {
             } catch {
               // Ignore already disconnected
             }
-          }, 25);
+          }, 35);
         } else {
           src.stop();
           src.disconnect();
           srcGain?.disconnect();
         }
       } catch {
-        // Ignore already stopped
+        // Ignore already stopped / not started
+      }
+    };
+    if (this.activeSource) {
+      const src = this.activeSource;
+      const srcGain = this.activeSourceGain;
+      this.activeSource = null;
+      this.activeSourceGain = null;
+      fadeStop(src, srcGain);
+    }
+    if (this.activeSeqItems.length > 0) {
+      const items = this.activeSeqItems;
+      this.activeSeqItems = [];
+      for (const it of items) {
+        fadeStop(it.src, it.gain);
       }
     }
     this.isPlayingVoice = false;
@@ -743,9 +791,16 @@ class LabAudioEngine {
     this.metrics.startupLatencyMs = Math.round(now - t0);
 
     await new Promise<void>((resolve) => {
+      const { offset, dur } = this.getTrimmedBounds(buf);
+      const startAt = ctx.currentTime + 0.005;
+      const fadeIn = Math.min(0.008, dur * 0.25);
+      const fadeOut = Math.min(0.012, dur * 0.35);
       const src = ctx.createBufferSource();
       const srcGain = ctx.createGain();
-      srcGain.gain.setValueAtTime(1.0, ctx.currentTime);
+      srcGain.gain.setValueAtTime(0, startAt);
+      srcGain.gain.linearRampToValueAtTime(1.0, startAt + fadeIn);
+      srcGain.gain.setValueAtTime(1.0, Math.max(startAt + fadeIn, startAt + dur - fadeOut));
+      srcGain.gain.linearRampToValueAtTime(0, startAt + dur);
       src.buffer = buf;
       src.connect(srcGain);
       srcGain.connect(this.voiceGain!);
@@ -753,7 +808,7 @@ class LabAudioEngine {
       this.activeSource = src;
       this.activeSourceGain = srcGain;
       this.activeClipId = id;
-      this.activeStartTime = ctx.currentTime;
+      this.activeStartTime = startAt - offset;
       this.isPlayingVoice = true;
       this.setStatus("playing", 1, null);
 
@@ -791,7 +846,7 @@ class LabAudioEngine {
         Math.max(800, Math.round(buf.duration * 1000) + 700)
       );
       try {
-        src.start(0);
+        src.start(startAt, offset, dur);
       } catch {
         this.metrics.failedCount++;
         this.setStatus("error", 0, "सुनने के लिए टैप करें");
@@ -822,6 +877,164 @@ class LabAudioEngine {
     // Only use rhubarb URL when explicitly declared in shard/manifest (eliminates 404 storms!)
     const rhubarbUrl = entry.rhubarb ?? null;
     await this.playBufferClip(id, entry.file, rhubarbUrl, myToken, fallbackMs);
+  }
+
+  /**
+   * Sample-accurate stitched playback on AudioContext.currentTime.
+   * Emits "playing" ONCE at sequence start and "idle" ONLY after the last clip ends,
+   * eliminating mid-sentence mouth snaps, body twitches, and JS setTimeout jitter.
+   */
+  async playSequence(
+    steps: Array<{
+      id: string | null;
+      gapAfterSec?: number;
+      fallbackSec?: number;
+      volume?: number;
+      onAnticipate?: () => void;
+      onStart?: () => void;
+    }>,
+    opts?: { initialLeadSec?: number; anticipateLeadSec?: number }
+  ): Promise<boolean> {
+    if (steps.length === 0) return true;
+    const myToken = this.channelLock.begin();
+    this.voiceToken = myToken;
+    this.haltActiveSource();
+
+    if (steps.some((s) => s.id && !this.manifest[s.id])) {
+      await this.ensureActiveShard();
+      if (!this.channelLock.isActive(myToken) || this.voiceToken !== myToken) return false;
+    }
+
+    // Load all audio buffers + cached rhubarb cues upfront BEFORE scheduling
+    const loaded = await Promise.all(
+      steps.map(async (step) => {
+        if (!step.id) return { step, buf: null as AudioBuffer | null, rhubarb: null as RhubarbMouthCue[] | null };
+        const entry = this.manifest[step.id];
+        if (!entry) return { step, buf: null as AudioBuffer | null, rhubarb: null as RhubarbMouthCue[] | null };
+        const [buf, rhubarb] = await Promise.all([
+          this.fetchBuffer(entry.file),
+          entry.rhubarb ? this.fetchRhubarb(entry.rhubarb) : Promise.resolve(null),
+        ]);
+        return { step, buf, rhubarb };
+      })
+    );
+    if (!this.channelLock.isActive(myToken) || this.voiceToken !== myToken) return false;
+
+    const ctx = this.ensureContext();
+    if (!ctx || !this.voiceGain) return false;
+    if (ctx.state !== "running") {
+      await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+    }
+    if (!this.channelLock.isActive(myToken) || this.voiceToken !== myToken) return false;
+    if (ctx.state !== "running") {
+      this.metrics.failedCount++;
+      this.setStatus("error", 0, "सुनने के लिए टैप करें");
+      return false;
+    }
+
+    this.voiceGain.gain.setValueAtTime(this.getTargetVoiceGain(), ctx.currentTime);
+    const initialLead = opts?.initialLeadSec ?? 0.04;
+    const anticipateLead = opts?.anticipateLeadSec ?? 0.25;
+    let at = ctx.currentTime + initialLead;
+    const nowCtx = ctx.currentTime;
+    const seqItems: typeof this.activeSeqItems = [];
+    let lastSource: AudioBufferSourceNode | null = null;
+
+    for (const item of loaded) {
+      const { step, buf, rhubarb } = item;
+      const anticipateDelayMs = Math.max(0, Math.round((at - anticipateLead - nowCtx) * 1000));
+      const startDelayMs = Math.max(0, Math.round((at - nowCtx) * 1000));
+      if (step.onAnticipate) {
+        const cb = step.onAnticipate;
+        this.channelLock.schedule(() => {
+          if (this.voiceToken === myToken) cb();
+        }, anticipateDelayMs, myToken);
+      }
+      if (step.onStart) {
+        const cb = step.onStart;
+        this.channelLock.schedule(() => {
+          if (this.voiceToken === myToken) cb();
+        }, startDelayMs, myToken);
+      }
+
+      if (buf && step.id) {
+        const { offset, dur } = this.getTrimmedBounds(buf);
+        const vol = step.volume ?? 1.0;
+        const fadeIn = Math.min(0.008, dur * 0.25);
+        const fadeOut = Math.min(0.012, dur * 0.35);
+        const src = ctx.createBufferSource();
+        const srcGain = ctx.createGain();
+        srcGain.gain.setValueAtTime(0, at);
+        srcGain.gain.linearRampToValueAtTime(vol, at + fadeIn);
+        srcGain.gain.setValueAtTime(vol, Math.max(at + fadeIn, at + dur - fadeOut));
+        srcGain.gain.linearRampToValueAtTime(0, at + dur);
+        src.buffer = buf;
+        src.connect(srcGain);
+        srcGain.connect(this.voiceGain!);
+        seqItems.push({ id: step.id, src, gain: srcGain, at, offset, dur, rhubarbCues: rhubarb });
+        lastSource = src;
+        at += dur + (step.gapAfterSec ?? 0.3);
+      } else {
+        at += (step.fallbackSec ?? 0.45) + (step.gapAfterSec ?? 0.16);
+      }
+    }
+
+    const totalMs = Math.max(120, Math.round((at - nowCtx) * 1000));
+    this.activeSeqItems = seqItems;
+    this.activeClipId = seqItems[0]?.id ?? null;
+    this.isPlayingVoice = true;
+    this.setStatus("playing", 1, null);
+
+    return await new Promise<boolean>((resolve) => {
+      let settled = false;
+      const settle = (completed: boolean) => {
+        if (settled) return;
+        settled = true;
+        this.clearVoiceTimers();
+        if (this.activeSeqItems === seqItems) {
+          for (const it of seqItems) {
+            try {
+              it.src.onended = null;
+              it.src.disconnect();
+              it.gain.disconnect();
+            } catch {
+              // Safe disconnect
+            }
+          }
+          this.activeSeqItems = [];
+          this.activeRhubarbCues = null;
+          this.isPlayingVoice = false;
+          this.activeClipId = null;
+          this.smoothedAmp = 0;
+          if (this.status !== "error") {
+            this.setStatus("idle", 0, null);
+          }
+        }
+        if (this.activeResolve === onCancel) this.activeResolve = null;
+        resolve(completed);
+      };
+      const onCancel = () => settle(false);
+      this.activeResolve = onCancel;
+
+      if (lastSource) {
+        lastSource.onended = () => {
+          if (this.voiceToken === myToken) settle(true);
+        };
+      }
+      this.activeSafetyTimer = setTimeout(() => {
+        if (this.voiceToken === myToken) settle(true);
+      }, totalMs + 700);
+
+      try {
+        for (const it of seqItems) {
+          it.src.start(it.at, it.offset, it.dur);
+        }
+      } catch {
+        this.metrics.failedCount++;
+        this.setStatus("error", 0, "सुनने के लिए टैप करें");
+        settle(false);
+      }
+    });
   }
 
   /**
@@ -856,7 +1069,22 @@ class LabAudioEngine {
   }
 
   getActiveRhubarbViseme(): RhubarbMouthCue["value"] | null {
-    if (!this.isPlayingVoice || !this.activeRhubarbCues) return null;
+    if (!this.isPlayingVoice || !this.ctx) return null;
+    if (this.activeSeqItems.length > 0) {
+      const now = this.ctx.currentTime;
+      for (const it of this.activeSeqItems) {
+        if (now >= it.at && now <= it.at + it.dur) {
+          if (!it.rhubarbCues) return null;
+          const elapsed = now - it.at + it.offset;
+          for (const cue of it.rhubarbCues) {
+            if (elapsed >= cue.start && elapsed <= cue.end) return cue.value;
+          }
+          return "X";
+        }
+      }
+      return "X";
+    }
+    if (!this.activeRhubarbCues) return null;
     const elapsed = this.getPlaybackTime();
     for (const cue of this.activeRhubarbCues) {
       if (elapsed >= cue.start && elapsed <= cue.end) return cue.value;

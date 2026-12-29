@@ -192,15 +192,22 @@ function CharacterGLB({
 
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
   const actionsRef = useRef<Record<string, THREE.AnimationAction>>({});
-  const prevActionRef = useRef<THREE.AnimationAction | null>(null);
+  const actionWeightsRef = useRef<Record<string, number>>({});
+  const activeClipNameRef = useRef<string>("idle");
   const morphMeshesRef = useRef<(THREE.SkinnedMesh | THREE.Mesh)[]>([]);
   const skinMatsRef = useRef<THREE.MeshStandardMaterial[]>([]);
   const usesVcSkinRef = useRef(false);
   const armLBoneRef = useRef<THREE.Object3D | null>(null);
   const headBoneRef = useRef<THREE.Object3D | null>(null);
+  const savedArmQuatRef = useRef(new THREE.Quaternion());
+  const savedHeadQuatRef = useRef(new THREE.Quaternion());
+  const hasSavedPoseRef = useRef(false);
   const pointerGroupRef = useRef<THREE.Group | null>(null);
   const pointerShaftRef = useRef<THREE.Mesh | null>(null);
   const pointerTipRef = useRef<THREE.Object3D | null>(null);
+  const ptrShaftLenRef = useRef(0.5);
+  const lastGlanceStepRef = useRef<number | null>(null);
+  const glanceAtChildRef = useRef(true);
   const ikArmQuatRef = useRef(new THREE.Quaternion());
   const ikBlendRef = useRef(0);
   const ikHeadYawRef = useRef(0);
@@ -225,7 +232,6 @@ function CharacterGLB({
 
   const profile = useMemo(() => getCharacterProfile(characterId), [characterId]);
   const whiteColor = useMemo(() => new THREE.Color("#ffffff"), []);
-  const wasSpeakingRef = useRef(false);
   const wrongTintColor = useMemo(() => {
     const safe = getSafeFaceTint(characterId, "wrong");
     return new THREE.Color("#ffffff").lerp(new THREE.Color(safe.colorHex), safe.intensity);
@@ -399,40 +405,42 @@ function CharacterGLB({
       pointerTipRef.current = null;
     }
 
+    const ONE_SHOT_CLIPS = new Set(["happy_jump", "celebrate", "angry", "facepalm", "sneeze", "laugh", "wave"]);
     const mixer = new THREE.AnimationMixer(scene);
     const acts: Record<string, THREE.AnimationAction> = {};
+    const weights: Record<string, number> = {};
     for (const anim of animations) {
-      acts[anim.name] = mixer.clipAction(anim);
+      const act = mixer.clipAction(anim);
+      if (ONE_SHOT_CLIPS.has(anim.name)) {
+        act.setLoop(THREE.LoopOnce, 1);
+        act.clampWhenFinished = true;
+      } else {
+        act.setLoop(THREE.LoopRepeat, Infinity);
+      }
+      acts[anim.name] = act;
+      weights[anim.name] = 0;
     }
     mixerRef.current = mixer;
     actionsRef.current = acts;
-    prevActionRef.current = null;
+    actionWeightsRef.current = weights;
 
-    const initial = acts[clip] || acts["idle"];
-    if (initial) {
-      initial.reset().fadeIn(0.25).play();
-      prevActionRef.current = initial;
+    // Start straight on idle/clip at weight 1 so there is zero blend from the bind pose
+    const initialName = acts[clip] ? clip : acts["idle"] ? "idle" : animations[0]?.name ?? "idle";
+    activeClipNameRef.current = initialName;
+    if (acts[initialName]) {
+      weights[initialName] = 1;
+      acts[initialName].reset().setEffectiveWeight(1).play();
+    }
+    if (armL && headB) {
+      mixer.update(0);
+      savedArmQuatRef.current.copy(armL.quaternion);
+      savedHeadQuatRef.current.copy(headB.quaternion);
+      hasSavedPoseRef.current = true;
+    } else {
+      hasSavedPoseRef.current = false;
     }
 
-    // Immediately reset lip-sync targets to closed rest pose (X) on audio stop/error/cancel!
-    const unsub = audioEngine.subscribeStatus((snap) => {
-      if (snap.status !== "idle" && snap.status !== "error") return;
-      const RHUBARB_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H", "X"] as const;
-      for (const mesh of morphMeshesRef.current) {
-        const dict = mesh.morphTargetDictionary;
-        const inf = mesh.morphTargetInfluences;
-        if (!dict || !inf) continue;
-        for (const k of RHUBARB_KEYS) {
-          const idx = dict[k];
-          if (idx === undefined) continue;
-          inf[idx] = k === "X" ? 1 : 0;
-        }
-      }
-      wasSpeakingRef.current = false;
-    });
-
     return () => {
-      unsub();
       if (mountedPointer && armL) {
         armL.remove(mountedPointer);
       }
@@ -443,7 +451,8 @@ function CharacterGLB({
       mixer.uncacheRoot(scene);
       mixerRef.current = null;
       actionsRef.current = {};
-      prevActionRef.current = null;
+      actionWeightsRef.current = {};
+      hasSavedPoseRef.current = false;
       // On low-tier phones, dispose GPU buffers on switch to keep memory flat across teacher switches
       if (detectDeviceProfile().tier === "low") {
         scene.traverse((obj) => {
@@ -464,32 +473,78 @@ function CharacterGLB({
     };
   }, [loadedAsset, shadowsEnabled, characterId]);
 
-  // Smooth crossFadeTo between baked Blender NLA clips
+  // Track desired active clip; frame loop owns smooth normalized weights (zero warp / zero pop!)
   useEffect(() => {
     const acts = actionsRef.current;
-    const nextAction = acts[clip] || acts["idle"];
-    if (!nextAction) return;
-
-    nextAction.enabled = true;
-    nextAction.setEffectiveTimeScale(1);
-    nextAction.setEffectiveWeight(1);
-
-    const prevAction = prevActionRef.current;
-    if (prevAction && prevAction !== nextAction) {
-      nextAction.reset().play();
-      prevAction.crossFadeTo(nextAction, 0.32, true);
-    } else if (!prevAction) {
-      nextAction.reset().fadeIn(0.25).play();
-    }
-    prevActionRef.current = nextAction;
+    const nextName = acts[clip] ? clip : acts["idle"] ? "idle" : activeClipNameRef.current;
+    activeClipNameRef.current = nextName;
   }, [clip]);
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
     const t = state.clock.getElapsedTime();
 
-    if (mixerRef.current) {
-      mixerRef.current.update(delta);
+    const armL = armLBoneRef.current;
+    const headB = headBoneRef.current;
+
+    // Restore clean animated bone poses BEFORE mixer update so IK/head offsets never accumulate
+    if (hasSavedPoseRef.current) {
+      if (armL) armL.quaternion.copy(savedArmQuatRef.current);
+      if (headB) headB.quaternion.copy(savedHeadQuatRef.current);
+    }
+
+    const mixer = mixerRef.current;
+    if (mixer) {
+      const FADE_SEC: Record<string, number> = {
+        idle: 0.35,
+        talking: 0.25,
+        counting: 0.25,
+        happy_jump: 0.2,
+        celebrate: 0.2,
+        angry: 0.3,
+        facepalm: 0.25,
+        wave: 0.25,
+        sneeze: 0.2,
+        laugh: 0.25,
+      };
+      const acts = actionsRef.current;
+      const weights = actionWeightsRef.current;
+      const targetName = activeClipNameRef.current;
+      const fade = FADE_SEC[targetName] ?? 0.28;
+      let sum = 0;
+      for (const name of Object.keys(acts)) {
+        const action = acts[name];
+        const goal = name === targetName ? 1 : 0;
+        const w = weights[name] ?? 0;
+        if (goal === 1 && w === 0) {
+          action.reset().play();
+        }
+        const next = w + THREE.MathUtils.clamp(goal - w, -delta / fade, delta / fade);
+        weights[name] = next < 0.0005 ? 0 : next > 0.9995 ? 1 : next;
+        sum += weights[name];
+      }
+      if (sum > 0) {
+        for (const name of Object.keys(acts)) {
+          const action = acts[name];
+          const w = weights[name] ?? 0;
+          if (w > 0) {
+            action.enabled = true;
+            action.setEffectiveTimeScale(1);
+            action.setEffectiveWeight(w / sum);
+          } else {
+            action.setEffectiveWeight(0);
+            action.stop();
+          }
+        }
+      }
+      mixer.update(delta);
+    }
+
+    // Save clean mixer result right after mixer.update (before additive IK / head aim)
+    if (armL && headB) {
+      savedArmQuatRef.current.copy(armL.quaternion);
+      savedHeadQuatRef.current.copy(headB.quaternion);
+      hasSavedPoseRef.current = true;
     }
 
     const isMeethi = characterId === "meethi_madam";
@@ -572,37 +627,34 @@ function CharacterGLB({
             0.10
           );
 
-      const posAlpha = 1 - Math.exp(-8 * delta);
       groupRef.current.position.z = showBoard
-        ? THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, posAlpha)
+        ? THREE.MathUtils.damp(groupRef.current.position.z, targetZ, 8, delta)
         : THREE.MathUtils.clamp(
-            THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, Math.min(delta * 5, 1)),
+            THREE.MathUtils.damp(groupRef.current.position.z, targetZ, 7, delta),
             -0.18,
             0.24
           );
       groupRef.current.position.x = showBoard
-        ? THREE.MathUtils.lerp(groupRef.current.position.x, targetX, posAlpha)
+        ? THREE.MathUtils.damp(groupRef.current.position.x, targetX, 8, delta)
         : THREE.MathUtils.clamp(
-            THREE.MathUtils.lerp(groupRef.current.position.x, targetX, Math.min(delta * 6, 1)),
+            THREE.MathUtils.damp(groupRef.current.position.x, targetX, 7, delta),
             -0.34,
             0.34
           );
-      groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, Math.min(delta * 7, 1));
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, Math.min(delta * 6, 1));
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, Math.min(delta * 7, 1));
-      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetRotZ, Math.min(delta * 8, 1));
+      groupRef.current.position.y = THREE.MathUtils.damp(groupRef.current.position.y, targetY, 8, delta);
+      groupRef.current.rotation.y = THREE.MathUtils.damp(groupRef.current.rotation.y, targetRotY, 8, delta);
+      groupRef.current.rotation.x = THREE.MathUtils.damp(groupRef.current.rotation.x, targetRotX, 8, delta);
+      groupRef.current.rotation.z = THREE.MathUtils.damp(groupRef.current.rotation.z, targetRotZ, 9, delta);
       groupRef.current.updateMatrixWorld(true);
     }
 
     // Real Arm_L Bone IK Aim + Dynamic Pointer Tip Touching Active 3D Tally Stick!
-    const armL = armLBoneRef.current;
-    const headB = headBoneRef.current;
     const ptrGroup = pointerGroupRef.current;
     const ptrShaft = pointerShaftRef.current;
     const ptrTip = pointerTipRef.current;
     if (armL && ptrGroup && ptrShaft && ptrTip) {
       const wantPoint = Boolean(activeStickPos);
-      ikBlendRef.current = THREE.MathUtils.damp(ikBlendRef.current, wantPoint ? 1 : 0, wantPoint ? 16 : 10, delta);
+      ikBlendRef.current = THREE.MathUtils.damp(ikBlendRef.current, wantPoint ? 1 : 0, wantPoint ? 10 : 8, delta);
       ptrGroup.visible = ikBlendRef.current > 0.04;
 
       if (activeStickPos && armL.parent) {
@@ -620,12 +672,13 @@ function CharacterGLB({
           if (ikBlendRef.current < 0.08) {
             ikArmQuatRef.current.copy(armL.quaternion);
           }
-          ikArmQuatRef.current.slerp(tmpQuatB, 1 - Math.exp(-18 * delta));
+          ikArmQuatRef.current.slerp(tmpQuatB, 1 - Math.exp(-12 * delta));
         }
-        // Extend pointer shaft so star tip touches the exact active stick cleanly!
-        const shaftLen = THREE.MathUtils.clamp(dist - 0.54, 0.22, 1.65);
-        ptrShaft.scale.set(1, shaftLen, 1);
-        ptrTip.position.set(0, shaftLen, 0);
+        // Damp pointer shaft length smoothly so stick never snaps between numbers
+        const targetShaftLen = THREE.MathUtils.clamp(dist - 0.54, 0.22, 1.65);
+        ptrShaftLenRef.current = THREE.MathUtils.damp(ptrShaftLenRef.current, targetShaftLen, 10, delta);
+        ptrShaft.scale.set(1, ptrShaftLenRef.current, 1);
+        ptrTip.position.set(0, ptrShaftLenRef.current, 0);
         ptrTip.rotation.y = t * 4.5;
       }
 
@@ -634,12 +687,14 @@ function CharacterGLB({
       }
     }
 
-    // Subtle Head Aim toward active stick while counting — periodically glancing back at child!
+    // Subtle Head Aim toward active stick while counting — glance changes ONLY on a new counting step!
     if (headB) {
-      const glanceAtChild =
-        !activeStickPos ||
-        (tally.activeStickIndex != null && tally.activeStickIndex % 3 === 0) ||
-        Math.sin(t * 1.25) > 0.72;
+      if (lastGlanceStepRef.current !== tally.activeStickIndex) {
+        lastGlanceStepRef.current = tally.activeStickIndex;
+        glanceAtChildRef.current =
+          !activeStickPos || (tally.activeStickIndex != null && tally.activeStickIndex % 3 === 0);
+      }
+      const glanceAtChild = glanceAtChildRef.current;
       const desiredYaw =
         activeStickPos && !glanceAtChild
           ? THREE.MathUtils.clamp((activeStickPos[0] + 0.84) * 0.26, 0.08, 0.42)
@@ -648,8 +703,8 @@ function CharacterGLB({
         activeStickPos && !glanceAtChild
           ? THREE.MathUtils.clamp((activeStickPos[1] - 1.65) * 0.22, -0.14, 0.16)
           : 0;
-      ikHeadYawRef.current = THREE.MathUtils.damp(ikHeadYawRef.current, desiredYaw, 7, delta);
-      ikHeadPitchRef.current = THREE.MathUtils.damp(ikHeadPitchRef.current, desiredPitch, 7, delta);
+      ikHeadYawRef.current = THREE.MathUtils.damp(ikHeadYawRef.current, desiredYaw, 8, delta);
+      ikHeadPitchRef.current = THREE.MathUtils.damp(ikHeadPitchRef.current, desiredPitch, 8, delta);
       if (Math.abs(ikHeadYawRef.current) > 0.002 || Math.abs(ikHeadPitchRef.current) > 0.002) {
         headB.rotation.y += ikHeadYawRef.current;
         headB.rotation.x -= ikHeadPitchRef.current;
@@ -683,13 +738,9 @@ function CharacterGLB({
         }
       };
 
+      // Single mouth writer: smoothly damp every Rhubarb key; X is the only rest pose (no hard snaps!)
       const lip = audioEngine.getLipSyncFrame();
-      const clampedDelta = Math.min(delta, 0.05);
-      const lerpSpeed = lip.isSpeaking ? 18 : 24;
-      const alpha = 1 - Math.exp(-lerpSpeed * clampedDelta);
-      const justStopped = wasSpeakingRef.current && !lip.isSpeaking;
-      wasSpeakingRef.current = lip.isSpeaking;
-
+      const shape = lip.isSpeaking && lip.cue !== "X" ? lip.cue : "X";
       const RHUBARB_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H", "X"] as const;
       for (const mesh of morphMeshes) {
         const dict = mesh.morphTargetDictionary;
@@ -698,15 +749,13 @@ function CharacterGLB({
         for (const key of RHUBARB_KEYS) {
           const idx = dict[key];
           if (idx === undefined) continue;
-          if (justStopped) {
-            inf[idx] = 0;
-            continue;
-          }
           const target =
-            lip.isSpeaking && lip.cue === key && key !== "X"
-              ? clampVisemeMorph(lip.weight)
+            key === shape
+              ? key === "X"
+                ? 1
+                : clampVisemeMorph(lip.weight)
               : 0;
-          const next = inf[idx] + (target - inf[idx]) * alpha;
+          const next = THREE.MathUtils.damp(inf[idx], target, target > 0 ? 28 : 18, delta);
           inf[idx] = next < 0.005 ? 0 : next;
         }
       }
