@@ -1,0 +1,22 @@
+{
+  "name": "2026-12-29_2200_retry_satvik_hi",
+  "voice": "Satvik",
+  "outFolder": "v/satvik/hi",
+  "items": [
+    {
+      "id": "count_29",
+      "text": "उनतीस",
+      "lang": "hi",
+      "speaker": "satvik",
+      "type": "word"
+    },
+    {
+      "id": "count_49",
+      "text": "उनचास",
+      "lang": "hi",
+      "speaker": "satvik",
+      "type": "word"
+    }
+  ],
+  "createdAt": "2026-12-29T16:30:02.715Z"
+}

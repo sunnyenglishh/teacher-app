@@ -1,0 +1,71 @@
+{
+  "name": "2026-12-29_2200_retry_satvik_en",
+  "voice": "Satvik",
+  "outFolder": "v/satvik/en",
+  "items": [
+    {
+      "id": "en_q_211",
+      "text": "Which animal says meow?",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_exp_216",
+      "text": "Green light means go safely on the road!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_welcome",
+      "text": "Beep boop! Hello friend, I am Gappu Robot! Let us play and learn!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_streak",
+      "text": "Turbo beep! Three in a row! You charged my superpower battery!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_ok_1",
+      "text": "Beep boop! Correct answer! High five!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_ok_2",
+      "text": "Awesome job! My circuits are dancing!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_ok_3",
+      "text": "Super smart! You nailed it!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_no_1",
+      "text": "Oops, my bolt wiggled! Let us try once more!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    },
+    {
+      "id": "en_gappu_robot_no_3",
+      "text": "No worries friend! Let us check carefully together!",
+      "lang": "en",
+      "speaker": "satvik",
+      "type": "sentence"
+    }
+  ],
+  "createdAt": "2026-12-29T16:30:02.715Z"
+}

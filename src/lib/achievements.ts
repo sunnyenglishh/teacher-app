@@ -8,6 +8,8 @@ export interface AchievementDef {
   descEn: string;
   icon: "star" | "trophy" | "award" | "sparkles" | "crown" | "flask" | "palette" | "book";
   isUnlocked: (ctx: AchievementContext) => boolean;
+  /** Optional progress tracker so locked badges show "7/10" gently. */
+  getProgress?: (ctx: AchievementContext) => { current: number; target: number };
 }
 
 export interface AchievementContext {
@@ -29,6 +31,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 1 level",
     icon: "star",
     isUnlocked: (c) => c.completedCount >= 1,
+    getProgress: (c) => ({ current: Math.min(1, c.completedCount), target: 1 }),
   },
   {
     id: "good_kid",
@@ -38,6 +41,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Earn 3 stars on a level",
     icon: "award",
     isUnlocked: (c) => c.threeStarCount >= 1,
+    getProgress: (c) => ({ current: Math.min(1, c.threeStarCount), target: 1 }),
   },
   {
     id: "brave_try",
@@ -47,6 +51,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Replay any <3 star level",
     icon: "sparkles",
     isUnlocked: (c) => c.braveTryCount >= 1,
+    getProgress: (c) => ({ current: Math.min(1, c.braveTryCount), target: 1 }),
   },
   {
     id: "star_10",
@@ -56,6 +61,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Collect 10 stars",
     icon: "star",
     isUnlocked: (c) => c.totalStars >= 10,
+    getProgress: (c) => ({ current: Math.min(10, c.totalStars), target: 10 }),
   },
   {
     id: "math_whiz",
@@ -65,6 +71,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 3 Math levels",
     icon: "sparkles",
     isUnlocked: (c) => c.completedBySubject.math >= 3,
+    getProgress: (c) => ({ current: Math.min(3, c.completedBySubject.math), target: 3 }),
   },
   {
     id: "lang_buddy",
@@ -74,6 +81,10 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 3 Hindi/English levels",
     icon: "book",
     isUnlocked: (c) => c.completedBySubject.hindi + c.completedBySubject.english >= 3,
+    getProgress: (c) => ({
+      current: Math.min(3, c.completedBySubject.hindi + c.completedBySubject.english),
+      target: 3,
+    }),
   },
   {
     id: "little_scientist",
@@ -83,6 +94,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 3 Science levels",
     icon: "flask",
     isUnlocked: (c) => c.completedBySubject.science >= 3,
+    getProgress: (c) => ({ current: Math.min(3, c.completedBySubject.science), target: 3 }),
   },
   {
     id: "color_artist",
@@ -92,6 +104,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 3 Color levels",
     icon: "palette",
     isUnlocked: (c) => c.completedBySubject.colors >= 3,
+    getProgress: (c) => ({ current: Math.min(3, c.completedBySubject.colors), target: 3 }),
   },
   {
     id: "mela_hero",
@@ -101,6 +114,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 1 Mela Review (L10)",
     icon: "trophy",
     isUnlocked: (c) => c.melaCompleted >= 1,
+    getProgress: (c) => ({ current: Math.min(1, c.melaCompleted), target: 1 }),
   },
   {
     id: "world_explorer",
@@ -110,6 +124,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 10 levels",
     icon: "trophy",
     isUnlocked: (c) => c.completedCount >= 10,
+    getProgress: (c) => ({ current: Math.min(10, c.completedCount), target: 10 }),
   },
   {
     id: "world_finisher",
@@ -119,6 +134,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Finish 1 full World (30 levels)",
     icon: "trophy",
     isUnlocked: (c) => c.completedWorlds >= 1,
+    getProgress: (c) => ({ current: Math.min(1, c.completedWorlds), target: 1 }),
   },
   {
     id: "super_star",
@@ -128,6 +144,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Collect 50 stars",
     icon: "crown",
     isUnlocked: (c) => c.totalStars >= 50,
+    getProgress: (c) => ({ current: Math.min(50, c.totalStars), target: 50 }),
   },
   {
     id: "champion",
@@ -137,6 +154,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Collect 100 stars",
     icon: "crown",
     isUnlocked: (c) => c.totalStars >= 100,
+    getProgress: (c) => ({ current: Math.min(100, c.totalStars), target: 100 }),
   },
   {
     id: "grand_master",
@@ -146,6 +164,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     descEn: "Collect 300 stars (max 900)",
     icon: "crown",
     isUnlocked: (c) => c.totalStars >= 300,
+    getProgress: (c) => ({ current: Math.min(300, c.totalStars), target: 300 }),
   },
 ];
 

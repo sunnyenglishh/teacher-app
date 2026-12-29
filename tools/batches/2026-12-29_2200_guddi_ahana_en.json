@@ -1,0 +1,57 @@
+{
+  "name": "2026-12-29_2200_guddi_ahana_en",
+  "voice": "Ahana",
+  "outFolder": "v/guddi/en",
+  "items": [
+    {
+      "id": "en_guddi_welcome",
+      "text": "Trunks up! I am Guddi the Elephant! Let us play and learn together!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "pick_guddi_en",
+      "text": "Yay friend! I am Guddi the Elephant, ready to play with you!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_farewell",
+      "text": "Great job friend! We had so much fun, see you soon!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_ok_1",
+      "text": "Trunks up! Happy little dance, awesome answer!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_ok_2",
+      "text": "Yay! You got it right, superstar friend!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_no_1",
+      "text": "No worries friend, let us check together!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    },
+    {
+      "id": "en_guddi_no_2",
+      "text": "Trunks up, try again! You have got this!",
+      "lang": "en",
+      "speaker": "guddi",
+      "type": "sentence"
+    }
+  ],
+  "createdAt": "2026-12-29T16:30:02.715Z"
+}

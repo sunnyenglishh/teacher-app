@@ -1,0 +1,15 @@
+{
+  "name": "2026-12-29_2200_retry_meethi_hi",
+  "voice": "Ahana",
+  "outFolder": "v/meethi/hi",
+  "items": [
+    {
+      "id": "mcount_49",
+      "text": "उनचास",
+      "lang": "hi",
+      "speaker": "meethi",
+      "type": "word"
+    }
+  ],
+  "createdAt": "2026-12-29T16:30:02.715Z"
+}

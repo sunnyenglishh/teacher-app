@@ -525,6 +525,16 @@ export function StartScreen({
     );
   }
 
+  const [inAppBrowser, setInAppBrowser] = useState(false);
+  const [hideInAppBanner, setHideInAppBanner] = useState(false);
+
+  useEffect(() => {
+    try {
+      const ua = navigator.userAgent || "";
+      if (/Instagram|FBAN|FBAV/i.test(ua)) setInAppBrowser(true);
+    } catch {}
+  }, []);
+
   // ==================== CHILD START SCREEN (fits 390×844 with ZERO scroll; pinned CTA on 360×640) ====================
   return (
     <div
@@ -536,6 +546,23 @@ export function StartScreen({
       }}
     >
       <div className="mx-auto flex h-full min-h-0 w-full max-w-md flex-col lg:max-w-3xl lg:justify-center lg:py-4">
+        {inAppBrowser && !hideInAppBanner && (
+          <div className="mb-1.5 flex items-center justify-between gap-2 rounded-2xl border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-[11px] font-bold text-amber-100">
+            <span>
+              {lang === "hi"
+                ? "बेहतर आवाज़ और इंस्टॉल के लिए ⋮ दबाकर 'Chrome में खोलें' चुनें।"
+                : "For best audio & install, tap ⋮ and choose 'Open in Chrome'."}
+            </span>
+            <button
+              type="button"
+              onClick={() => setHideInAppBanner(true)}
+              aria-label={lang === "hi" ? "बंद करें" : "Dismiss"}
+              className="shrink-0 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-black text-amber-200 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        )}
         <div className="flex h-full min-h-0 flex-col lg:h-auto lg:max-h-[94dvh] lg:rounded-3xl lg:border lg:border-white/10 lg:bg-[#131c33]/90 lg:px-7 lg:py-5 lg:shadow-2xl">
         {/* Scrollable body on ultra-short 360x640 screens; zero scroll needed on desktop & 390x844 */}
         <div className="flex flex-1 min-h-0 flex-col justify-evenly overflow-y-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

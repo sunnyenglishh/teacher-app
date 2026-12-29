@@ -7,6 +7,7 @@ import {
   BookOpen,
   Crown,
   FlaskConical,
+  Gift,
   Lock,
   Palette,
   PartyPopper,
@@ -35,6 +36,7 @@ import {
   type LevelDef,
   type LevelSubject,
 } from "@/lib/levelProgress";
+import { useReducedMotion } from "@/character/core/reducedMotionStore";
 import type { DifficultyLevel } from "@/store/gameStore";
 
 type AppLanguage = "hi" | "en";
@@ -81,6 +83,7 @@ export function LevelMap({
   onBack,
   onSelectLevel,
 }: LevelMapProps) {
+  const reducedMotion = useReducedMotion();
   const [worldNum, setWorldNum] = useState<number>(
     () => initialWorld ?? getDefaultWorldForDifficulty(difficulty)
   );
@@ -143,6 +146,23 @@ export function LevelMap({
       setWiggleLevel((prev) => (prev === globalNum ? null : prev));
     }, 420);
   };
+
+  // Gentle world-themed ambient gradient (pure CSS, zero image/3D RAM overhead!)
+  const worldBgStyle = useMemo(() => {
+    const tints = [
+      "radial-gradient(circle at 50% 10%, rgba(56,189,248,0.16), transparent 60%)",
+      "radial-gradient(circle at 50% 10%, rgba(52,211,153,0.16), transparent 60%)",
+      "radial-gradient(circle at 50% 10%, rgba(251,191,36,0.16), transparent 60%)",
+      "radial-gradient(circle at 50% 10%, rgba(244,114,182,0.16), transparent 60%)",
+      "radial-gradient(circle at 50% 10%, rgba(167,139,250,0.16), transparent 60%)",
+    ];
+    return { backgroundImage: tints[(worldNum - 1) % tints.length] };
+  }, [worldNum]);
+
+  const completedInChapter = useMemo(
+    () => chapterLevels.filter((l) => Boolean(progress.completedIds[l.id])).length,
+    [chapterLevels, progress]
+  );
 
   // Precompute SVG curve linking the 10 chapter nodes (bottom = L1, top = L10)
   const stepY = 104;
@@ -273,20 +293,31 @@ export function LevelMap({
         })}
       </div>
 
-      {/* World Star Bar */}
-      <div className="mx-auto mb-1 flex w-full max-w-md shrink-0 items-center justify-between px-1 text-[11px] font-bold text-slate-400">
-        <span>
-          {lang === "hi"
-            ? `लेवल ${chapterLevels[0].globalNumber}–${chapterLevels[chapterLevels.length - 1].globalNumber}`
-            : `Levels ${chapterLevels[0].globalNumber}–${chapterLevels[chapterLevels.length - 1].globalNumber}`}
-        </span>
-        <span className="tabular-nums text-amber-300">
-          {worldStars} / 90 ★
-        </span>
+      {/* World Star Bar + Lightweight Progress Track */}
+      <div className="mx-auto mb-1.5 flex w-full max-w-md shrink-0 flex-col gap-1 px-1">
+        <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
+          <span>
+            {lang === "hi"
+              ? `लेवल ${chapterLevels[0].globalNumber}–${chapterLevels[chapterLevels.length - 1].globalNumber} (${completedInChapter}/${chapterLevels.length})`
+              : `Levels ${chapterLevels[0].globalNumber}–${chapterLevels[chapterLevels.length - 1].globalNumber} (${completedInChapter}/${chapterLevels.length})`}
+          </span>
+          <span className="tabular-nums text-amber-300">
+            {worldStars} / 90 ★
+          </span>
+        </div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800/90 border border-slate-700/60">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-pink-400 transition-[width] duration-300"
+            style={{ width: `${Math.round((completedInChapter / Math.max(1, chapterLevels.length)) * 100)}%` }}
+          />
+        </div>
       </div>
 
       {/* Vertical Winding 2D Path — STRICTLY 10 nodes mounted in DOM */}
-      <div className="mx-auto flex-1 w-full max-w-md overflow-y-auto overflow-x-hidden pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div
+        className="mx-auto flex-1 w-full max-w-md overflow-y-auto overflow-x-hidden pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl"
+        style={worldBgStyle}
+      >
         <div
           className="relative mx-auto w-[320px] max-w-full"
           style={{ height: `${svgHeight}px` }}
@@ -296,13 +327,28 @@ export function LevelMap({
             className="pointer-events-none absolute inset-0 h-full w-full"
             aria-hidden="true"
           >
+            {/* Outer soft road bed (Candy-Crush feel, pure SVG!) */}
             <path
               d={pathD}
               fill="none"
-              stroke="rgba(148,163,184,0.32)"
-              strokeWidth="8"
+              stroke="rgba(15,23,42,0.75)"
+              strokeWidth="22"
               strokeLinecap="round"
-              strokeDasharray="12 12"
+            />
+            <path
+              d={pathD}
+              fill="none"
+              stroke="rgba(148,163,184,0.28)"
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+            <path
+              d={pathD}
+              fill="none"
+              stroke="rgba(251,191,36,0.55)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeDasharray="10 12"
             />
           </svg>
 
@@ -351,18 +397,30 @@ export function LevelMap({
                     }
                     onSelectLevel(lvl);
                   }}
-                  className={`toy-btn relative flex h-[76px] w-[76px] flex-col items-center justify-center gap-0.5 rounded-full border-[3px] text-center cursor-pointer ${
+                  className={`toy-btn relative flex h-[78px] w-[78px] flex-col items-center justify-center gap-0.5 rounded-full border-[3px] text-center cursor-pointer transition-transform active:scale-95 ${
                     !unlocked
                       ? "border-slate-600 bg-slate-800/90 [--toy-shadow:#0f172a] text-slate-400"
                       : isCompleted
-                        ? "border-emerald-300 bg-emerald-500/20 [--toy-shadow:#0f766e] text-white"
+                        ? "border-emerald-300 bg-gradient-to-b from-emerald-400/35 to-emerald-900/50 [--toy-shadow:#0f766e] text-white"
                         : isCurrent
-                          ? "border-amber-300 bg-gradient-to-b from-amber-400/35 to-[#172038] [--toy-shadow:#b45309] text-white ring-4 ring-amber-400/40 animate-pulse"
+                          ? `border-amber-300 bg-gradient-to-b from-amber-300/45 to-amber-700/40 [--toy-shadow:#b45309] text-white ring-4 ring-amber-400/45 ${reducedMotion ? "" : "animate-pulse"}`
                           : isMela
-                            ? "border-pink-400 bg-pink-500/20 [--toy-shadow:#9d174d] text-white"
+                            ? "border-pink-300 bg-gradient-to-b from-pink-400/35 to-purple-900/50 [--toy-shadow:#9d174d] text-white"
                             : "border-slate-500 bg-[#172038] [--toy-shadow:#0f172a] text-white"
                   }`}
                 >
+                  {isMela && (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -top-2.5 -right-2 flex h-6 w-6 items-center justify-center rounded-full border-2 shadow-md ${
+                        isCompleted
+                          ? "border-amber-200 bg-amber-400 text-slate-950"
+                          : "border-pink-200/70 bg-pink-600 text-white"
+                      }`}
+                    >
+                      <Gift className="h-3.5 w-3.5" />
+                    </span>
+                  )}
                   {!unlocked ? (
                     <>
                       <Lock className="h-5 w-5 text-slate-400" aria-hidden="true" />
@@ -441,13 +499,15 @@ export function LevelMap({
             <div className="grid flex-1 grid-cols-2 gap-2 overflow-y-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {ACHIEVEMENTS.map((a) => {
                 const unlocked = a.isUnlocked(achCtx);
+                const prog = a.getProgress?.(achCtx);
+                const pct = prog ? Math.min(100, Math.round((prog.current / Math.max(1, prog.target)) * 100)) : unlocked ? 100 : 0;
                 return (
                   <div
                     key={a.id}
-                    className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2.5 text-center ${
+                    className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2.5 text-center transition-transform ${
                       unlocked
-                        ? "border-amber-400/70 bg-amber-400/12 text-white"
-                        : "border-slate-700/70 bg-[#0f1629]/80 text-slate-400 opacity-70"
+                        ? "border-amber-400/80 bg-gradient-to-b from-amber-400/20 to-amber-500/5 text-white shadow-[0_3px_0_rgba(180,83,9,0.5)]"
+                        : "border-slate-700/70 bg-[#0f1629]/80 text-slate-400 opacity-85"
                     }`}
                   >
                     {renderBadgeIcon(a.icon, unlocked)}
@@ -457,6 +517,24 @@ export function LevelMap({
                     <span className="text-[10px] font-semibold leading-tight opacity-85">
                       {lang === "hi" ? a.descHi : a.descEn}
                     </span>
+                    {!unlocked && prog && (
+                      <div className="mt-1 flex w-full flex-col items-center gap-0.5">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                          <div
+                            className="h-full rounded-full bg-sky-400/80 transition-[width] duration-300"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                        <span className="text-[9px] font-black tabular-nums text-sky-300">
+                          {prog.current}/{prog.target}
+                        </span>
+                      </div>
+                    )}
+                    {unlocked && (
+                      <span className="mt-0.5 rounded-full bg-amber-400/25 px-2 py-0.5 text-[9px] font-black text-amber-200">
+                        {lang === "hi" ? "✓ मिला!" : "✓ Earned!"}
+                      </span>
+                    )}
                   </div>
                 );
               })}
