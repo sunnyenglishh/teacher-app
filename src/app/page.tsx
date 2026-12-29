@@ -835,7 +835,7 @@ export default function VaigyanikUnclePage() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex flex-col min-w-0">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      {currentQ.colorSwatch && (
+                      {currentQ.colorSwatch && phase === "solved" && (
                         <span
                           aria-label="Color preview"
                           className="h-8 w-8 shrink-0 rounded-full border-2 border-white/90 shadow-md"

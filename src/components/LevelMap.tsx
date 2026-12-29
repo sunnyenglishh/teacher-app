@@ -229,14 +229,14 @@ export function LevelMap({
                 setWorldNum(w.worldNumber);
                 setChapterNum(1);
               }}
-              className={`flex min-h-[48px] min-w-[54px] shrink-0 flex-col items-center justify-center rounded-2xl border-2 px-2 py-1 text-center transition cursor-pointer ${
+              className={`flex min-h-[48px] min-w-[70px] shrink-0 flex-col items-center justify-center rounded-2xl border-2 px-2.5 py-1 text-center transition cursor-pointer ${
                 active
                   ? "border-amber-400 bg-amber-400/20 text-amber-200"
                   : "border-slate-700/80 bg-[#172038] text-slate-300 hover:border-slate-500"
               }`}
             >
-              <span className="text-xs font-black tabular-nums leading-none">
-                {lang === "hi" ? `दु ${w.worldNumber}` : `W${w.worldNumber}`}
+              <span className="text-[11px] font-black tabular-nums leading-none whitespace-nowrap">
+                {lang === "hi" ? `दुनिया ${w.worldNumber}` : `World ${w.worldNumber}`}
               </span>
               <span className="mt-0.5 text-[9px] font-bold opacity-80 leading-none">
                 {ws > 0 ? `★${ws}` : lang === "hi" ? w.ageHi.split(" ")[0] : w.ageEn.split(" ")[0]}

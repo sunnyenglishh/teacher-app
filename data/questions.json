@@ -2439,7 +2439,7 @@
   {
     "id": 124,
     "category": "english",
-    "prompt": "Which bird flies?",
+    "prompt": "इनमें से आसमान में कौन उड़ता है?",
     "options": [
       "Bird",
       "Fish",
@@ -2447,7 +2447,7 @@
       "Cow"
     ],
     "answer": "Bird",
-    "promptEn": "Which bird flies?",
+    "promptEn": "Which one can fly in the sky?",
     "optionsEn": [
       "Bird",
       "Fish",
@@ -4102,7 +4102,7 @@
   {
     "id": 211,
     "category": "colors",
-    "prompt": "लाल टमाटर का रंग चुनें!",
+    "prompt": "पके हुए टमाटर का रंग चुनें!",
     "colorSwatch": "#ef4444",
     "options": [
       "लाल (Red)",
@@ -4142,7 +4142,7 @@
   {
     "id": 213,
     "category": "colors",
-    "prompt": "हरी घास का रंग चुनें!",
+    "prompt": "बगीचे की घास का रंग चुनें!",
     "colorSwatch": "#22c55e",
     "options": [
       "हरा (Green)",
@@ -4151,7 +4151,7 @@
       "सफ़ेद (White)"
     ],
     "answer": "हरा (Green)",
-    "promptEn": "Pick the color of green grass!",
+    "promptEn": "Pick the color of garden grass.",
     "optionsEn": [
       "Green",
       "Red",
@@ -4182,7 +4182,7 @@
   {
     "id": 215,
     "category": "colors",
-    "prompt": "सफ़ेद खरगोश का रंग चुनें!",
+    "prompt": "ताज़े दूध और रुई का रंग चुनें!",
     "colorSwatch": "#f8fafc",
     "options": [
       "सफ़ेद (White)",
@@ -4191,7 +4191,7 @@
       "बैंगनी (Purple)"
     ],
     "answer": "सफ़ेद (White)",
-    "promptEn": "Pick the color of a white rabbit!",
+    "promptEn": "Pick the color of fresh milk.",
     "optionsEn": [
       "White",
       "Red",
@@ -4211,7 +4211,7 @@
       "गुलाबी (Pink)"
     ],
     "answer": "नारंगी (Orange)",
-    "promptEn": "Pick the color of an orange!",
+    "promptEn": "Pick the color of a ripe carrot.",
     "optionsEn": [
       "Orange",
       "Blue",
