@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 2,
+  "batchId": "2026-12-31_sheru_lion_hi_en_colab",
+  "character": "sheru",
+  "displayNameHi": "शेरू सर",
+  "displayNameEn": "Sheru Sir",
+  "targetPlatform": "google_colab_t4",
+  "model": "maya-research/maya2-native",
+  "voice": "Ritvik",
+  "voiceAlternatives": ["Abhay", "Akshat"],
+  "voiceSelectionReason": "Ritvik is in both backend MAYA2_VOICE_CATALOG and data/voice_profiles.json allAvailableMaya2Voices, already auditioned in both Hindi (maya2_audition_48, crisp 1.68-2.16s pacing) and English (maya2_casting_test, aud_ritvik_en). Distinct from Satvik (shared by scientist/aryabhata/danda_sir/gappu_robot). Warm, energetic, kid-safe pacing without heavy or intimidating timbre.",
+  "voiceStyle": "Warm, playful, energetic, confident Indian male lion teacher (friendly Pixar kids voice, never intimidating)",
+  "audioStandard": {
+    "sampleRate": 24000,
+    "channels": 1,
+    "bitrate": "64k",
+    "fadeInSec": 0.008,
+    "fadeOutSec": 0.03,
+    "trailingSilencePadSec": 0.08,
+    "targetLufs": -14,
+    "ffmpegFilter": "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.008,areverse,afade=t=in:st=0:d=0.03,areverse,apad=pad_dur=0.08"
+  },
+  "outFolders": {
+    "hi": "v/sheru/hi",
+    "en": "v/sheru/en"
+  },
+  "kidSafetyGuardrails": {
+    "ages": "3-12",
+    "noMafiaOrThreats": true,
+    "noWeaponsOrViolence": true,
+    "noMoneyBragging": true,
+    "noGuiltLines": true,
+    "offlineBreakMissionsIncluded": true
+  },
+  "clips": [
+    {
+      "id": "sheru_welcome_1",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "welcome",
+      "type": "sentence",
+      "text": "साइड हो जाओ सवालों, शेरू आ गया! नमस्ते दोस्त, मैं हूँ शेरू सर, तुम्हारा नया सीखने वाला साथी!"
+    },
+    {
+      "id": "en_sheru_welcome",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "welcome",
+      "type": "sentence",
+      "text": "Make way, questions! Sheru is here! Hi friend, I am Sheru Sir, your new learning buddy!"
+    },
+    {
+      "id": "pick_sheru_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "pick",
+      "type": "sentence",
+      "text": "वाह! तुमने शेर को चुना? क्या कमाल की पसंद है! चलो, दिमाग़ की दहाड़ शुरू करें!"
+    },
+    {
+      "id": "pick_sheru_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "pick",
+      "type": "sentence",
+      "text": "You picked the lion? Excellent choice! Let's make those brains roar!"
+    },
+    {
+      "id": "sheru_correct_1",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "correct",
+      "type": "sentence",
+      "text": "धड़ाम-धूम, दिमाग़ बूम! बिल्कुल सही!"
+    },
+    {
+      "id": "sheru_correct_2",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "correct",
+      "type": "sentence",
+      "text": "वाह! ये तो शेर वाली सोच है! पंजा मिलाओ!"
+    },
+    {
+      "id": "sheru_correct_3",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "correct",
+      "type": "sentence",
+      "text": "बिल्कुल सही! मेरा चश्मा उड़ गया!"
+    },
+    {
+      "id": "en_sheru_ok_1",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "correct",
+      "type": "sentence",
+      "text": "Ka-boom, brain zoom! Spot on!"
+    },
+    {
+      "id": "en_sheru_ok_2",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "correct",
+      "type": "sentence",
+      "text": "Wow, that is lion-level thinking! Paw five!"
+    },
+    {
+      "id": "en_sheru_ok_3",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "correct",
+      "type": "sentence",
+      "text": "Spot on! You blew my shades right off!"
+    },
+    {
+      "id": "sheru_wrong_1",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "wrong",
+      "type": "sentence",
+      "text": "एक और ट्राय, शेर वाला ट्राय! तुम कर सकते हो!"
+    },
+    {
+      "id": "sheru_wrong_2",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "wrong",
+      "type": "sentence",
+      "text": "कोई बात नहीं, ग़लती से ही रास्ता दिखता है। फिर से देखो!"
+    },
+    {
+      "id": "sheru_wrong_3",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "wrong",
+      "type": "sentence",
+      "text": "ये वाला सवाल थोड़ा चालाक है! चलो साथ मिलकर हल करते हैं!"
+    },
+    {
+      "id": "en_sheru_wrong_1",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "wrong",
+      "type": "sentence",
+      "text": "One more try, lion style! You have got this!"
+    },
+    {
+      "id": "en_sheru_wrong_2",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "wrong",
+      "type": "sentence",
+      "text": "Not yet! Mistakes show us the way, let's look again!"
+    },
+    {
+      "id": "en_sheru_wrong_3",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "wrong",
+      "type": "sentence",
+      "text": "This one is a tricky fellow! Let's crack it together!"
+    },
+    {
+      "id": "sheru_farewell_1",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "farewell",
+      "type": "sentence",
+      "text": "दहाड़ कल, कमाल कल! अब आँखों को आराम दो और बाहर खेलो!"
+    },
+    {
+      "id": "en_sheru_farewell",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "farewell",
+      "type": "sentence",
+      "text": "Roar again tomorrow! Rest your eyes and go play!"
+    },
+    {
+      "id": "sheru_break_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "farewell",
+      "type": "sentence",
+      "text": "शेरू की दहाड़ छुट्टी! पानी पियो, आँखों को आराम दो और बाहर खेलो!"
+    },
+    {
+      "id": "en_sheru_break",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "farewell",
+      "type": "sentence",
+      "text": "Sheru's roaring break time! Drink some water, rest your eyes, and go play!"
+    },
+    {
+      "id": "sheru_bye_mission_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "farewell",
+      "type": "sentence",
+      "text": "आँखों को आराम, बाहर खेलो! आज का मिशन कमाल था, दोस्त!"
+    },
+    {
+      "id": "en_sheru_bye_mission",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "farewell",
+      "type": "sentence",
+      "text": "Eyes rested, time to play outside! Awesome mission today, friend!"
+    },
+    {
+      "id": "sheru_funny_meow",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "catchphrase",
+      "type": "sentence",
+      "text": "मेरी दहाड़ सुनो... म्याऊँ! अरे, ग़लत वाली!"
+    },
+    {
+      "id": "en_sheru_funny_meow",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "catchphrase",
+      "type": "sentence",
+      "text": "Hear my mighty roar... meow! Oops, wrong one!"
+    },
+    {
+      "id": "sheru_challenge_1",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "catchphrase",
+      "type": "sentence",
+      "text": "दिमाग़ की बोली लगाओ! घर में तीन गोल चीज़ें ढूँढो!"
+    },
+    {
+      "id": "en_sheru_challenge_1",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "catchphrase",
+      "type": "sentence",
+      "text": "Place your brain bid! Go find three round things at home!"
+    },
+    {
+      "id": "sheru_joke_math",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "joke",
+      "type": "sentence",
+      "text": "मैंने कहा दो और दो पाँच? पकड़ो मुझे, मेरा दिमाग़ फ़िसल गया!"
+    },
+    {
+      "id": "en_sheru_joke_math",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "joke",
+      "type": "sentence",
+      "text": "Did I just say two plus two is five? Catch me, my brain slipped!"
+    },
+    {
+      "id": "sheru_effort_praise",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "encouragement",
+      "type": "sentence",
+      "text": "तुमने मेहनत की, अटके, फिर भी कोशिश की। यही है शेर वाली बात!"
+    },
+    {
+      "id": "en_sheru_effort_praise",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "encouragement",
+      "type": "sentence",
+      "text": "You worked hard, got stuck, and still tried again. That is the real lion spirit!"
+    },
+    {
+      "id": "sheru_streak_3",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "streak",
+      "type": "sentence",
+      "text": "वाह भाई वाह! लगातार तीन सही! धड़ाम-धूम, दिमाग़ बूम!"
+    },
+    {
+      "id": "en_sheru_streak_3",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "streak",
+      "type": "sentence",
+      "text": "Three in a row! Ka-boom, brain zoom! You are unstoppable!"
+    },
+    {
+      "id": "sheru_wait_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "wait",
+      "type": "sentence",
+      "text": "आराम से सोचो दोस्त, शेरू सर यहीं इंतज़ार कर रहे हैं!"
+    },
+    {
+      "id": "en_sheru_wait",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "wait",
+      "type": "sentence",
+      "text": "Take your time, friend! Sheru Sir is right here waiting!"
+    },
+    {
+      "id": "subintro_sheru_math_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "शेरू सर के साथ अब गणित का जादू खेलें!"
+    },
+    {
+      "id": "subintro_sheru_math_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "Let us play fun math with Sheru Sir!"
+    },
+    {
+      "id": "subintro_sheru_english_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "आओ शेरू सर के साथ अंग्रेज़ी के शब्द सीखें!"
+    },
+    {
+      "id": "subintro_sheru_english_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "Let us learn fun English words with Sheru Sir!"
+    },
+    {
+      "id": "subintro_sheru_hindi_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "चलो शेरू सर के साथ प्यारी हिंदी पढ़ें!"
+    },
+    {
+      "id": "subintro_sheru_hindi_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "Let us learn cheerful Hindi with Sheru Sir!"
+    },
+    {
+      "id": "subintro_sheru_science_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "शेरू सर के साथ आज विज्ञान की खोज करें!"
+    },
+    {
+      "id": "subintro_sheru_science_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "Let us explore science together with Sheru Sir!"
+    },
+    {
+      "id": "subintro_sheru_colors_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "आओ शेरू सर के साथ रंगों की दुनिया देखें!"
+    },
+    {
+      "id": "subintro_sheru_colors_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "Let us explore colorful worlds with Sheru Sir!"
+    },
+    {
+      "id": "subintro_sheru_writing_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "चलो शेरू सर के साथ सुलेख लिखना सीखें!"
+    },
+    {
+      "id": "subintro_sheru_writing_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "subject_intro",
+      "type": "sentence",
+      "text": "Let us trace and write together with Sheru Sir!"
+    },
+    {
+      "id": "slate_sheru_start_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "slate_guide",
+      "type": "sentence",
+      "text": "आराम से पूरा अक्षर बनाओ, शेरू सर देख रहे हैं!"
+    },
+    {
+      "id": "slate_sheru_start_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "slate_guide",
+      "type": "sentence",
+      "text": "Take your time and draw the whole letter, Sheru style!"
+    },
+    {
+      "id": "slate_sheru_retry_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "slate_guide",
+      "type": "sentence",
+      "text": "एक और ट्राय, शेर वाला ट्राय! फिर से लाइन खींचो!"
+    },
+    {
+      "id": "slate_sheru_retry_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "slate_guide",
+      "type": "sentence",
+      "text": "One more try, lion style! Trace that stroke again!"
+    },
+    {
+      "id": "slate_sheru_good_hi",
+      "lang": "hi",
+      "speaker": "sheru",
+      "category": "slate_guide",
+      "type": "sentence",
+      "text": "धड़ाम-धूम! क्या सुंदर अक्षर लिखा, पंजा मिलाओ!"
+    },
+    {
+      "id": "slate_sheru_good_en",
+      "lang": "en",
+      "speaker": "sheru",
+      "category": "slate_guide",
+      "type": "sentence",
+      "text": "Ka-boom! Beautifully traced! Paw five!"
+    }
+  ]
+}

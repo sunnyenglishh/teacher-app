@@ -1,0 +1,25 @@
+{
+  "character": "sheru",
+  "displayNameHi": "शेरू सर",
+  "displayNameEn": "Sheru Sir",
+  "voiceStyle": "Warm, playful, confident, theatrical Indian male lion teacher (friendly, never intimidating, Pixar kids voice)",
+  "clips": [
+    { "id": "sheru_welcome_1", "lang": "hi", "text": "साइड हो जाओ सवालों, शेरू आ गया! नमस्ते दोस्त, मैं हूँ शेरू सर, तुम्हारा नया सीखने वाला साथी!" },
+    { "id": "en_sheru_welcome", "lang": "en", "text": "Make way, questions! Sheru is here! Hi friend, I am Sheru Sir, your new learning buddy!" },
+    { "id": "pick_sheru_hi", "lang": "hi", "text": "वाह! तुमने शेर को चुना? क्या कमाल की पसंद है! चलो, दिमाग़ की दहाड़ शुरू करें!" },
+    { "id": "pick_sheru_en", "lang": "en", "text": "You picked the lion? Excellent choice! Let's make those brains roar!" },
+    { "id": "sheru_correct_1", "lang": "hi", "text": "धड़ाम-धूम, दिमाग़ बूम! बिल्कुल सही!" },
+    { "id": "sheru_correct_2", "lang": "hi", "text": "वाह! ये तो शेर वाली सोच है! पंजा मिलाओ!" },
+    { "id": "sheru_correct_3", "lang": "hi", "text": "बिल्कुल सही! मेरा चश्मा उड़ गया!" },
+    { "id": "en_sheru_ok_1", "lang": "en", "text": "Ka-boom, brain zoom! Spot on!" },
+    { "id": "en_sheru_ok_2", "lang": "en", "text": "Wow, that is lion-level thinking! Paw five!" },
+    { "id": "sheru_wrong_1", "lang": "hi", "text": "एक और ट्राय, शेर वाला ट्राय! तुम कर सकते हो!" },
+    { "id": "sheru_wrong_2", "lang": "hi", "text": "कोई बात नहीं, ग़लती से ही रास्ता दिखता है। फिर से देखो!" },
+    { "id": "en_sheru_wrong_1", "lang": "en", "text": "One more try, lion style! You have got this!" },
+    { "id": "en_sheru_wrong_2", "lang": "en", "text": "Not yet! Mistakes show us the way, let's look again!" },
+    { "id": "sheru_farewell_1", "lang": "hi", "text": "दहाड़ कल, कमाल कल! अब आँखों को आराम दो और बाहर खेलो!" },
+    { "id": "en_sheru_farewell", "lang": "en", "text": "Roar again tomorrow! Rest your eyes and go play!" },
+    { "id": "sheru_funny_meow", "lang": "hi", "text": "मेरी दहाड़ सुनो... म्याऊँ! अरे, ग़लत वाली!" },
+    { "id": "sheru_challenge_1", "lang": "hi", "text": "दिमाग़ की बोली लगाओ! घर में तीन गोल चीज़ें ढूँढो!" }
+  ]
+}
