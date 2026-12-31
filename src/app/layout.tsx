@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import { CapacitorBridge } from "@/components/CapacitorBridge";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakarta.variable} ${notoDevanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <CapacitorBridge />
         {children}
         <script
           dangerouslySetInnerHTML={{

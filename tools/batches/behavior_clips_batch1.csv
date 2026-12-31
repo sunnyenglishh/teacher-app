@@ -1,0 +1,67 @@
+﻿teacher,lang,key,variant,file,text
+sheru,hi,hint_look,1,behavior/sheru/hi/hint_look_1.mp3,चश्मा नीचे… एक बार और ध्यान से देखो।
+sheru,hi,hint_look,2,behavior/sheru/hi/hint_look_2.mp3,"आराम से। शेर भी पहले देखता है, फिर छलाँग लगाता है।"
+sheru,hi,hint_together,1,behavior/sheru/hi/hint_together_1.mp3,"चलो, इसे साथ में सोचते हैं।"
+sheru,hi,hint_together,2,behavior/sheru/hi/hint_together_2.mp3,शेरू साथ है। धीरे-धीरे करते हैं।
+sheru,hi,one_extra,1,behavior/sheru/hi/one_extra.mp3,बहुत पास! बस एक ज़्यादा हो गया।
+sheru,hi,one_short,1,behavior/sheru/hi/one_short.mp3,बहुत पास! बस एक और चाहिए।
+sheru,hi,memory_win,1,behavior/sheru/hi/memory_win_1.mp3,पिछली बार ये मुश्किल था। आज तो कमाल कर दिया!
+sheru,hi,memory_win,2,behavior/sheru/hi/memory_win_2.mp3,"वाह! जो कल अटका था, आज पकड़ में आ गया।"
+sheru,hi,memory_retry,1,behavior/sheru/hi/memory_retry.mp3,"ये वाला याद है? चलो, एक और कोशिश करते हैं।"
+sheru,hi,interrupt_ack,1,behavior/sheru/hi/interrupt_ack_1.mp3,"जी, बोलो! मैं रुक गया।"
+sheru,hi,interrupt_ack,2,behavior/sheru/hi/interrupt_ack_2.mp3,"अरे, पकड़ लिया! चलो, आगे बढ़ते हैं।"
+sheru,en,hint_look,1,behavior/sheru/en/hint_look_1.mp3,Shades down. Take one more careful look.
+sheru,en,hint_look,2,behavior/sheru/en/hint_look_2.mp3,"Easy does it. A lion looks first, then leaps."
+sheru,en,hint_together,1,behavior/sheru/en/hint_together_1.mp3,Let's think about this one together.
+sheru,en,hint_together,2,behavior/sheru/en/hint_together_2.mp3,Sheru is with you. We'll go slowly.
+sheru,en,one_extra,1,behavior/sheru/en/one_extra.mp3,So close! Just one too many.
+sheru,en,one_short,1,behavior/sheru/en/one_short.mp3,So close! We need just one more.
+sheru,en,memory_win,1,behavior/sheru/en/memory_win_1.mp3,This one was tricky last time. Look at you now!
+sheru,en,memory_win,2,behavior/sheru/en/memory_win_2.mp3,"Wow! It was hard before, and today you got it."
+sheru,en,memory_retry,1,behavior/sheru/en/memory_retry.mp3,Remember this one? Let's give it another go.
+sheru,en,interrupt_ack,1,behavior/sheru/en/interrupt_ack_1.mp3,"Yes, tell me! I've stopped."
+sheru,en,interrupt_ack,2,behavior/sheru/en/interrupt_ack_2.mp3,"Oh, you caught me! Let's carry on."
+meethi_madam,hi,hint_look,1,behavior/meethi_madam/hi/hint_look_1.mp3,कोई जल्दी नहीं। एक बार प्यार से फिर देखो।
+meethi_madam,hi,hint_look,2,behavior/meethi_madam/hi/hint_look_2.mp3,"ध्यान से देखो, आप कर सकते हो।"
+meethi_madam,hi,hint_together,1,behavior/meethi_madam/hi/hint_together_1.mp3,"चलो, हम दोनों मिलकर सोचते हैं।"
+meethi_madam,hi,hint_together,2,behavior/meethi_madam/hi/hint_together_2.mp3,मैं साथ हूँ। धीरे-धीरे करते हैं।
+meethi_madam,hi,one_extra,1,behavior/meethi_madam/hi/one_extra.mp3,बहुत अच्छी कोशिश! बस एक ज़्यादा हो गया।
+meethi_madam,hi,one_short,1,behavior/meethi_madam/hi/one_short.mp3,बहुत अच्छी कोशिश! बस एक और चाहिए।
+meethi_madam,hi,memory_win,1,behavior/meethi_madam/hi/memory_win_1.mp3,पिछली बार ये कठिन लगा था। आज आपने कर दिखाया!
+meethi_madam,hi,memory_win,2,behavior/meethi_madam/hi/memory_win_2.mp3,अरे वाह! आपकी मेहनत रंग लाई।
+meethi_madam,hi,memory_retry,1,behavior/meethi_madam/hi/memory_retry.mp3,"ये सवाल याद है? आइए, फिर से कोशिश करें।"
+meethi_madam,hi,interrupt_ack,1,behavior/meethi_madam/hi/interrupt_ack_1.mp3,"हाँ बेटा, मैं सुन रही हूँ।"
+meethi_madam,hi,interrupt_ack,2,behavior/meethi_madam/hi/interrupt_ack_2.mp3,"ठीक है, आगे चलते हैं।"
+meethi_madam,en,hint_look,1,behavior/meethi_madam/en/hint_look_1.mp3,No hurry at all. Have another gentle look.
+meethi_madam,en,hint_look,2,behavior/meethi_madam/en/hint_look_2.mp3,Look carefully. You can do this.
+meethi_madam,en,hint_together,1,behavior/meethi_madam/en/hint_together_1.mp3,"Let's think about it, you and me."
+meethi_madam,en,hint_together,2,behavior/meethi_madam/en/hint_together_2.mp3,I'm right here. We'll take it slowly.
+meethi_madam,en,one_extra,1,behavior/meethi_madam/en/one_extra.mp3,Lovely try! That's just one too many.
+meethi_madam,en,one_short,1,behavior/meethi_madam/en/one_short.mp3,Lovely try! We need just one more.
+meethi_madam,en,memory_win,1,behavior/meethi_madam/en/memory_win_1.mp3,This felt hard last time. Today you did it!
+meethi_madam,en,memory_win,2,behavior/meethi_madam/en/memory_win_2.mp3,"Oh, wonderful! All that practice worked."
+meethi_madam,en,memory_retry,1,behavior/meethi_madam/en/memory_retry.mp3,Remember this question? Let's try it again.
+meethi_madam,en,interrupt_ack,1,behavior/meethi_madam/en/interrupt_ack_1.mp3,"Yes, dear, I'm listening."
+meethi_madam,en,interrupt_ack,2,behavior/meethi_madam/en/interrupt_ack_2.mp3,"All right, let's move along."
+scientist,hi,hint_look,1,behavior/scientist/hi/hint_look_1.mp3,"रुको, रुको! एक बार और जाँच करते हैं।"
+scientist,hi,hint_look,2,behavior/scientist/hi/hint_look_2.mp3,वैज्ञानिक पहले ध्यान से देखते हैं। तुम भी देखो!
+scientist,hi,hint_together,1,behavior/scientist/hi/hint_together_1.mp3,"चलो, मिलकर एक प्रयोग करते हैं!"
+scientist,hi,hint_together,2,behavior/scientist/hi/hint_together_2.mp3,मेरी लैब में हम साथ-साथ सोचते हैं।
+scientist,hi,one_extra,1,behavior/scientist/hi/one_extra.mp3,"अरे, बस एक ज़्यादा! प्रयोग लगभग सफल।"
+scientist,hi,one_short,1,behavior/scientist/hi/one_short.mp3,"अरे, बस एक कम! एक और जोड़कर देखो।"
+scientist,hi,memory_win,1,behavior/scientist/hi/memory_win_1.mp3,पिछली बार ये पहेली थी। आज तुमने सुलझा दी!
+scientist,hi,memory_win,2,behavior/scientist/hi/memory_win_2.mp3,एंटीना चमक उठा! आज ये सही हो गया।
+scientist,hi,memory_retry,1,behavior/scientist/hi/memory_retry.mp3,ये प्रयोग याद है? चलो दोबारा करते हैं!
+scientist,hi,interrupt_ack,1,behavior/scientist/hi/interrupt_ack_1.mp3,"हाँ-हाँ, बताओ!"
+scientist,hi,interrupt_ack,2,behavior/scientist/hi/interrupt_ack_2.mp3,ठीक है! अगला प्रयोग!
+scientist,en,hint_look,1,behavior/scientist/en/hint_look_1.mp3,Hold on! Let's check that once more.
+scientist,en,hint_look,2,behavior/scientist/en/hint_look_2.mp3,Scientists look closely first. Your turn!
+scientist,en,hint_together,1,behavior/scientist/en/hint_together_1.mp3,Let's run a little experiment together!
+scientist,en,hint_together,2,behavior/scientist/en/hint_together_2.mp3,"In my lab, we think as a team."
+scientist,en,one_extra,1,behavior/scientist/en/one_extra.mp3,"Oh, just one too many! Almost there."
+scientist,en,one_short,1,behavior/scientist/en/one_short.mp3,"Oh, just one short! Try adding one more."
+scientist,en,memory_win,1,behavior/scientist/en/memory_win_1.mp3,This was a puzzle last time. Today you solved it!
+scientist,en,memory_win,2,behavior/scientist/en/memory_win_2.mp3,My antenna is glowing! You got it today.
+scientist,en,memory_retry,1,behavior/scientist/en/memory_retry.mp3,Remember this experiment? Let's try it again!
+scientist,en,interrupt_ack,1,behavior/scientist/en/interrupt_ack_1.mp3,"Yes, yes, go ahead!"
+scientist,en,interrupt_ack,2,behavior/scientist/en/interrupt_ack_2.mp3,Right! Next experiment!

@@ -16,7 +16,8 @@
     "aryabhata": "Satvik",
     "danda_sir": "Satvik",
     "gappu_robot": "Satvik",
-    "guddi": "Ahana"
+    "guddi": "Ahana",
+    "sheru": "Ritvik"
   },
   "notes": "Single Source of Truth: Meethi Madam (female) uses 100% Ahana; ALL 4 male/robot teachers share 100% Satvik (bilingual HI+EN, -14 LUFS) first so ZERO voices ever mix or drop in volume. Distinct male Maya 2 voices can be upgraded later per complete pack.",
   "packs": {
@@ -43,6 +44,10 @@
     "guddi": {
       "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "sharing_ahana_until_shifted" },
       "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ahana", "status": "sharing_ahana_until_shifted" }
+    },
+    "sheru": {
+      "hi": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ritvik", "status": "personality_52_merged" },
+      "en": { "activeVersion": "v0-legacy-mixed", "targetEngine": "maya2", "targetVoice": "Ritvik", "status": "personality_52_merged" }
     }
   }
 }

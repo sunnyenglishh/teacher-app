@@ -7,13 +7,24 @@ import { dataLoader } from "./services/dataLoader.js";
 import { handleQuestionsRoute } from "./routes/questions.routes.js";
 import { handleAudioAuditRoute, handleAudioManifestRoute } from "./routes/audio.routes.js";
 import { handleTeachersRoute } from "./routes/teachers.routes.js";
+import { handleGetDialoguePack } from "./routes/dialogues.routes.js";
 import { handleGetProgress, handlePostProgress } from "./routes/progress.routes.js";
+import { handlePostBugReport } from "./routes/reports.routes.js";
 import { getSttStatus, handleSttRoute } from "./routes/stt.routes.js";
 import {
+  handleAdminActivateDialogue,
   handleAdminColabBatch,
   handleAdminCreateQuestion,
   handleAdminDeleteQuestion,
+  handleAdminListDialogues,
   handleAdminListProgress,
+  handleAdminListReports,
+  handleAdminQaCancel,
+  handleAdminQaGetRun,
+  handleAdminQaStart,
+  handleAdminQaSuites,
+  handleAdminResolveReport,
+  handleAdminSaveDialogue,
   handleAdminUpdateTeacherVoice,
   MAYA2_VOICE_CATALOG,
 } from "./routes/admin.routes.js";
@@ -128,6 +139,98 @@ export async function handleRequest(req, res) {
       return sendJson(res, r.status, r.body);
     }
 
+    if (req.method === "GET" && p === "/api/admin/reports") {
+      const r = handleAdminListReports(url);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "POST" && p === "/api/admin/reports/resolve") {
+      const body = await readBody(req);
+      const r = handleAdminResolveReport(body);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p === "/api/admin/dialogues") {
+      const r = handleAdminListDialogues(url);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "POST" && p === "/api/admin/dialogues") {
+      const body = await readBody(req);
+      const r = handleAdminSaveDialogue(body);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "POST" && p === "/api/admin/dialogues/activate") {
+      const body = await readBody(req);
+      const r = handleAdminActivateDialogue(body);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p === "/api/admin/qa/suites") {
+      const r = handleAdminQaSuites();
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p === "/api/admin/qa/audio-report") {
+      const reportFile = path.resolve(ENV.PUBLIC_DIR, "..", "backend", "storage", "audio_qa_report.json");
+      if (!fs.existsSync(reportFile)) {
+        return sendJson(res, 200, { ok: true, report: { source: "none", totalScanned: 0, flaggedCount: 0, items: [] } });
+      }
+      const report = JSON.parse(fs.readFileSync(reportFile, "utf8"));
+      return sendJson(res, 200, { ok: true, report });
+    }
+
+    if (req.method === "POST" && p === "/api/admin/qa/audio-report") {
+      const body = await readBody(req);
+      const items = Array.isArray(body?.items) ? body.items : null;
+      if (!items) {
+        return sendJson(res, 400, { ok: false, error: "Expected JSON with an items[] array from tools/audio_qa_report.json." });
+      }
+      const report = {
+        generatedAt: new Date().toISOString(),
+        source: String(body?.source || "uploaded_colab_json"),
+        note: String(body?.note || "Google Colab ऑडियो जाँच से अपलोड की गई रिपोर्ट।"),
+        totalScanned: Number(body?.totalScanned || items.length),
+        flaggedCount: items.length,
+        items: items.slice(0, 1000),
+      };
+      const reportFile = path.resolve(ENV.PUBLIC_DIR, "..", "backend", "storage", "audio_qa_report.json");
+      fs.mkdirSync(path.dirname(reportFile), { recursive: true });
+      fs.writeFileSync(reportFile, JSON.stringify(report, null, 2), "utf8");
+      return sendJson(res, 200, { ok: true, report });
+    }
+
+    if (req.method === "GET" && p === "/api/admin/audio-file") {
+      const rel = String(url.searchParams.get("file") || "").replace(/^\/+/, "");
+      const audioRoot = path.resolve(ENV.PUBLIC_DIR, "audio");
+      const target = path.resolve(ENV.PUBLIC_DIR, rel);
+      if (!target.startsWith(audioRoot + path.sep) || !target.endsWith(".mp3") || !fs.existsSync(target)) {
+        return sendJson(res, 404, { ok: false, error: "Audio file not found." });
+      }
+      res.writeHead(200, { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" });
+      fs.createReadStream(target).pipe(res);
+      return;
+    }
+
+    if (req.method === "POST" && p === "/api/admin/qa/runs") {
+      const body = await readBody(req);
+      const r = handleAdminQaStart(body);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "POST" && p.startsWith("/api/admin/qa/runs/") && p.endsWith("/cancel")) {
+      const runId = decodeURIComponent(p.slice("/api/admin/qa/runs/".length, -"/cancel".length));
+      const r = handleAdminQaCancel(runId);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p.startsWith("/api/admin/qa/runs/")) {
+      const runId = decodeURIComponent(p.slice("/api/admin/qa/runs/".length));
+      const r = handleAdminQaGetRun(runId);
+      return sendJson(res, r.status, r.body);
+    }
+
     if (req.method === "POST" && p === "/api/admin/questions") {
       const body = await readBody(req);
       const r = await handleAdminCreateQuestion(body);
@@ -153,6 +256,11 @@ export async function handleRequest(req, res) {
 
     if (req.method === "GET" && p === "/api/teachers") {
       const r = handleTeachersRoute();
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "GET" && p === "/api/dialogues") {
+      const r = handleGetDialoguePack(url);
       return sendJson(res, r.status, r.body);
     }
 
@@ -242,6 +350,12 @@ export async function handleRequest(req, res) {
     if (req.method === "POST" && p === "/api/progress") {
       const body = await readBody(req);
       const r = await handlePostProgress(body);
+      return sendJson(res, r.status, r.body);
+    }
+
+    if (req.method === "POST" && p === "/api/reports") {
+      const body = await readBody(req);
+      const r = handlePostBugReport(body, req);
       return sendJson(res, r.status, r.body);
     }
 

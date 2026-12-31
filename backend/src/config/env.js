@@ -20,4 +20,10 @@ export const ENV = {
   STORAGE_FILE: path.resolve(
     process.env.STORAGE_FILE || path.join(BACKEND_ROOT, "storage", "progress_db.json")
   ),
+  DIALOGUE_PACKS_FILE: path.resolve(
+    process.env.DIALOGUE_PACKS_FILE || path.join(BACKEND_ROOT, "storage", "dialogue_packs.json")
+  ),
+  BUG_REPORTS_FILE: path.resolve(
+    process.env.BUG_REPORTS_FILE || path.join(BACKEND_ROOT, "storage", "bug_reports.json")
+  ),
 };

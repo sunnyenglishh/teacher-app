@@ -95,7 +95,7 @@ export interface MathQuestion {
   answer: string;
 }
 
-export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot" | "guddi";
+export type CharacterId = "scientist" | "aryabhata" | "danda_sir" | "meethi_madam" | "gappu_robot" | "guddi" | "sheru";
 
 export type ScientistClip =
   | "idle"
@@ -513,6 +513,7 @@ const EN_WELCOME: Record<CharacterId, string> = {
   meethi_madam: "Hello sweethearts! I'm Sweet Madam! Let's learn and play together!",
   gappu_robot: "Beep-beep! I'm Gappu Robot! Will you be my teacher and play with me?",
   guddi: "Trunks up! I'm Guddi the Elephant! Let's play and learn together!",
+  sheru: "Make way, questions! I'm Sheru Sir! Let's make those brains roar!",
 };
 
 const EN_CORRECT: Record<CharacterId, string[]> = {
@@ -546,6 +547,11 @@ const EN_CORRECT: Record<CharacterId, string[]> = {
     "Yay! My ears are flapping for you, friend!",
     "Wonderful job! Golden star for my best buddy!",
   ],
+  sheru: [
+    "Ka-boom, brain zoom! Spot on, champ!",
+    "Wow! That's lion-level thinking — paw five!",
+    "Spot on! You blew my shades right off!",
+  ],
 };
 
 const EN_WRONG_SATIRE: Record<CharacterId, string[]> = {
@@ -578,6 +584,11 @@ const EN_WRONG_SATIRE: Record<CharacterId, string[]> = {
     "Trunks up, try again! You've got this, friend!",
     "Almost! Let's wiggle our ears and check once more!",
     "No worries at all — let's try it together!",
+  ],
+  sheru: [
+    "One more try, lion style! You've got this!",
+    "Not yet! Mistakes show us the way — let's look again!",
+    "This one's a tricky fellow — let's crack it together!",
   ],
 };
 

@@ -15,12 +15,12 @@ assert.ok(
   "LabScene3D must hide lab.glb's forward BlackboardFrame (z=-0.35)!"
 );
 
-// 2. ALL 5 teacher rooms MUST mount a green board frame at z = -1.52 with surface at +0.045 (-1.475)
+// 2. ALL 6 teacher rooms (incl. Sheru Sir's JungleWaterfallProps) MUST mount a green board frame at z = -1.52 with surface at +0.045 (-1.475)
 const roomCount = (sceneSrc.match(/position=\{\[0,\s*1\.8[0-9],\s*-1\.52\]\}/g) || []).length;
 assert.equal(
   roomCount,
-  5,
-  `Expected all 5 teacher rooms to have a board at z=-1.52, found ${roomCount}!`
+  6,
+  `Expected all 6 teacher rooms to have a board at z=-1.52, found ${roomCount}!`
 );
 
 const surfaceMatch = boardSrc.match(/position=\{\[0\.57,\s*1\.775,\s*(-?\d+\.\d+)\]\}/);
@@ -46,5 +46,5 @@ assert.ok(
 );
 
 console.log(
-  `PASS: 3D Boards & Framing Gate — 5/5 rooms aligned at z=-1.52 (surface -1.475 < BoardView ${boardZ} < Sticks ${stickZ}), lab.glb forward frame hidden, portrait camera guarded, full intro enabled!`
+  `PASS: 3D Boards & Framing Gate — 6/6 rooms aligned at z=-1.52 (surface -1.475 < BoardView ${boardZ} < Sticks ${stickZ}), lab.glb forward frame hidden, portrait camera guarded, full intro enabled!`
 );

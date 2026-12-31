@@ -198,6 +198,31 @@ export const CHARACTER_PROFILES: Record<CharacterProfile["id"], CharacterProfile
     cameraBaseY: 1.22,
     cameraBaseZ: 3.45,
   },
+  sheru: {
+    id: "sheru",
+    displayName: "शेरू सर",
+    originalModelUrl: "/models/sheru_lion.glb?v=1",
+    enhancedModelUrl: undefined,
+    baseSkinRgb: [0.96, 0.72, 0.38],
+    angrySkinRgb: [0.95, 0.56, 0.36],
+    boneMap: SHARED_BONE_MAP,
+    morphMap: SHARED_MORPH_MAP,
+    personality: {
+      warmth: 0.96,
+      energy: 0.95,
+      strictness: 0.12,
+      humor: 0.98,
+      breathRateHz: 0.25,
+      blinkIntervalSec: [2.4, 4.5],
+      saccadeIntervalSec: [1.3, 2.6],
+      gestureAmplitude: 1.18,
+      headNodAmplitude: 1.10,
+      idleVariationSec: [2.5, 4.8],
+    },
+    noseHitboxOffset: [0, 1.50, 0.51],
+    cameraBaseY: 1.58,
+    cameraBaseZ: 3.55,
+  },
 };
 
 export function getCharacterProfile(id: CharacterProfile["id"]): CharacterProfile {

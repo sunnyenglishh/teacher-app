@@ -3,10 +3,14 @@
 // - Network-first for HTML navigation (saves offline fallback for '/')
 // - Never intercepts HTTP Range requests or .json manifests/shards
 // - Cache-first for immutable audio binaries & 3D models & Next static chunks
-const ASSETS = "assets-v1";
-const PAGES = "pages-v1";
+const ASSETS = "assets-v2";
+const PAGES = "pages-v2";
 
 self.addEventListener("install", (event) => {
+  if (self.location.hostname === "localhost" || self.location.hostname === "127.0.0.1") {
+    self.skipWaiting();
+    return;
+  }
   event.waitUntil(
     caches
       .open(PAGES)
@@ -41,6 +45,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Never cache dev server chunks on localhost (Turbopack dev URLs are not content-hashed)
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return;
   if (req.headers.has("range")) return;
 
   // Always network-fresh for JSON manifests, shards, and lipsync cues

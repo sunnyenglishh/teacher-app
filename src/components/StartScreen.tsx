@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Check, Mic, Play, Star, User, FlaskConical } from "lucide-react";
+import { ArrowLeft, Check, Mic, Play, Star, User, FlaskConical, Wrench } from "lucide-react";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { getCharacterProfile } from "@/character/config/profiles";
 import { audioEngine } from "@/lib/audioEngine";
@@ -17,6 +17,7 @@ const TEACHER_ORDER: readonly CharacterId[] = [
   "meethi_madam",
   "gappu_robot",
   "guddi",
+  "sheru",
 ];
 
 const TEACHER_INFO: Record<
@@ -76,6 +77,15 @@ const TEACHER_INFO: Record<
     introEn: "en_guddi_welcome",
     pickHi: "pick_guddi_hi",
     pickEn: "pick_guddi_en",
+  },
+  sheru: {
+    nameHi: "शेरू सर",
+    nameEn: "Sheru Sir",
+    modelUrl: "/models/sheru_lion.glb?v=1",
+    introHi: "intro",
+    introEn: "en_scientist_intro",
+    pickHi: "pick_scientist_hi",
+    pickEn: "pick_scientist_en",
   },
 };
 
@@ -190,6 +200,34 @@ export function TeacherAvatar({ id }: { id: CharacterId }) {
       </svg>
     );
   }
+  if (id === "sheru") {
+    return (
+      <svg viewBox="0 0 80 80" className="h-12 w-12 sm:h-14 sm:w-14 shrink-0" aria-hidden="true">
+        <path d="M18 76 C18 57 28 52 40 52 C52 52 62 57 62 76 Z" fill="#fef3c7" stroke="#d97706" strokeWidth="2.2" />
+        <path d="M35 53 L40 60 L45 53 Z" fill="#38bdf8" />
+        <path d="M33 56 L40 59 L47 56 L47 62 L40 59 L33 62 Z" fill="#ef4444" />
+        <circle cx="40" cy="59" r="2.2" fill="#facc15" />
+        <circle cx="51" cy="64" r="3" fill="#facc15" />
+        <circle cx="40" cy="34" r="24" fill="#d97706" />
+        <circle cx="24" cy="17" r="6" fill="#f4b860" />
+        <circle cx="24" cy="17" r="3.2" fill="#fff0d4" />
+        <circle cx="56" cy="17" r="6" fill="#f4b860" />
+        <circle cx="56" cy="17" r="3.2" fill="#fff0d4" />
+        <circle cx="40" cy="36" r="17" fill="#f4b860" />
+        <rect x="25" y="21" width="13" height="7" rx="3.5" fill="#134e4a" stroke="#0f766e" strokeWidth="1.6" />
+        <rect x="42" y="21" width="13" height="7" rx="3.5" fill="#134e4a" stroke="#0f766e" strokeWidth="1.6" />
+        <line x1="38" y1="24.5" x2="42" y2="24.5" stroke="#0f766e" strokeWidth="1.8" />
+        <circle cx="33" cy="34" r="2.8" fill="#5c3317" />
+        <circle cx="47" cy="34" r="2.8" fill="#5c3317" />
+        <circle cx="32.2" cy="33" r="1" fill="#ffffff" />
+        <circle cx="46.2" cy="33" r="1" fill="#ffffff" />
+        <ellipse cx="35.5" cy="42" rx="5.5" ry="4" fill="#fff0d4" />
+        <ellipse cx="44.5" cy="42" rx="5.5" ry="4" fill="#fff0d4" />
+        <polygon points="36.5,38 43.5,38 40,42" fill="#5c2d16" />
+        <path d="M35 45 Q40 49 45 45" fill="none" stroke="#5c2d16" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 80 80" className="h-12 w-12 sm:h-14 sm:w-14 shrink-0" aria-hidden="true">
       <line x1="40" y1="10" x2="40" y2="18" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
@@ -246,6 +284,7 @@ export interface StartScreenProps {
   onOpenLevels?: () => void;
   onOpenSlate?: () => void;
   onOpenReport?: () => void;
+  onOpenBugReport?: () => void;
   canResume?: boolean;
   onResume?: () => void;
 }
@@ -271,6 +310,7 @@ export function StartScreen({
   onOpenLevels,
   onOpenSlate,
   onOpenReport,
+  onOpenBugReport,
   canResume = false,
   onResume,
 }: StartScreenProps) {
@@ -349,7 +389,11 @@ export function StartScreen({
 
   const currentLevel = LEVEL_INFO.find((l) => l.id === difficulty) ?? LEVEL_INFO[0];
   const getPickUrl = (id: CharacterId, l: AppLanguage) =>
-    id === "guddi" ? null : `/audio/pick_${id}_${l}.mp3`;
+    id === "guddi"
+      ? null
+      : id === "sheru"
+        ? `/audio/pick_scientist_${l}.mp3`
+        : `/audio/pick_${id}_${l}.mp3`;
 
   // Immediately warm legacy teacher pick_* voices without waiting for manifest.json, and preload Guddi's shard
   useEffect(() => {
@@ -621,6 +665,17 @@ export function StartScreen({
                   <span>{lang === "hi" ? "रिपोर्ट" : "Report"}</span>
                 </button>
               )}
+              {onOpenBugReport && (
+                <button
+                  type="button"
+                  onClick={onOpenBugReport}
+                  aria-label={lang === "hi" ? "बग रिपोर्ट / सहायता" : "Bug Report / Support"}
+                  title={lang === "hi" ? "बग रिपोर्ट / सहायता" : "Bug Report / Support"}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/80 bg-[#172038] text-slate-300 hover:border-amber-400/50 hover:text-amber-300 transition cursor-pointer"
+                >
+                  <Wrench className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
             </div>
 
             <div className="relative">
@@ -677,59 +732,9 @@ export function StartScreen({
             </h1>
           </div>
 
-          {/* 5 Teacher Cards: exact 3 + 2 grid on mobile, clean single 5-column row on desktop (lg+) */}
+          {/* All 7 Teacher Cards: clean responsive grid on mobile (3-col) & desktop (7-col) */}
           <div className="space-y-2 lg:space-y-0" role="group" aria-label={lang === "hi" ? "टीचर चुनें" : "Choose teacher"}>
-            <div className="grid grid-cols-3 gap-2 lg:hidden">
-              {TEACHER_ORDER.slice(0, 3).map((id) => {
-                const info = TEACHER_INFO[id];
-                const selected = characterId === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={selected}
-                    onPointerDown={() => audioEngine.unlockAudio()}
-                    onClick={() => handleTeacherTap(id)}
-                    className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-1.5 py-2 text-center transition cursor-pointer ${
-                      selected
-                        ? "border-amber-400 bg-amber-400/12 shadow-[0_0_20px_rgba(251,191,36,0.22)]"
-                        : "border-slate-700/75 bg-[#172038] hover:border-slate-500"
-                    }`}
-                  >
-                    <TeacherAvatar id={id} />
-                    <span className="text-[11px] font-black leading-tight text-white">
-                      {lang === "hi" ? info.nameHi : info.nameEn}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="grid grid-cols-3 gap-2 lg:hidden">
-              {TEACHER_ORDER.slice(3, 6).map((id) => {
-                const info = TEACHER_INFO[id];
-                const selected = characterId === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={selected}
-                    onPointerDown={() => audioEngine.unlockAudio()}
-                    onClick={() => handleTeacherTap(id)}
-                    className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-1.5 py-2 text-center transition cursor-pointer ${
-                      selected
-                        ? "border-amber-400 bg-amber-400/12 shadow-[0_0_20px_rgba(251,191,36,0.22)]"
-                        : "border-slate-700/75 bg-[#172038] hover:border-slate-500"
-                    }`}
-                  >
-                    <TeacherAvatar id={id} />
-                    <span className="text-[11px] font-black leading-tight text-white">
-                      {lang === "hi" ? info.nameHi : info.nameEn}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="hidden lg:grid lg:grid-cols-6 lg:gap-3">
+            <div className="grid grid-cols-3 gap-2 lg:grid-cols-7 lg:gap-2.5">
               {TEACHER_ORDER.map((id) => {
                 const info = TEACHER_INFO[id];
                 const selected = characterId === id;
@@ -740,14 +745,14 @@ export function StartScreen({
                     aria-pressed={selected}
                     onPointerDown={() => audioEngine.unlockAudio()}
                     onClick={() => handleTeacherTap(id)}
-                    className={`flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 px-2 py-3 text-center transition cursor-pointer ${
+                    className={`flex flex-col items-center justify-center gap-0.5 lg:gap-1.5 rounded-2xl border-2 px-1.5 py-2 lg:px-2 lg:py-3 text-center transition cursor-pointer ${
                       selected
                         ? "border-amber-400 bg-amber-400/12 shadow-[0_0_20px_rgba(251,191,36,0.22)]"
                         : "border-slate-700/75 bg-[#172038] hover:border-slate-500"
                     }`}
                   >
                     <TeacherAvatar id={id} />
-                    <span className="text-xs font-black leading-tight text-white">
+                    <span className="text-[11px] lg:text-xs font-black leading-tight text-white">
                       {lang === "hi" ? info.nameHi : info.nameEn}
                     </span>
                   </button>

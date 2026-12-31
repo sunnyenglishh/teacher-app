@@ -98,6 +98,53 @@ export async function fetchBackendQuestions(params: {
   }
 }
 
+export interface DialogueTouchLines {
+  head: string[];
+  nose: string[];
+  stomach: string[];
+}
+
+export interface DialoguePackLines {
+  welcome: string[];
+  praise: string[];
+  wrong: string[];
+  farewell: string[];
+  touch: DialogueTouchLines;
+}
+
+export interface DialoguePack {
+  id: string;
+  teacher: string;
+  lang: "hi" | "en";
+  version: string;
+  active: boolean;
+  notes?: string;
+  updatedAt?: string;
+  lines: DialoguePackLines;
+}
+
+export async function fetchBackendDialoguePack(
+  teacher: string,
+  lang: "hi" | "en"
+): Promise<DialoguePack | null> {
+  const base = getBackendBaseUrl();
+  if (!base) return null;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3000);
+    const res = await fetch(
+      `${base}/api/dialogues?teacher=${encodeURIComponent(teacher)}&lang=${encodeURIComponent(lang)}`,
+      { signal: ctrl.signal }
+    );
+    clearTimeout(t);
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.ok && data.pack && data.pack.lines ? (data.pack as DialoguePack) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function syncChildProgressToBackend(payload: {
   category: string;
   correct: boolean;
@@ -121,4 +168,144 @@ export function syncChildProgressToBackend(payload: {
   }).catch(() => {
     // Non-blocking: offline or unreachable backend never interrupts child gameplay
   });
+}
+
+export type BugReportCategory = "audio" | "3d" | "question" | "slate" | "other";
+
+export interface BugReportPayload {
+  category: BugReportCategory;
+  message: string;
+  teacher?: string;
+  lang: "hi" | "en";
+  questionId?: string | number | null;
+  screen?: string;
+  appVersion?: string;
+}
+
+export interface BugReportResult {
+  ok: boolean;
+  synced: boolean;
+  queued?: boolean;
+  id?: string;
+  error?: string;
+}
+
+const BUG_REPORT_QUEUE_KEY = "teacher_app_bug_reports_queue_v1";
+const APP_VERSION_FALLBACK = "0.1.0";
+
+function enqueueLocalBugReport(item: Record<string, unknown>): string {
+  const localId = `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  if (typeof window === "undefined") return localId;
+  try {
+    const raw = window.localStorage.getItem(BUG_REPORT_QUEUE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    const queue = Array.isArray(parsed) ? parsed : [];
+    queue.push({ ...item, localId, queuedAt: new Date().toISOString() });
+    window.localStorage.setItem(BUG_REPORT_QUEUE_KEY, JSON.stringify(queue.slice(-25)));
+  } catch {
+    // Ignore storage quota errors
+  }
+  return localId;
+}
+
+async function flushQueuedBugReports(base: string): Promise<void> {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(BUG_REPORT_QUEUE_KEY);
+    if (!raw) return;
+    const queue = JSON.parse(raw);
+    if (!Array.isArray(queue) || queue.length === 0) return;
+    const remaining: unknown[] = [];
+    for (const entry of queue) {
+      try {
+        const res = await fetch(`${base}/api/reports`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: entry.category,
+            message: entry.message,
+            teacher: entry.teacher,
+            lang: entry.lang,
+            questionId: entry.questionId ?? null,
+            screen: entry.screen,
+            appVersion: entry.appVersion || APP_VERSION_FALLBACK,
+          }),
+        });
+        if (!res.ok) remaining.push(entry);
+      } catch {
+        remaining.push(entry);
+      }
+    }
+    if (remaining.length > 0) {
+      window.localStorage.setItem(BUG_REPORT_QUEUE_KEY, JSON.stringify(remaining));
+    } else {
+      window.localStorage.removeItem(BUG_REPORT_QUEUE_KEY);
+    }
+  } catch {
+    // Best-effort flush only
+  }
+}
+
+export async function submitBugReport(payload: BugReportPayload): Promise<BugReportResult> {
+  const cleanMessage = payload.message.trim().slice(0, 500);
+  if (cleanMessage.length < 2) {
+    return {
+      ok: false,
+      synced: false,
+      error: payload.lang === "hi" ? "कृपया समस्या के बारे में थोड़ा लिखें।" : "Please describe the issue briefly.",
+    };
+  }
+
+  // Strictly non-PII technical payload (zero child name, email, or phone)
+  const sanitized = {
+    category: payload.category,
+    message: cleanMessage,
+    teacher: payload.teacher ? String(payload.teacher).slice(0, 40) : "unknown",
+    lang: payload.lang,
+    questionId:
+      payload.questionId !== undefined && payload.questionId !== null && String(payload.questionId).trim() !== ""
+        ? String(payload.questionId).slice(0, 40)
+        : null,
+    screen: payload.screen ? String(payload.screen).slice(0, 40) : "unknown",
+    appVersion: payload.appVersion ? String(payload.appVersion).slice(0, 32) : APP_VERSION_FALLBACK,
+  };
+
+  const base = getBackendBaseUrl();
+  if (!base) {
+    const id = enqueueLocalBugReport(sanitized);
+    return { ok: true, synced: false, queued: true, id };
+  }
+
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    const res = await fetch(`${base}/api/reports`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sanitized),
+      signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+
+    if (res.ok) {
+      const data = await res.json().catch(() => null);
+      if (data?.ok) {
+        void flushQueuedBugReports(base);
+        return { ok: true, synced: true, id: data.report?.id };
+      }
+    }
+    if (res.status >= 400 && res.status < 500 && res.status !== 404) {
+      const errData = await res.json().catch(() => null);
+      return {
+        ok: false,
+        synced: false,
+        error: errData?.error || "Could not submit report.",
+      };
+    }
+  } catch {
+    // Offline or backend unreachable -> fall through to local queue
+  }
+
+  const id = enqueueLocalBugReport(sanitized);
+  return { ok: true, synced: false, queued: true, id };
 }

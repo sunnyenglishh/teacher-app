@@ -8,7 +8,7 @@ const LIPSYNC_DIR = path.join(ROOT, "public/audio/lipsync");
 const SHARDS_DIR = path.join(ROOT, "public/audio/shards");
 const INDEX_PATH = path.join(ROOT, "public/audio/index.json");
 
-const TEACHERS = ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot", "guddi"];
+const TEACHERS = ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot", "guddi", "sheru"];
 const LANGS = ["hi", "en"];
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
@@ -48,7 +48,13 @@ for (const teacher of TEACHERS) {
       // Teacher-specific subject intros & slate guidance stay isolated per speaker/teacher
       if (id.startsWith("subintro_") && !id.startsWith(`subintro_${teacher}_`)) continue;
       if (id.startsWith("slate_")) {
-        const wantSlate = isGuddi ? "slate_guddi_" : isFemale ? "slate_meethi_" : "slate_satvik_";
+        const wantSlate = isGuddi
+          ? "slate_guddi_"
+          : teacher === "sheru"
+            ? "slate_sheru_"
+            : isFemale
+              ? "slate_meethi_"
+              : "slate_satvik_";
         if (!id.startsWith(wantSlate)) continue;
       }
 
@@ -96,6 +102,8 @@ for (const teacher of TEACHERS) {
         if (id.startsWith("pick_") && !id.startsWith(`pick_${teacher}_`)) continue;
         if (teacher !== "aryabhata" && (id.startsWith("arya_") || id === "intro_aryabhata")) continue;
         if (teacher !== "danda_sir" && id.startsWith("danda_")) continue;
+        if (teacher !== "sheru" && (id.startsWith("sheru_") || id.startsWith("en_sheru_"))) continue;
+        if (isFemale && (id.startsWith("sheru_") || id.startsWith("en_sheru_"))) continue;
       }
 
       const filePath = entry.file.startsWith("/") ? entry.file : `/${entry.file}`;

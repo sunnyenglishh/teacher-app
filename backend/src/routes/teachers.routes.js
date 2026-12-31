@@ -36,6 +36,20 @@ const CHARACTER_BIBLE_DEFAULTS = {
     catchphrase: "बीप-बूप! सुपर चार्ज!",
     mayaVoice: "Satvik",
   },
+  guddi: {
+    name: "गुड्डी हाथी",
+    nameEn: "Guddi Elephant",
+    pointer: "प्यारी सूँड़",
+    catchphrase: "सूँड़ उठाओ, फिर से लगाओ!",
+    mayaVoice: "Ahana",
+  },
+  sheru: {
+    name: "शेरू सर",
+    nameEn: "Sheru Sir",
+    pointer: "जादुई चश्मा व छड़ी",
+    catchphrase: "धड़ाम-धूम, दिमाग़ बूम!",
+    mayaVoice: "Satvik",
+  },
 };
 
 export function handleTeachersRoute() {

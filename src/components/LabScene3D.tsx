@@ -54,6 +54,7 @@ function Fallback2DTeacherStage({
     meethi_madam: { bg: "from-pink-900 via-fuchsia-900 to-slate-900", label: "मीठी मैडम", emoji: "👩‍🏫", accent: "border-pink-300/40" },
     gappu_robot: { bg: "from-sky-900 via-blue-900 to-slate-900", label: "गप्पू रोबोट", emoji: "🤖", accent: "border-sky-300/40" },
     guddi: { bg: "from-sky-700 via-emerald-800 to-green-950", label: "गुड्डी हाथी", emoji: "🐘", accent: "border-amber-300/50" },
+    sheru: { bg: "from-amber-700 via-orange-800 to-slate-950", label: "शेरू सर", emoji: "🦁", accent: "border-amber-300/60" },
   };
   const info = palette[characterId] ?? palette.scientist;
   return (
@@ -248,6 +249,10 @@ function CharacterGLB({
   const blinkClockRef = useRef({ t: 0, next: 1.5 });
   const gazeTimerRef = useRef(1.2);
   const gazeTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const sheruShadesGroupRef = useRef<THREE.Group | null>(null);
+  const sheruShadesBaseYRef = useRef(0);
+  const sheruShadesBaseZRef = useRef(0);
+  const sheruShadesOffsetRef = useRef(0);
 
   // Priority active-first Meshopt GLB load (zero Draco/KTX2 CDN stalls!)
   useEffect(() => {
@@ -293,6 +298,7 @@ function CharacterGLB({
             getCharacterProfile("meethi_madam").originalModelUrl,
             getCharacterProfile("gappu_robot").originalModelUrl,
             getCharacterProfile("guddi").originalModelUrl,
+            getCharacterProfile("sheru").originalModelUrl,
             "/models/lab.glb",
           ].filter((u) => u !== modelUrl);
           sharedAssetManager.preloadInBackground(others);
@@ -440,7 +446,84 @@ function CharacterGLB({
       hasSavedPoseRef.current = false;
     }
 
+    // Attach Sheru Sir's sunglasses as rigid meshes on the Head bone so they actually slide down during thinking!
+    // Keep original SkinnedMeshes intact (hidden) so sharedAssetManager's cached GLTF stays reusable across switches.
+    let shadesGroup: THREE.Group | null = null;
+    const hiddenSkinnedShades: THREE.Object3D[] = [];
+    if (characterId === "sheru" && headB) {
+      scene.updateMatrixWorld(true);
+      const parts: THREE.Object3D[] = [];
+      scene.traverse((o) => {
+        if (o.name.startsWith("shades_")) parts.push(o);
+      });
+      if (parts.length > 0) {
+        shadesGroup = new THREE.Group();
+        shadesGroup.name = "SheruShadesRigid";
+        scene.add(shadesGroup);
+        for (const p of parts) {
+          if ((p as THREE.Mesh).isMesh) {
+            const src = p as THREE.Mesh;
+            const rigid = new THREE.Mesh(src.geometry, src.material);
+            rigid.applyMatrix4(src.matrixWorld);
+            rigid.castShadow = shadowsEnabled;
+            rigid.receiveShadow = false;
+            shadesGroup.attach(rigid);
+            if ((src as THREE.SkinnedMesh).isSkinnedMesh) {
+              hiddenSkinnedShades.push(src);
+              src.visible = false;
+            }
+          }
+        }
+        headB.attach(shadesGroup);
+        sheruShadesGroupRef.current = shadesGroup;
+        sheruShadesBaseYRef.current = shadesGroup.position.y;
+        sheruShadesBaseZRef.current = shadesGroup.position.z;
+      } else {
+        sheruShadesGroupRef.current = null;
+      }
+    } else {
+      sheruShadesGroupRef.current = null;
+    }
+    sheruShadesOffsetRef.current = 0;
+
+    // Lightweight QA inspection hook on localhost only (lets Playwright verify real 3D room, bones & shades motion!)
+    const isLocalQaHost =
+      typeof window !== "undefined" &&
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+    if (isLocalQaHost) {
+      const qaRoom = characterId === "aryabhata" || characterId === "sheru" ? "jungle" : "indoor";
+      (window as unknown as Record<string, unknown>).__qa = {
+        characterId,
+        room: qaRoom,
+        hasShadesRigid: Boolean(shadesGroup),
+        getShadesOffset: () => Number(sheruShadesOffsetRef.current.toFixed(4)),
+        point: (name: string) => {
+          const obj = scene.getObjectByName(name);
+          if (!obj) return null;
+          scene.updateMatrixWorld(true);
+          const v = new THREE.Vector3();
+          if ((obj as THREE.SkinnedMesh).isSkinnedMesh && typeof (obj as THREE.SkinnedMesh).getVertexPosition === "function") {
+            (obj as THREE.SkinnedMesh).getVertexPosition(0, v);
+            v.applyMatrix4(obj.matrixWorld);
+          } else {
+            obj.getWorldPosition(v);
+          }
+          return [Number(v.x.toFixed(4)), Number(v.y.toFixed(4)), Number(v.z.toFixed(4))];
+        },
+        setMood: (mood: "neutral" | "happy" | "thinking" | "angry" | "surprised") => {
+          useGameStore.setState({ faceMood: mood });
+        },
+      };
+    }
+
     return () => {
+      if (shadesGroup && headB) {
+        headB.remove(shadesGroup);
+      }
+      for (const s of hiddenSkinnedShades) {
+        s.visible = true;
+      }
+      sheruShadesGroupRef.current = null;
       if (mountedPointer && armL) {
         armL.remove(mountedPointer);
       }
@@ -709,6 +792,29 @@ function CharacterGLB({
         headB.rotation.y += ikHeadYawRef.current;
         headB.rotation.x -= ikHeadPitchRef.current;
       }
+    }
+
+    // Sheru Sir signature 3D hook: sunglasses slide down onto eyes while thinking, pop playfully up on celebration!
+    if (characterId === "sheru" && sheruShadesGroupRef.current) {
+      const preferReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const targetShadeOffset = preferReduced
+        ? 0
+        : faceMood === "thinking"
+          ? 1
+          : faceMood === "happy" || faceMood === "surprised"
+            ? -0.35
+            : 0;
+      sheruShadesOffsetRef.current = THREE.MathUtils.damp(
+        sheruShadesOffsetRef.current,
+        targetShadeOffset,
+        10,
+        delta
+      );
+      const t = sheruShadesOffsetRef.current;
+      sheruShadesGroupRef.current.position.y = sheruShadesBaseYRef.current - t * 0.20;
+      sheruShadesGroupRef.current.position.z = sheruShadesBaseZRef.current + Math.max(0, t) * 0.04;
     }
 
     // Safe gentle blush tint on wrong answers only (never bright tomato-red!)
@@ -1076,6 +1182,290 @@ function LabRoomProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
             />
           </mesh>
         ))}
+      </group>
+    </group>
+  );
+}
+
+function JungleWaterfallProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
+  const streakRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const foamRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const rippleRef = useRef<THREE.Mesh | null>(null);
+  const ripple2Ref = useRef<THREE.Mesh | null>(null);
+  const reducedMotionRef = useRef(false);
+
+  useEffect(() => {
+    reducedMotionRef.current = Boolean(
+      typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    );
+  }, []);
+
+  // Lightweight animated water streaks, splash mist & pool ripples (zero custom shaders!)
+  useFrame(({ clock }) => {
+    if (reducedMotionRef.current) return;
+    const t = clock.getElapsedTime();
+
+    streakRefs.current.forEach((m, i) => {
+      if (!m) return;
+      const isRightMain = i < 6;
+      const topY = isRightMain ? 3.55 : 3.25;
+      const fallH = isRightMain ? 3.35 : 3.05;
+      const speed = 1.05 + (i % 3) * 0.28;
+      const phase = ((t * speed + i * 0.37) % 1);
+      m.position.y = topY - phase * fallH;
+      const mat = m.material as THREE.MeshBasicMaterial;
+      mat.opacity = 0.28 + Math.sin(phase * Math.PI) * 0.48;
+    });
+
+    foamRefs.current.forEach((m, i) => {
+      if (!m) return;
+      const s = 0.92 + Math.sin(t * 2.6 + i * 1.1) * 0.16;
+      m.scale.set(s, 0.72 + Math.cos(t * 2.1 + i) * 0.12, s);
+      m.position.y = 0.14 + Math.abs(Math.sin(t * 1.9 + i * 0.8)) * 0.11;
+    });
+
+    if (rippleRef.current) {
+      const p = (t * 0.55) % 1;
+      const sc = 0.45 + p * 1.15;
+      rippleRef.current.scale.set(sc, sc, 1);
+      (rippleRef.current.material as THREE.MeshBasicMaterial).opacity = (1 - p) * 0.42;
+    }
+    if (ripple2Ref.current) {
+      const p = (t * 0.55 + 0.5) % 1;
+      const sc = 0.45 + p * 1.15;
+      ripple2Ref.current.scale.set(sc, sc, 1);
+      (ripple2Ref.current.material as THREE.MeshBasicMaterial).opacity = (1 - p) * 0.42;
+    }
+  });
+
+  const treePositions: [number, number, number, number][] = [
+    [-3.15, 0, -2.55, 1.28],
+    [-2.45, 0, -3.55, 1.18],
+    [-0.75, 0, -4.65, 1.22],
+    [2.95, 0, -2.85, 1.3],
+    [3.35, 0, -3.95, 1.15],
+  ];
+
+  // Layered cliff boulders behind the board (no hut / no kutiya!)
+  const rocks: { pos: [number, number, number]; args: [number, number, number]; color: string; moss?: boolean }[] = [
+    { pos: [1.95, 1.85, -4.15], args: [2.25, 3.8, 1.25], color: "#475569", moss: true },
+    { pos: [0.35, 1.7, -4.35], args: [1.85, 3.55, 1.15], color: "#64748b", moss: true },
+    { pos: [-1.55, 1.65, -4.25], args: [2.05, 3.45, 1.2], color: "#475569", moss: true },
+    { pos: [2.85, 1.25, -3.75], args: [1.25, 2.55, 1.0], color: "#334155", moss: true },
+    { pos: [-2.65, 1.15, -3.7], args: [1.2, 2.35, 1.0], color: "#334155", moss: true },
+  ];
+
+  const rightStreaks: number[] = [1.45, 1.68, 1.9, 2.12, 2.34, 2.52];
+  const leftStreaks: number[] = [-2.28, -2.02, -1.78, -1.55];
+
+  return (
+    <group name="SheruJungleWaterfall">
+      {/* Warm tropical sun */}
+      <mesh position={[2.8, 3.7, -6.5]}>
+        <sphereGeometry args={[0.52, 16, 16]} />
+        <meshBasicMaterial color="#fef08a" />
+      </mesh>
+
+      {/* Cliff Rock Wall with Mossy Top Ledges */}
+      {rocks.map((r, i) => (
+        <group key={`rock-${i}`} position={r.pos}>
+          <mesh receiveShadow={shadowsEnabled} castShadow={shadowsEnabled}>
+            <boxGeometry args={r.args} />
+            <meshStandardMaterial color={r.color} roughness={0.92} />
+          </mesh>
+          {r.moss && (
+            <mesh position={[0, r.args[1] / 2 + 0.08, 0.05]}>
+              <boxGeometry args={[r.args[0] + 0.14, 0.24, r.args[2] + 0.12]} />
+              <meshStandardMaterial color={i % 2 === 0 ? "#16a34a" : "#22c55e"} roughness={0.85} />
+            </mesh>
+          )}
+        </group>
+      ))}
+
+      {/* Main Hero Waterfall Curtain (right side behind board + soaring above board top!) */}
+      <group name="MainWaterfall">
+        {/* Top river crest pouring over the cliff */}
+        <mesh position={[1.98, 3.68, -3.52]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[1.38, 0.92]} />
+          <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.28} roughness={0.2} />
+        </mesh>
+        {/* Main vertical water curtain */}
+        <mesh position={[1.98, 1.88, -3.48]}>
+          <planeGeometry args={[1.38, 3.65]} />
+          <meshStandardMaterial
+            color="#38bdf8"
+            emissive="#0ea5e9"
+            emissiveIntensity={0.32}
+            transparent
+            opacity={0.88}
+            roughness={0.18}
+            metalness={0.08}
+          />
+        </mesh>
+        {/* Soft inner cyan core */}
+        <mesh position={[1.98, 1.88, -3.45]}>
+          <planeGeometry args={[0.96, 3.62]} />
+          <meshBasicMaterial color="#bae6fd" transparent opacity={0.42} />
+        </mesh>
+        {/* Top rounded lip foam */}
+        <mesh position={[1.98, 3.68, -3.42]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.14, 0.14, 1.38, 10]} />
+          <meshBasicMaterial color="#e0f2fe" transparent opacity={0.85} />
+        </mesh>
+        {/* Animated falling water streaks */}
+        {rightStreaks.map((sx, i) => (
+          <mesh
+            key={`rs-${i}`}
+            ref={(el) => { streakRefs.current[i] = el; }}
+            position={[sx, 2.5 - (i % 3) * 0.7, -3.41]}
+          >
+            <planeGeometry args={[0.11, 0.65]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.62} depthWrite={false} />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Secondary Jungle Cascade (left side behind board) */}
+      <group name="LeftWaterfall">
+        <mesh position={[-1.92, 3.38, -3.58]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[0.96, 0.72]} />
+          <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.25} roughness={0.2} />
+        </mesh>
+        <mesh position={[-1.92, 1.72, -3.56]}>
+          <planeGeometry args={[0.96, 3.36]} />
+          <meshStandardMaterial
+            color="#38bdf8"
+            emissive="#0ea5e9"
+            emissiveIntensity={0.28}
+            transparent
+            opacity={0.84}
+            roughness={0.2}
+          />
+        </mesh>
+        <mesh position={[-1.92, 3.38, -3.51]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.11, 0.11, 0.96, 10]} />
+          <meshBasicMaterial color="#e0f2fe" transparent opacity={0.82} />
+        </mesh>
+        {leftStreaks.map((sx, i) => (
+          <mesh
+            key={`ls-${i}`}
+            ref={(el) => { streakRefs.current[6 + i] = el; }}
+            position={[sx, 2.2 - (i % 3) * 0.65, -3.5]}
+          >
+            <planeGeometry args={[0.09, 0.56]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.55} depthWrite={false} />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Center Upper Stream peeking cleanly above the learning board */}
+      <mesh position={[0.18, 3.25, -3.68]}>
+        <planeGeometry args={[1.05, 0.62]} />
+        <meshStandardMaterial color="#7dd3fc" emissive="#0284c7" emissiveIntensity={0.25} transparent opacity={0.78} roughness={0.2} />
+      </mesh>
+
+      {/* Sparkling Turquoise Plunge Pool */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.1, 0.025, -3.15]} receiveShadow={shadowsEnabled}>
+        <circleGeometry args={[3.4, 32]} />
+        <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.22} roughness={0.14} metalness={0.15} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.98, 0.032, -3.28]} ref={rippleRef}>
+        <ringGeometry args={[0.55, 0.66, 28]} />
+        <meshBasicMaterial color="#e0f2fe" transparent opacity={0.38} depthWrite={false} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.98, 0.033, -3.28]} ref={ripple2Ref}>
+        <ringGeometry args={[0.55, 0.66, 28]} />
+        <meshBasicMaterial color="#e0f2fe" transparent opacity={0.25} depthWrite={false} />
+      </mesh>
+
+      {/* Splash Foam Clouds at Base of Waterfalls */}
+      {[
+        [1.52, 0.16, -3.32, 0.34],
+        [1.98, 0.2, -3.26, 0.44],
+        [2.44, 0.16, -3.32, 0.34],
+        [-2.22, 0.14, -3.4, 0.28],
+        [-1.82, 0.18, -3.34, 0.36],
+        [-1.52, 0.14, -3.4, 0.26],
+      ].map(([fx, fy, fz, fr], i) => (
+        <mesh
+          key={`foam-${i}`}
+          ref={(el) => { foamRefs.current[i] = el; }}
+          position={[fx, fy, fz]}
+        >
+          <sphereGeometry args={[fr, 10, 8]} />
+          <meshBasicMaterial color="#f0f9ff" transparent opacity={0.78} depthWrite={false} />
+        </mesh>
+      ))}
+
+      {/* Lush Jungle Trees (framing left & right sides cleanly — center waterfall open!) */}
+      {treePositions.map(([tx, ty, tz, sc], idx) => (
+        <group key={`jtree-${idx}`} position={[tx, ty, tz]} scale={sc}>
+          <mesh position={[0, 1.05, 0]} castShadow={shadowsEnabled}>
+            <cylinderGeometry args={[0.13, 0.22, 2.1, 8]} />
+            <meshStandardMaterial color="#5c2d0c" roughness={0.88} />
+          </mesh>
+          <mesh position={[0, 2.25, 0]} castShadow={shadowsEnabled}>
+            <sphereGeometry args={[0.82, 14, 12]} />
+            <meshStandardMaterial color={idx % 2 === 0 ? "#14532d" : "#15803d"} roughness={0.76} />
+          </mesh>
+          <mesh position={[0.45, 1.98, 0.2]}>
+            <sphereGeometry args={[0.52, 12, 10]} />
+            <meshStandardMaterial color="#22c55e" roughness={0.75} />
+          </mesh>
+          <mesh position={[-0.42, 2.02, 0.14]}>
+            <sphereGeometry args={[0.5, 12, 10]} />
+            <meshStandardMaterial color="#16a34a" roughness={0.75} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Poolside Bushes & Small Stones */}
+      {[
+        [-2.55, 0.22, -2.05, 0.48, "#16a34a"],
+        [2.65, 0.24, -2.1, 0.52, "#15803d"],
+        [1.15, 0.16, -2.55, 0.34, "#64748b"],
+        [-1.05, 0.15, -2.6, 0.32, "#64748b"],
+      ].map(([bx, by, bz, br, col], i) => (
+        <mesh key={`bush-${i}`} position={[bx as number, by as number, bz as number]} castShadow={shadowsEnabled}>
+          <dodecahedronGeometry args={[br as number, 1]} />
+          <meshStandardMaterial color={col as string} roughness={0.85} />
+        </mesh>
+      ))}
+
+      {/* Open Wooden-Framed Jungle Learning Board at exact z=-1.52 (surface -1.475) — NO hut/kutiya! */}
+      <group position={[0, 1.88, -1.52]}>
+        {/* Two sturdy bamboo/timber stand posts grounded into the meadow */}
+        {[-1.38, 1.38].map((px, i) => (
+          <mesh key={`post-${i}`} position={[px, -1.36, -0.02]} castShadow={shadowsEnabled}>
+            <cylinderGeometry args={[0.07, 0.085, 1.15, 8]} />
+            <meshStandardMaterial color="#78350f" roughness={0.82} />
+          </mesh>
+        ))}
+        <mesh castShadow={shadowsEnabled} receiveShadow={shadowsEnabled}>
+          <boxGeometry args={[3.5, 1.68, 0.08]} />
+          <meshStandardMaterial color="#78350f" roughness={0.68} />
+        </mesh>
+        <mesh position={[0, 0, 0.045]}>
+          <planeGeometry args={[3.28, 1.46]} />
+          <meshStandardMaterial color="#14532d" roughness={0.88} />
+        </mesh>
+      </group>
+
+      {/* Natural Tree Stump on Left + Warm Glow Lantern on Right */}
+      <mesh position={[-1.48, 0.25, -0.55]} castShadow={shadowsEnabled}>
+        <cylinderGeometry args={[0.36, 0.42, 0.5, 10]} />
+        <meshStandardMaterial color="#78350f" roughness={0.84} />
+      </mesh>
+      <group position={[1.48, 0, -0.45]}>
+        <mesh position={[0, 0.35, 0]}>
+          <cylinderGeometry args={[0.06, 0.14, 0.7, 10]} />
+          <meshStandardMaterial color="#b45309" metalness={0.5} roughness={0.35} />
+        </mesh>
+        <mesh position={[0, 0.78, 0]}>
+          <sphereGeometry args={[0.09, 10, 10]} />
+          <meshStandardMaterial color="#fef08a" emissive="#f59e0b" emissiveIntensity={1.45} />
+        </mesh>
       </group>
     </group>
   );
@@ -1706,7 +2096,8 @@ export function LabScene3D() {
   const isMeethiMadam = characterId === "meethi_madam";
   const isGappuRobot = characterId === "gappu_robot";
   const isGuddi = characterId === "guddi";
-  const isScientist = !isAryabhata && !isDandaSir && !isMeethiMadam && !isGappuRobot && !isGuddi;
+  const isSheru = characterId === "sheru";
+  const isScientist = !isAryabhata && !isDandaSir && !isMeethiMadam && !isGappuRobot && !isGuddi && !isSheru;
 
   const profile = getCharacterProfile(characterId);
   // Low-end ₹10K phones get ultra-light 554-649KB Meshopt GLBs; mid/high get enhanced 711-817KB Meshopt GLBs!
@@ -1728,7 +2119,9 @@ export function LabScene3D() {
           ? "#fde2e4"
           : isGuddi
             ? "#BDE8FF"
-            : isAryabhata
+            : isSheru
+              ? "#bae6fd"
+              : isAryabhata
               ? "#bae6fd"
               : "#e0f2fe";
   const wallColor = isNight
@@ -1739,14 +2132,16 @@ export function LabScene3D() {
         ? "#fecdd3"
         : isGuddi
           ? "#dcfce7"
-          : isMeethiMadam
+          : isSheru
+            ? "#fef3c7"
+            : isMeethiMadam
             ? "#fce7f3"
           : isGappuRobot
             ? "#dbeafe"
             : isDandaSir
               ? "#fef9c3"
               : "#fef3c7";
-  const floorColor = sceneEnvFx === "snow" ? "#e2e8f0" : isGuddi ? "#7CC65A" : isAryabhata ? "#4ade80" : "#92400e";
+  const floorColor = sceneEnvFx === "snow" ? "#e2e8f0" : isGuddi ? "#7CC65A" : isSheru ? "#3ca34d" : isAryabhata ? "#4ade80" : "#92400e";
 
   return (
     <div
@@ -1767,7 +2162,9 @@ export function LabScene3D() {
         overflow: "hidden",
         background: isGuddi
           ? "linear-gradient(180deg, #BDE8FF 0%, #8FD16A 64%, #7CC65A 100%)"
-          : isAryabhata
+          : isSheru
+            ? "linear-gradient(180deg, #bae6fd 0%, #67e8f9 52%, #22c55e 100%)"
+            : isAryabhata
             ? "linear-gradient(180deg, #7dd3fc 0%, #fef08a 58%, #22c55e 100%)"
             : "linear-gradient(180deg, #dbeafe 0%, #fef3c7 65%, #92400e 100%)",
       }}
@@ -1827,7 +2224,7 @@ export function LabScene3D() {
         <hemisphereLight
           args={[
             isNight ? "#94a3b8" : "#ffffff",
-            isAryabhata ? "#22c55e" : "#d97706",
+            isAryabhata || isSheru ? "#22c55e" : "#d97706",
             isNight ? 0.72 : 1.28,
           ]}
         />
@@ -1852,8 +2249,8 @@ export function LabScene3D() {
           color={isAngry ? "#ffe4dc" : "#e0f2fe"}
         />
 
-        {/* Walls for Scientist Lab & Danda Sir School Classroom */}
-        {!isAryabhata && (
+        {/* Walls for Indoor Classrooms (hidden for Jungle/Gurukul outdoor rooms: Aryabhata & Sheru) */}
+        {!isAryabhata && !isSheru && (
           <>
             <mesh position={[0, 2.2, -1.65]} receiveShadow={shadowsEnabled}>
               <planeGeometry args={[20, 10]} />
@@ -1881,7 +2278,7 @@ export function LabScene3D() {
         {/* Ground Floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow={shadowsEnabled}>
           <planeGeometry args={[26, 22]} />
-          <meshStandardMaterial color={floorColor} roughness={isAryabhata ? 0.9 : 0.68} />
+          <meshStandardMaterial color={floorColor} roughness={isAryabhata || isSheru ? 0.9 : 0.68} />
         </mesh>
 
         {/* Soft Lightweight Ground Shadow Disc (0 GPU shadow-map overhead on ₹10K phones!) */}
@@ -1892,7 +2289,9 @@ export function LabScene3D() {
 
         <ModelErrorBoundary fallback={<PlaceholderCharacter />}>
           <Suspense fallback={<PlaceholderCharacter />}>
-            {isAryabhata ? (
+            {isSheru ? (
+              <JungleWaterfallProps shadowsEnabled={shadowsEnabled} />
+            ) : isAryabhata ? (
               <ForestGurukulProps shadowsEnabled={shadowsEnabled} />
             ) : isMeethiMadam ? (
               <KindergartenClassroomProps shadowsEnabled={shadowsEnabled} />

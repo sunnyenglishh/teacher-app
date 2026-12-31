@@ -33,6 +33,7 @@ import { BlackboardOverlay } from "@/components/BlackboardOverlay";
 import { CountTray } from "@/components/CountTray";
 import { LevelMap } from "@/components/LevelMap";
 import { OptionArtwork, getAliveWrongReaction, getSemanticOptionTileClass, stripOptionEmoji } from "@/components/OptionArtwork";
+import { BugReportModal } from "@/components/BugReportModal";
 import { ParentReportCard } from "@/components/ParentReportCard";
 import { StartScreen } from "@/components/StartScreen";
 import { WritingSlateModal } from "@/components/WritingSlateModal";
@@ -216,6 +217,16 @@ const TEACHER_META = {
       "border-emerald-300/80 bg-emerald-400/15 text-emerald-100 shadow-[0_12px_30px_rgba(76,175,80,0.24)]",
     badgeClass: "bg-amber-400 text-slate-950",
   },
+  sheru: {
+    name: "शेरू सर",
+    nameEn: "Sheru Sir",
+    tagline: "धड़ाम-धूम, दिमाग़ बूम!",
+    taglineEn: "Ka-boom, brain zoom!",
+    modelUrl: "/models/sheru_lion.glb?v=1",
+    activeClass:
+      "border-amber-300/80 bg-amber-400/15 text-amber-100 shadow-[0_12px_30px_rgba(245,158,11,0.28)]",
+    badgeClass: "bg-amber-400 text-slate-950",
+  },
 } as const;
 
 export default function VaigyanikUnclePage() {
@@ -268,6 +279,7 @@ export default function VaigyanikUnclePage() {
   const [lang, setLang] = useState<AppLanguage>("hi");
   const [slateOpen, setSlateOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [bugReportOpen, setBugReportOpen] = useState(false);
   const [teachState, setTeachState] = useState<TeachState | null>(null);
   const teachCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrongAttemptsRef = useRef<{ qId: number | null; count: number; autoOpened: boolean }>({
@@ -321,7 +333,7 @@ export default function VaigyanikUnclePage() {
     hydrateFromStorage();
     try {
       const savedChar = window.localStorage.getItem("teacher_app_char_v1") as typeof characterId | null;
-      if (savedChar && ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot", "guddi"].includes(savedChar)) {
+      if (savedChar && ["scientist", "aryabhata", "danda_sir", "meethi_madam", "gappu_robot", "guddi", "sheru"].includes(savedChar)) {
         setCharacterId(savedChar);
       }
       const savedCat = window.localStorage.getItem("teacher_app_cat_v1") as SubjectCategory | null;
@@ -697,17 +709,33 @@ export default function VaigyanikUnclePage() {
     const recentBadges = ACHIEVEMENTS.filter((a) => a.isUnlocked(achCtx))
       .slice(-3)
       .map(({ titleHi, titleEn }) => ({ titleHi, titleEn }));
+    const activeScreen = slateOpen ? "slate" : !started && mapOpen ? "map" : !started ? "start" : "quiz";
+    const activeQuestionId = started ? (roundQuestions[currentIdx]?.id ?? null) : null;
     return (
-      <ParentReportCard
-        open={reportOpen}
-        lang={lang}
-        profile={{ ...prof, nickname: childName.trim() || prof.nickname }}
-        stars={getTotalStarsEarned(wp)}
-        levelsCompleted={achCtx.completedCount}
-        daysPractised={Math.max(1, Object.keys(prof.days).length)}
-        recentBadges={recentBadges}
-        onClose={() => setReportOpen(false)}
-      />
+      <>
+        <ParentReportCard
+          open={reportOpen}
+          lang={lang}
+          profile={{ ...prof, nickname: childName.trim() || prof.nickname }}
+          stars={getTotalStarsEarned(wp)}
+          levelsCompleted={achCtx.completedCount}
+          daysPractised={Math.max(1, Object.keys(prof.days).length)}
+          recentBadges={recentBadges}
+          onClose={() => setReportOpen(false)}
+          onOpenBugReport={() => {
+            setReportOpen(false);
+            setBugReportOpen(true);
+          }}
+        />
+        <BugReportModal
+          open={bugReportOpen}
+          lang={lang}
+          teacher={characterId}
+          questionId={activeQuestionId}
+          screen={activeScreen}
+          onClose={() => setBugReportOpen(false)}
+        />
+      </>
     );
   };
 
@@ -789,6 +817,7 @@ export default function VaigyanikUnclePage() {
           onOpenLevels={handleOpenLevels}
           onOpenSlate={() => setSlateOpen(true)}
           onOpenReport={() => setReportOpen(true)}
+          onOpenBugReport={() => setBugReportOpen(true)}
           canResume={canResume}
           onResume={handleResume}
         />

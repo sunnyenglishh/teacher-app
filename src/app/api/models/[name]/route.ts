@@ -8,6 +8,8 @@ const ALLOWED_MODELS = new Set([
   "danda_sir.glb",
   "meethi_madam.glb",
   "gappu_robot.glb",
+  "guddi_elephant.glb",
+  "sheru_lion.glb",
   "lab.glb",
 ]);
 

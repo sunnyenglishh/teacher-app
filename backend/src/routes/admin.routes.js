@@ -2,6 +2,9 @@ import { getSupabase } from "../config/supabase.js";
 import { getPgPool } from "../config/pgPool.js";
 import { dataLoader } from "../services/dataLoader.js";
 import { progressStore } from "../storage/progressStore.js";
+import { dialoguePackStore } from "../storage/dialoguePackStore.js";
+import { bugReportStore } from "../storage/bugReportStore.js";
+import { qaRunner } from "../services/qaRunner.js";
 
 export async function handleAdminListProgress() {
   const children = await progressStore.listAllChildren(100);
@@ -172,4 +175,148 @@ export function handleAdminColabBatch(teacherId, url) {
     text: q.prompt,
   }));
   return { status: 200, body: { ok: true, teacherId, voice, count: items.length, items } };
+}
+
+export function handleAdminListDialogues(url) {
+  const teacher = url?.searchParams?.get("teacher") || "";
+  const lang = url?.searchParams?.get("lang") || "";
+  const packs = dialoguePackStore.listAll({ teacher, lang });
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      count: packs.length,
+      packs,
+    },
+  };
+}
+
+export function handleAdminSaveDialogue(body) {
+  let rawLines = body?.lines;
+  if (typeof rawLines === "string") {
+    try {
+      rawLines = JSON.parse(rawLines);
+    } catch {
+      return { status: 400, body: { ok: false, error: "Invalid JSON in lines field." } };
+    }
+  }
+  if (!rawLines && typeof body?.jsonText === "string") {
+    try {
+      rawLines = JSON.parse(body.jsonText);
+    } catch {
+      return { status: 400, body: { ok: false, error: "Invalid JSON pasted in dialogue pack." } };
+    }
+  }
+
+  const teacher = body?.teacher || rawLines?.teacher || "";
+  const lang = body?.lang || rawLines?.lang || "hi";
+  const version = body?.version || rawLines?.version || "";
+  const notes = body?.notes ?? rawLines?.notes ?? "";
+  const active = Boolean(body?.active);
+
+  const result = dialoguePackStore.savePack({
+    teacher,
+    lang,
+    version,
+    lines: rawLines,
+    active,
+    notes,
+  });
+
+  if (!result.ok) {
+    return { status: 400, body: { ok: false, error: result.error } };
+  }
+
+  return {
+    status: 201,
+    body: {
+      ok: true,
+      pack: result.pack,
+      packsCount: dialoguePackStore.listAll().length,
+    },
+  };
+}
+
+export function handleAdminActivateDialogue(body) {
+  const result = dialoguePackStore.activatePack({
+    teacher: body?.teacher,
+    lang: body?.lang,
+    version: body?.version,
+  });
+
+  if (!result.ok) {
+    return { status: 400, body: { ok: false, error: result.error } };
+  }
+
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      teacher: result.pack.teacher,
+      lang: result.pack.lang,
+      activeVersion: result.pack.version,
+      pack: result.pack,
+    },
+  };
+}
+
+export function handleAdminListReports(url) {
+  const status = url?.searchParams?.get("status") || "";
+  const category = url?.searchParams?.get("category") || "";
+  const reports = bugReportStore.listAll({ status, category });
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      count: reports.length,
+      openCount: bugReportStore.countOpen(),
+      reports,
+    },
+  };
+}
+
+export function handleAdminResolveReport(body) {
+  const result = bugReportStore.resolveReport(body?.id, body?.status || "resolved");
+  if (!result.ok) {
+    return { status: result.status || 400, body: { ok: false, error: result.error } };
+  }
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      report: result.report,
+      openCount: bugReportStore.countOpen(),
+    },
+  };
+}
+
+export function handleAdminQaSuites() {
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      activeRunId: qaRunner.activeRunId,
+      suites: qaRunner.listSuites(),
+      runs: qaRunner.listRuns(),
+    },
+  };
+}
+
+export function handleAdminQaStart(body) {
+  const suiteId = String(body?.suiteId || "smoke").trim();
+  const r = qaRunner.startRun(suiteId);
+  if (!r.ok) return { status: r.status || 400, body: { ok: false, error: r.error } };
+  return { status: 202, body: { ok: true, run: r.run } };
+}
+
+export function handleAdminQaGetRun(id) {
+  const run = qaRunner.getRun(id);
+  if (!run) return { status: 404, body: { ok: false, error: "QA run not found" } };
+  return { status: 200, body: { ok: true, run } };
+}
+
+export function handleAdminQaCancel(id) {
+  const r = qaRunner.cancelRun(id);
+  if (!r.ok) return { status: r.status || 404, body: { ok: false, error: r.error } };
+  return { status: 200, body: { ok: true, message: r.message } };
 }

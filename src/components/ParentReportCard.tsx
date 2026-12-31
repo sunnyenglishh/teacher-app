@@ -31,6 +31,7 @@ export interface ParentReportCardProps {
   daysPractised: number;
   recentBadges: ParentReportCardBadge[];
   onClose: () => void;
+  onOpenBugReport?: () => void;
 }
 
 interface ParentGateChallenge {
@@ -926,6 +927,7 @@ function ParentReportCardModal({
   daysPractised,
   recentBadges,
   onClose,
+  onOpenBugReport,
 }: ParentReportCardProps) {
   const [gateUnlocked, setGateUnlocked] = useState(false);
   const [gateInput, setGateInput] = useState("");
@@ -1326,6 +1328,20 @@ function ParentReportCardModal({
                 ? "उम्र, स्कूल, फ़ोन, फ़ोटो, QR या रैंक नहीं जोड़ा जाता।"
                 : "No age, school, phone, photo, QR code, or rank is ever added."}
             </p>
+
+            {/* Subtle Parent-Gated Bug Report / Support Trigger */}
+            {onOpenBugReport ? (
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={onOpenBugReport}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/40 hover:bg-amber-400/10 hover:text-amber-200 cursor-pointer"
+                >
+                  <span aria-hidden="true">🛠️</span>
+                  <span>{lang === "hi" ? "बग रिपोर्ट / Support" : "Bug Report / Support"}</span>
+                </button>
+              </div>
+            ) : null}
 
             {statusNote ? (
               <div className="rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2 text-center text-xs font-semibold text-emerald-200">
