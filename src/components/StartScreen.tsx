@@ -82,10 +82,10 @@ const TEACHER_INFO: Record<
     nameHi: "शेरू सर",
     nameEn: "Sheru Sir",
     modelUrl: "/models/sheru_lion.glb?v=1",
-    introHi: "intro",
-    introEn: "en_scientist_intro",
-    pickHi: "pick_scientist_hi",
-    pickEn: "pick_scientist_en",
+    introHi: "sheru_welcome_1",
+    introEn: "en_sheru_welcome",
+    pickHi: "pick_sheru_hi",
+    pickEn: "pick_sheru_en",
   },
 };
 
@@ -392,7 +392,7 @@ export function StartScreen({
     id === "guddi"
       ? null
       : id === "sheru"
-        ? `/audio/pick_scientist_${l}.mp3`
+        ? `/audio/v/sheru/${l}/pick_sheru_${l}.mp3`
         : `/audio/pick_${id}_${l}.mp3`;
 
   // Immediately warm legacy teacher pick_* voices without waiting for manifest.json, and preload Guddi's shard

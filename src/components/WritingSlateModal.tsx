@@ -164,9 +164,11 @@ function WritingSlateInner({
       const speaker =
         characterId === "guddi"
           ? "guddi"
-          : characterId === "meethi_madam"
-            ? "meethi"
-            : "satvik";
+          : characterId === "sheru"
+            ? "sheru"
+            : characterId === "meethi_madam"
+              ? "meethi"
+              : "satvik";
       const clipId = `slate_${speaker}_${kind}_${lang}`;
       audioEngine.unlockAudio();
       audioEngine.stopVoice();

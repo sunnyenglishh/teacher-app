@@ -454,15 +454,17 @@ export default function VaigyanikUnclePage() {
     if (started || !hydrated) return;
     const activeUrl = getCharacterProfile(characterId).originalModelUrl;
     const introId =
-      characterId === "gappu_robot"
-        ? lang === "en" ? "en_gappu_robot_intro" : "pick_gappu_robot_hi"
-        : characterId === "danda_sir"
-          ? lang === "en" ? "en_danda_sir_welcome" : "danda_welcome_1"
-          : characterId === "aryabhata"
-            ? lang === "en" ? "en_aryabhata_welcome" : "intro_aryabhata"
-            : characterId === "meethi_madam" || characterId === "guddi"
-              ? lang === "en" ? "en_meethi_madam_welcome" : "meethi_welcome_1"
-              : lang === "en" ? "en_scientist_welcome" : "intro";
+      characterId === "sheru"
+        ? lang === "en" ? "en_sheru_welcome" : "sheru_welcome_1"
+        : characterId === "gappu_robot"
+          ? lang === "en" ? "en_gappu_robot_intro" : "pick_gappu_robot_hi"
+          : characterId === "danda_sir"
+            ? lang === "en" ? "en_danda_sir_welcome" : "danda_welcome_1"
+            : characterId === "aryabhata"
+              ? lang === "en" ? "en_aryabhata_welcome" : "intro_aryabhata"
+              : characterId === "meethi_madam" || characterId === "guddi"
+                ? lang === "en" ? "en_meethi_madam_welcome" : "meethi_welcome_1"
+                : lang === "en" ? "en_scientist_welcome" : "intro";
     const prof = detectDeviceProfile();
     const tid = window.setTimeout(() => {
       void sharedAssetManager.preloadAndParse(activeUrl);

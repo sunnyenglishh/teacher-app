@@ -154,5 +154,31 @@
       "fx": "hearts",
       "emoji": "💛"
     }
+  },
+  "sheru": {
+    "nose": {
+      "hi": "अरेरे! मेरी नाक पर छूआ? शेर को गुदगुदी आ गई! चलो अब सही जवाब दो!",
+      "en": "Whoa! Did you just boop a lion's nose? Now let's solve this quiz!",
+      "mood": "surprised",
+      "clip": "happy_jump",
+      "fx": "hop",
+      "emoji": "🦁"
+    },
+    "head": {
+      "hi": "अरे, मेरा चश्मा मत हिलाओ दोस्त! दिमाग़ चालू हो रहा है!",
+      "en": "Hey, steady on the shades, buddy! My brain is booting up!",
+      "mood": "thinking",
+      "clip": "talking",
+      "fx": "confetti",
+      "emoji": "😎"
+    },
+    "body": {
+      "hi": "हाहा! जंगल के राजा को गुदगुदी मत करो! चलो पंजा मिलाओ और सही उत्तर चुनो!",
+      "en": "Haha! Don't tickle the king of the jungle! High-paw and pick the right answer!",
+      "mood": "happy",
+      "clip": "happy_jump",
+      "fx": "hop",
+      "emoji": "🐾"
+    }
   }
 }

@@ -476,21 +476,25 @@ function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
     const enIntro = `en_${charId}_intro`;
     if (audioEngine.getEntry(enIntro)) return enIntro;
   }
-  return charId === "gappu_robot"
-    ? audioEngine.getEntry("pick_gappu_robot_hi")
-      ? "pick_gappu_robot_hi"
+  return charId === "sheru"
+    ? audioEngine.getEntry("sheru_welcome_1")
+      ? "sheru_welcome_1"
       : "intro"
-    : charId === "guddi"
-      ? audioEngine.getEntry("guddi_welcome_1")
-        ? "guddi_welcome_1"
-        : "meethi_welcome_1"
-      : charId === "meethi_madam"
-        ? "meethi_welcome_1"
-        : charId === "danda_sir"
-          ? "danda_welcome_1"
-          : charId === "aryabhata"
-            ? "intro_aryabhata"
-            : "intro";
+    : charId === "gappu_robot"
+      ? audioEngine.getEntry("pick_gappu_robot_hi")
+        ? "pick_gappu_robot_hi"
+        : "intro"
+      : charId === "guddi"
+        ? audioEngine.getEntry("guddi_welcome_1")
+          ? "guddi_welcome_1"
+          : "meethi_welcome_1"
+        : charId === "meethi_madam"
+          ? "meethi_welcome_1"
+          : charId === "danda_sir"
+            ? "danda_welcome_1"
+            : charId === "aryabhata"
+              ? "intro_aryabhata"
+              : "intro";
 }
 
 function shouldPlayIntroToday(charId: CharacterId): boolean {
