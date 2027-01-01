@@ -41,9 +41,14 @@ for (const teacher of TEACHERS) {
     for (const [id, entry] of Object.entries(manifest)) {
       if (!entry || !entry.file) continue;
 
-      const isEn = id.startsWith("en_") || id.endsWith("_en");
+      const isEn = id.startsWith("beh_")
+        ? entry.lang === "en"
+        : id.startsWith("en_") || id.endsWith("_en");
       if (lang === "en" && !isEn && !optIds.has(id)) continue;
       if (lang === "hi" && isEn && !optIds.has(id)) continue;
+
+      // Teacher-specific behavior clips stay strictly isolated per teacher
+      if (id.startsWith("beh_") && !id.startsWith(`beh_${teacher}_`)) continue;
 
       // Teacher-specific subject intros & slate guidance stay isolated per speaker/teacher
       if (id.startsWith("subintro_") && !id.startsWith(`subintro_${teacher}_`)) continue;

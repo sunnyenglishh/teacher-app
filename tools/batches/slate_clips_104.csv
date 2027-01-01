@@ -1,0 +1,105 @@
+﻿teacher,lang,kind,file,text
+sheru,hi,passed_clean,slate_sheru_passed_clean_hi.mp3,वाह! एकदम साफ़ लिखा!
+sheru,hi,passed_approx,slate_sheru_passed_approx_hi.mp3,शाबाश! अक्षर पहचान में आ रहा है।
+sheru,hi,passed_freehand,slate_sheru_passed_freehand_hi.mp3,कमाल! याद से लिख दिया!
+sheru,hi,missing_shirorekha,slate_sheru_missing_shirorekha_hi.mp3,बस ऊपर वाली लकीर लगा दो।
+sheru,hi,missing_one_stroke,slate_sheru_missing_one_stroke_hi.mp3,बहुत पास! एक लकीर बाकी है।
+sheru,hi,too_small,slate_sheru_too_small_hi.mp3,अच्छा है! अब इसे बड़ा बनाओ।
+sheru,hi,too_messy_scribble,slate_sheru_too_messy_scribble_hi.mp3,"चलो, धीरे-धीरे फिर से बनाते हैं।"
+sheru,hi,improved_vs_last,slate_sheru_improved_vs_last_hi.mp3,पहले से बेहतर! एक बार और।
+sheru,hi,lifted_early,slate_sheru_lifted_early_hi.mp3,"थोड़ा और बाकी है, पूरा करो।"
+sheru,hi,not_yet,slate_sheru_not_yet_hi.mp3,अच्छी कोशिश! एक बार फिर देखते हैं।
+sheru,hi,school_order,slate_sheru_school_order_hi.mp3,और सही क्रम में भी! बहुत बढ़िया।
+sheru,hi,stage_faint,slate_sheru_stage_faint_hi.mp3,अब हल्की लकीर पर लिखो।
+sheru,hi,stage_memory,slate_sheru_stage_memory_hi.mp3,अब याद से लिखकर दिखाओ।
+sheru,en,passed_clean,slate_sheru_passed_clean_en.mp3,Wow! That's beautifully neat!
+sheru,en,passed_approx,slate_sheru_passed_approx_en.mp3,Well done! I can read it.
+sheru,en,passed_freehand,slate_sheru_passed_freehand_en.mp3,Amazing! You wrote it from memory!
+sheru,en,missing_shirorekha,slate_sheru_missing_shirorekha_en.mp3,Just add the line on top.
+sheru,en,missing_one_stroke,slate_sheru_missing_one_stroke_en.mp3,So close! One line is left.
+sheru,en,too_small,slate_sheru_too_small_en.mp3,Nice! Now make it big.
+sheru,en,too_messy_scribble,slate_sheru_too_messy_scribble_en.mp3,"Let's try again, nice and slow."
+sheru,en,improved_vs_last,slate_sheru_improved_vs_last_en.mp3,Better than before! Once more.
+sheru,en,lifted_early,slate_sheru_lifted_early_en.mp3,A little more to go. Finish it.
+sheru,en,not_yet,slate_sheru_not_yet_en.mp3,Good try! Let's look once more.
+sheru,en,school_order,slate_sheru_school_order_en.mp3,And in the right order too! Great.
+sheru,en,stage_faint,slate_sheru_stage_faint_en.mp3,Now write over the faint lines.
+sheru,en,stage_memory,slate_sheru_stage_memory_en.mp3,Now write it from memory.
+meethi,hi,passed_clean,slate_meethi_passed_clean_hi.mp3,वाह! एकदम साफ़ लिखा!
+meethi,hi,passed_approx,slate_meethi_passed_approx_hi.mp3,शाबाश! अक्षर पहचान में आ रहा है।
+meethi,hi,passed_freehand,slate_meethi_passed_freehand_hi.mp3,कमाल! याद से लिख दिया!
+meethi,hi,missing_shirorekha,slate_meethi_missing_shirorekha_hi.mp3,बस ऊपर वाली लकीर लगा दो।
+meethi,hi,missing_one_stroke,slate_meethi_missing_one_stroke_hi.mp3,बहुत पास! एक लकीर बाकी है।
+meethi,hi,too_small,slate_meethi_too_small_hi.mp3,अच्छा है! अब इसे बड़ा बनाओ।
+meethi,hi,too_messy_scribble,slate_meethi_too_messy_scribble_hi.mp3,"चलो, धीरे-धीरे फिर से बनाते हैं।"
+meethi,hi,improved_vs_last,slate_meethi_improved_vs_last_hi.mp3,पहले से बेहतर! एक बार और।
+meethi,hi,lifted_early,slate_meethi_lifted_early_hi.mp3,"थोड़ा और बाकी है, पूरा करो।"
+meethi,hi,not_yet,slate_meethi_not_yet_hi.mp3,अच्छी कोशिश! एक बार फिर देखते हैं।
+meethi,hi,school_order,slate_meethi_school_order_hi.mp3,और सही क्रम में भी! बहुत बढ़िया।
+meethi,hi,stage_faint,slate_meethi_stage_faint_hi.mp3,अब हल्की लकीर पर लिखो।
+meethi,hi,stage_memory,slate_meethi_stage_memory_hi.mp3,अब याद से लिखकर दिखाओ।
+meethi,en,passed_clean,slate_meethi_passed_clean_en.mp3,Wow! That's beautifully neat!
+meethi,en,passed_approx,slate_meethi_passed_approx_en.mp3,Well done! I can read it.
+meethi,en,passed_freehand,slate_meethi_passed_freehand_en.mp3,Amazing! You wrote it from memory!
+meethi,en,missing_shirorekha,slate_meethi_missing_shirorekha_en.mp3,Just add the line on top.
+meethi,en,missing_one_stroke,slate_meethi_missing_one_stroke_en.mp3,So close! One line is left.
+meethi,en,too_small,slate_meethi_too_small_en.mp3,Nice! Now make it big.
+meethi,en,too_messy_scribble,slate_meethi_too_messy_scribble_en.mp3,"Let's try again, nice and slow."
+meethi,en,improved_vs_last,slate_meethi_improved_vs_last_en.mp3,Better than before! Once more.
+meethi,en,lifted_early,slate_meethi_lifted_early_en.mp3,A little more to go. Finish it.
+meethi,en,not_yet,slate_meethi_not_yet_en.mp3,Good try! Let's look once more.
+meethi,en,school_order,slate_meethi_school_order_en.mp3,And in the right order too! Great.
+meethi,en,stage_faint,slate_meethi_stage_faint_en.mp3,Now write over the faint lines.
+meethi,en,stage_memory,slate_meethi_stage_memory_en.mp3,Now write it from memory.
+satvik,hi,passed_clean,slate_satvik_passed_clean_hi.mp3,वाह! एकदम साफ़ लिखा!
+satvik,hi,passed_approx,slate_satvik_passed_approx_hi.mp3,शाबाश! अक्षर पहचान में आ रहा है।
+satvik,hi,passed_freehand,slate_satvik_passed_freehand_hi.mp3,कमाल! याद से लिख दिया!
+satvik,hi,missing_shirorekha,slate_satvik_missing_shirorekha_hi.mp3,बस ऊपर वाली लकीर लगा दो।
+satvik,hi,missing_one_stroke,slate_satvik_missing_one_stroke_hi.mp3,बहुत पास! एक लकीर बाकी है।
+satvik,hi,too_small,slate_satvik_too_small_hi.mp3,अच्छा है! अब इसे बड़ा बनाओ।
+satvik,hi,too_messy_scribble,slate_satvik_too_messy_scribble_hi.mp3,"चलो, धीरे-धीरे फिर से बनाते हैं।"
+satvik,hi,improved_vs_last,slate_satvik_improved_vs_last_hi.mp3,पहले से बेहतर! एक बार और।
+satvik,hi,lifted_early,slate_satvik_lifted_early_hi.mp3,"थोड़ा और बाकी है, पूरा करो।"
+satvik,hi,not_yet,slate_satvik_not_yet_hi.mp3,अच्छी कोशिश! एक बार फिर देखते हैं।
+satvik,hi,school_order,slate_satvik_school_order_hi.mp3,और सही क्रम में भी! बहुत बढ़िया।
+satvik,hi,stage_faint,slate_satvik_stage_faint_hi.mp3,अब हल्की लकीर पर लिखो।
+satvik,hi,stage_memory,slate_satvik_stage_memory_hi.mp3,अब याद से लिखकर दिखाओ।
+satvik,en,passed_clean,slate_satvik_passed_clean_en.mp3,Wow! That's beautifully neat!
+satvik,en,passed_approx,slate_satvik_passed_approx_en.mp3,Well done! I can read it.
+satvik,en,passed_freehand,slate_satvik_passed_freehand_en.mp3,Amazing! You wrote it from memory!
+satvik,en,missing_shirorekha,slate_satvik_missing_shirorekha_en.mp3,Just add the line on top.
+satvik,en,missing_one_stroke,slate_satvik_missing_one_stroke_en.mp3,So close! One line is left.
+satvik,en,too_small,slate_satvik_too_small_en.mp3,Nice! Now make it big.
+satvik,en,too_messy_scribble,slate_satvik_too_messy_scribble_en.mp3,"Let's try again, nice and slow."
+satvik,en,improved_vs_last,slate_satvik_improved_vs_last_en.mp3,Better than before! Once more.
+satvik,en,lifted_early,slate_satvik_lifted_early_en.mp3,A little more to go. Finish it.
+satvik,en,not_yet,slate_satvik_not_yet_en.mp3,Good try! Let's look once more.
+satvik,en,school_order,slate_satvik_school_order_en.mp3,And in the right order too! Great.
+satvik,en,stage_faint,slate_satvik_stage_faint_en.mp3,Now write over the faint lines.
+satvik,en,stage_memory,slate_satvik_stage_memory_en.mp3,Now write it from memory.
+guddi,hi,passed_clean,slate_guddi_passed_clean_hi.mp3,वाह! एकदम साफ़ लिखा!
+guddi,hi,passed_approx,slate_guddi_passed_approx_hi.mp3,शाबाश! अक्षर पहचान में आ रहा है।
+guddi,hi,passed_freehand,slate_guddi_passed_freehand_hi.mp3,कमाल! याद से लिख दिया!
+guddi,hi,missing_shirorekha,slate_guddi_missing_shirorekha_hi.mp3,बस ऊपर वाली लकीर लगा दो।
+guddi,hi,missing_one_stroke,slate_guddi_missing_one_stroke_hi.mp3,बहुत पास! एक लकीर बाकी है।
+guddi,hi,too_small,slate_guddi_too_small_hi.mp3,अच्छा है! अब इसे बड़ा बनाओ।
+guddi,hi,too_messy_scribble,slate_guddi_too_messy_scribble_hi.mp3,"चलो, धीरे-धीरे फिर से बनाते हैं।"
+guddi,hi,improved_vs_last,slate_guddi_improved_vs_last_hi.mp3,पहले से बेहतर! एक बार और।
+guddi,hi,lifted_early,slate_guddi_lifted_early_hi.mp3,"थोड़ा और बाकी है, पूरा करो।"
+guddi,hi,not_yet,slate_guddi_not_yet_hi.mp3,अच्छी कोशिश! एक बार फिर देखते हैं।
+guddi,hi,school_order,slate_guddi_school_order_hi.mp3,और सही क्रम में भी! बहुत बढ़िया।
+guddi,hi,stage_faint,slate_guddi_stage_faint_hi.mp3,अब हल्की लकीर पर लिखो।
+guddi,hi,stage_memory,slate_guddi_stage_memory_hi.mp3,अब याद से लिखकर दिखाओ।
+guddi,en,passed_clean,slate_guddi_passed_clean_en.mp3,Wow! That's beautifully neat!
+guddi,en,passed_approx,slate_guddi_passed_approx_en.mp3,Well done! I can read it.
+guddi,en,passed_freehand,slate_guddi_passed_freehand_en.mp3,Amazing! You wrote it from memory!
+guddi,en,missing_shirorekha,slate_guddi_missing_shirorekha_en.mp3,Just add the line on top.
+guddi,en,missing_one_stroke,slate_guddi_missing_one_stroke_en.mp3,So close! One line is left.
+guddi,en,too_small,slate_guddi_too_small_en.mp3,Nice! Now make it big.
+guddi,en,too_messy_scribble,slate_guddi_too_messy_scribble_en.mp3,"Let's try again, nice and slow."
+guddi,en,improved_vs_last,slate_guddi_improved_vs_last_en.mp3,Better than before! Once more.
+guddi,en,lifted_early,slate_guddi_lifted_early_en.mp3,A little more to go. Finish it.
+guddi,en,not_yet,slate_guddi_not_yet_en.mp3,Good try! Let's look once more.
+guddi,en,school_order,slate_guddi_school_order_en.mp3,And in the right order too! Great.
+guddi,en,stage_faint,slate_guddi_stage_faint_en.mp3,Now write over the faint lines.
+guddi,en,stage_memory,slate_guddi_stage_memory_en.mp3,Now write it from memory.

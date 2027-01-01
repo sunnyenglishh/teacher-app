@@ -3,13 +3,13 @@
   "shards": {
     "scientist_hi": {
       "path": "/audio/shards/scientist_hi.json",
-      "count": 1254,
-      "bytes": 175401
+      "count": 1265,
+      "bytes": 177587
     },
     "scientist_en": {
       "path": "/audio/shards/scientist_en.json",
-      "count": 1153,
-      "bytes": 116885
+      "count": 1165,
+      "bytes": 118635
     },
     "aryabhata_hi": {
       "path": "/audio/shards/aryabhata_hi.json",
@@ -18,8 +18,8 @@
     },
     "aryabhata_en": {
       "path": "/audio/shards/aryabhata_en.json",
-      "count": 1155,
-      "bytes": 117240
+      "count": 1156,
+      "bytes": 117321
     },
     "danda_sir_hi": {
       "path": "/audio/shards/danda_sir_hi.json",
@@ -28,18 +28,18 @@
     },
     "danda_sir_en": {
       "path": "/audio/shards/danda_sir_en.json",
-      "count": 1157,
-      "bytes": 117588
+      "count": 1158,
+      "bytes": 117669
     },
     "meethi_madam_hi": {
       "path": "/audio/shards/meethi_madam_hi.json",
-      "count": 1721,
-      "bytes": 204928
+      "count": 1732,
+      "bytes": 207193
     },
     "meethi_madam_en": {
       "path": "/audio/shards/meethi_madam_en.json",
-      "count": 1632,
-      "bytes": 165798
+      "count": 1644,
+      "bytes": 167627
     },
     "gappu_robot_hi": {
       "path": "/audio/shards/gappu_robot_hi.json",
@@ -48,8 +48,8 @@
     },
     "gappu_robot_en": {
       "path": "/audio/shards/gappu_robot_en.json",
-      "count": 1156,
-      "bytes": 117441
+      "count": 1157,
+      "bytes": 117522
     },
     "guddi_hi": {
       "path": "/audio/shards/guddi_hi.json",
@@ -58,18 +58,18 @@
     },
     "guddi_en": {
       "path": "/audio/shards/guddi_en.json",
-      "count": 1626,
-      "bytes": 164608
+      "count": 1627,
+      "bytes": 164706
     },
     "sheru_hi": {
       "path": "/audio/shards/sheru_hi.json",
-      "count": 1267,
-      "bytes": 177958
+      "count": 1281,
+      "bytes": 180983
     },
     "sheru_en": {
       "path": "/audio/shards/sheru_en.json",
-      "count": 1173,
-      "bytes": 119867
+      "count": 1188,
+      "bytes": 122097
     }
   }
 }

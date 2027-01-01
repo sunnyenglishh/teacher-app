@@ -3,6 +3,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TeacherAvatar } from "@/components/StartScreen";
 import { audioEngine } from "@/lib/audioEngine";
+import {
+  evaluateGlyphAttempt,
+  freshSlateProgress,
+  isSlateMastered,
+  loadSlateProgress,
+  nextSlateProgress,
+  saveSlateProgress,
+  type SlateEvalResult,
+  type SlateProgress,
+  type SlateState,
+} from "@/lib/evaluateGlyph";
 import type { CharacterId } from "@/store/gameStore";
 import { GLYPHS, type GlyphCategory, type Pt } from "@/lib/writingGlyphs";
 
@@ -22,51 +33,73 @@ export interface WritingSlateModalProps {
   onClose: () => void;
 }
 
-const BAND_CONFIG: Record<SlateAgeBand, { tolerance: number; coverage: number }> = {
-  "3-4": { tolerance: 20, coverage: 0.55 },
-  "5-6": { tolerance: 16, coverage: 0.65 },
-  "7-8": { tolerance: 13, coverage: 0.75 },
-  "9-10": { tolerance: 13, coverage: 0.75 },
+const GUIDE_OPACITY_BY_STAGE: Record<1 | 2 | 3, number> = {
+  1: 0.45,
+  2: 0.15,
+  3: 0,
 };
 
-const OFF_PATH_ERASE_DISTANCE = 15; // continuous units in 100×100 coordinate space
-const MAX_TRIES_BEFORE_RETRY = 3; // > 3 tries => onNeedsRetry
+function getTodayKey(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getSlateFeedbackText(state: SlateState, label: string, isHi: boolean, schoolOrder: boolean): string {
+  switch (state) {
+    case "passed_freehand":
+      return isHi
+        ? `कमाल! बिना लाइन के '${label}' लिख लिया!`
+        : `Amazing! You wrote '${label}' from memory!`;
+    case "passed_clean":
+      return isHi
+        ? schoolOrder
+          ? `वाह! एकदम सही क्रम में '${label}' बनाया!`
+          : `शाबाश! एकदम साफ़ '${label}' लिखा!`
+        : schoolOrder
+          ? `Awesome! Perfect stroke order for '${label}'!`
+          : `Awesome! Super clean '${label}'!`;
+    case "passed_approx":
+      return isHi ? `शाबाश! '${label}' बन गया!` : `Nice job! That looks like '${label}'!`;
+    case "missing_shirorekha":
+      return isHi
+        ? `ऊपर की छत (शिरोरेखा) बाक़ी है! चमकती लाइन जोड़ो।`
+        : `Add the top line to finish '${label}'!`;
+    case "missing_one_stroke":
+      return isHi
+        ? `एक लाइन छूट गई है! चमकती हुई लाइन जोड़ दो।`
+        : `One line is missing! Add the glowing stroke.`;
+    case "too_small":
+      return isHi
+        ? `थोड़ा बड़ा लिखो, ताकि साफ़ दिखे!`
+        : `Try writing it a little bigger!`;
+    case "too_messy_scribble":
+      return isHi
+        ? `आराम से बनाओ! साफ़ करके धीरे-धीरे लिखो।`
+        : `Take it slow! Let's clear and draw carefully.`;
+    case "improved_vs_last":
+      return isHi
+        ? `पहले से बहुत अच्छा! बस थोड़ा और पूरा करो।`
+        : `Much better than last time! Almost there.`;
+    case "lifted_early":
+      return isHi
+        ? `बढ़िया शुरुआत! पूरा करने के लिए आगे बढ़ाओ।`
+        : `Good start! Keep going to finish '${label}'.`;
+    case "not_yet":
+    default:
+      return isHi
+        ? `अच्छी कोशिश! एक बार फिर से '${label}' बनाओ।`
+        : `Nice try! Let's give '${label}' another go.`;
+  }
+}
 
 const CATEGORY_TABS: Array<{ id: GlyphCategory; labelHi: string; labelEn: string }> = [
   { id: "num", labelHi: "0–9 गिनती", labelEn: "0–9 Numbers" },
   { id: "en", labelHi: "A–Z अंग्रेज़ी", labelEn: "A–Z English" },
   { id: "hi", labelHi: "अ–ज्ञ हिंदी", labelEn: "अ–ज्ञ Hindi" },
 ];
-
-function distanceToPolyline(pt: Pt, polyline: Pt[]): { dist: number; index: number } {
-  let bestDist = Infinity;
-  let bestIdx = 0;
-  for (let i = 0; i < polyline.length; i++) {
-    const d = Math.hypot(pt.x - polyline[i].x, pt.y - polyline[i].y);
-    if (d < bestDist) {
-      bestDist = d;
-      bestIdx = i;
-    }
-  }
-  return { dist: bestDist, index: bestIdx };
-}
-
-function computeCoverage(userPoints: Pt[], targetPolyline: Pt[], tolerance: number): number {
-  if (targetPolyline.length === 0 || userPoints.length === 0) return 0;
-  let covered = 0;
-  for (let i = 0; i < targetPolyline.length; i++) {
-    const tp = targetPolyline[i];
-    let hit = false;
-    for (let j = 0; j < userPoints.length; j++) {
-      if (Math.hypot(userPoints[j].x - tp.x, userPoints[j].y - tp.y) <= tolerance) {
-        hit = true;
-        break;
-      }
-    }
-    if (hit) covered++;
-  }
-  return covered / targetPolyline.length;
-}
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -128,7 +161,6 @@ function WritingSlateInner({
 }: WritingSlateModalProps) {
   const isHi = lang === "hi";
   const reducedMotion = usePrefersReducedMotion();
-  const bandCfg = BAND_CONFIG[ageBand];
 
   const [glyphId, setGlyphId] = useState<string>(() => {
     if (initialGlyphId && GLYPHS.some((g) => g.id === initialGlyphId)) {
@@ -149,14 +181,19 @@ function WritingSlateInner({
     [activeCategory]
   );
 
-  const [completedStrokes, setCompletedStrokes] = useState<Pt[][][]>([]);
-  const [missCount, setMissCount] = useState(0);
+  // Per-glyph 3-stage mastery progress persisted locally (nanhe.slate.v1, zero PII)
+  const [slateProgress, setSlateProgress] = useState<SlateProgress>(() => {
+    if (typeof window === "undefined") return freshSlateProgress();
+    return loadSlateProgress(glyphId);
+  });
+  const [userStrokes, setUserStrokes] = useState<Pt[][]>([]);
+  const [missingStrokes, setMissingStrokes] = useState<number[]>([]);
   const [finishStatus, setFinishStatus] = useState<"none" | "mastered" | "retry">("none");
   const [speechText, setSpeechText] = useState<string>(() => {
     const startGlyph = GLYPHS.find((g) => g.id === glyphId) ?? GLYPHS[0];
     return isHi
-      ? `हरे बिंदु से '${startGlyph.label}' बनाओ!`
-      : `Trace '${startGlyph.label}' from the green dot!`;
+      ? `स्लेट पर '${startGlyph.label}' बनाओ!`
+      : `Draw '${startGlyph.label}' on the slate!`;
   });
 
   const playSlateVoice = useCallback(
@@ -197,12 +234,10 @@ function WritingSlateInner({
   // Active stroke drawing refs (zero re-renders per pointermove!)
   const activePointerIdRef = useRef<number | null>(null);
   const activeStrokePtsRef = useRef<Pt[]>([]);
-  const savedPartialStrokesRef = useRef<Pt[][]>([]);
-  const lastSafeIdxRef = useRef<number>(-1);
-  const offPathDistRef = useRef<number>(0);
   const lastPointRef = useRef<Pt | null>(null);
-  const erasedTailPreviewRef = useRef<Pt[] | null>(null);
-  const erasedTailTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const userStrokesRef = useRef<Pt[][]>([]);
+  const slateProgressRef = useRef<SlateProgress>(slateProgress);
+  const evalTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const demoRafRef = useRef<number | null>(null);
   const demoStateRef = useRef<{ strokeOnly: number | null; startedAt: number }>({
@@ -211,8 +246,23 @@ function WritingSlateInner({
   });
   const reportedResultRef = useRef(false);
 
-  const activeStrokeIdx = completedStrokes.length;
+  useEffect(() => {
+    userStrokesRef.current = userStrokes;
+  }, [userStrokes]);
+
+  useEffect(() => {
+    slateProgressRef.current = slateProgress;
+  }, [slateProgress]);
+
   const isComplete = finishStatus !== "none";
+  const progressCount = Math.min(userStrokes.length, glyph.strokes.length);
+
+  const cancelEvalTimer = useCallback(() => {
+    if (evalTimerRef.current !== null) {
+      clearTimeout(evalTimerRef.current);
+      evalTimerRef.current = null;
+    }
+  }, []);
 
   const stopDemo = useCallback((syncState = true) => {
     if (demoRafRef.current !== null) {
@@ -261,13 +311,15 @@ function WritingSlateInner({
       });
       ctx.setLineDash([]);
 
-      // Draw each glyph stroke guide (crisp chalk dotted guide — NO ugly thick gray blob!)
+      // 3-stage guide opacity: Stage 1 = 45%, Stage 2 = 15%, Stage 3 = 0% (memory free-write)
+      // Highlight ONLY missing[] strokes strongly when evaluator flags a missed line (e.g. shirorekha).
+      const stageOpacity = GUIDE_OPACITY_BY_STAGE[slateProgress.stage];
       glyph.strokes.forEach((stroke, sIdx) => {
         if (stroke.length < 2) return;
-        const done = sIdx < activeStrokeIdx;
-        const current = sIdx === activeStrokeIdx && !isComplete;
+        const isMissing = missingStrokes.includes(sIdx) && !isComplete;
+        if (stageOpacity === 0 && !isMissing && !demoCursor) return;
 
-        // Subtle soft chalk shadow track
+        // Soft chalk guide track
         ctx.beginPath();
         ctx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
         for (let i = 1; i < stroke.length; i++) {
@@ -275,42 +327,41 @@ function WritingSlateInner({
         }
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = done
-          ? "rgba(255, 226, 122, 0.22)"
-          : current
-            ? "rgba(248, 244, 227, 0.15)"
-            : "rgba(248, 244, 227, 0.09)";
-        ctx.lineWidth = Math.max(4, 2.4 * scale);
+        ctx.strokeStyle = isMissing
+          ? "rgba(251, 191, 36, 0.34)"
+          : `rgba(248, 244, 227, ${(stageOpacity * 0.36).toFixed(3)})`;
+        ctx.lineWidth = Math.max(4, (isMissing ? 3.0 : 2.4) * scale);
         ctx.stroke();
 
-        // Crisp dotted chalk centerline for active / upcoming strokes
-        if (!done) {
-          ctx.beginPath();
-          ctx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
-          for (let i = 1; i < stroke.length; i++) {
-            ctx.lineTo(stroke[i].x * scale, stroke[i].y * scale);
-          }
-          ctx.setLineDash([3.5 * scale * 0.55, 3.8 * scale * 0.55]);
-          ctx.strokeStyle = current
-            ? "rgba(255, 226, 122, 0.92)"
-            : "rgba(248, 244, 227, 0.38)";
-          ctx.lineWidth = Math.max(2, 1.05 * scale);
-          ctx.stroke();
-          ctx.setLineDash([]);
+        // Crisp dotted chalk centerline scaled by stage opacity (or bright amber when missing)
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x * scale, stroke[i].y * scale);
         }
+        ctx.setLineDash([3.5 * scale * 0.55, 3.8 * scale * 0.55]);
+        ctx.strokeStyle = isMissing
+          ? "rgba(255, 226, 122, 0.96)"
+          : `rgba(255, 226, 122, ${stageOpacity.toFixed(3)})`;
+        ctx.lineWidth = Math.max(2, (isMissing ? 1.45 : 1.05) * scale);
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-        // Bright green start dot with stroke order number on current stroke
-        if (current) {
+        // Start dot shown on Stage 1 (first stroke) or on missing stroke(s)
+        const showStartCue =
+          (isMissing || (slateProgress.stage === 1 && sIdx === 0 && userStrokes.length === 0)) &&
+          !isComplete;
+        if (showStartCue) {
           const start = stroke[0];
           const r = Math.max(10, 4.1 * scale);
           ctx.beginPath();
           ctx.arc(start.x * scale, start.y * scale, r * 1.48, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(52, 211, 153, 0.28)";
+          ctx.fillStyle = isMissing ? "rgba(251, 191, 36, 0.32)" : "rgba(52, 211, 153, 0.28)";
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(start.x * scale, start.y * scale, r, 0, Math.PI * 2);
-          ctx.fillStyle = "#34d399";
+          ctx.fillStyle = isMissing ? "#fbbf24" : "#34d399";
           ctx.strokeStyle = "#f8f4e3";
           ctx.lineWidth = 2;
           ctx.fill();
@@ -322,7 +373,6 @@ function WritingSlateInner({
           ctx.textBaseline = "middle";
           ctx.fillText(String(sIdx + 1), start.x * scale, start.y * scale + 0.5);
 
-          // Direction chevron near 35% of the stroke
           const midIdx = Math.min(stroke.length - 1, Math.max(1, Math.floor(stroke.length * 0.35)));
           const pA = stroke[midIdx - 1];
           const pB = stroke[midIdx];
@@ -379,7 +429,7 @@ function WritingSlateInner({
 
       ctx.restore();
     },
-    [glyph, activeStrokeIdx, isComplete, bandCfg.tolerance]
+    [glyph, slateProgress.stage, missingStrokes, userStrokes.length, isComplete]
   );
 
   const drawInk = useCallback(() => {
@@ -418,16 +468,10 @@ function WritingSlateInner({
 
     const mainWidth = Math.max(7, 3.2 * scale);
 
-    // Completed strokes in crisp bright golden-white chalk
-    completedStrokes.forEach((strokeHops) => {
-      strokeHops.forEach((hop) => {
-        drawStrokePath(hop, finishStatus === "mastered" ? "#FFE27A" : "#F8F4E3", mainWidth);
-      });
-    });
-
-    // Safe partial stroke hops kept from earlier lift
-    savedPartialStrokesRef.current.forEach((hop) => {
-      drawStrokePath(hop, "#FFE27A", mainWidth);
+    // All user strokes kept untouched until end-of-letter evaluation (no mid-stroke erasing!)
+    const strokeColor = finishStatus === "mastered" ? "#FFE27A" : "#F8F4E3";
+    userStrokesRef.current.forEach((stroke) => {
+      drawStrokePath(stroke, strokeColor, mainWidth);
     });
 
     // Active stroke in warm chalk white + subtle chalk dust dots
@@ -443,13 +487,8 @@ function WritingSlateInner({
       }
     }
 
-    // Brief soft ghost fade of the selectively erased off-path tail (amber, NOT red!)
-    if (erasedTailPreviewRef.current && erasedTailPreviewRef.current.length > 0) {
-      drawStrokePath(erasedTailPreviewRef.current, "rgba(251, 191, 36, 0.35)", mainWidth * 0.9, true);
-    }
-
     ctx.restore();
-  }, [completedStrokes]);
+  }, [finishStatus]);
 
   const startDemo = useCallback(
     (strokeOnly: number | null = null) => {
@@ -500,15 +539,13 @@ function WritingSlateInner({
   );
 
   const resetCanvasRefs = useCallback(() => {
+    cancelEvalTimer();
     activePointerIdRef.current = null;
     activeStrokePtsRef.current = [];
-    savedPartialStrokesRef.current = [];
-    lastSafeIdxRef.current = -1;
-    offPathDistRef.current = 0;
+    userStrokesRef.current = [];
     lastPointRef.current = null;
-    erasedTailPreviewRef.current = null;
     reportedResultRef.current = false;
-  }, []);
+  }, [cancelEvalTimer]);
 
   const selectGlyph = useCallback(
     (nextId: string) => {
@@ -516,27 +553,36 @@ function WritingSlateInner({
       if (!next) return;
       stopDemo(true);
       resetCanvasRefs();
+      const loaded = loadSlateProgress(next.id);
       setGlyphId(next.id);
-      setCompletedStrokes([]);
-      setMissCount(0);
+      setSlateProgress(loaded);
+      slateProgressRef.current = loaded;
+      setUserStrokes([]);
+      setMissingStrokes([]);
       setFinishStatus("none");
       setEraseFlash(false);
       setTeacherCheer(false);
       setSpeechText(
-        isHi ? `हरे बिंदु से '${next.label}' बनाओ!` : `Trace '${next.label}' from the green dot!`
+        loaded.stage === 3
+          ? isHi
+            ? `अब बिना लाइन के '${next.label}' लिखकर दिखाओ!`
+            : `Now write '${next.label}' from memory!`
+          : isHi
+            ? `स्लेट पर '${next.label}' बनाओ!`
+            : `Draw '${next.label}' on the slate!`
       );
       playSlateVoice("start");
     },
     [isHi, resetCanvasRefs, stopDemo, playSlateVoice]
   );
 
-  // Auto-play animated stroke-order demo ONLY when opening or switching glyphs (NEVER after every stroke!)
+  // Auto-play animated stroke-order demo ONLY on Stage 1 when opening or switching glyphs
   const demoRef = useRef(startDemo);
   useEffect(() => {
     demoRef.current = startDemo;
   });
   useEffect(() => {
-    if (!open || reducedMotion) return;
+    if (!open || reducedMotion || slateProgressRef.current.stage !== 1) return;
     const t = setTimeout(() => {
       demoRef.current(null);
     }, 180);
@@ -608,39 +654,86 @@ function WritingSlateInner({
   useEffect(() => {
     return () => {
       stopDemo(false);
-      if (erasedTailTimerRef.current) clearTimeout(erasedTailTimerRef.current);
+      cancelEvalTimer();
       if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
     };
-  }, [stopDemo]);
+  }, [stopDemo, cancelEvalTimer]);
 
-  const triggerSelectiveErase = (tail: Pt[], nextMisses: number) => {
-    erasedTailPreviewRef.current = tail;
-    if (erasedTailTimerRef.current) clearTimeout(erasedTailTimerRef.current);
-    erasedTailTimerRef.current = setTimeout(() => {
-      erasedTailPreviewRef.current = null;
-      drawInk();
-    }, 360);
+  const applyEvaluationResult = useCallback(
+    (strokesToEval: Pt[][]) => {
+      if (strokesToEval.length === 0) return;
+      const currentProgress = slateProgressRef.current;
+      const res: SlateEvalResult = evaluateGlyphAttempt(strokesToEval, glyph.strokes, {
+        band: ageBand,
+        stage: currentProgress.stage,
+        isHindi: glyph.category === "hi",
+        lastScore: currentProgress.last,
+      });
 
-    setEraseFlash(true);
-    if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
-    flashTimerRef.current = setTimeout(() => setEraseFlash(false), 360);
+      const nextProg = nextSlateProgress(currentProgress, res, ageBand, getTodayKey());
+      saveSlateProgress(glyph.id, nextProg);
+      slateProgressRef.current = nextProg;
+      setSlateProgress(nextProg);
+      setMissingStrokes(res.missing);
+      setSpeechText(getSlateFeedbackText(res.state, glyph.label, isHi, res.schoolOrder));
 
-    setMissCount(nextMisses);
-    playSlateVoice("retry");
+      if (res.passed) {
+        playSlateVoice("good");
+        setTeacherCheer(true);
+        setTimeout(() => setTeacherCheer(false), 550);
+        setFinishStatus("mastered");
+        if (!reportedResultRef.current) {
+          reportedResultRef.current = true;
+          if (isSlateMastered(nextProg) || res.state === "passed_clean" || res.state === "passed_freehand" || res.state === "passed_approx") {
+            onMastered?.(glyph.id);
+          }
+        }
+      } else {
+        playSlateVoice("retry");
+        setEraseFlash(true);
+        if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
+        flashTimerRef.current = setTimeout(() => setEraseFlash(false), 360);
 
-    if (nextMisses >= 2 && activeStrokeIdx < glyph.strokes.length) {
-      setSpeechText(
-        isHi ? "कोई बात नहीं, ऐसे करो!" : "No worries, watch like this!"
-      );
-      startDemo(activeStrokeIdx);
-    } else {
-      setSpeechText(
-        isHi
-          ? "ओहो, चॉक फिसल गया! हरे बिंदु से फिर करो!"
-          : "Oops, the chalk slipped! Try again from the green dot!"
-      );
-    }
-  };
+        // Gently show ONLY the missing stroke if 1 stroke is missing, or step down on 3 fails
+        if (res.issue === "too_messy_scribble") {
+          setFinishStatus("retry");
+          if (!reportedResultRef.current) {
+            reportedResultRef.current = true;
+            onNeedsRetry?.(glyph.id);
+          }
+        } else if (nextProg.stage < currentProgress.stage) {
+          setSpeechText(
+            isHi
+              ? `कोई बात नहीं! चलो फिर से हल्की मदद के साथ '${glyph.label}' बनाते हैं।`
+              : `No worries! Let's practice '${glyph.label}' with a light guide.`
+          );
+          if (!reportedResultRef.current) {
+            reportedResultRef.current = true;
+            onNeedsRetry?.(glyph.id);
+          }
+        } else if (res.missing.length === 1 && !reducedMotion) {
+          startDemo(res.missing[0]);
+        }
+      }
+    },
+    [ageBand, glyph, isHi, onMastered, onNeedsRetry, playSlateVoice, reducedMotion, startDemo]
+  );
+
+  const scheduleEvaluation = useCallback(
+    (strokesNow: Pt[][]) => {
+      cancelEvalTimer();
+      const baseMs = ageBand === "3-4" ? 2500 : 1800;
+      const waitMs =
+        glyph.strokes.length > 1 && strokesNow.length < glyph.strokes.length
+          ? Math.max(baseMs, 4000)
+          : baseMs;
+      evalTimerRef.current = setTimeout(() => {
+        evalTimerRef.current = null;
+        applyEvaluationResult(userStrokesRef.current);
+      }, waitMs);
+    },
+    [ageBand, applyEvaluationResult, cancelEvalTimer, glyph.strokes.length]
+  );
 
   const handlePointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (isComplete) return;
@@ -648,6 +741,8 @@ function WritingSlateInner({
     if (activePointerIdRef.current !== null) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
+    // Any new touch immediately cancels pending end-of-letter evaluation & demo
+    cancelEvalTimer();
     stopDemo();
     const pt = toGlyphPt(event.clientX, event.clientY);
     if (!pt) return;
@@ -656,15 +751,6 @@ function WritingSlateInner({
     activePointerIdRef.current = event.pointerId;
     activeStrokePtsRef.current = [pt];
     lastPointRef.current = pt;
-    offPathDistRef.current = 0;
-
-    const targetStroke = glyph.strokes[activeStrokeIdx];
-    if (targetStroke) {
-      const { dist } = distanceToPolyline(pt, targetStroke);
-      lastSafeIdxRef.current = dist <= bandCfg.tolerance ? 0 : -1;
-    } else {
-      lastSafeIdxRef.current = -1;
-    }
 
     drawInk();
   };
@@ -679,23 +765,8 @@ function WritingSlateInner({
     const prev = lastPointRef.current;
     if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 0.75) return;
 
-    const stepDist = prev ? Math.hypot(pt.x - prev.x, pt.y - prev.y) : 0;
     lastPointRef.current = pt;
     activeStrokePtsRef.current.push(pt);
-
-    // Let the child finish drawing the FULL stroke comfortably — NO mid-stroke interruption!
-    // Gentle evaluation happens only after lifting finger (pointerup).
-    const targetStroke = glyph.strokes[activeStrokeIdx];
-    if (targetStroke) {
-      const { dist } = distanceToPolyline(pt, targetStroke);
-      if (dist <= bandCfg.tolerance) {
-        lastSafeIdxRef.current = activeStrokePtsRef.current.length - 1;
-        offPathDistRef.current = 0;
-      } else {
-        offPathDistRef.current += stepDist;
-      }
-    }
-
     drawInk();
   };
 
@@ -704,118 +775,52 @@ function WritingSlateInner({
     activePointerIdRef.current = null;
     lastPointRef.current = null;
 
-    const targetStroke = glyph.strokes[activeStrokeIdx];
     const currentPts = activeStrokePtsRef.current;
-    if (!targetStroke || currentPts.length === 0) {
-      activeStrokePtsRef.current = [];
+    activeStrokePtsRef.current = [];
+    if (currentPts.length === 0) {
       drawInk();
       return;
     }
 
-    // Prevent scribble-everywhere cheating: require BOTH path precision (onPath >= 0.7) AND valid start point!
-    const savedFlat = savedPartialStrokesRef.current.flat();
-    const combined = [...savedFlat, ...currentPts];
-    const coverage = computeCoverage(combined, targetStroke, bandCfg.tolerance);
-    const strokeCoverageNow = computeCoverage(currentPts, targetStroke, bandCfg.tolerance);
-    const onPathCount = currentPts.filter(
-      (pt) => distanceToPolyline(pt, targetStroke).dist <= bandCfg.tolerance
-    ).length;
-    const onPath = currentPts.length > 0 ? onPathCount / currentPts.length : 0;
-    const startOk =
-      savedFlat.length > 0 ||
-      Math.hypot(currentPts[0].x - targetStroke[0].x, currentPts[0].y - targetStroke[0].y) <=
-        bandCfg.tolerance * 1.5;
-
-    if (coverage >= bandCfg.coverage && onPath >= 0.7 && startOk) {
-      // Stroke mastered! Commit cleanly preserving separate hops
-      const strokeHops = [...savedPartialStrokesRef.current, currentPts];
-      const updatedCompleted = [...completedStrokes, strokeHops];
-      savedPartialStrokesRef.current = [];
-      activeStrokePtsRef.current = [];
-      setCompletedStrokes(updatedCompleted);
-      setTeacherCheer(true);
-      setTimeout(() => setTeacherCheer(false), 550);
-
-      if (updatedCompleted.length >= glyph.strokes.length) {
-        const tries = missCount + 1;
-        playSlateVoice("good");
-        if (tries > MAX_TRIES_BEFORE_RETRY) {
-          setFinishStatus("retry");
-          setSpeechText(
-            isHi
-              ? "शाबाश! इसे एक बार और पक्का करेंगे!"
-              : "Great job! We'll practice this one more time!"
-          );
-          if (!reportedResultRef.current) {
-            reportedResultRef.current = true;
-            onNeedsRetry?.(glyph.id);
-          }
-        } else {
-          setFinishStatus("mastered");
-          setSpeechText(isHi ? "शाबाश! कितना सुंदर लिखा!" : "Awesome! Beautiful writing!");
-          if (!reportedResultRef.current) {
-            reportedResultRef.current = true;
-            onMastered?.(glyph.id);
-          }
-        }
-      } else {
-        setSpeechText(
-          isHi
-            ? `बहुत बढ़िया! अब अगले हरे बिंदु से बनाओ।`
-            : `Nice! Now trace from the next green dot.`
-        );
-      }
-    } else if (strokeCoverageNow >= 0.2 && onPath >= 0.7 && startOk && offPathDistRef.current < OFF_PATH_ERASE_DISTANCE) {
-      // Partial valid progress saved as a separate hop so kids can lift their finger mid-stroke!
-      savedPartialStrokesRef.current = [
-        ...savedPartialStrokesRef.current,
-        currentPts,
-      ];
-      activeStrokePtsRef.current = [];
-      setSpeechText(
-        isHi
-          ? "शाबाश, यहीं से आगे बढ़ाओ!"
-          : "Nice start, keep tracing from here!"
-      );
-    } else {
-      // Short or stray tap — selectively discard just this attempt
-      const tail = [...currentPts];
-      activeStrokePtsRef.current = [];
-      if (tail.length >= 2) {
-        triggerSelectiveErase(tail, missCount + 1);
-      }
-    }
-
-    offPathDistRef.current = 0;
-    lastSafeIdxRef.current = -1;
+    // Keep ALL strokes — NO mid-stroke erasing! Evaluate after calm pause post pen-up.
+    const nextStrokes = [...userStrokesRef.current, currentPts];
+    userStrokesRef.current = nextStrokes;
+    setUserStrokes(nextStrokes);
     drawInk();
+    scheduleEvaluation(nextStrokes);
   };
 
   const handleUndo = () => {
+    cancelEvalTimer();
     stopDemo();
-    if (savedPartialStrokesRef.current.length > 0 || activeStrokePtsRef.current.length > 0) {
-      savedPartialStrokesRef.current = [];
+    if (activeStrokePtsRef.current.length > 0) {
       activeStrokePtsRef.current = [];
       drawInk();
       return;
     }
-    if (completedStrokes.length > 0) {
-      setCompletedStrokes((prev) => prev.slice(0, -1));
+    if (userStrokesRef.current.length > 0) {
+      const next = userStrokesRef.current.slice(0, -1);
+      userStrokesRef.current = next;
+      setUserStrokes(next);
+      setMissingStrokes([]);
       setFinishStatus("none");
       reportedResultRef.current = false;
       setSpeechText(
         isHi ? `चलो '${glyph.label}' बनाओ!` : `Let's draw '${glyph.label}'!`
       );
+      if (next.length > 0) scheduleEvaluation(next);
+      drawInk();
     }
   };
 
   const handleClear = () => {
+    cancelEvalTimer();
     stopDemo();
-    savedPartialStrokesRef.current = [];
     activeStrokePtsRef.current = [];
-    setCompletedStrokes([]);
+    userStrokesRef.current = [];
+    setUserStrokes([]);
+    setMissingStrokes([]);
     setFinishStatus("none");
-    setMissCount(0);
     reportedResultRef.current = false;
     setSpeechText(
       isHi ? `चलो '${glyph.label}' बनाओ!` : `Let's draw '${glyph.label}'!`
@@ -981,11 +986,11 @@ function WritingSlateInner({
               : "inset 0 0 28px rgba(0,0,0,0.42), 0 8px 24px rgba(0,0,0,0.45)",
           }}
         >
-          {/* Stroke progress dots */}
+          {/* Stroke progress dots (same exact visual pill) */}
           <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full bg-slate-950/65 px-2.5 py-1.5">
             {glyph.strokes.map((_, idx) => {
-              const done = idx < completedStrokes.length;
-              const current = idx === completedStrokes.length && !isComplete;
+              const done = idx < progressCount;
+              const current = idx === progressCount && !isComplete;
               return (
                 <span
                   key={idx}
@@ -1001,7 +1006,7 @@ function WritingSlateInner({
               );
             })}
             <span className="ml-1 text-[11px] font-bold text-slate-300">
-              {completedStrokes.length}/{glyph.strokes.length}
+              {progressCount}/{glyph.strokes.length}
             </span>
           </div>
 

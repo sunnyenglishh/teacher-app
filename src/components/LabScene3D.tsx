@@ -11,6 +11,7 @@ import {
   ROW_B_Y,
 } from "@/lib/countingBoardLayout";
 import { clampExpressionMorph, clampVisemeMorph, getSafeFaceTint } from "@/lib/morphGuard";
+import { behaviorController } from "@/lib/behaviorController";
 import { useGameStore } from "@/store/gameStore";
 import {
   detectDeviceProfile,
@@ -513,6 +514,20 @@ function CharacterGLB({
         setMood: (mood: "neutral" | "happy" | "thinking" | "angry" | "surprised") => {
           useGameStore.setState({ faceMood: mood });
         },
+        behavior: {
+          get state() {
+            return behaviorController.state;
+          },
+          get teacher() {
+            return behaviorController.teacher;
+          },
+          get log() {
+            return behaviorController.log;
+          },
+          getActiveGaze: () => behaviorController.getActivePointerGaze(),
+          setTimings: (o: { pose?: number; hint?: number; together?: number } | null) =>
+            behaviorController.setTimings(o),
+        },
       };
     }
 
@@ -673,6 +688,8 @@ function CharacterGLB({
           : charFx === "hop"
             ? Math.abs(Math.sin(t * 10)) * 0.22
             : Math.sin(t * 1.9) * 0.012; // subtle organic breathing float
+      const bCfg = behaviorController.getConfig(characterId);
+      const activeGaze = behaviorController.getActivePointerGaze();
       const targetRotY = isMeethiCounting
         ? activeStickPos
           ? 0.22
@@ -683,17 +700,17 @@ function CharacterGLB({
               : clip === "counting"
                 ? 0.16 - countProgress * 0.32
                 : gazeTargetRef.current.x * 0.035 +
-                  pointerGazeRef.current.x * 0.025 +
+                  (activeGaze ? activeGaze.x * bCfg.maxYawRad * 0.65 : pointerGazeRef.current.x * 0.025) +
                   Math.sin(t * 0.7) * 0.012,
-            -0.24,
-            0.24
+            -bCfg.maxYawRad,
+            bCfg.maxYawRad
           );
       const targetRotX = THREE.MathUtils.clamp(
         charFx === "dizzy"
           ? Math.cos(t * 5.2) * 0.06
-          : -gazeTargetRef.current.y * 0.018 + Math.sin(t * 1.1) * 0.010,
-        -0.08,
-        0.08
+          : (activeGaze ? -activeGaze.y * bCfg.maxPitchRad * 0.5 : -gazeTargetRef.current.y * 0.018) + Math.sin(t * 1.1) * 0.010,
+        -bCfg.maxPitchRad,
+        bCfg.maxPitchRad
       );
       // Keep Meethi Madam's body upright on wrong answers — only a gentle head tilt!
       const targetRotZ = isMeethi
@@ -2145,11 +2162,27 @@ export function LabScene3D() {
 
   return (
     <div
+      onPointerDown={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const nx = THREE.MathUtils.clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        const ny = THREE.MathUtils.clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+        pointerGazeRef.current.x = nx;
+        pointerGazeRef.current.y = ny;
+        behaviorController.setTeacher(characterId);
+        behaviorController.onPointerTrack(nx, ny, 1400);
+      }}
       onPointerMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
-        pointerGazeRef.current.x = THREE.MathUtils.clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
-        pointerGazeRef.current.y = THREE.MathUtils.clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+        const nx = THREE.MathUtils.clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        const ny = THREE.MathUtils.clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+        pointerGazeRef.current.x = nx;
+        pointerGazeRef.current.y = ny;
+        if (e.buttons > 0 || e.pointerType === "mouse") {
+          behaviorController.setTeacher(characterId);
+          behaviorController.onPointerTrack(nx, ny, 1100);
+        }
       }}
       onPointerLeave={() => {
         pointerGazeRef.current.x = 0;

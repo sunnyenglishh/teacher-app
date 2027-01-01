@@ -1,11 +1,11 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "com.sunnyenglish.teacher3d",
-  appName: "3D Teacher",
+  appId: "com.nanheguru.app",
+  appName: "Nanhe Guru",
   webDir: "cap-web",
   server: {
-    url: "https://teacher-app-lilac.vercel.app",
+    url: "https://nanheguru.in",
     cleartext: false,
     androidScheme: "https",
     errorPath: "index.html",
