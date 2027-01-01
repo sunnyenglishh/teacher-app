@@ -423,6 +423,16 @@ export function StartScreen({
     }, 0);
   };
 
+  const [inAppBrowser, setInAppBrowser] = useState(false);
+  const [hideInAppBanner, setHideInAppBanner] = useState(false);
+
+  useEffect(() => {
+    try {
+      const ua = navigator.userAgent || "";
+      if (/Instagram|FBAN|FBAV/i.test(ua)) setInAppBrowser(true);
+    } catch {}
+  }, []);
+
   // ==================== PARENT SETTINGS SCREEN ====================
   if (parentOpen) {
     return (
@@ -583,16 +593,6 @@ export function StartScreen({
       </div>
     );
   }
-
-  const [inAppBrowser, setInAppBrowser] = useState(false);
-  const [hideInAppBanner, setHideInAppBanner] = useState(false);
-
-  useEffect(() => {
-    try {
-      const ua = navigator.userAgent || "";
-      if (/Instagram|FBAN|FBAV/i.test(ua)) setInAppBrowser(true);
-    } catch {}
-  }, []);
 
   // ==================== CHILD START SCREEN (fits 390×844 with ZERO scroll; pinned CTA on 360×640) ====================
   return (
