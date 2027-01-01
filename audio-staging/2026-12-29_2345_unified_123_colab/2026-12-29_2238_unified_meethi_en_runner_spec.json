@@ -1,0 +1,52 @@
+[
+  {
+    "key": "en_mcount_11",
+    "text": "eleven",
+    "useCarrier": true
+  },
+  {
+    "key": "subintro_meethi_madam_math_en",
+    "text": "Let us play fun math with Sweet Madam!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_meethi_madam_english_en",
+    "text": "Let us learn fun English words with Sweet Madam!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_meethi_madam_hindi_en",
+    "text": "Let us learn cheerful Hindi with Sweet Madam!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_meethi_madam_science_en",
+    "text": "Let us explore science together with Sweet Madam!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_meethi_madam_colors_en",
+    "text": "Let us explore colorful worlds with Sweet Madam!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_meethi_madam_writing_en",
+    "text": "Let us trace and write together with Sweet Madam!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_meethi_start_en",
+    "text": "Take your time and draw the whole letter!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_meethi_retry_en",
+    "text": "No worries, try that stroke one more time!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_meethi_good_en",
+    "text": "Awesome! Beautifully traced!",
+    "useCarrier": false
+  }
+]

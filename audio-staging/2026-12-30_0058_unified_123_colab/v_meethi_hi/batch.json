@@ -1,0 +1,90 @@
+{
+  "batchId": "v_meethi_hi",
+  "speaker": "meethi",
+  "lang": "hi",
+  "ttsVoice": "ahana",
+  "pitchSemitones": 0,
+  "clips": [
+    {
+      "key": "mcount_49",
+      "text": "उनचास",
+      "file": "mcount_49.mp3",
+      "sha256": "c53c7e0590b98e8d0748cb7b174ff3c4a1ffce169b74019bec48c7eb2a360a6f",
+      "duration": 0.85,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_math_hi",
+      "text": "मीठी मैडम के साथ अब गणित का जादू खेलें!",
+      "file": "subintro_meethi_madam_math_hi.mp3",
+      "sha256": "fa112de3777a41900607fad23263db97f16b6f0e088dc348bc2b7e8d8280ffe6",
+      "duration": 2.704,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_english_hi",
+      "text": "आओ मीठी मैडम के साथ अंग्रेज़ी के शब्द सीखें!",
+      "file": "subintro_meethi_madam_english_hi.mp3",
+      "sha256": "bd4dbca41e4ba335772fa816ee81d7bb6aeecc3d368f6960f9e5105ad904869e",
+      "duration": 3.28,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_hindi_hi",
+      "text": "चलो मीठी मैडम के साथ प्यारी हिंदी पढ़ें!",
+      "file": "subintro_meethi_madam_hindi_hi.mp3",
+      "sha256": "7fe8618c3f31b686bc7ef3b470b3eeebeca042e9f74664d93886ae068485d990",
+      "duration": 3.04,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_science_hi",
+      "text": "मीठी मैडम के साथ आज विज्ञान की खोज करें!",
+      "file": "subintro_meethi_madam_science_hi.mp3",
+      "sha256": "323f521deaf78955786737c2b9c9d420b3a468ef8b8c26723e40ab3a2bf9ba6b",
+      "duration": 2.896,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_colors_hi",
+      "text": "आओ मीठी मैडम के साथ रंगों की दुनिया देखें!",
+      "file": "subintro_meethi_madam_colors_hi.mp3",
+      "sha256": "f07b7087831f9ed93085a839d1d17bf4043df697d83f88e746a87e779c644517",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_writing_hi",
+      "text": "चलो मीठी मैडम के साथ सुलेख लिखना सीखें!",
+      "file": "subintro_meethi_madam_writing_hi.mp3",
+      "sha256": "4616b28358bf6d79a3c44cfaf8b20a193c9257c53502d9db4bf6c916cfb31d1f",
+      "duration": 3.04,
+      "replace": false
+    },
+    {
+      "key": "slate_meethi_start_hi",
+      "text": "आराम से पूरा अक्षर बनाओ, फिर देखते हैं!",
+      "file": "slate_meethi_start_hi.mp3",
+      "sha256": "008a2060236082b7cfe7c5a213fce7f2cd0a5c1b7ca25440c6cf54c469b18130",
+      "duration": 2.72,
+      "replace": false
+    },
+    {
+      "key": "slate_meethi_retry_hi",
+      "text": "कोई बात नहीं, एक बार फिर से ट्राई करो!",
+      "file": "slate_meethi_retry_hi.mp3",
+      "sha256": "ee7ba6dd2b8f73807189059b824c2fe9244b6abe79956c7bd919b07374807a90",
+      "duration": 2.149,
+      "replace": false
+    },
+    {
+      "key": "slate_meethi_good_hi",
+      "text": "शाबाश! बहुत सुंदर लिखा!",
+      "file": "slate_meethi_good_hi.mp3",
+      "sha256": "f01b5171c6663315b1b8226cadf71902f215666188e27cd8bbd2b71b5c89aa53",
+      "duration": 2.4,
+      "replace": false
+    }
+  ],
+  "manualReview": []
+}

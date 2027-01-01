@@ -1,0 +1,912 @@
+{
+  "batchId": "2027-01-batch1-satvik-en",
+  "speaker": "satvik",
+  "lang": "en",
+  "ttsVoice": "satvik",
+  "pitchSemitones": 0,
+  "clips": [
+    {
+      "key": "en_count_0",
+      "text": "zero",
+      "file": "en_count_0.mp3",
+      "sha256": "85e0243a3e5f11e394b827471169561940a0526a139af61f36e7adb0ea121e95",
+      "duration": 0.632,
+      "replace": false
+    },
+    {
+      "key": "en_count_1",
+      "text": "one",
+      "file": "en_count_1.mp3",
+      "sha256": "cb37e6a9e8658609276f7feb02e1092fc3e28038586aa1cd51b70d842e9cb148",
+      "duration": 0.683,
+      "replace": true
+    },
+    {
+      "key": "en_count_2",
+      "text": "two",
+      "file": "en_count_2.mp3",
+      "sha256": "ee5db26e53c8b3abf7a31f7ea0ebd85f7580319fe6eb9263d6488fd8231fcbb5",
+      "duration": 0.355,
+      "replace": true
+    },
+    {
+      "key": "en_count_3",
+      "text": "three",
+      "file": "en_count_3.mp3",
+      "sha256": "ebd4e0316a0d8ad65c5445f84f3e4b8f9c04ffac8eb364639c607ada0411a621",
+      "duration": 0.45,
+      "replace": true
+    },
+    {
+      "key": "en_count_4",
+      "text": "four",
+      "file": "en_count_4.mp3",
+      "sha256": "6bda35ed15c8eab761609e5f095b7973ab625c3411dd1f95f05913e088ab10d4",
+      "duration": 0.61,
+      "replace": true
+    },
+    {
+      "key": "en_count_5",
+      "text": "five",
+      "file": "en_count_5.mp3",
+      "sha256": "c687ef5c3df3cdecc833cf283aca53ea0f2ebdb0ed03fad8a987f803453f858d",
+      "duration": 0.62,
+      "replace": true
+    },
+    {
+      "key": "en_count_6",
+      "text": "six",
+      "file": "en_count_6.mp3",
+      "sha256": "0ebe6612f49d7d515ef54cd71785f2ee127b56be887b23e7d4ed2d544a234fc4",
+      "duration": 0.62,
+      "replace": true
+    },
+    {
+      "key": "en_count_7",
+      "text": "seven",
+      "file": "en_count_7.mp3",
+      "sha256": "e47c82047cd31f76748e7515395f9f3badf33fa4b0a782410a02c8204840b9e0",
+      "duration": 0.747,
+      "replace": true
+    },
+    {
+      "key": "en_count_8",
+      "text": "eight",
+      "file": "en_count_8.mp3",
+      "sha256": "2ca44f4a44dd1ec3a8ecdc3cd6cb85613f2fc395da9022decf40487ea05293dd",
+      "duration": 0.49,
+      "replace": true
+    },
+    {
+      "key": "en_count_9",
+      "text": "nine",
+      "file": "en_count_9.mp3",
+      "sha256": "4456816aa363f13a228b65e560eec753cdf0c0f71768532436aed66d5d3f50bf",
+      "duration": 0.572,
+      "replace": true
+    },
+    {
+      "key": "en_count_10",
+      "text": "ten",
+      "file": "en_count_10.mp3",
+      "sha256": "72e88187250332be799fe0244b06b2a11cb81c2e2fefdab7787be8b1af9784d4",
+      "duration": 0.44,
+      "replace": true
+    },
+    {
+      "key": "en_count_11",
+      "text": "eleven",
+      "file": "en_count_11.mp3",
+      "sha256": "ad8878d753dcf8fa08096145594e1b8247e2e3780723ebed0a97dc20f8cbc622",
+      "duration": 0.598,
+      "replace": false
+    },
+    {
+      "key": "en_count_12",
+      "text": "twelve",
+      "file": "en_count_12.mp3",
+      "sha256": "c9b20e681d57d8b1a3529decca6c445e07622a5911f81f167b99db574c47426d",
+      "duration": 0.547,
+      "replace": false
+    },
+    {
+      "key": "en_count_13",
+      "text": "thirteen",
+      "file": "en_count_13.mp3",
+      "sha256": "1b140c9f193fa26a4ba9af3bcd7a191e199ea7cf27b39fa969865cc9d646e790",
+      "duration": 0.606,
+      "replace": false
+    },
+    {
+      "key": "en_count_14",
+      "text": "fourteen",
+      "file": "en_count_14.mp3",
+      "sha256": "fa7ffa23f6315a1b7bde8cc193103c72c393f46e122379f9ae9688ecb29976a2",
+      "duration": 0.777,
+      "replace": false
+    },
+    {
+      "key": "en_count_15",
+      "text": "fifteen",
+      "file": "en_count_15.mp3",
+      "sha256": "e5ae3c90318639aa6b55fb27b95b74df798ecc0e94260d6061aae270c797bc92",
+      "duration": 0.748,
+      "replace": false
+    },
+    {
+      "key": "en_count_16",
+      "text": "sixteen",
+      "file": "en_count_16.mp3",
+      "sha256": "179e604272ff36cfba2f84bee691e0fe1ef5d6bb394f04822a93068c310fd199",
+      "duration": 0.85,
+      "replace": false
+    },
+    {
+      "key": "en_count_17",
+      "text": "seventeen",
+      "file": "en_count_17.mp3",
+      "sha256": "53e84d35c13bdc70baa1ebfa1ac69a23f2a6afd82c9aae3695f54dd9dec8cea5",
+      "duration": 0.86,
+      "replace": false
+    },
+    {
+      "key": "en_count_18",
+      "text": "eighteen",
+      "file": "en_count_18.mp3",
+      "sha256": "e17841d92e1608178495fe0f7f8578edbec29e18e5137ae27fe086009342b5d9",
+      "duration": 0.592,
+      "replace": false
+    },
+    {
+      "key": "en_count_19",
+      "text": "nineteen",
+      "file": "en_count_19.mp3",
+      "sha256": "237469968aac76a72e18b6c7590fc1731e86a9ffb6619d0882aab804834e80c6",
+      "duration": 0.696,
+      "replace": false
+    },
+    {
+      "key": "en_count_20",
+      "text": "twenty",
+      "file": "en_count_20.mp3",
+      "sha256": "0236cf1152ccff7a24372e2f58fab33f18bdde0b3d602264f58e44ae352ef260",
+      "duration": 0.592,
+      "replace": false
+    },
+    {
+      "key": "en_count_21",
+      "text": "twenty one",
+      "file": "en_count_21.mp3",
+      "sha256": "9b2d8b0bd7ec1f772c75a220c04008dbcf51fa12e79e5998b2dcea597d6e4abd",
+      "duration": 0.799,
+      "replace": false
+    },
+    {
+      "key": "en_count_22",
+      "text": "twenty two",
+      "file": "en_count_22.mp3",
+      "sha256": "38e40dc1967dacbf393a57942ad153482cb66959b44932afeb71500d147b6fd7",
+      "duration": 0.696,
+      "replace": false
+    },
+    {
+      "key": "en_count_23",
+      "text": "twenty three",
+      "file": "en_count_23.mp3",
+      "sha256": "51c601af082ec9c7978d5dfcc871dd3ba8200db924d6ec9a5e6a86df85fd99b9",
+      "duration": 0.661,
+      "replace": false
+    },
+    {
+      "key": "en_count_24",
+      "text": "twenty four",
+      "file": "en_count_24.mp3",
+      "sha256": "b1a023bfda98e02f5aa1f40b08cbb0bf142b0f43df3041fb60158a9c5e423146",
+      "duration": 0.726,
+      "replace": false
+    },
+    {
+      "key": "en_count_25",
+      "text": "twenty five",
+      "file": "en_count_25.mp3",
+      "sha256": "0da779def043ccdd11c6a8fa3a391324c8f03e9f94be3e3e1b960941c3404f30",
+      "duration": 0.78,
+      "replace": false
+    },
+    {
+      "key": "en_count_26",
+      "text": "twenty six",
+      "file": "en_count_26.mp3",
+      "sha256": "7c4ef6a720a3f8e0954cf779becfb22b8bfe062ab39cdd8479872f03b2f0795d",
+      "duration": 0.33,
+      "replace": false
+    },
+    {
+      "key": "en_count_27",
+      "text": "twenty seven",
+      "file": "en_count_27.mp3",
+      "sha256": "7408a3a7728cbb84728f9007ba8e4bd1e8346941f37074516d14cab96e1aa580",
+      "duration": 0.817,
+      "replace": false
+    },
+    {
+      "key": "en_count_28",
+      "text": "twenty eight",
+      "file": "en_count_28.mp3",
+      "sha256": "7361bfd2f5e9762480c1b09f435644baa1ca018c99281f77b0e485833e1e8bd1",
+      "duration": 0.3,
+      "replace": false
+    },
+    {
+      "key": "en_count_29",
+      "text": "twenty nine",
+      "file": "en_count_29.mp3",
+      "sha256": "5c3665135ae02276094fb7b8b00f623da314584dacd3041e054bbf0769867dd2",
+      "duration": 0.628,
+      "replace": false
+    },
+    {
+      "key": "en_count_30",
+      "text": "thirty",
+      "file": "en_count_30.mp3",
+      "sha256": "2a2c0b58d34851036c81edb676105262fd71670751e7ef7475f105a196296a1b",
+      "duration": 0.56,
+      "replace": false
+    },
+    {
+      "key": "en_count_31",
+      "text": "thirty one",
+      "file": "en_count_31.mp3",
+      "sha256": "14c02dd864df0261de985f401cea5a8ce842e1516bf82c849e31fb652dcfbe25",
+      "duration": 0.739,
+      "replace": false
+    },
+    {
+      "key": "en_count_32",
+      "text": "thirty two",
+      "file": "en_count_32.mp3",
+      "sha256": "7154d9c7639311dd799693c2f4483ec3200b58e554b3aa6fdeb6d66d6a879f08",
+      "duration": 0.549,
+      "replace": false
+    },
+    {
+      "key": "en_count_33",
+      "text": "thirty three",
+      "file": "en_count_33.mp3",
+      "sha256": "b06286681650f2d31cba9fe8f91a1e38e7a7a756422fe9ff3ef6c9c75f349d85",
+      "duration": 0.741,
+      "replace": false
+    },
+    {
+      "key": "en_count_34",
+      "text": "thirty four",
+      "file": "en_count_34.mp3",
+      "sha256": "a7e1903b2c612feeb720cba5760e6f147570af67ebe108d4ae7314efb46c5475",
+      "duration": 0.691,
+      "replace": false
+    },
+    {
+      "key": "en_count_35",
+      "text": "thirty five",
+      "file": "en_count_35.mp3",
+      "sha256": "e5a15c4134efc9f40b37400dfc2fe1d35cc060ad267c227b0e57b65c8e6afa60",
+      "duration": 0.68,
+      "replace": false
+    },
+    {
+      "key": "en_count_36",
+      "text": "thirty six",
+      "file": "en_count_36.mp3",
+      "sha256": "c148654736514ae7d180d871b7ddb83e9fcbd2c551e040c14a89f3030c502edf",
+      "duration": 0.784,
+      "replace": false
+    },
+    {
+      "key": "en_count_37",
+      "text": "thirty seven",
+      "file": "en_count_37.mp3",
+      "sha256": "3bd697c6b2e429d48a74febac3976e76ff050cc77eb298734b07d06b0a3ace6c",
+      "duration": 0.753,
+      "replace": false
+    },
+    {
+      "key": "en_count_38",
+      "text": "thirty eight",
+      "file": "en_count_38.mp3",
+      "sha256": "d61f58ef8f4db38273bd685204c21454c41ffad38cafd4665ca430c312134f8c",
+      "duration": 0.75,
+      "replace": false
+    },
+    {
+      "key": "en_count_39",
+      "text": "thirty nine",
+      "file": "en_count_39.mp3",
+      "sha256": "d9061aa6f86605b26dfc6aca9035c4618d3a5f0e7439be13afb496ccc571c6d8",
+      "duration": 0.77,
+      "replace": false
+    },
+    {
+      "key": "en_count_40",
+      "text": "forty",
+      "file": "en_count_40.mp3",
+      "sha256": "1bc1903b0b197c1833e5b6cb69afd8ba15e04c56251cf9cb8d6f21f07677faf5",
+      "duration": 0.623,
+      "replace": false
+    },
+    {
+      "key": "en_count_41",
+      "text": "forty one",
+      "file": "en_count_41.mp3",
+      "sha256": "1d16c35c488ed19d054fa79619d0b9cf598a5b3374e57ed1a84cd97676071a56",
+      "duration": 0.773,
+      "replace": false
+    },
+    {
+      "key": "en_count_42",
+      "text": "forty two",
+      "file": "en_count_42.mp3",
+      "sha256": "94a6ca2e75e11a17478808b67cb488a5dd04ef19bf41b487ab0fbb810f41e231",
+      "duration": 0.76,
+      "replace": false
+    },
+    {
+      "key": "en_count_43",
+      "text": "forty three",
+      "file": "en_count_43.mp3",
+      "sha256": "44e15a1d4bc6a0e84324b8e1bd6417edbb8968827975ffe7aaea5dc98452a066",
+      "duration": 0.881,
+      "replace": false
+    },
+    {
+      "key": "en_count_44",
+      "text": "forty four",
+      "file": "en_count_44.mp3",
+      "sha256": "aecccec17a7fe0857a16ca6f9f2d4159b0b5a9aee6f090e5448a6bf2d22ba8cb",
+      "duration": 0.737,
+      "replace": false
+    },
+    {
+      "key": "en_count_45",
+      "text": "forty five",
+      "file": "en_count_45.mp3",
+      "sha256": "9dff42fae91741940a5174873cd7bd3c169dc4f1bfa0527a3d2065a60b3daa1b",
+      "duration": 0.84,
+      "replace": false
+    },
+    {
+      "key": "en_count_46",
+      "text": "forty six",
+      "file": "en_count_46.mp3",
+      "sha256": "e3a0a1c1d4f15fac6d1ecfe1933b3c503029f6849fd194a3d7d63282fb9be06f",
+      "duration": 0.42,
+      "replace": false
+    },
+    {
+      "key": "en_count_47",
+      "text": "forty seven",
+      "file": "en_count_47.mp3",
+      "sha256": "8600ba475c7e960d5ee0b9d986118ed56ca4e17f9edc65936b3da196d98f3d33",
+      "duration": 0.875,
+      "replace": false
+    },
+    {
+      "key": "en_count_48",
+      "text": "forty eight",
+      "file": "en_count_48.mp3",
+      "sha256": "4a48cd7d54fb1a4329997511b20954e64272367f805b2457d09a6a7d28049b05",
+      "duration": 0.23,
+      "replace": false
+    },
+    {
+      "key": "en_count_49",
+      "text": "forty nine",
+      "file": "en_count_49.mp3",
+      "sha256": "78e591f948f69a6a5ee85f456d26684a5fdf6b4b05066f79061fc5b3e22642af",
+      "duration": 0.729,
+      "replace": false
+    },
+    {
+      "key": "en_count_50",
+      "text": "fifty",
+      "file": "en_count_50.mp3",
+      "sha256": "172f469a2523530bd11b515e29c35307014f4e65807d46ed442a75781854c49c",
+      "duration": 0.67,
+      "replace": false
+    },
+    {
+      "key": "en_count_51",
+      "text": "fifty one",
+      "file": "en_count_51.mp3",
+      "sha256": "014722bfbd7cb422a2aeea73df6bceff3e447c46d28b092d136c07c9cc57c257",
+      "duration": 0.592,
+      "replace": false
+    },
+    {
+      "key": "en_count_52",
+      "text": "fifty two",
+      "file": "en_count_52.mp3",
+      "sha256": "ba0e6f87ca68a1af62ebfd624c13df80be572a392e92140b1ff2ffac339aee14",
+      "duration": 0.63,
+      "replace": false
+    },
+    {
+      "key": "en_count_53",
+      "text": "fifty three",
+      "file": "en_count_53.mp3",
+      "sha256": "2622e6b525001f00c1e95a094404935654732fc99e022d4596f01a67dabbd210",
+      "duration": 0.803,
+      "replace": false
+    },
+    {
+      "key": "en_count_54",
+      "text": "fifty four",
+      "file": "en_count_54.mp3",
+      "sha256": "c888441d2a0c233f004d041e099c66fce6b23215ede17588e452fb0883e34ecf",
+      "duration": 0.824,
+      "replace": false
+    },
+    {
+      "key": "en_count_55",
+      "text": "fifty five",
+      "file": "en_count_55.mp3",
+      "sha256": "2a5a8d8ed389acce1f748bd070fad881d240f50d9f8b6a6d056cfe03cb90d75e",
+      "duration": 0.807,
+      "replace": false
+    },
+    {
+      "key": "en_count_56",
+      "text": "fifty six",
+      "file": "en_count_56.mp3",
+      "sha256": "7b2ba973e71867c8a3d247adc5116d7df57dc5392afaf09b522d2aad118202b4",
+      "duration": 0.38,
+      "replace": false
+    },
+    {
+      "key": "en_count_57",
+      "text": "fifty seven",
+      "file": "en_count_57.mp3",
+      "sha256": "7f7b1c2621f639293596b286eae20ceb0362b128cdb757d7c65320d67b3eeac4",
+      "duration": 0.888,
+      "replace": false
+    },
+    {
+      "key": "en_count_58",
+      "text": "fifty eight",
+      "file": "en_count_58.mp3",
+      "sha256": "5c054ef949809ab099e696ad784873a329a5ebe6342c90ed0ebc0cde1b760def",
+      "duration": 0.739,
+      "replace": false
+    },
+    {
+      "key": "en_count_59",
+      "text": "fifty nine",
+      "file": "en_count_59.mp3",
+      "sha256": "4f9b131e05a5fad4fd74db34540c026729c286ab2ad3879839430688ddae03c9",
+      "duration": 0.875,
+      "replace": false
+    },
+    {
+      "key": "en_count_60",
+      "text": "sixty",
+      "file": "en_count_60.mp3",
+      "sha256": "8fadc9a5e71af6b51210f6554a5633502b4b9bd691d3fd08fa71163ea5031d16",
+      "duration": 0.649,
+      "replace": false
+    },
+    {
+      "key": "en_count_61",
+      "text": "sixty one",
+      "file": "en_count_61.mp3",
+      "sha256": "340b032913c0226192b2e2347c9d3fb5ddc6a48c8b4129e243a363fe867442b4",
+      "duration": 0.824,
+      "replace": false
+    },
+    {
+      "key": "en_count_62",
+      "text": "sixty two",
+      "file": "en_count_62.mp3",
+      "sha256": "13b781c32bfa742cea861c87af5f6b9dbf0e770b97ac8a51b8bcbcc8cc3da431",
+      "duration": 0.945,
+      "replace": false
+    },
+    {
+      "key": "en_count_63",
+      "text": "sixty three",
+      "file": "en_count_63.mp3",
+      "sha256": "50bc1ff110f79edd22ee11bc1377fbac5e8a06aed8f6a624ed04b621df6f2d82",
+      "duration": 0.913,
+      "replace": false
+    },
+    {
+      "key": "en_count_64",
+      "text": "sixty four",
+      "file": "en_count_64.mp3",
+      "sha256": "dc227ff12311eae9887bda3957615e89e48138025d135ee194956fb0ad27375c",
+      "duration": 0.931,
+      "replace": false
+    },
+    {
+      "key": "en_count_65",
+      "text": "sixty five",
+      "file": "en_count_65.mp3",
+      "sha256": "6648b79cbc4cda90219a6a0f9da37c309760028505f312e6767a63d5a741a8a5",
+      "duration": 0.924,
+      "replace": false
+    },
+    {
+      "key": "en_count_66",
+      "text": "sixty six",
+      "file": "en_count_66.mp3",
+      "sha256": "8a22fb35a1a736128efab26aaf9a2546f3345156d054b4916db5fab07f82ca79",
+      "duration": 1.01,
+      "replace": false
+    },
+    {
+      "key": "en_count_67",
+      "text": "sixty seven",
+      "file": "en_count_67.mp3",
+      "sha256": "1f74b4275e0eb86be2eed2fe53066d9c0271b6078ef42f96ee2dc3daf7205679",
+      "duration": 0.947,
+      "replace": false
+    },
+    {
+      "key": "en_count_68",
+      "text": "sixty eight",
+      "file": "en_count_68.mp3",
+      "sha256": "e229a06b751cda96baddaaf6d2a2e417bd9cf56db9f16c070ea3bbb180a8fb4f",
+      "duration": 0.869,
+      "replace": false
+    },
+    {
+      "key": "en_count_69",
+      "text": "sixty nine",
+      "file": "en_count_69.mp3",
+      "sha256": "3c496174d473273c654acdcf7df7d115170f51965e6042076e918a494f5d84de",
+      "duration": 0.832,
+      "replace": false
+    },
+    {
+      "key": "en_count_70",
+      "text": "seventy",
+      "file": "en_count_70.mp3",
+      "sha256": "ad398a7f807d81adf3554472d26d16e946ecda2441c131d26aa9ad6fad9c2e33",
+      "duration": 0.677,
+      "replace": false
+    },
+    {
+      "key": "en_count_71",
+      "text": "seventy one",
+      "file": "en_count_71.mp3",
+      "sha256": "fb38cb3663c0d9af1c469238775682a1a9c925508bb68a1ca582a5f11070dd1b",
+      "duration": 0.867,
+      "replace": false
+    },
+    {
+      "key": "en_count_72",
+      "text": "seventy two",
+      "file": "en_count_72.mp3",
+      "sha256": "a982a76f280e4df3ac4266e425945a79b2ceeb55fc7785895eecbce1615cf7e1",
+      "duration": 0.835,
+      "replace": false
+    },
+    {
+      "key": "en_count_73",
+      "text": "seventy three",
+      "file": "en_count_73.mp3",
+      "sha256": "7375b179d48dcf6f173aca2ab301278c4039b9f4b446558cdf897c32c7ba6ca7",
+      "duration": 0.87,
+      "replace": false
+    },
+    {
+      "key": "en_count_74",
+      "text": "seventy four",
+      "file": "en_count_74.mp3",
+      "sha256": "92788eb2cc71845f4515a3aae663a72768d2de42c10d0ca7105d3e222d1b504b",
+      "duration": 0.807,
+      "replace": false
+    },
+    {
+      "key": "en_count_75",
+      "text": "seventy five",
+      "file": "en_count_75.mp3",
+      "sha256": "882907b7bce8d5c70161de0c7edc3eb4386fc4b668b755ece7692c5c4cae30ff",
+      "duration": 0.886,
+      "replace": false
+    },
+    {
+      "key": "en_count_76",
+      "text": "seventy six",
+      "file": "en_count_76.mp3",
+      "sha256": "0a506af7cca14a6b2d754636c9b9a31d9e58feab429e3b00f10844a2277215f0",
+      "duration": 0.42,
+      "replace": false
+    },
+    {
+      "key": "en_count_77",
+      "text": "seventy seven",
+      "file": "en_count_77.mp3",
+      "sha256": "6386ec0b34fd819cb7336ab3614a20f48c48fe1d57ae59a8ba73343630f88b1b",
+      "duration": 0.897,
+      "replace": false
+    },
+    {
+      "key": "en_count_78",
+      "text": "seventy eight",
+      "file": "en_count_78.mp3",
+      "sha256": "5887682d16bc0411c85ca712e473bfe1e7ea5001f451173e58841a2b73fecb64",
+      "duration": 0.23,
+      "replace": false
+    },
+    {
+      "key": "en_count_79",
+      "text": "seventy nine",
+      "file": "en_count_79.mp3",
+      "sha256": "e8a40080957a2351ae72e36370b5797208ac6e17911852ded05a7b8d3759b67b",
+      "duration": 0.908,
+      "replace": false
+    },
+    {
+      "key": "en_count_80",
+      "text": "eighty",
+      "file": "en_count_80.mp3",
+      "sha256": "67959e2f9d887369bd37c3be4ce168a96f2f2f49605bb08eb75a30cb1d3917c9",
+      "duration": 0.543,
+      "replace": false
+    },
+    {
+      "key": "en_count_81",
+      "text": "eighty one",
+      "file": "en_count_81.mp3",
+      "sha256": "a15d0e728a1edd2d63f73ec8c1ff75ce4f82add33a68dfcf29f12af684918801",
+      "duration": 0.69,
+      "replace": false
+    },
+    {
+      "key": "en_count_82",
+      "text": "eighty two",
+      "file": "en_count_82.mp3",
+      "sha256": "963e5bd8162a7138257db2ca4abace33565231e7d62111ca2af1d5bbb0418f09",
+      "duration": 0.665,
+      "replace": false
+    },
+    {
+      "key": "en_count_83",
+      "text": "eighty three",
+      "file": "en_count_83.mp3",
+      "sha256": "f40f09731444e7cf81fd47e01e280884ab72d95ec3791d745e0ec50e33c60514",
+      "duration": 0.702,
+      "replace": false
+    },
+    {
+      "key": "en_count_84",
+      "text": "eighty four",
+      "file": "en_count_84.mp3",
+      "sha256": "98363142c72e6282370f82b1f15c720e42d332c9f2e336da1ceaca7e61bada01",
+      "duration": 0.697,
+      "replace": false
+    },
+    {
+      "key": "en_count_85",
+      "text": "eighty five",
+      "file": "en_count_85.mp3",
+      "sha256": "20410dd3893778c7001591a31e6ad17814e91c0be3b8b607e3190a36ff870c9d",
+      "duration": 0.823,
+      "replace": false
+    },
+    {
+      "key": "en_count_86",
+      "text": "eighty six",
+      "file": "en_count_86.mp3",
+      "sha256": "0c476e743442150173a76e4cdd0f861c03f4e8e358ba8e076d28d069e25458e6",
+      "duration": 0.36,
+      "replace": false
+    },
+    {
+      "key": "en_count_87",
+      "text": "eighty seven",
+      "file": "en_count_87.mp3",
+      "sha256": "a984429973121768318e99ba562a32073c230709ad2c1bdab3adcc673ea79176",
+      "duration": 0.809,
+      "replace": false
+    },
+    {
+      "key": "en_count_88",
+      "text": "eighty eight",
+      "file": "en_count_88.mp3",
+      "sha256": "f9ae403685f33e617ce037da969ea3ecfa948117860863ff0de92b1973edc3ae",
+      "duration": 0.77,
+      "replace": false
+    },
+    {
+      "key": "en_count_89",
+      "text": "eighty nine",
+      "file": "en_count_89.mp3",
+      "sha256": "9fee6e15e635848536eb20c5fe22fdf46b424c56ff0d3f4fdb74629b609cc93f",
+      "duration": 0.609,
+      "replace": false
+    },
+    {
+      "key": "en_count_90",
+      "text": "ninety",
+      "file": "en_count_90.mp3",
+      "sha256": "f8e0ce9eed11ddbfcd568fffef6e97855fbef04cf66d8c6cdcee68b75c25c5d3",
+      "duration": 0.699,
+      "replace": false
+    },
+    {
+      "key": "en_count_91",
+      "text": "ninety one",
+      "file": "en_count_91.mp3",
+      "sha256": "e3ce61511044a08d643c12d450b317fd3c8089750d9d39d905070392c10a5674",
+      "duration": 0.707,
+      "replace": false
+    },
+    {
+      "key": "en_count_92",
+      "text": "ninety two",
+      "file": "en_count_92.mp3",
+      "sha256": "2ec71eda598f472a3ddd615b44fa548306d3cd57636852db3569cd32d56371d6",
+      "duration": 0.775,
+      "replace": false
+    },
+    {
+      "key": "en_count_93",
+      "text": "ninety three",
+      "file": "en_count_93.mp3",
+      "sha256": "3b89677c30e21471609a8ce19a98b13d2dedc01b155095d9194cc5e21002600d",
+      "duration": 0.793,
+      "replace": false
+    },
+    {
+      "key": "en_count_94",
+      "text": "ninety four",
+      "file": "en_count_94.mp3",
+      "sha256": "bf8c6b3f0e1b5948159f34300385932a8b355e718ec9a14dfd3490f9c526ca20",
+      "duration": 0.833,
+      "replace": false
+    },
+    {
+      "key": "en_count_95",
+      "text": "ninety five",
+      "file": "en_count_95.mp3",
+      "sha256": "ff88f13e8ef856d22ec4ac686eb28cbc25186338e6aa1f51087551c0213bccac",
+      "duration": 0.95,
+      "replace": false
+    },
+    {
+      "key": "en_count_96",
+      "text": "ninety six",
+      "file": "en_count_96.mp3",
+      "sha256": "92bb7dcc3b308b0ce3302d2428432c323d6151c644165a914e7ad0eb6513b423",
+      "duration": 1.029,
+      "replace": false
+    },
+    {
+      "key": "en_count_97",
+      "text": "ninety seven",
+      "file": "en_count_97.mp3",
+      "sha256": "960e31b34d026daef8cf603c4bdf8666c2a224f7c7688a063374cb8570d4d255",
+      "duration": 0.909,
+      "replace": false
+    },
+    {
+      "key": "en_count_98",
+      "text": "ninety eight",
+      "file": "en_count_98.mp3",
+      "sha256": "50b8ab44342c6c928253975c1ff6d99788293f7f36313465a6adbf1627ad7110",
+      "duration": 0.26,
+      "replace": false
+    },
+    {
+      "key": "en_count_99",
+      "text": "ninety nine",
+      "file": "en_count_99.mp3",
+      "sha256": "5b05e01451661be4e582fd2afa0796423bea8759e9e4e4b2a35ac461c964e521",
+      "duration": 0.902,
+      "replace": false
+    },
+    {
+      "key": "en_count_100",
+      "text": "one hundred",
+      "file": "en_count_100.mp3",
+      "sha256": "4264c4ce843ff164f398fb41c71e8bd476c4ae5a801895b095c98ef47ec3fc0d",
+      "duration": 0.888,
+      "replace": false
+    },
+    {
+      "key": "en_q_124",
+      "text": "Which one can fly in the sky?",
+      "file": "en_q_124.mp3",
+      "sha256": "3ba1d1566deeee54cdef99597f92413c57d4a5b311a0c424bf10da13aa87d8b1",
+      "duration": 1.68,
+      "replace": true
+    },
+    {
+      "key": "en_q_213",
+      "text": "Pick the color of garden grass.",
+      "file": "en_q_213.mp3",
+      "sha256": "270bce681800769b897a06ddfc1387bed3bf67cccec6e3a6da1764854bbafaf7",
+      "duration": 1.851,
+      "replace": true
+    },
+    {
+      "key": "en_q_215",
+      "text": "Pick the color of fresh milk.",
+      "file": "en_q_215.mp3",
+      "sha256": "4875e9141ab147fc72015d28020bb33faa091a96436545099e6e59c2086745e8",
+      "duration": 1.68,
+      "replace": true
+    },
+    {
+      "key": "en_exp_215",
+      "text": "The right answer is White. Milk is white.",
+      "file": "en_exp_215.mp3",
+      "sha256": "e1d407e1ce40672d78514b0726513da40d89eb3f24f04cffeacdcd342eb1156d",
+      "duration": 3.003,
+      "replace": true
+    },
+    {
+      "key": "en_q_216",
+      "text": "Pick the color of a ripe carrot.",
+      "file": "en_q_216.mp3",
+      "sha256": "3334f6ce15b60c2892206ba869e6e36abcabbec269b4d8231778d8ce5c47a239",
+      "duration": 1.84,
+      "replace": true
+    },
+    {
+      "key": "en_gappu_robot_no_2",
+      "text": "Close try, friend. Let us pause and think calmly together.",
+      "file": "en_gappu_robot_no_2.mp3",
+      "sha256": "c6d2b800bc10b16a9b7ef1ea37b02a76f1274bc78137f2f8b668c4e0e46e383c",
+      "duration": 3.92,
+      "replace": false
+    }
+  ],
+  "manualReview": [
+    {
+      "key": "en_q_211",
+      "text": "Pick the color of a ripe tomato.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_exp_216",
+      "text": "The right answer is Orange. Carrots are orange.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_welcome",
+      "text": "Beep-beep. I am Gappu Robot. Will you be my teacher today? Let us play.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_streak",
+      "text": "Whoa. Three right answers in a row. My circuits are dancing with joy.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_ok_1",
+      "text": "Beep-boop. Amazing answer. My lights are flashing super bright for you.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_ok_2",
+      "text": "Awesome job, friend. You are smarter than my whole computer brain.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_ok_3",
+      "text": "Super smart. My robot gears are cheering for you.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_no_1",
+      "text": "Oh-oh. My antenna got a little dizzy. Let us check and try again.",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_no_3",
+      "text": "No problem at all. Every good robot learns by trying again.",
+      "reason": "no_passing_take_in_10_seeds"
+    }
+  ]
+}

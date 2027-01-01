@@ -71,6 +71,7 @@ const LabScene3D = dynamic(
       <NanheGuruLoader
         progress={0.45}
         ready={false}
+        firstLaunch={false}
         onDone={() => {}}
         onRetry={() => {
           if (typeof window !== "undefined") window.location.reload();
@@ -132,6 +133,7 @@ const OPTION_INDEX_LABELS = ["क", "ख", "ग", "घ"];
 
 type AppLanguage = "hi" | "en";
 const LANG_STORAGE_KEY = "teacher_app_lang_v1";
+const LOADER_SEEN_STORAGE_KEY = "nanhe_guru_story_loader_seen_v1";
 
 const DIFFICULTIES: {
   id: DifficultyLevel;
@@ -234,18 +236,17 @@ const TEACHER_META = {
 
 export default function VaigyanikUnclePage() {
   const [showSplash, setShowSplash] = useState(true);
-  const [splashProgress, setSplashProgress] = useState(0.2);
+  const [splashProgress, setSplashProgress] = useState(0);
+  const [splashReady, setSplashReady] = useState(false);
+  const [splashFailed, setSplashFailed] = useState(false);
+  const [isFirstLoaderLaunch, setIsFirstLoaderLaunch] = useState(true);
 
   useEffect(() => {
-    // Claude's first-open Nanhe Guru reveal: smooth 0->1 progress over 0.85s, zero flash, plays once on load
-    const t1 = window.setTimeout(() => setSplashProgress(0.58), 220);
-    const t2 = window.setTimeout(() => setSplashProgress(0.92), 520);
-    const t3 = window.setTimeout(() => setSplashProgress(1), 780);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-    };
+    try {
+      setIsFirstLoaderLaunch(window.localStorage.getItem(LOADER_SEEN_STORAGE_KEY) !== "1");
+    } catch {
+      setIsFirstLoaderLaunch(true);
+    }
   }, []);
 
   const {
@@ -293,6 +294,64 @@ export default function VaigyanikUnclePage() {
     toggleVoiceMute,
     toggleBgmMute,
   } = useGameStore();
+  useEffect(() => {
+    let cancelled = false;
+    let settled = false;
+    const bornAt = Date.now();
+    let minimumTimer: number | null = null;
+
+    const timeout = window.setTimeout(() => {
+      if (cancelled || settled) return;
+      settled = true;
+      setSplashFailed(true);
+    }, 10000);
+
+    const fontTask =
+      typeof document !== "undefined" && document.fonts?.ready
+        ? document.fonts.ready.then(() => {
+            if (!cancelled) setSplashProgress((current) => Math.max(current, 0.18));
+          })
+        : Promise.resolve();
+
+    const modelUrl = getCharacterProfile(characterId).originalModelUrl;
+    const modelTask = sharedAssetManager
+      .load(modelUrl, (modelProgress) => {
+        if (!cancelled) {
+          setSplashProgress(0.18 + 0.82 * Math.min(1, Math.max(0, modelProgress)));
+        }
+      })
+      .then(() => undefined)
+      .catch(() => {
+        throw new Error("Character asset could not be loaded");
+      });
+
+    void Promise.all([fontTask, modelTask])
+      .then(() => {
+        if (cancelled || settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        setSplashProgress(1);
+        const remainingMinimum = isFirstLoaderLaunch
+          ? Math.max(0, 5000 - (Date.now() - bornAt))
+          : 0;
+        minimumTimer = window.setTimeout(() => {
+          if (!cancelled) setSplashReady(true);
+        }, remainingMinimum);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        setSplashFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+      if (minimumTimer) window.clearTimeout(minimumTimer);
+    };
+  }, [characterId, isFirstLoaderLaunch]);
+
   const reducedMotion = useReducedMotion();
   const [lang, setLang] = useState<AppLanguage>("hi");
   const [slateOpen, setSlateOpen] = useState(false);
@@ -717,9 +776,17 @@ export default function VaigyanikUnclePage() {
   const starCount = accuracyPct >= 80 ? 3 : accuracyPct >= 50 ? 2 : 1;
   const activeTeacher = TEACHER_META[characterId];
 
-  // Neutral splash until localStorage is hydrated (prevents hydration mismatch & flash)
+  // Server-rendered splash until localStorage hydration is complete.
   if (!hydrated) {
-    return <div className="h-[100dvh] w-full bg-[#0f1629]" aria-busy="true" />;
+    return (
+      <NanheGuruLoader
+        progress={0}
+        ready={false}
+        lang={lang}
+        failed={false}
+        firstLaunch={isFirstLoaderLaunch}
+      />
+    );
   }
 
   const renderSharedModals = () => {
@@ -844,8 +911,16 @@ export default function VaigyanikUnclePage() {
         {showSplash && (
           <NanheGuruLoader
             progress={splashProgress}
-            ready={splashProgress >= 1}
-            onDone={() => setShowSplash(false)}
+            ready={splashReady}
+            lang={lang}
+            failed={splashFailed}
+            firstLaunch={isFirstLoaderLaunch}
+            onDone={() => {
+              try {
+                window.localStorage.setItem(LOADER_SEEN_STORAGE_KEY, "1");
+              } catch {}
+              setShowSplash(false);
+            }}
             onRetry={() => window.location.reload()}
           />
         )}

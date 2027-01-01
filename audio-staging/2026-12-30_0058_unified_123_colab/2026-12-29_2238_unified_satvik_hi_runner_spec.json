@@ -1,0 +1,178 @@
+{
+  "clips": [
+    {
+      "key": "count_29",
+      "text": "उनतीस",
+      "lang": "hi",
+      "useCarrier": true
+    },
+    {
+      "key": "count_49",
+      "text": "उनचास",
+      "lang": "hi",
+      "useCarrier": true
+    },
+    {
+      "key": "subintro_scientist_math_hi",
+      "text": "वैज्ञानिक अंकल के साथ अब गणित का जादू खेलें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_scientist_english_hi",
+      "text": "आओ वैज्ञानिक अंकल के साथ अंग्रेज़ी के शब्द सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_scientist_hindi_hi",
+      "text": "चलो वैज्ञानिक अंकल के साथ प्यारी हिंदी पढ़ें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_scientist_science_hi",
+      "text": "वैज्ञानिक अंकल के साथ आज विज्ञान की खोज करें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_scientist_colors_hi",
+      "text": "आओ वैज्ञानिक अंकल के साथ रंगों की दुनिया देखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_scientist_writing_hi",
+      "text": "चलो वैज्ञानिक अंकल के साथ सुलेख लिखना सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_aryabhata_math_hi",
+      "text": "आर्यभट्ट जी के साथ अब गणित का जादू खेलें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_aryabhata_english_hi",
+      "text": "आओ आर्यभट्ट जी के साथ अंग्रेज़ी के शब्द सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_aryabhata_hindi_hi",
+      "text": "चलो आर्यभट्ट जी के साथ प्यारी हिंदी पढ़ें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_aryabhata_science_hi",
+      "text": "आर्यभट्ट जी के साथ आज विज्ञान की खोज करें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_aryabhata_colors_hi",
+      "text": "आओ आर्यभट्ट जी के साथ रंगों की दुनिया देखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_aryabhata_writing_hi",
+      "text": "चलो आर्यभट्ट जी के साथ सुलेख लिखना सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_danda_sir_math_hi",
+      "text": "जादू सर के साथ अब गणित का जादू खेलें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_danda_sir_english_hi",
+      "text": "आओ जादू सर के साथ अंग्रेज़ी के शब्द सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_danda_sir_hindi_hi",
+      "text": "चलो जादू सर के साथ प्यारी हिंदी पढ़ें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_danda_sir_science_hi",
+      "text": "जादू सर के साथ आज विज्ञान की खोज करें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_danda_sir_colors_hi",
+      "text": "आओ जादू सर के साथ रंगों की दुनिया देखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_danda_sir_writing_hi",
+      "text": "चलो जादू सर के साथ सुलेख लिखना सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_gappu_robot_math_hi",
+      "text": "गप्पू रोबोट के साथ अब गणित का जादू खेलें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_gappu_robot_english_hi",
+      "text": "आओ गप्पू रोबोट के साथ अंग्रेज़ी के शब्द सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_gappu_robot_hindi_hi",
+      "text": "चलो गप्पू रोबोट के साथ प्यारी हिंदी पढ़ें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_gappu_robot_science_hi",
+      "text": "गप्पू रोबोट के साथ आज विज्ञान की खोज करें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_gappu_robot_colors_hi",
+      "text": "आओ गप्पू रोबोट के साथ रंगों की दुनिया देखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_gappu_robot_writing_hi",
+      "text": "चलो गप्पू रोबोट के साथ सुलेख लिखना सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "slate_satvik_start_hi",
+      "text": "आराम से पूरा अक्षर बनाओ, फिर देखते हैं!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "slate_satvik_retry_hi",
+      "text": "कोई बात नहीं, एक बार फिर से ट्राई करो!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "slate_satvik_good_hi",
+      "text": "शाबाश! बहुत सुंदर लिखा!",
+      "lang": "hi",
+      "useCarrier": false
+    }
+  ]
+}

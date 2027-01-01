@@ -1,0 +1,64 @@
+{
+  "clips": [
+    {
+      "key": "mcount_49",
+      "text": "उनचास",
+      "lang": "hi",
+      "useCarrier": true
+    },
+    {
+      "key": "subintro_meethi_madam_math_hi",
+      "text": "मीठी मैडम के साथ अब गणित का जादू खेलें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_meethi_madam_english_hi",
+      "text": "आओ मीठी मैडम के साथ अंग्रेज़ी के शब्द सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_meethi_madam_hindi_hi",
+      "text": "चलो मीठी मैडम के साथ प्यारी हिंदी पढ़ें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_meethi_madam_science_hi",
+      "text": "मीठी मैडम के साथ आज विज्ञान की खोज करें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_meethi_madam_colors_hi",
+      "text": "आओ मीठी मैडम के साथ रंगों की दुनिया देखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "subintro_meethi_madam_writing_hi",
+      "text": "चलो मीठी मैडम के साथ सुलेख लिखना सीखें!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "slate_meethi_start_hi",
+      "text": "आराम से पूरा अक्षर बनाओ, फिर देखते हैं!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "slate_meethi_retry_hi",
+      "text": "कोई बात नहीं, एक बार फिर से ट्राई करो!",
+      "lang": "hi",
+      "useCarrier": false
+    },
+    {
+      "key": "slate_meethi_good_hi",
+      "text": "शाबाश! बहुत सुंदर लिखा!",
+      "lang": "hi",
+      "useCarrier": false
+    }
+  ]
+}

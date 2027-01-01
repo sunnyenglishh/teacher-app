@@ -1,0 +1,182 @@
+[
+  {
+    "key": "en_q_211",
+    "text": "Which animal says meow?",
+    "useCarrier": false
+  },
+  {
+    "key": "en_exp_216",
+    "text": "Green light means go safely on the road!",
+    "useCarrier": false
+  },
+  {
+    "key": "en_gappu_robot_welcome",
+    "text": "Beep boop! Hello friend, I am Gappu Robot! Let us play and learn!",
+    "useCarrier": false
+  },
+  {
+    "key": "en_gappu_robot_streak",
+    "text": "Turbo beep! Three in a row! You charged my superpower battery!",
+    "useCarrier": false
+  },
+  {
+    "key": "en_gappu_robot_ok_1",
+    "text": "Beep boop! Correct answer! High five!",
+    "useCarrier": false
+  },
+  {
+    "key": "en_gappu_robot_ok_2",
+    "text": "Awesome job! My circuits are dancing!",
+    "useCarrier": false
+  },
+  {
+    "key": "en_gappu_robot_ok_3",
+    "text": "Super smart! You nailed it!",
+    "useCarrier": false
+  },
+  {
+    "key": "en_gappu_robot_no_1",
+    "text": "Oops, my bolt wiggled! Let us try once more!",
+    "useCarrier": false
+  },
+  {
+    "key": "en_gappu_robot_no_3",
+    "text": "No worries friend! Let us check carefully together!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_scientist_math_en",
+    "text": "Let us play fun math with Scientist Uncle!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_scientist_english_en",
+    "text": "Let us learn fun English words with Scientist Uncle!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_scientist_hindi_en",
+    "text": "Let us learn cheerful Hindi with Scientist Uncle!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_scientist_science_en",
+    "text": "Let us explore science together with Scientist Uncle!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_scientist_colors_en",
+    "text": "Let us explore colorful worlds with Scientist Uncle!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_scientist_writing_en",
+    "text": "Let us trace and write together with Scientist Uncle!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_aryabhata_math_en",
+    "text": "Let us play fun math with Aryabhata Ji!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_aryabhata_english_en",
+    "text": "Let us learn fun English words with Aryabhata Ji!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_aryabhata_hindi_en",
+    "text": "Let us learn cheerful Hindi with Aryabhata Ji!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_aryabhata_science_en",
+    "text": "Let us explore science together with Aryabhata Ji!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_aryabhata_colors_en",
+    "text": "Let us explore colorful worlds with Aryabhata Ji!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_aryabhata_writing_en",
+    "text": "Let us trace and write together with Aryabhata Ji!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_danda_sir_math_en",
+    "text": "Let us play fun math with Jadu Sir!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_danda_sir_english_en",
+    "text": "Let us learn fun English words with Jadu Sir!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_danda_sir_hindi_en",
+    "text": "Let us learn cheerful Hindi with Jadu Sir!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_danda_sir_science_en",
+    "text": "Let us explore science together with Jadu Sir!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_danda_sir_colors_en",
+    "text": "Let us explore colorful worlds with Jadu Sir!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_danda_sir_writing_en",
+    "text": "Let us trace and write together with Jadu Sir!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_gappu_robot_math_en",
+    "text": "Let us play fun math with Gappu Robot!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_gappu_robot_english_en",
+    "text": "Let us learn fun English words with Gappu Robot!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_gappu_robot_hindi_en",
+    "text": "Let us learn cheerful Hindi with Gappu Robot!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_gappu_robot_science_en",
+    "text": "Let us explore science together with Gappu Robot!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_gappu_robot_colors_en",
+    "text": "Let us explore colorful worlds with Gappu Robot!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_gappu_robot_writing_en",
+    "text": "Let us trace and write together with Gappu Robot!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_satvik_start_en",
+    "text": "Take your time and draw the whole letter!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_satvik_retry_en",
+    "text": "No worries, try that stroke one more time!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_satvik_good_en",
+    "text": "Awesome! Beautifully traced!",
+    "useCarrier": false
+  }
+]

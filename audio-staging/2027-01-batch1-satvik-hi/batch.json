@@ -1,0 +1,837 @@
+{
+  "batchId": "2027-01-batch1-satvik-hi",
+  "speaker": "satvik",
+  "lang": "hi",
+  "ttsVoice": "satvik",
+  "pitchSemitones": 0,
+  "clips": [
+    {
+      "key": "count_0",
+      "text": "शून्य",
+      "file": "count_0.mp3",
+      "sha256": "6c54fba1c4fd07027b4ef083f8bb78eff424affe62abd6bd2f9c646b911c14ba",
+      "duration": 0.653,
+      "replace": false
+    },
+    {
+      "key": "count_1",
+      "text": "एक",
+      "file": "count_1.mp3",
+      "sha256": "e7f4816dd0693f3d095e47a14116e371f1ae55321f16dbb0750706ce99b7f2d3",
+      "duration": 0.21,
+      "replace": true
+    },
+    {
+      "key": "count_2",
+      "text": "दो",
+      "file": "count_2.mp3",
+      "sha256": "dfa3e77045b6e4cb23edac847a9557918822a019755092acf61ddc31a8a35241",
+      "duration": 0.483,
+      "replace": true
+    },
+    {
+      "key": "count_3",
+      "text": "तीन",
+      "file": "count_3.mp3",
+      "sha256": "e8d4979114505a2fb6a23de02915ad4203da469eae44ac0bcbe2b6c937ed31bd",
+      "duration": 0.45,
+      "replace": true
+    },
+    {
+      "key": "count_4",
+      "text": "चार",
+      "file": "count_4.mp3",
+      "sha256": "a467e53b20c8ba6b0420079e706f2b343e72ff4a11cf8be07c6db3aae3bf5823",
+      "duration": 0.529,
+      "replace": true
+    },
+    {
+      "key": "count_5",
+      "text": "पाँच",
+      "file": "count_5.mp3",
+      "sha256": "f26d10bc4a56fcf3e4405b1890f2e4a28976f71c6edb54c77605d3a20426b646",
+      "duration": 0.52,
+      "replace": true
+    },
+    {
+      "key": "count_6",
+      "text": "छह",
+      "file": "count_6.mp3",
+      "sha256": "73eb3d5e86dfcec980c40e43f7edcd35e72d9c83c4bd0c863dd86564e9f23ba4",
+      "duration": 0.79,
+      "replace": true
+    },
+    {
+      "key": "count_7",
+      "text": "सात",
+      "file": "count_7.mp3",
+      "sha256": "1d2e093d5ac33ee66a0cfee94a4c751d7d8e54d29bf20d302cf7a21c9432a423",
+      "duration": 0.627,
+      "replace": true
+    },
+    {
+      "key": "count_8",
+      "text": "आठ",
+      "file": "count_8.mp3",
+      "sha256": "0e0b9a690d888b4be3502335b2b5ae308b1cfc35259f9a7e916aa2196bdf66d7",
+      "duration": 0.617,
+      "replace": true
+    },
+    {
+      "key": "count_9",
+      "text": "नौ",
+      "file": "count_9.mp3",
+      "sha256": "88caf94cb9e08a855f19ab95bb6694c41ad655ad1abccb43e6c271c2030b5f46",
+      "duration": 0.504,
+      "replace": true
+    },
+    {
+      "key": "count_10",
+      "text": "दस",
+      "file": "count_10.mp3",
+      "sha256": "51770a02d67c5e6298555a2bc8583ac49ddc4d14d3ca07c48b42885b29fdc522",
+      "duration": 0.611,
+      "replace": true
+    },
+    {
+      "key": "count_11",
+      "text": "ग्यारह",
+      "file": "count_11.mp3",
+      "sha256": "c09aafd9b14adee9c7e0ea94b988b652438a6104718472e16750ea0707568aa8",
+      "duration": 0.693,
+      "replace": false
+    },
+    {
+      "key": "count_12",
+      "text": "बारह",
+      "file": "count_12.mp3",
+      "sha256": "b6154d37515d07fec530e13c9b0b60c4d55835e2bdce8c83ff8e7abe1c6d3456",
+      "duration": 0.613,
+      "replace": false
+    },
+    {
+      "key": "count_13",
+      "text": "तेरह",
+      "file": "count_13.mp3",
+      "sha256": "76570a51a381d48d908fb17d42eb41a951cae652c74103f6772e671f9fc7db08",
+      "duration": 0.483,
+      "replace": false
+    },
+    {
+      "key": "count_14",
+      "text": "चौदह",
+      "file": "count_14.mp3",
+      "sha256": "2314ff0adf8bd434b62ae996baff73b3d6ead62b3aa6ecf445681658945865a4",
+      "duration": 0.625,
+      "replace": false
+    },
+    {
+      "key": "count_15",
+      "text": "पंद्रह",
+      "file": "count_15.mp3",
+      "sha256": "72254fac158000790115475b1a25d100f893413c5635ffb4b47441a8dc66a55d",
+      "duration": 0.483,
+      "replace": false
+    },
+    {
+      "key": "count_16",
+      "text": "सोलह",
+      "file": "count_16.mp3",
+      "sha256": "aeb000c8c1a88a20735b4ed4a4c64b447b1e572002f58a47bfc972344674e456",
+      "duration": 0.675,
+      "replace": false
+    },
+    {
+      "key": "count_17",
+      "text": "सत्रह",
+      "file": "count_17.mp3",
+      "sha256": "4b1b4a972da4d646262a71cded08c1cc4ba594a787be9d5c88bcf6ef7a923669",
+      "duration": 0.61,
+      "replace": false
+    },
+    {
+      "key": "count_18",
+      "text": "अठारह",
+      "file": "count_18.mp3",
+      "sha256": "f779eaa0bd584bb9f1b750856b8ad72809a0465c51e6b5f8881e6eff103f42e1",
+      "duration": 0.615,
+      "replace": false
+    },
+    {
+      "key": "count_19",
+      "text": "उन्नीस",
+      "file": "count_19.mp3",
+      "sha256": "123aed759afe45da1045e475c672cf9e44f6455029ad86df7e248c8d48285cbd",
+      "duration": 0.705,
+      "replace": false
+    },
+    {
+      "key": "count_20",
+      "text": "बीस",
+      "file": "count_20.mp3",
+      "sha256": "ed568ba7bcfb0a2ea64608f3051798b8dd7d21085793a297488ee1485ad22882",
+      "duration": 0.781,
+      "replace": false
+    },
+    {
+      "key": "count_21",
+      "text": "इक्कीस",
+      "file": "count_21.mp3",
+      "sha256": "a2e8d0e8058e7102288092c08d8ec4b440c82d5e536ab71b6d66ba0c4085460f",
+      "duration": 0.721,
+      "replace": false
+    },
+    {
+      "key": "count_22",
+      "text": "बाईस",
+      "file": "count_22.mp3",
+      "sha256": "f09eeeca78a78f6feb676259245ee968226a05918b36f2327cc1d0ba6d19e385",
+      "duration": 0.781,
+      "replace": false
+    },
+    {
+      "key": "count_23",
+      "text": "तेईस",
+      "file": "count_23.mp3",
+      "sha256": "5ab352b675d09021b6ea15499c3ef64a1b0f8b6d040bd6c3bdc6eb7cc0b8bcea",
+      "duration": 0.589,
+      "replace": false
+    },
+    {
+      "key": "count_24",
+      "text": "चौबीस",
+      "file": "count_24.mp3",
+      "sha256": "66c649b52cdd056dcb085c945eda168c00940c3e63aed6870fc8efb8a5d7643a",
+      "duration": 0.867,
+      "replace": false
+    },
+    {
+      "key": "count_25",
+      "text": "पच्चीस",
+      "file": "count_25.mp3",
+      "sha256": "d968cd207940ddda1f7d9c0a19b6fdb85fa0538d95d6f63c217f9b8003b53702",
+      "duration": 0.636,
+      "replace": false
+    },
+    {
+      "key": "count_26",
+      "text": "छब्बीस",
+      "file": "count_26.mp3",
+      "sha256": "38834f65cf48116fd96204106fcb7fa29ac631bcfe13c65bf49808344ffa19a1",
+      "duration": 0.798,
+      "replace": false
+    },
+    {
+      "key": "count_27",
+      "text": "सत्ताईस",
+      "file": "count_27.mp3",
+      "sha256": "c2d484f194cbc846af6fa61baa67472ed66844aa8823748a7976a12d5ed9891c",
+      "duration": 0.63,
+      "replace": false
+    },
+    {
+      "key": "count_28",
+      "text": "अट्ठाईस",
+      "file": "count_28.mp3",
+      "sha256": "6d9a5563b7641004eb413c74e5e5fa1f6c2aec6a2fffb1f28de69cb2de3d136b",
+      "duration": 0.877,
+      "replace": false
+    },
+    {
+      "key": "count_30",
+      "text": "तीस",
+      "file": "count_30.mp3",
+      "sha256": "eed88dfa77ff4f6ae67559df2f23366ad8b7fafb3b6f13b8b17765f30c74f83d",
+      "duration": 0.56,
+      "replace": false
+    },
+    {
+      "key": "count_31",
+      "text": "इकतीस",
+      "file": "count_31.mp3",
+      "sha256": "45219d3d0dc6cc6a19c7f77977d59e581d32a75b95a3333d9eb1f46e9461cfbb",
+      "duration": 0.839,
+      "replace": false
+    },
+    {
+      "key": "count_32",
+      "text": "बत्तीस",
+      "file": "count_32.mp3",
+      "sha256": "c6f3f8f9f489369d4131b055ea102ef4e5861624c3179c677d02f74fd68432da",
+      "duration": 0.54,
+      "replace": false
+    },
+    {
+      "key": "count_33",
+      "text": "तैंतीस",
+      "file": "count_33.mp3",
+      "sha256": "2974a634f838ad3bf9ddfd59d7d3acd23e2f50b322a5f946056ca440223b9062",
+      "duration": 0.763,
+      "replace": false
+    },
+    {
+      "key": "count_34",
+      "text": "चौंतीस",
+      "file": "count_34.mp3",
+      "sha256": "1bde912f505fa7827650020c84eead3eecbdc8c7e903d923453554fd939586b6",
+      "duration": 0.8,
+      "replace": false
+    },
+    {
+      "key": "count_35",
+      "text": "पैंतीस",
+      "file": "count_35.mp3",
+      "sha256": "349ac785298c02411de516893f955c64522de53cf876a795b65a020a7781c81c",
+      "duration": 0.726,
+      "replace": false
+    },
+    {
+      "key": "count_36",
+      "text": "छत्तीस",
+      "file": "count_36.mp3",
+      "sha256": "cf1173b6412996a9c94aa8195e0fefe2471c2d65febc2e0b41f0b1a5031ae8fc",
+      "duration": 0.507,
+      "replace": false
+    },
+    {
+      "key": "count_37",
+      "text": "सैंतीस",
+      "file": "count_37.mp3",
+      "sha256": "6f04166a4696817ce93f1699b2d6b144e3f905f838e0025021d49e6795dc028a",
+      "duration": 0.89,
+      "replace": false
+    },
+    {
+      "key": "count_38",
+      "text": "अड़तीस",
+      "file": "count_38.mp3",
+      "sha256": "4019720109880ebc59f5e4bc49166f86f4be9aabfddbed7c79501c7682fbef52",
+      "duration": 0.742,
+      "replace": false
+    },
+    {
+      "key": "count_39",
+      "text": "उनतालीस",
+      "file": "count_39.mp3",
+      "sha256": "5c9a5e06b63445818699dbe339d29391db40570573b8fdccd92c9d6e1ed72887",
+      "duration": 0.888,
+      "replace": false
+    },
+    {
+      "key": "count_40",
+      "text": "चालीस",
+      "file": "count_40.mp3",
+      "sha256": "08bbec5517277d1e2b7075de5091d5c5246c082a99d2e48cea5c6c36367f7b6e",
+      "duration": 0.75,
+      "replace": false
+    },
+    {
+      "key": "count_41",
+      "text": "इकतालीस",
+      "file": "count_41.mp3",
+      "sha256": "352ec3b04c75a7d264a3bd3f36a1a5598f37aaa42123ae2fb17094b48cd3b473",
+      "duration": 0.952,
+      "replace": false
+    },
+    {
+      "key": "count_42",
+      "text": "बयालीस",
+      "file": "count_42.mp3",
+      "sha256": "c2071e211bd457525b7b6607403b4846ccfa00cc9c361000aea94ce6a3db36d6",
+      "duration": 0.996,
+      "replace": false
+    },
+    {
+      "key": "count_43",
+      "text": "तैंतालीस",
+      "file": "count_43.mp3",
+      "sha256": "386591fc1c85fba872b2805670b697eb1bce38cb4a338d8179962ff6653868fc",
+      "duration": 0.875,
+      "replace": false
+    },
+    {
+      "key": "count_44",
+      "text": "चवालीस",
+      "file": "count_44.mp3",
+      "sha256": "cd4f8c3e1e2c282c74c2f9bb204ed33b2168c4d3fb00f679b2fcf50d8bfe7541",
+      "duration": 0.76,
+      "replace": false
+    },
+    {
+      "key": "count_45",
+      "text": "पैंतालीस",
+      "file": "count_45.mp3",
+      "sha256": "110ddd46277526dfa0a88143a4af28d7c249716a5be98e75e44b5819818a48aa",
+      "duration": 0.81,
+      "replace": false
+    },
+    {
+      "key": "count_46",
+      "text": "छियालीस",
+      "file": "count_46.mp3",
+      "sha256": "3f0d85b43413594e50383eded9e254b4a235b93045480355b980959bf43174b2",
+      "duration": 0.918,
+      "replace": false
+    },
+    {
+      "key": "count_47",
+      "text": "सैंतालीस",
+      "file": "count_47.mp3",
+      "sha256": "ae159c9809285a53e1ffee6fd89362daec523e1b9b08443be62f513705e56a8c",
+      "duration": 0.934,
+      "replace": false
+    },
+    {
+      "key": "count_48",
+      "text": "अड़तालीस",
+      "file": "count_48.mp3",
+      "sha256": "d6a5fb728efc899fd3afa49c2150446f59fa27db5778fa76df0b5ab077e48df5",
+      "duration": 0.845,
+      "replace": false
+    },
+    {
+      "key": "count_50",
+      "text": "पचास",
+      "file": "count_50.mp3",
+      "sha256": "c129d68236a5e7803f0d6c75293be30feb4c652ec5ba7ace626dcf2044a1b53a",
+      "duration": 0.77,
+      "replace": false
+    },
+    {
+      "key": "count_51",
+      "text": "इक्यावन",
+      "file": "count_51.mp3",
+      "sha256": "854a22945e1bbe9e002aa7133f0edb9c0a3af3f798e0b8303dd4d2e4a94a2db9",
+      "duration": 0.61,
+      "replace": false
+    },
+    {
+      "key": "count_52",
+      "text": "बावन",
+      "file": "count_52.mp3",
+      "sha256": "04b444eac9ce591266b0498e1cd4a30835dca76f462d92d146b2c83bbf1e73b6",
+      "duration": 0.675,
+      "replace": false
+    },
+    {
+      "key": "count_53",
+      "text": "तिरपन",
+      "file": "count_53.mp3",
+      "sha256": "834baa5c6a7527a57ef6c795e4f9b5b4026801f74ae985df35d078b597e45d42",
+      "duration": 0.636,
+      "replace": false
+    },
+    {
+      "key": "count_54",
+      "text": "चौवन",
+      "file": "count_54.mp3",
+      "sha256": "92a58beaee72a43ff65ebf8fda28c484df08eb1a85406a18a1e87b750b2052cb",
+      "duration": 0.632,
+      "replace": false
+    },
+    {
+      "key": "count_55",
+      "text": "पचपन",
+      "file": "count_55.mp3",
+      "sha256": "a88a3e114817684f406f5f464e569592191204816348db29f5583a0d39798e41",
+      "duration": 0.39,
+      "replace": false
+    },
+    {
+      "key": "count_56",
+      "text": "छप्पन",
+      "file": "count_56.mp3",
+      "sha256": "9a554ce82b24f80e23f104667ea876745da3d813e05dbd8ae415a05562aa60c0",
+      "duration": 0.81,
+      "replace": false
+    },
+    {
+      "key": "count_57",
+      "text": "सत्तावन",
+      "file": "count_57.mp3",
+      "sha256": "be3dac2ee71fee2c4aafe81c66fb468fe952bddab03cc0fa5b6708182c8f144d",
+      "duration": 0.766,
+      "replace": false
+    },
+    {
+      "key": "count_58",
+      "text": "अट्ठावन",
+      "file": "count_58.mp3",
+      "sha256": "31def1424fd89645052d969ae8636ca6f152ebc8487d6987a3ff5e3d4ef86190",
+      "duration": 0.757,
+      "replace": false
+    },
+    {
+      "key": "count_59",
+      "text": "उनसठ",
+      "file": "count_59.mp3",
+      "sha256": "e9e6afb358c3f1fff905466644f48c52cc2a8aa4eecdfe6149e7c2e9c879cbd4",
+      "duration": 0.23,
+      "replace": false
+    },
+    {
+      "key": "count_60",
+      "text": "साठ",
+      "file": "count_60.mp3",
+      "sha256": "04f30f5a14d0f363bffd2ec0a34d794913c3d0b00a63a036c607387ca6804389",
+      "duration": 0.597,
+      "replace": false
+    },
+    {
+      "key": "count_61",
+      "text": "इकसठ",
+      "file": "count_61.mp3",
+      "sha256": "cbfb7528eddfbf8dd83eade78f6b8cec792ace83d471bfd4e10edc27d39d3510",
+      "duration": 0.62,
+      "replace": false
+    },
+    {
+      "key": "count_62",
+      "text": "बासठ",
+      "file": "count_62.mp3",
+      "sha256": "d7898927b1f7f3ba4cfff5c4d66b31038ef36303bf80ca6972889c7be01a467e",
+      "duration": 0.755,
+      "replace": false
+    },
+    {
+      "key": "count_63",
+      "text": "तिरसठ",
+      "file": "count_63.mp3",
+      "sha256": "7b1036cd56dd22e2579950cd67da4783ab3bf7fd286e838511546b9b69a3cef5",
+      "duration": 0.23,
+      "replace": false
+    },
+    {
+      "key": "count_64",
+      "text": "चौंसठ",
+      "file": "count_64.mp3",
+      "sha256": "7a058527333bfd9e5b9b6aef52df86c3a8eed8cc38cf2dac34e52137bf48f1e8",
+      "duration": 0.68,
+      "replace": false
+    },
+    {
+      "key": "count_65",
+      "text": "पैंसठ",
+      "file": "count_65.mp3",
+      "sha256": "0e1789fa70475f6505cb23333ea4a0a0b02771103e0d26570ed4e1c61620b5e2",
+      "duration": 0.635,
+      "replace": false
+    },
+    {
+      "key": "count_66",
+      "text": "छियासठ",
+      "file": "count_66.mp3",
+      "sha256": "325f238e3e0cfce9de50e704ce80d5decfc5be308a6604fdec74dc9dcb4e754b",
+      "duration": 0.92,
+      "replace": false
+    },
+    {
+      "key": "count_67",
+      "text": "सड़सठ",
+      "file": "count_67.mp3",
+      "sha256": "04cdcbc0472cca0128cdb3a9df5a34882bfeb8e02922baa1415973f62c66d249",
+      "duration": 0.737,
+      "replace": false
+    },
+    {
+      "key": "count_68",
+      "text": "अड़सठ",
+      "file": "count_68.mp3",
+      "sha256": "d0bde1ca229c43f86ffbf0bb3c8accd8816d2a81970c1892a5842341a1c68032",
+      "duration": 0.675,
+      "replace": false
+    },
+    {
+      "key": "count_69",
+      "text": "उनहत्तर",
+      "file": "count_69.mp3",
+      "sha256": "7686cf825fcb0e3315f88501d357213419ca539011f5715ca0886054d037bbbd",
+      "duration": 0.72,
+      "replace": false
+    },
+    {
+      "key": "count_70",
+      "text": "सत्तर",
+      "file": "count_70.mp3",
+      "sha256": "7c61dc48e8fb3b1e98a9cf85b4a0eec31dfcc645b2a97e66559cca9ad7a87d79",
+      "duration": 0.68,
+      "replace": false
+    },
+    {
+      "key": "count_71",
+      "text": "इकहत्तर",
+      "file": "count_71.mp3",
+      "sha256": "efbcfc97bfa436c468e82672af29c25ca221af5ebf12ff226b55551a73d465a7",
+      "duration": 0.32,
+      "replace": false
+    },
+    {
+      "key": "count_72",
+      "text": "बहत्तर",
+      "file": "count_72.mp3",
+      "sha256": "44aed4fb7969724896bacbe45ba2176e9db3d7a41c5abb0d4c087dd0bedff322",
+      "duration": 0.33,
+      "replace": false
+    },
+    {
+      "key": "count_73",
+      "text": "तिहत्तर",
+      "file": "count_73.mp3",
+      "sha256": "d433d2417d44412c0fe882c92f12ca471911325edb4818a5356e8104ef565cc1",
+      "duration": 0.32,
+      "replace": false
+    },
+    {
+      "key": "count_74",
+      "text": "चौहत्तर",
+      "file": "count_74.mp3",
+      "sha256": "529ce5780962579b107444254d0d03f1509eed6bb8bed7b899021f6d2edf78b6",
+      "duration": 0.31,
+      "replace": false
+    },
+    {
+      "key": "count_75",
+      "text": "पचहत्तर",
+      "file": "count_75.mp3",
+      "sha256": "a1200d92cc4218876e7ac736a9d5ebd087746603e1152afb29ccbd05b925d8a8",
+      "duration": 0.37,
+      "replace": false
+    },
+    {
+      "key": "count_76",
+      "text": "छिहत्तर",
+      "file": "count_76.mp3",
+      "sha256": "b586067349925c9fb361693210e46d068db3c145dc110f1bb7974e1fb3224af5",
+      "duration": 0.31,
+      "replace": false
+    },
+    {
+      "key": "count_77",
+      "text": "सतहत्तर",
+      "file": "count_77.mp3",
+      "sha256": "9b8fa0c9df9f38f8b2624d87c6ed4a08b9daea6e1ad7d15c338c53a9fab51511",
+      "duration": 0.32,
+      "replace": false
+    },
+    {
+      "key": "count_78",
+      "text": "अठहत्तर",
+      "file": "count_78.mp3",
+      "sha256": "b1cff6e7a83a07b990f5bbcf8b8bbd987111b2ea4aea59ab22ab19af06a14a34",
+      "duration": 0.74,
+      "replace": false
+    },
+    {
+      "key": "count_79",
+      "text": "उनासी",
+      "file": "count_79.mp3",
+      "sha256": "7e52e6f5907bf642fdb30236760f24effc7ade5d7d0445a1c3717a6a73ec6d5e",
+      "duration": 0.653,
+      "replace": false
+    },
+    {
+      "key": "count_80",
+      "text": "अस्सी",
+      "file": "count_80.mp3",
+      "sha256": "d2d60b2a33b857e22c36451f4889247a8fad1cb3bf5226a9961cb8a243f5552f",
+      "duration": 0.643,
+      "replace": false
+    },
+    {
+      "key": "count_81",
+      "text": "इक्यासी",
+      "file": "count_81.mp3",
+      "sha256": "b86d535dace4e24f81e4530d6eeb2fc9d47cbe89ec92a77d9c1770c18d3fb70b",
+      "duration": 0.768,
+      "replace": false
+    },
+    {
+      "key": "count_82",
+      "text": "बयासी",
+      "file": "count_82.mp3",
+      "sha256": "399dd8905b566a3f3165fbf27652b57a054ab44880b8cec0d4846cd90bcf656a",
+      "duration": 0.805,
+      "replace": false
+    },
+    {
+      "key": "count_83",
+      "text": "तिरासी",
+      "file": "count_83.mp3",
+      "sha256": "6c8247a07265c6226e8a954787f6b6cf520b814084466407e6118627e575f634",
+      "duration": 0.598,
+      "replace": false
+    },
+    {
+      "key": "count_84",
+      "text": "चौरासी",
+      "file": "count_84.mp3",
+      "sha256": "7ba6f36e213ac832242e70e5e4d23949e49e30b319e1da94dfb15ff0235d8c11",
+      "duration": 0.696,
+      "replace": false
+    },
+    {
+      "key": "count_85",
+      "text": "पचासी",
+      "file": "count_85.mp3",
+      "sha256": "5398b3d8c744f134e00ce11b6cbb876a70b26ede0f6b7833dac47aa04ab113b4",
+      "duration": 0.708,
+      "replace": false
+    },
+    {
+      "key": "count_86",
+      "text": "छियासी",
+      "file": "count_86.mp3",
+      "sha256": "774ad69687b4ed676bd7baa01e346b1856f941dc4945fb39df598e1e75cd4064",
+      "duration": 0.697,
+      "replace": false
+    },
+    {
+      "key": "count_87",
+      "text": "सतासी",
+      "file": "count_87.mp3",
+      "sha256": "1fd5605d026c85e255fcf40e11d15faf16e184ee88c8b20ef11f6009f98b2d40",
+      "duration": 0.77,
+      "replace": false
+    },
+    {
+      "key": "count_88",
+      "text": "अठासी",
+      "file": "count_88.mp3",
+      "sha256": "9198e63508853b338ad5b730de769aa32384969ae8aa6877bb9031a1726c1e60",
+      "duration": 0.76,
+      "replace": false
+    },
+    {
+      "key": "count_89",
+      "text": "नवासी",
+      "file": "count_89.mp3",
+      "sha256": "5307f0bb046421057fb6ad1763179da12825e414ca49b99eee06e17f7d4ed1d1",
+      "duration": 0.745,
+      "replace": false
+    },
+    {
+      "key": "count_90",
+      "text": "नब्बे",
+      "file": "count_90.mp3",
+      "sha256": "1e5d0fd17e36c59ee7fcce54db73554ad1d6cd6d9862af81590522eecc2479b9",
+      "duration": 0.611,
+      "replace": false
+    },
+    {
+      "key": "count_91",
+      "text": "इक्यानवे",
+      "file": "count_91.mp3",
+      "sha256": "14540251393058b43225dc7aa2fc3ecf190734d7d393a72cd77eea4347de8c6b",
+      "duration": 0.8,
+      "replace": false
+    },
+    {
+      "key": "count_92",
+      "text": "बानवे",
+      "file": "count_92.mp3",
+      "sha256": "c5beeda0a8cf5a353d8388f3e948ec164d4e20dd049deea7930631e2605ebe6e",
+      "duration": 0.718,
+      "replace": false
+    },
+    {
+      "key": "count_93",
+      "text": "तिरानवे",
+      "file": "count_93.mp3",
+      "sha256": "a5e3825437e3edad50c98ac75b1a4bc036903f1884acfc19c892e3614b1a7fc3",
+      "duration": 0.61,
+      "replace": false
+    },
+    {
+      "key": "count_94",
+      "text": "चौरानवे",
+      "file": "count_94.mp3",
+      "sha256": "5040941c3b42e32aac2020583bc1cfb48de76a866c4294260d7620a81dc26a02",
+      "duration": 0.653,
+      "replace": false
+    },
+    {
+      "key": "count_95",
+      "text": "पचानवे",
+      "file": "count_95.mp3",
+      "sha256": "bd3a9b88fa1fa72c25b8120876caf3d1458d59bbbff45a5c41ce8476fc39711e",
+      "duration": 0.836,
+      "replace": false
+    },
+    {
+      "key": "count_96",
+      "text": "छियानवे",
+      "file": "count_96.mp3",
+      "sha256": "5c59ee18dbc7b8ac4676b7108587d46f60a64fcbe1e0e880d77db86d3e6e8506",
+      "duration": 0.635,
+      "replace": false
+    },
+    {
+      "key": "count_97",
+      "text": "सतानवे",
+      "file": "count_97.mp3",
+      "sha256": "4dd4d7f0cedb65e5d43f678966b687eae2b041c5f5b87edd69425e1373fd3e71",
+      "duration": 0.55,
+      "replace": false
+    },
+    {
+      "key": "count_98",
+      "text": "अठानवे",
+      "file": "count_98.mp3",
+      "sha256": "fde8750d3c2c56b939cd6ca68ae3702a4acab77e79fa2275834a21d4bd64ecf5",
+      "duration": 0.764,
+      "replace": false
+    },
+    {
+      "key": "count_99",
+      "text": "निन्यानवे",
+      "file": "count_99.mp3",
+      "sha256": "542914dd76f293653a522c8462939469228c6bc2da6a35baf2bc457c40c1aba2",
+      "duration": 0.848,
+      "replace": false
+    },
+    {
+      "key": "count_100",
+      "text": "सौ",
+      "file": "count_100.mp3",
+      "sha256": "d8e0368923fef1ef362a8d84ee273302dcb74bee13706fa41437fb2e9f43ed23",
+      "duration": 0.597,
+      "replace": false
+    },
+    {
+      "key": "q_215",
+      "text": "बताओ, ताज़े दूध और रुई का रंग कौन सा होता है?",
+      "file": "q_215.mp3",
+      "sha256": "353833d41b1491b5366ace2395796bcefe97198295beea6ced6b2b90f6779277",
+      "duration": 3.12,
+      "replace": true
+    },
+    {
+      "key": "exp_215",
+      "text": "सही जवाब है सफ़ेद, यानी व्हाइट। दूध और रुई सफ़ेद होते हैं।",
+      "file": "exp_215.mp3",
+      "sha256": "02b16c19dc776cae4d0dc955878b087a38f1aebbdd5d6ccf517bf26d4108dff7",
+      "duration": 4.96,
+      "replace": true
+    },
+    {
+      "key": "gappu_welcome_1",
+      "text": "बीप-बीप। मैं हूँ गप्पू रोबोट। क्या तुम मेरे टीचर बनोगे? चलो साथ खेलते हैं।",
+      "file": "gappu_welcome_1.mp3",
+      "sha256": "7eb99faebb7409335eecfd4cc257d315b3e52d3b95cf35a0303ecc50d976315b",
+      "duration": 5.36,
+      "replace": false
+    }
+  ],
+  "manualReview": [
+    {
+      "key": "count_29",
+      "text": "उनतीस",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "count_49",
+      "text": "उनचास",
+      "reason": "no_passing_take_in_10_seeds"
+    }
+  ]
+}

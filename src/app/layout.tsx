@@ -40,6 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${baloo2.variable} ${mukta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.ngLoaderSeen=localStorage.getItem('nanhe_guru_story_loader_seen_v1')==='1'?'1':'0'}catch(e){document.documentElement.dataset.ngLoaderSeen='0'}",
+          }}
+        />
         <CapacitorBridge />
         {children}
         <script

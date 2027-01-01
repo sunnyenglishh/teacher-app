@@ -1,0 +1,162 @@
+{
+  "batchId": "v_guddi_en",
+  "speaker": "guddi",
+  "lang": "en",
+  "ttsVoice": "ahana",
+  "pitchSemitones": 0,
+  "clips": [
+    {
+      "key": "en_guddi_welcome",
+      "text": "Trunks up! I am Guddi the Elephant! Let us play and learn together!",
+      "file": "en_guddi_welcome.mp3",
+      "sha256": "b84b38bd6843b3a449fdce262f3671b89d4d2e3427792ef4571d068d82ca2bd4",
+      "duration": 4.283,
+      "replace": false
+    },
+    {
+      "key": "pick_guddi_en",
+      "text": "Yay friend! I am Guddi the Elephant, ready to play with you!",
+      "file": "pick_guddi_en.mp3",
+      "sha256": "87cc6f3c9bf7b0d6c13c8cccb02137c568b1f1d5628bdba1104ae937c4f33baa",
+      "duration": 4.0,
+      "replace": false
+    },
+    {
+      "key": "en_guddi_farewell",
+      "text": "Great job friend! We had so much fun, see you soon!",
+      "file": "en_guddi_farewell.mp3",
+      "sha256": "c9fa46377ec96355a9a704279d0b0adff7d7d96ec8b91800bb49e005103b2b96",
+      "duration": 3.28,
+      "replace": false
+    },
+    {
+      "key": "en_guddi_ok_1",
+      "text": "Trunks up! Happy little dance, awesome answer!",
+      "file": "en_guddi_ok_1.mp3",
+      "sha256": "e39cab1f88e753e8b1ec674eeeb257e5d1a671458d3c0a89c842726c4ea0cf37",
+      "duration": 3.6,
+      "replace": false
+    },
+    {
+      "key": "en_guddi_ok_2",
+      "text": "Yay! You got it right, superstar friend!",
+      "file": "en_guddi_ok_2.mp3",
+      "sha256": "ea160375b34804cd0ec3bc89f23659730d6942d76495b9c7e08b4e72fd69abb4",
+      "duration": 3.344,
+      "replace": false
+    },
+    {
+      "key": "en_guddi_no_1",
+      "text": "No worries friend, let us check together!",
+      "file": "en_guddi_no_1.mp3",
+      "sha256": "33e652c7b86dfb0a340ba083fb13697deeb6962f746a8b4815f29433b9f84dc7",
+      "duration": 2.384,
+      "replace": false
+    },
+    {
+      "key": "en_guddi_no_2",
+      "text": "Trunks up, try again! You have got this!",
+      "file": "en_guddi_no_2.mp3",
+      "sha256": "0412d1137076a4748fab31d9f8cb05639e056b30f9a04f079ffc15b1992f45ea",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_guddi_math_en",
+      "text": "Let us play fun math with Guddi!",
+      "file": "subintro_guddi_math_en.mp3",
+      "sha256": "88961d07758590a1b22ae51f255f9376f7fbb98eca2bc1477f99c0d74dc1eb99",
+      "duration": 2.149,
+      "replace": false
+    },
+    {
+      "key": "subintro_guddi_english_en",
+      "text": "Let us learn fun English words with Guddi!",
+      "file": "subintro_guddi_english_en.mp3",
+      "sha256": "d6018d02ea55731ad166ba475ce138acbf55ececc65dfdf499c017798df70be1",
+      "duration": 2.576,
+      "replace": false
+    },
+    {
+      "key": "subintro_guddi_hindi_en",
+      "text": "Let us learn cheerful Hindi with Guddi!",
+      "file": "subintro_guddi_hindi_en.mp3",
+      "sha256": "bc0f318a4e0ea8a142e3fd2fbabfbf9e789c0e6612d3890ba8a40a80f7edb28e",
+      "duration": 2.619,
+      "replace": false
+    },
+    {
+      "key": "subintro_guddi_science_en",
+      "text": "Let us explore science together with Guddi!",
+      "file": "subintro_guddi_science_en.mp3",
+      "sha256": "95ad95be23b2435f4a7d7f389f99f3f8f784be740d254247264a5ea3b222ede0",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_guddi_colors_en",
+      "text": "Let us explore colorful worlds with Guddi!",
+      "file": "subintro_guddi_colors_en.mp3",
+      "sha256": "b64d8a821b2977c11e21a835003cd368da8f7bcad876c89378ff723723800b0c",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_guddi_writing_en",
+      "text": "Let us trace and write together with Guddi!",
+      "file": "subintro_guddi_writing_en.mp3",
+      "sha256": "9ea15d75e00c41e06f8dce2fdc0b9082bf6f44795b207aff39e075f2258d00fc",
+      "duration": 2.64,
+      "replace": false
+    },
+    {
+      "key": "slate_guddi_start_en",
+      "text": "Take your time and draw the whole letter!",
+      "file": "slate_guddi_start_en.mp3",
+      "sha256": "0f091b4ba381733a026fa52d2007d49c4c8b321d054ff83daee544844cbd8e3f",
+      "duration": 2.277,
+      "replace": false
+    },
+    {
+      "key": "slate_guddi_retry_en",
+      "text": "No worries, try that stroke one more time!",
+      "file": "slate_guddi_retry_en.mp3",
+      "sha256": "385fd6ffa22463b8f5048f3719e01aa1cf603ba76d9e0138e95bbad61acab943",
+      "duration": 2.576,
+      "replace": false
+    },
+    {
+      "key": "slate_guddi_good_en",
+      "text": "Awesome! Beautifully traced!",
+      "file": "slate_guddi_good_en.mp3",
+      "sha256": "14486ddc986da52983e6a102dba205996797e1771ff45dafa4fcb811f68dd0aa",
+      "duration": 2.4,
+      "replace": false
+    },
+    {
+      "key": "touch_guddi_nose_en",
+      "text": "Hehe! That tickled my trunk! Let us solve the question!",
+      "file": "touch_guddi_nose_en.mp3",
+      "sha256": "6ea184f2e885f968afa93d129fddeb87ea9348011c963345cac33b7646fb816d",
+      "duration": 4.368,
+      "replace": false
+    },
+    {
+      "key": "touch_guddi_head_en",
+      "text": "Oh yay! My little head leaves wiggled! Good job friend!",
+      "file": "touch_guddi_head_en.mp3",
+      "sha256": "c5cd1989c16d2e84073a19e772702e0779962d2e02ee64a9ef3007f9ce3d179f",
+      "duration": 4.24,
+      "replace": false
+    },
+    {
+      "key": "touch_guddi_body_en",
+      "text": "Giggle! That tickles so much! Now pick the right answer!",
+      "file": "touch_guddi_body_en.mp3",
+      "sha256": "72e3cf18f4a044739aba08fd6882f598d442dab26280d76e0cfa4bd6fbde28e8",
+      "duration": 4.0,
+      "replace": false
+    }
+  ],
+  "manualReview": []
+}

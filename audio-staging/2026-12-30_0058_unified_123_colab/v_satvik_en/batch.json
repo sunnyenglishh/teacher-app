@@ -1,0 +1,242 @@
+{
+  "batchId": "v_satvik_en",
+  "speaker": "satvik",
+  "lang": "en",
+  "ttsVoice": "satvik",
+  "pitchSemitones": 0,
+  "clips": [
+    {
+      "key": "en_q_211",
+      "text": "Which animal says meow?",
+      "file": "en_q_211.mp3",
+      "sha256": "384b7a9813adeaf30b748ae09049752afb245b1a484f4074aeb9275cd33fde0f",
+      "duration": 1.76,
+      "replace": true
+    },
+    {
+      "key": "en_gappu_robot_welcome",
+      "text": "Beep boop! Hello friend, I am Gappu Robot! Let us play and learn!",
+      "file": "en_gappu_robot_welcome.mp3",
+      "sha256": "3dc255a1fb6de02047bbb3f350221091add7db10782a73de225df14267f6086f",
+      "duration": 3.963,
+      "replace": true
+    },
+    {
+      "key": "en_gappu_robot_streak",
+      "text": "Turbo beep! Three in a row! You charged my superpower battery!",
+      "file": "en_gappu_robot_streak.mp3",
+      "sha256": "ce0b7489e863ee81eb5e6cd2a363986164e3eed307f97a63ea2295722f2ab8b1",
+      "duration": 3.984,
+      "replace": true
+    },
+    {
+      "key": "subintro_scientist_math_en",
+      "text": "Let us play fun math with Scientist Uncle!",
+      "file": "subintro_scientist_math_en.mp3",
+      "sha256": "8b6c46ea9c7b4a6c4e5d4626a0fc2ef8aaa1c5eb3c5c90a4e698a0d87a61e095",
+      "duration": 2.128,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_math_en",
+      "text": "Let us play fun math with Aryabhata Ji!",
+      "file": "subintro_aryabhata_math_en.mp3",
+      "sha256": "7e332043c88145ee5d09af104d4ee9e177b14a0945cf0a09a7153439dceb2e06",
+      "duration": 2.4,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_hindi_en",
+      "text": "Let us learn cheerful Hindi with Aryabhata Ji!",
+      "file": "subintro_aryabhata_hindi_en.mp3",
+      "sha256": "8a002b60813806f3a5c81682aae86611780170a059157ca304a6810b6a28a18b",
+      "duration": 2.72,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_science_en",
+      "text": "Let us explore science together with Aryabhata Ji!",
+      "file": "subintro_aryabhata_science_en.mp3",
+      "sha256": "f2577af0bc17be80d6615849d7b37fa418e0d9436e2fc35b90ba82705296e43e",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_math_en",
+      "text": "Let us play fun math with Jadu Sir!",
+      "file": "subintro_danda_sir_math_en.mp3",
+      "sha256": "e676230b7a6e89e0b52ac152381ad389779980064bea98ec10367663d500ed21",
+      "duration": 2,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_hindi_en",
+      "text": "Let us learn cheerful Hindi with Jadu Sir!",
+      "file": "subintro_danda_sir_hindi_en.mp3",
+      "sha256": "a7450681c3d3e282c20df5cf8bc3203dd08de8fd63a8a2aa971f046d7967e3b1",
+      "duration": 2.597,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_science_en",
+      "text": "Let us explore science together with Jadu Sir!",
+      "file": "subintro_danda_sir_science_en.mp3",
+      "sha256": "dcfdfb7d483452228267a07f2aa6a4b5df8deec1ddc3e606a3609c39372e96a4",
+      "duration": 2.512,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_colors_en",
+      "text": "Let us explore colorful worlds with Jadu Sir!",
+      "file": "subintro_danda_sir_colors_en.mp3",
+      "sha256": "d1434f5885b79365ddc754320837b15a3e89632a46586a0948404adeca7ebf72",
+      "duration": 2.56,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_writing_en",
+      "text": "Let us trace and write together with Jadu Sir!",
+      "file": "subintro_danda_sir_writing_en.mp3",
+      "sha256": "798d588c48ebf20e54c62e522b0bb29919f0acd84040e12230e1115d6f08e49b",
+      "duration": 2.384,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_math_en",
+      "text": "Let us play fun math with Gappu Robot!",
+      "file": "subintro_gappu_robot_math_en.mp3",
+      "sha256": "ffe98df935ed1a700cd020083ab5cb27c82eca560d59af58320fa81db083a329",
+      "duration": 2.4,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_science_en",
+      "text": "Let us explore science together with Gappu Robot!",
+      "file": "subintro_gappu_robot_science_en.mp3",
+      "sha256": "472a8cb99fbc9c0c52dc185a20e780d35fef018ad003eb1f22eae15abb11d3a8",
+      "duration": 2.88,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_colors_en",
+      "text": "Let us explore colorful worlds with Gappu Robot!",
+      "file": "subintro_gappu_robot_colors_en.mp3",
+      "sha256": "ef479db6e603130bb45e6cb97dc2260d8623fd5141861fadd23efa77804f342b",
+      "duration": 3.04,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_writing_en",
+      "text": "Let us trace and write together with Gappu Robot!",
+      "file": "subintro_gappu_robot_writing_en.mp3",
+      "sha256": "617fbb38c731b51ed4024a2a36ddc573b058c020e578df467e6665e24a9bb3d0",
+      "duration": 2.64,
+      "replace": false
+    },
+    {
+      "key": "slate_satvik_good_en",
+      "text": "Awesome! Beautifully traced!",
+      "file": "slate_satvik_good_en.mp3",
+      "sha256": "d2ef8635df8ce81a923b81c5631ffeb7cf50c0b2a025cb0c62263728e46e26e4",
+      "duration": 2.56,
+      "replace": false
+    }
+  ],
+  "manualReview": [
+    {
+      "key": "en_exp_216",
+      "text": "Green light means go safely on the road!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_ok_1",
+      "text": "Beep boop! Correct answer! High five!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_ok_2",
+      "text": "Awesome job! My circuits are dancing!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_ok_3",
+      "text": "Super smart! You nailed it!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_no_1",
+      "text": "Oops, my bolt wiggled! Let us try once more!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "en_gappu_robot_no_3",
+      "text": "No worries friend! Let us check carefully together!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_scientist_english_en",
+      "text": "Let us learn fun English words with Scientist Uncle!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_scientist_hindi_en",
+      "text": "Let us learn cheerful Hindi with Scientist Uncle!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_scientist_science_en",
+      "text": "Let us explore science together with Scientist Uncle!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_scientist_colors_en",
+      "text": "Let us explore colorful worlds with Scientist Uncle!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_scientist_writing_en",
+      "text": "Let us trace and write together with Scientist Uncle!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_aryabhata_english_en",
+      "text": "Let us learn fun English words with Aryabhata Ji!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_aryabhata_colors_en",
+      "text": "Let us explore colorful worlds with Aryabhata Ji!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_aryabhata_writing_en",
+      "text": "Let us trace and write together with Aryabhata Ji!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_danda_sir_english_en",
+      "text": "Let us learn fun English words with Jadu Sir!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_gappu_robot_english_en",
+      "text": "Let us learn fun English words with Gappu Robot!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "subintro_gappu_robot_hindi_en",
+      "text": "Let us learn cheerful Hindi with Gappu Robot!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "slate_satvik_start_en",
+      "text": "Take your time and draw the whole letter!",
+      "reason": "no_passing_take_in_10_seeds"
+    },
+    {
+      "key": "slate_satvik_retry_en",
+      "text": "No worries, try that stroke one more time!",
+      "reason": "no_passing_take_in_10_seeds"
+    }
+  ]
+}

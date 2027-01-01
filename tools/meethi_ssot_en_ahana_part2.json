@@ -1,0 +1,1574 @@
+[
+  {
+    "id": "en_mexp_127",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_mq_128",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many months are there in a year?"
+  },
+  {
+    "id": "en_mexp_128",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 12!"
+  },
+  {
+    "id": "en_mq_129",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many eyes do we have?"
+  },
+  {
+    "id": "en_mexp_129",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "en_mexp_130",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "en_mq_130",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many legs does a cow have?"
+  },
+  {
+    "id": "en_mq_131",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter U?"
+  },
+  {
+    "id": "en_mexp_131",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Ullu, Owl!"
+  },
+  {
+    "id": "en_mexp_132",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Oon, Wool!"
+  },
+  {
+    "id": "en_mq_132",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Oo?"
+  },
+  {
+    "id": "en_mq_133",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter E?"
+  },
+  {
+    "id": "en_mexp_133",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Edi, Heel!"
+  },
+  {
+    "id": "en_mq_134",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ai?"
+  },
+  {
+    "id": "en_mexp_134",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Ainak, Glasses!"
+  },
+  {
+    "id": "en_mq_135",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter O?"
+  },
+  {
+    "id": "en_mexp_135",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Okhli, Mortar!"
+  },
+  {
+    "id": "en_mq_136",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter An?"
+  },
+  {
+    "id": "en_mexp_136",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Angoor, Grapes!"
+  },
+  {
+    "id": "en_mq_137",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Kha?"
+  },
+  {
+    "id": "en_mexp_137",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Khargosh, Rabbit!"
+  },
+  {
+    "id": "en_mq_138",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which letter comes after Cha, Chha?"
+  },
+  {
+    "id": "en_mexp_138",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Ja!"
+  },
+  {
+    "id": "en_mq_139",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ta?"
+  },
+  {
+    "id": "en_mexp_139",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Tarbooz, Watermelon!"
+  },
+  {
+    "id": "en_mq_140",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Tha?"
+  },
+  {
+    "id": "en_mexp_140",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Thermos!"
+  },
+  {
+    "id": "en_mq_141",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Da?"
+  },
+  {
+    "id": "en_mexp_141",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Dawaat, Inkpot!"
+  },
+  {
+    "id": "en_mq_142",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Dha?"
+  },
+  {
+    "id": "en_mq_143",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Na?"
+  },
+  {
+    "id": "en_mexp_142",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Dhanush, Bow!"
+  },
+  {
+    "id": "en_mexp_143",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Nal, Tap!"
+  },
+  {
+    "id": "en_mq_144",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ba?"
+  },
+  {
+    "id": "en_mexp_145",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Bhaalu, Bear!"
+  },
+  {
+    "id": "en_mexp_144",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Batakh, Duck!"
+  },
+  {
+    "id": "en_mq_145",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Bha?"
+  },
+  {
+    "id": "en_mq_146",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ra?"
+  },
+  {
+    "id": "en_mexp_146",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Rath, Chariot!"
+  },
+  {
+    "id": "en_mq_147",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter La?"
+  },
+  {
+    "id": "en_mexp_147",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Lattu, Spinning Top!"
+  },
+  {
+    "id": "en_mq_148",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Va?"
+  },
+  {
+    "id": "en_mexp_148",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Van, Forest!"
+  },
+  {
+    "id": "en_mq_149",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Sa?"
+  },
+  {
+    "id": "en_mexp_149",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Sapera, Snake Charmer!"
+  },
+  {
+    "id": "en_mq_150",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ha?"
+  },
+  {
+    "id": "en_mexp_150",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Haathi, Elephant!"
+  },
+  {
+    "id": "en_mq_151",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Day?"
+  },
+  {
+    "id": "en_mexp_151",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Night!"
+  },
+  {
+    "id": "en_mq_152",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Big?"
+  },
+  {
+    "id": "en_mexp_152",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Small!"
+  },
+  {
+    "id": "en_mexp_153",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Down!"
+  },
+  {
+    "id": "en_mq_153",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Up?"
+  },
+  {
+    "id": "en_mq_154",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Inside?"
+  },
+  {
+    "id": "en_mexp_154",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Outside!"
+  },
+  {
+    "id": "en_mexp_155",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "en_mq_155",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Hot?"
+  },
+  {
+    "id": "en_mq_156",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Sweet?"
+  },
+  {
+    "id": "en_mexp_156",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Bitter!"
+  },
+  {
+    "id": "en_mq_157",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Black?"
+  },
+  {
+    "id": "en_mexp_157",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "en_mq_158",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the opposite of Laugh?"
+  },
+  {
+    "id": "en_mexp_158",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Cry!"
+  },
+  {
+    "id": "en_mq_159",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the name of our country?"
+  },
+  {
+    "id": "en_mexp_159",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is India!"
+  },
+  {
+    "id": "en_mq_160",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is our National Bird?"
+  },
+  {
+    "id": "en_mexp_160",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Peacock!"
+  },
+  {
+    "id": "en_mq_161",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is our National Flower?"
+  },
+  {
+    "id": "en_mexp_161",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Lotus!"
+  },
+  {
+    "id": "en_mq_162",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is our National Animal?"
+  },
+  {
+    "id": "en_mexp_162",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Tiger!"
+  },
+  {
+    "id": "en_mq_163",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the first day of the week?"
+  },
+  {
+    "id": "en_mexp_163",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Monday!"
+  },
+  {
+    "id": "en_mq_164",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many colors are in the Indian Tricolor?"
+  },
+  {
+    "id": "en_mexp_164",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "en_mq_165",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which letter comes after Pa, Pha, Ba?"
+  },
+  {
+    "id": "en_mexp_165",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Bha!"
+  },
+  {
+    "id": "en_mq_166",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which body part do we use to smell?"
+  },
+  {
+    "id": "en_mexp_166",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Nose!"
+  },
+  {
+    "id": "en_mq_167",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which body part helps us taste food?"
+  },
+  {
+    "id": "en_mexp_167",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Tongue!"
+  },
+  {
+    "id": "en_mq_168",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What do we use to walk?"
+  },
+  {
+    "id": "en_mexp_168",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Legs, Feet!"
+  },
+  {
+    "id": "en_mexp_169",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "en_mq_169",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What color are healthy teeth?"
+  },
+  {
+    "id": "en_mq_170",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many wheels does a car have?"
+  },
+  {
+    "id": "en_mexp_170",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "en_mexp_171",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "en_mq_171",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many wheels does a bicycle have?"
+  },
+  {
+    "id": "en_mq_172",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What does a plant need to grow?"
+  },
+  {
+    "id": "en_mexp_172",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Water & Sunlight!"
+  },
+  {
+    "id": "en_mq_173",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Who makes honey?"
+  },
+  {
+    "id": "en_mexp_173",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Honeybee!"
+  },
+  {
+    "id": "en_mq_174",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Who lays eggs?"
+  },
+  {
+    "id": "en_mexp_174",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Hen!"
+  },
+  {
+    "id": "en_mq_175",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which animal gives us wool?"
+  },
+  {
+    "id": "en_mexp_175",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Sheep!"
+  },
+  {
+    "id": "en_mq_176",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is the fastest running land animal?"
+  },
+  {
+    "id": "en_mexp_176",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Cheetah!"
+  },
+  {
+    "id": "en_mq_177",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is the tallest animal?"
+  },
+  {
+    "id": "en_mexp_177",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Giraffe!"
+  },
+  {
+    "id": "en_mq_178",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which animal is called the Ship of the Desert?"
+  },
+  {
+    "id": "en_mexp_178",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Camel!"
+  },
+  {
+    "id": "en_mq_179",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What do trees give us?"
+  },
+  {
+    "id": "en_mexp_179",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Fruits & Shade!"
+  },
+  {
+    "id": "en_mq_180",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What color is pure water?"
+  },
+  {
+    "id": "en_mexp_180",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Colorless!"
+  },
+  {
+    "id": "en_mexp_181",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is East!"
+  },
+  {
+    "id": "en_mq_181",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "In which direction does the Sun rise?"
+  },
+  {
+    "id": "en_mq_182",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "In which direction does the Sun set?"
+  },
+  {
+    "id": "en_mexp_182",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is West!"
+  },
+  {
+    "id": "en_mq_183",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which planet do we live on?"
+  },
+  {
+    "id": "en_mexp_183",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Earth!"
+  },
+  {
+    "id": "en_mq_184",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Where does an airplane fly?"
+  },
+  {
+    "id": "en_mexp_184",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is In the sky!"
+  },
+  {
+    "id": "en_mq_185",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Where does a boat sail?"
+  },
+  {
+    "id": "en_mexp_185",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is In water!"
+  },
+  {
+    "id": "en_mq_186",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which traffic light color means STOP?"
+  },
+  {
+    "id": "en_mexp_186",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "en_mexp_187",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "en_mq_187",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which traffic light color means GO?"
+  },
+  {
+    "id": "en_mq_188",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What kind of clothes do we wear in summer?"
+  },
+  {
+    "id": "en_mexp_188",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Light cotton clothes!"
+  },
+  {
+    "id": "en_mq_189",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What do we wear in winter to stay warm?"
+  },
+  {
+    "id": "en_mexp_189",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Sweater!"
+  },
+  {
+    "id": "en_mexp_190",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Umbrella!"
+  },
+  {
+    "id": "en_mq_190",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What protects us from getting wet in the rain?"
+  },
+  {
+    "id": "en_mq_191",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What color is a carrot?"
+  },
+  {
+    "id": "en_mexp_191",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Red-Orange!"
+  },
+  {
+    "id": "en_mq_192",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Where do potatoes grow?"
+  },
+  {
+    "id": "en_mexp_192",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Underground!"
+  },
+  {
+    "id": "en_mq_193",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What do birds use to fly?"
+  },
+  {
+    "id": "en_mexp_193",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Wings!"
+  },
+  {
+    "id": "en_mq_194",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which fruit does a monkey love the most?"
+  },
+  {
+    "id": "en_mexp_194",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Banana!"
+  },
+  {
+    "id": "en_mq_195",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Where does a frog live?"
+  },
+  {
+    "id": "en_mexp_195",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Both water & land!"
+  },
+  {
+    "id": "en_mq_196",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What should we do before eating food?"
+  },
+  {
+    "id": "en_mexp_196",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Wash our hands!"
+  },
+  {
+    "id": "en_mq_197",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many times a day should we brush our teeth?"
+  },
+  {
+    "id": "en_mexp_197",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 2 times!"
+  },
+  {
+    "id": "en_mq_198",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Where should we throw trash?"
+  },
+  {
+    "id": "en_mexp_198",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is In a dustbin!"
+  },
+  {
+    "id": "en_mq_199",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is good for healthy eyesight?"
+  },
+  {
+    "id": "en_mexp_199",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Green vegetables!"
+  },
+  {
+    "id": "en_mq_200",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many main seasons are in a year in India?"
+  },
+  {
+    "id": "en_mexp_200",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "en_mexp_201",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "en_mq_201",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mq_202",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_202",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "en_mq_203",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_203",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "en_mq_204",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_204",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "en_mq_205",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_205",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "en_mq_206",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_206",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "en_mq_207",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_207",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "en_mq_208",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_208",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "en_mq_209",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_209",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Black!"
+  },
+  {
+    "id": "en_mq_210",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is this?"
+  },
+  {
+    "id": "en_mexp_210",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Brown!"
+  },
+  {
+    "id": "en_mq_211",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of a red tomato!"
+  },
+  {
+    "id": "en_mexp_211",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Red!"
+  },
+  {
+    "id": "en_mexp_212",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "en_mq_212",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of a ripe banana!"
+  },
+  {
+    "id": "en_mexp_213",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "en_mq_213",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of green grass!"
+  },
+  {
+    "id": "en_mq_214",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of ocean water!"
+  },
+  {
+    "id": "en_mexp_214",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "en_mq_215",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of a white rabbit!"
+  },
+  {
+    "id": "en_mexp_215",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "en_mexp_216",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "en_mq_216",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of an orange!"
+  },
+  {
+    "id": "en_mq_217",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of a lotus flower!"
+  },
+  {
+    "id": "en_mexp_217",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "en_mexp_218",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "en_mexp_219",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Brown!"
+  },
+  {
+    "id": "en_mq_219",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of chocolate!"
+  },
+  {
+    "id": "en_mq_218",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of an eggplant (brinjal)!"
+  },
+  {
+    "id": "en_mq_220",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Pick the color of a crow!"
+  },
+  {
+    "id": "en_mexp_220",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Black!"
+  },
+  {
+    "id": "en_mexp_8002",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Jupiter!"
+  },
+  {
+    "id": "en_mexp_8001",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Mars!"
+  },
+  {
+    "id": "en_mq_8002",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is the largest planet in our Solar System?"
+  },
+  {
+    "id": "en_mq_8001",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which planet is known as the 'Red Planet'?"
+  },
+  {
+    "id": "en_mq_8003",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many bones are in an adult human body?"
+  },
+  {
+    "id": "en_mexp_8003",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 206!"
+  },
+  {
+    "id": "en_mexp_8004",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Photosynthesis!"
+  },
+  {
+    "id": "en_mq_8004",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the process by which plants make food using sunlight?"
+  },
+  {
+    "id": "en_mexp_8005",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 100 C!"
+  },
+  {
+    "id": "en_mq_8005",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "At what temperature in Celsius does water boil?"
+  },
+  {
+    "id": "en_mq_8006",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "At what temperature in Celsius does water freeze into ice?"
+  },
+  {
+    "id": "en_mexp_8006",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 0 C!"
+  },
+  {
+    "id": "en_mexp_8007",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Vitamin D!"
+  },
+  {
+    "id": "en_mq_8007",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which vitamin do we get from morning sunlight?"
+  },
+  {
+    "id": "en_mq_8008",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is the largest organ of the human body?"
+  },
+  {
+    "id": "en_mexp_8008",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Skin!"
+  },
+  {
+    "id": "en_mq_8009",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which gas do humans breathe out?"
+  },
+  {
+    "id": "en_mexp_8009",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Carbon Dioxide (CO2)!"
+  },
+  {
+    "id": "en_mexp_8010",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Gravity!"
+  },
+  {
+    "id": "en_mq_8010",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which force pulls everything downward toward the Earth?"
+  },
+  {
+    "id": "en_mexp_8011",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "en_mq_8011",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is the closest star to Earth?"
+  },
+  {
+    "id": "en_mq_8012",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What does the human heart pump throughout the body?"
+  },
+  {
+    "id": "en_mexp_8012",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Blood!"
+  },
+  {
+    "id": "en_mexp_8013",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Went!"
+  },
+  {
+    "id": "en_mq_8013",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the past tense of 'Go'?"
+  },
+  {
+    "id": "en_mq_8014",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the plural form of 'Child'?"
+  },
+  {
+    "id": "en_mexp_8014",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Children!"
+  },
+  {
+    "id": "en_mq_8015",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which word is a synonym of 'Brave'?"
+  },
+  {
+    "id": "en_mexp_8015",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Courageous!"
+  },
+  {
+    "id": "en_mq_8016",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the antonym (opposite) of 'Ancient'?"
+  },
+  {
+    "id": "en_mexp_8016",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Modern!"
+  },
+  {
+    "id": "en_mexp_8017",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is K!"
+  },
+  {
+    "id": "en_mq_8017",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which letter is silent in the word 'Knife'?"
+  },
+  {
+    "id": "en_mq_8018",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is a group of lions called?"
+  },
+  {
+    "id": "en_mexp_8018",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Pride!"
+  },
+  {
+    "id": "en_mq_8019",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many vowels are there in the English alphabet?"
+  },
+  {
+    "id": "en_mexp_8019",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 5 (A, E, I, O, U)!"
+  },
+  {
+    "id": "en_mq_8020",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the comparative form of 'Good'?"
+  },
+  {
+    "id": "en_mexp_8020",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Better!"
+  },
+  {
+    "id": "en_mq_8021",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What is the plural of 'Mouse'?"
+  },
+  {
+    "id": "en_mexp_8021",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Mice!"
+  },
+  {
+    "id": "en_mq_8022",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Choose the correct verb: 'She ___ to school every day.'"
+  },
+  {
+    "id": "en_mexp_8022",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is goes!"
+  },
+  {
+    "id": "en_mq_8023",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What does the Hindi idiom 'Aankhon ka taara' mean?"
+  },
+  {
+    "id": "en_mexp_8023",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Very dear, beloved!"
+  },
+  {
+    "id": "en_mq_8024",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "What does the Hindi idiom 'Nau do gyarah hona' mean?"
+  },
+  {
+    "id": "en_mexp_8024",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is To run away!"
+  },
+  {
+    "id": "en_mexp_8025",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Dinkar!"
+  },
+  {
+    "id": "en_mq_8025",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is a Hindi synonym of 'Surya' (Sun)?"
+  },
+  {
+    "id": "en_mq_8026",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is a Hindi synonym of 'Kamal' (Lotus)?"
+  },
+  {
+    "id": "en_mexp_8026",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Pankaj!"
+  },
+  {
+    "id": "en_mq_8027",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Who wrote India's National Anthem 'Jana Gana Mana'?"
+  },
+  {
+    "id": "en_mexp_8027",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Rabindranath Tagore!"
+  },
+  {
+    "id": "en_mq_8028",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which is the highest mountain in the world?"
+  },
+  {
+    "id": "en_mexp_8028",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Mount Everest!"
+  },
+  {
+    "id": "en_mq_8029",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Who was the first President of India?"
+  },
+  {
+    "id": "en_mexp_8029",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Dr. Rajendra Prasad!"
+  },
+  {
+    "id": "en_mq_8030",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Choose the Hindi synonym of 'Jal' (Water):"
+  },
+  {
+    "id": "en_mexp_8030",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Neer!"
+  },
+  {
+    "id": "en_mq_8031",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color do you get when you mix Red and Blue?"
+  },
+  {
+    "id": "en_mexp_8031",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Purple!"
+  },
+  {
+    "id": "en_mq_8032",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color do you get when you mix Blue and Yellow?"
+  },
+  {
+    "id": "en_mexp_8032",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "en_mq_8033",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color do you get when you mix Red and Yellow?"
+  },
+  {
+    "id": "en_mexp_8033",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "en_mq_8034",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "How many Primary Colors are there?"
+  },
+  {
+    "id": "en_mexp_8034",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is 3 (Red, Blue, Yellow)!"
+  },
+  {
+    "id": "en_mexp_8035",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "en_mq_8035",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is right in the middle of a Rainbow (VIBGYOR)?"
+  },
+  {
+    "id": "en_mexp_8036",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "The right answer is Pink!"
+  },
+  {
+    "id": "en_mq_8036",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Which color is made by mixing Red and White?"
+  },
+  {
+    "id": "en_meethi_madam_intro",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Hello my little stars! I am Meethi Madam! Let us play and learn together!"
+  },
+  {
+    "id": "en_meethi_madam_happy_1",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Wonderful job, my sweet star! That is completely right!"
+  },
+  {
+    "id": "en_meethi_madam_wrong_1",
+    "voice": "Ahana",
+    "lang": "en",
+    "text": "Oh, nice try! Let us figure this out together!"
+  }
+]

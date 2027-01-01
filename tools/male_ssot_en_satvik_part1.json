@@ -1,0 +1,1796 @@
+[
+  {
+    "id": "en_scientist_no_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Oh my bubbling beaker! Almost blew up the lab! Give it another smart shot!"
+  },
+  {
+    "id": "en_aryabhata_ok_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Splendid answer! You make the Gurukul very proud today!"
+  },
+  {
+    "id": "en_scientist_ok_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Awesome job, champ! My telescope cannot see anyone smarter than you!"
+  },
+  {
+    "id": "en_aryabhata_ok_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Magnificent! Your bright mind shines brighter than the stars in the sky!"
+  },
+  {
+    "id": "en_scientist_no_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Oopsie! My glasses nearly spun off! Do not worry, let us check together!"
+  },
+  {
+    "id": "en_scientist_welcome",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Hello kids! I am Scientist Uncle! Welcome to my 3D lab! Let us play a super fun quiz!"
+  },
+  {
+    "id": "en_aryabhata_streak",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Incredible! Three wise answers in a row! Truly brilliant!"
+  },
+  {
+    "id": "en_scientist_streak",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "WOW! Three in a row! You are an unstoppable Science Superstar!"
+  },
+  {
+    "id": "en_scientist_ok_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "BOOM! Genius alert! Even my lab hair is cheering for you! Fantastic!"
+  },
+  {
+    "id": "en_aryabhata_no_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Aha! Even the stars winked at that answer! Let us pause and think calmly!"
+  },
+  {
+    "id": "en_danda_sir_ok_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Excellent discipline! Keep answering like a true champion!"
+  },
+  {
+    "id": "en_danda_sir_ok_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Sharp mind! Even strict Danda Sir has to clap for that answer!"
+  },
+  {
+    "id": "en_scientist_ok_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Brilliant! You solved it faster than my super-computer! Golden star for you!"
+  },
+  {
+    "id": "en_aryabhata_ok_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Bravo, young scholar! Pure wisdom and pinpoint accuracy!"
+  },
+  {
+    "id": "en_aryabhata_no_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Not quite yet! Remember, every great thinker learns by trying again!"
+  },
+  {
+    "id": "en_danda_sir_streak",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Three in a row! Impossible! You actually impressed Danda Sir!"
+  },
+  {
+    "id": "en_aryabhata_welcome",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Namaste young scholar! I am Aryabhata! Let us explore wisdom and numbers together!"
+  },
+  {
+    "id": "en_scientist_farewell",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Amazing job today, little scientist! See you next time in the lab!"
+  },
+  {
+    "id": "en_danda_sir_ok_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Hmph! Not bad at all! You escaped my stick today! Bravo!"
+  },
+  {
+    "id": "en_danda_sir_no_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Wake up, champ! Danda Sir is watching! Listen and pick the right one!"
+  },
+  {
+    "id": "en_aryabhata_farewell",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Well played, young scholar! May your curiosity always shine bright!"
+  },
+  {
+    "id": "en_aryabhata_no_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Close, young scholar! Look once more with focus and wisdom!"
+  },
+  {
+    "id": "en_danda_sir_welcome",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Attention class! I am Danda Sir! Answer sharply, or my wooden stick starts tapping!"
+  },
+  {
+    "id": "en_danda_sir_farewell",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Class dismissed! You did great today, superstar! Do not forget to revise!"
+  },
+  {
+    "id": "en_danda_sir_no_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Whoa there! That wrong answer nearly bent my cane! Look carefully!"
+  },
+  {
+    "id": "en_count_5",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Five!"
+  },
+  {
+    "id": "en_count_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Three!"
+  },
+  {
+    "id": "en_count_10",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Ten!"
+  },
+  {
+    "id": "en_count_6",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Six!"
+  },
+  {
+    "id": "en_danda_sir_no_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Aha! My wooden stick is already twitching! Focus and tap the right answer!"
+  },
+  {
+    "id": "en_count_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "One!"
+  },
+  {
+    "id": "en_exp_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "en_count_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Two!"
+  },
+  {
+    "id": "en_scientist_no_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Whoa! My lab hair just stood straight up! Let us look closely and try again!"
+  },
+  {
+    "id": "en_count_8",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Eight!"
+  },
+  {
+    "id": "en_count_9",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Nine!"
+  },
+  {
+    "id": "en_q_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 2?"
+  },
+  {
+    "id": "en_exp_1",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "en_q_2",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 1?"
+  },
+  {
+    "id": "en_q_5",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 5 plus 5?"
+  },
+  {
+    "id": "en_q_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 2?"
+  },
+  {
+    "id": "en_exp_7",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "en_q_6",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 1?"
+  },
+  {
+    "id": "en_q_7",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 2?"
+  },
+  {
+    "id": "en_exp_6",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "en_q_9",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 3?"
+  },
+  {
+    "id": "en_q_10",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 3?"
+  },
+  {
+    "id": "en_count_7",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Seven!"
+  },
+  {
+    "id": "en_exp_9",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "en_q_8",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 3?"
+  },
+  {
+    "id": "en_exp_4",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_exp_10",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_exp_11",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_exp_8",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "en_exp_3",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "en_exp_12",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_exp_5",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_exp_13",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_q_12",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 4?"
+  },
+  {
+    "id": "en_exp_15",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_q_14",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 5 plus 4?"
+  },
+  {
+    "id": "en_q_4",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 5 plus 3?"
+  },
+  {
+    "id": "en_q_11",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 5 plus 2?"
+  },
+  {
+    "id": "en_q_13",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 6 plus 2?"
+  },
+  {
+    "id": "en_q_17",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, A is for what?"
+  },
+  {
+    "id": "en_exp_16",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is D!"
+  },
+  {
+    "id": "en_q_18",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, B is for what?"
+  },
+  {
+    "id": "en_exp_17",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Apple!"
+  },
+  {
+    "id": "en_exp_19",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is H!"
+  },
+  {
+    "id": "en_q_20",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, C is for what?"
+  },
+  {
+    "id": "en_q_19",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What comes after E, F, G?"
+  },
+  {
+    "id": "en_exp_21",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Dog!"
+  },
+  {
+    "id": "en_exp_18",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Ball!"
+  },
+  {
+    "id": "en_q_23",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, F is for what?"
+  },
+  {
+    "id": "en_q_25",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, H is for what?"
+  },
+  {
+    "id": "en_exp_22",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Elephant!"
+  },
+  {
+    "id": "en_exp_24",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Grapes!"
+  },
+  {
+    "id": "en_exp_23",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Fish!"
+  },
+  {
+    "id": "en_q_26",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What comes after I, J, K?"
+  },
+  {
+    "id": "en_q_21",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, D is for what?"
+  },
+  {
+    "id": "en_count_4",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Four!"
+  },
+  {
+    "id": "en_q_27",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, L is for what?"
+  },
+  {
+    "id": "en_exp_27",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Lion!"
+  },
+  {
+    "id": "en_q_16",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What comes after A, B, C?"
+  },
+  {
+    "id": "en_q_24",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, G is for what?"
+  },
+  {
+    "id": "en_exp_28",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Mango!"
+  },
+  {
+    "id": "en_exp_26",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is L!"
+  },
+  {
+    "id": "en_q_15",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 6 plus 4?"
+  },
+  {
+    "id": "en_q_29",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, S is for what?"
+  },
+  {
+    "id": "en_exp_14",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_q_30",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the last letter after X, Y?"
+  },
+  {
+    "id": "en_q_31",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Which vowel comes after Aa, Aaa, Ee?"
+  },
+  {
+    "id": "en_q_28",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, M is for what?"
+  },
+  {
+    "id": "en_q_33",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What color is a ripe mango?"
+  },
+  {
+    "id": "en_q_22",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, E is for what?"
+  },
+  {
+    "id": "en_exp_29",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "en_exp_32",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Kamal, Lotus!"
+  },
+  {
+    "id": "en_exp_25",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is House!"
+  },
+  {
+    "id": "en_exp_33",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "en_q_34",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Which letter comes after Ka, Kha?"
+  },
+  {
+    "id": "en_exp_36",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Anaar, Pomegranate!"
+  },
+  {
+    "id": "en_q_37",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Aa?"
+  },
+  {
+    "id": "en_q_35",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ma?"
+  },
+  {
+    "id": "en_exp_35",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Machhli, Fish!"
+  },
+  {
+    "id": "en_q_36",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter A?"
+  },
+  {
+    "id": "en_exp_31",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Ee!"
+  },
+  {
+    "id": "en_q_32",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ka?"
+  },
+  {
+    "id": "en_exp_39",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Ghar, House!"
+  },
+  {
+    "id": "en_q_39",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Gha?"
+  },
+  {
+    "id": "en_exp_30",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Z!"
+  },
+  {
+    "id": "en_exp_41",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Chhata, Umbrella!"
+  },
+  {
+    "id": "en_q_40",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Cha?"
+  },
+  {
+    "id": "en_q_41",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Chha?"
+  },
+  {
+    "id": "en_exp_37",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Aam, Mango!"
+  },
+  {
+    "id": "en_exp_42",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Jahaaz, Ship!"
+  },
+  {
+    "id": "en_exp_20",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Cat!"
+  },
+  {
+    "id": "en_exp_43",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Tamatar, Tomato!"
+  },
+  {
+    "id": "en_q_38",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ga?"
+  },
+  {
+    "id": "en_exp_34",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Ga!"
+  },
+  {
+    "id": "en_exp_40",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Chammach, Spoon!"
+  },
+  {
+    "id": "en_exp_45",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Phal, Fruit!"
+  },
+  {
+    "id": "en_exp_47",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "en_q_47",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "How many fingers are on one hand?"
+  },
+  {
+    "id": "en_exp_48",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Sun!"
+  },
+  {
+    "id": "en_exp_46",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Blue!"
+  },
+  {
+    "id": "en_q_48",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Who gives us light during the day?"
+  },
+  {
+    "id": "en_exp_50",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_q_50",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "How many colors are in a Rainbow?"
+  },
+  {
+    "id": "en_exp_49",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Oxygen!"
+  },
+  {
+    "id": "en_exp_38",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Gamla, Pot!"
+  },
+  {
+    "id": "en_q_46",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What color is the sky during the day?"
+  },
+  {
+    "id": "en_q_45",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Pha?"
+  },
+  {
+    "id": "en_q_54",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Which animal gives us milk?"
+  },
+  {
+    "id": "en_q_53",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What color are most tree leaves?"
+  },
+  {
+    "id": "en_q_44",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Pa?"
+  },
+  {
+    "id": "en_q_55",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "How does ice feel when you touch it?"
+  },
+  {
+    "id": "en_exp_44",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Patang, Kite!"
+  },
+  {
+    "id": "en_exp_54",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Cow!"
+  },
+  {
+    "id": "en_q_49",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What do plants give us to breathe?"
+  },
+  {
+    "id": "en_q_52",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Where does a fish live?"
+  },
+  {
+    "id": "en_exp_52",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is In water!"
+  },
+  {
+    "id": "en_q_56",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Where does rain come from?"
+  },
+  {
+    "id": "en_exp_51",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Moon & Stars!"
+  },
+  {
+    "id": "en_exp_58",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Ears!"
+  },
+  {
+    "id": "en_exp_56",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is From clouds!"
+  },
+  {
+    "id": "en_exp_59",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Lion!"
+  },
+  {
+    "id": "en_exp_55",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "en_q_58",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Which body part do we use to hear?"
+  },
+  {
+    "id": "en_q_51",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What shines in the sky at night?"
+  },
+  {
+    "id": "en_exp_61",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "en_exp_53",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "en_exp_62",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "en_q_57",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Which body part do we use to see?"
+  },
+  {
+    "id": "en_q_61",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 3?"
+  },
+  {
+    "id": "en_exp_63",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "en_exp_64",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_q_63",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 5?"
+  },
+  {
+    "id": "en_exp_65",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_exp_60",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Hot!"
+  },
+  {
+    "id": "en_exp_66",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_exp_67",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_q_66",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 8?"
+  },
+  {
+    "id": "en_exp_57",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Eyes!"
+  },
+  {
+    "id": "en_exp_68",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 3!"
+  },
+  {
+    "id": "en_q_68",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 1?"
+  },
+  {
+    "id": "en_exp_69",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "en_exp_70",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_q_59",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Which animal is called the King of the Jungle?"
+  },
+  {
+    "id": "en_exp_71",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_q_71",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 6?"
+  },
+  {
+    "id": "en_exp_72",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_exp_73",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_q_73",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 8?"
+  },
+  {
+    "id": "en_exp_74",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "en_q_60",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "How does fire feel if you touch it?"
+  },
+  {
+    "id": "en_q_70",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 5?"
+  },
+  {
+    "id": "en_exp_75",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_q_67",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 9?"
+  },
+  {
+    "id": "en_exp_76",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_q_76",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 5?"
+  },
+  {
+    "id": "en_q_72",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 7?"
+  },
+  {
+    "id": "en_exp_78",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_q_69",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 4?"
+  },
+  {
+    "id": "en_q_64",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 6?"
+  },
+  {
+    "id": "en_q_77",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 6?"
+  },
+  {
+    "id": "en_exp_77",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_q_62",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 4?"
+  },
+  {
+    "id": "en_q_78",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 7?"
+  },
+  {
+    "id": "en_exp_79",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 5!"
+  },
+  {
+    "id": "en_exp_80",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_exp_81",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_q_65",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 1 plus 7?"
+  },
+  {
+    "id": "en_q_74",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 2?"
+  },
+  {
+    "id": "en_q_80",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 5?"
+  },
+  {
+    "id": "en_q_79",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 1?"
+  },
+  {
+    "id": "en_exp_82",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "en_q_81",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 6?"
+  },
+  {
+    "id": "en_exp_83",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_q_83",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 6 plus 1?"
+  },
+  {
+    "id": "en_q_82",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 5 plus 1?"
+  },
+  {
+    "id": "en_exp_84",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_exp_85",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_q_84",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 6 plus 3?"
+  },
+  {
+    "id": "en_exp_86",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_exp_87",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_q_85",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 7 plus 1?"
+  },
+  {
+    "id": "en_exp_88",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 9!"
+  },
+  {
+    "id": "en_q_88",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 8 plus 1?"
+  },
+  {
+    "id": "en_q_87",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 7 plus 3?"
+  },
+  {
+    "id": "en_q_86",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 7 plus 2?"
+  },
+  {
+    "id": "en_q_75",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 4?"
+  },
+  {
+    "id": "en_exp_90",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_q_91",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 2 plus 2?"
+  },
+  {
+    "id": "en_exp_91",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "en_exp_89",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_exp_92",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 6!"
+  },
+  {
+    "id": "en_q_92",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 3 plus 3?"
+  },
+  {
+    "id": "en_q_93",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 4?"
+  },
+  {
+    "id": "en_exp_93",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 8!"
+  },
+  {
+    "id": "en_q_94",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 5 plus 5?"
+  },
+  {
+    "id": "en_exp_94",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 10!"
+  },
+  {
+    "id": "en_exp_95",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_q_95",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 4 plus 3?"
+  },
+  {
+    "id": "en_q_89",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 8 plus 2?"
+  },
+  {
+    "id": "en_q_97",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, J is for what?"
+  },
+  {
+    "id": "en_exp_98",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Kite!"
+  },
+  {
+    "id": "en_q_100",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, O is for what?"
+  },
+  {
+    "id": "en_q_96",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, I is for what?"
+  },
+  {
+    "id": "en_q_90",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, what is 9 plus 1?"
+  },
+  {
+    "id": "en_exp_96",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Ice Cream!"
+  },
+  {
+    "id": "en_q_102",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, Q is for what?"
+  },
+  {
+    "id": "en_exp_102",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Queen!"
+  },
+  {
+    "id": "en_q_99",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, N is for what?"
+  },
+  {
+    "id": "en_q_98",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, K is for what?"
+  },
+  {
+    "id": "en_exp_99",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Nest!"
+  },
+  {
+    "id": "en_exp_104",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Tiger!"
+  },
+  {
+    "id": "en_q_105",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, U is for what?"
+  },
+  {
+    "id": "en_exp_101",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Parrot!"
+  },
+  {
+    "id": "en_q_101",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, P is for what?"
+  },
+  {
+    "id": "en_q_104",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, T is for what?"
+  },
+  {
+    "id": "en_exp_97",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Jug!"
+  },
+  {
+    "id": "en_q_107",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, W is for what?"
+  },
+  {
+    "id": "en_exp_107",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Watch!"
+  },
+  {
+    "id": "en_exp_108",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Zebra!"
+  },
+  {
+    "id": "en_exp_106",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Van!"
+  },
+  {
+    "id": "en_q_106",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, V is for what?"
+  },
+  {
+    "id": "en_exp_105",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Umbrella!"
+  },
+  {
+    "id": "en_q_103",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, R is for what?"
+  },
+  {
+    "id": "en_exp_109",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is E!"
+  },
+  {
+    "id": "en_q_110",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What letter comes next after M, N, O?"
+  },
+  {
+    "id": "en_exp_103",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Rabbit!"
+  },
+  {
+    "id": "en_q_112",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What letter comes next after T, U, V?"
+  },
+  {
+    "id": "en_exp_113",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Small!"
+  },
+  {
+    "id": "en_exp_114",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Cold!"
+  },
+  {
+    "id": "en_q_111",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What letter comes next after P, Q, R?"
+  },
+  {
+    "id": "en_exp_111",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is S!"
+  },
+  {
+    "id": "en_exp_100",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Orange!"
+  },
+  {
+    "id": "en_q_108",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, Z is for what?"
+  },
+  {
+    "id": "en_exp_112",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is W!"
+  },
+  {
+    "id": "en_q_109",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What letter comes next after A, B, C, D?"
+  },
+  {
+    "id": "en_exp_116",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Sad!"
+  },
+  {
+    "id": "en_exp_117",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Down!"
+  },
+  {
+    "id": "en_q_117",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the opposite of Up?"
+  },
+  {
+    "id": "en_exp_118",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Yellow!"
+  },
+  {
+    "id": "en_q_119",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the color of milk?"
+  },
+  {
+    "id": "en_q_116",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the opposite of Happy?"
+  },
+  {
+    "id": "en_q_113",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the opposite of Big?"
+  },
+  {
+    "id": "en_q_114",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the opposite of Hot?"
+  },
+  {
+    "id": "en_q_118",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the color of a banana?"
+  },
+  {
+    "id": "en_q_115",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the opposite of Day?"
+  },
+  {
+    "id": "en_exp_122",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Puppy!"
+  },
+  {
+    "id": "en_exp_115",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Night!"
+  },
+  {
+    "id": "en_q_120",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is the color of grass?"
+  },
+  {
+    "id": "en_exp_121",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Kitten!"
+  },
+  {
+    "id": "en_exp_124",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Bird!"
+  },
+  {
+    "id": "en_q_126",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What do we drink?"
+  },
+  {
+    "id": "en_q_122",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is a baby dog called?"
+  },
+  {
+    "id": "en_exp_110",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is P!"
+  },
+  {
+    "id": "en_exp_123",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Calf!"
+  },
+  {
+    "id": "en_q_124",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Which bird flies?"
+  },
+  {
+    "id": "en_exp_120",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Green!"
+  },
+  {
+    "id": "en_exp_127",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 7!"
+  },
+  {
+    "id": "en_q_125",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What do we read?"
+  },
+  {
+    "id": "en_q_123",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is a baby cow called?"
+  },
+  {
+    "id": "en_exp_129",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 2!"
+  },
+  {
+    "id": "en_exp_119",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is White!"
+  },
+  {
+    "id": "en_exp_128",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 12!"
+  },
+  {
+    "id": "en_exp_130",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is 4!"
+  },
+  {
+    "id": "en_q_130",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "How many legs does a cow have?"
+  },
+  {
+    "id": "en_exp_126",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Water!"
+  },
+  {
+    "id": "en_q_129",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "How many eyes do we have?"
+  },
+  {
+    "id": "en_exp_131",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Ullu, Owl!"
+  },
+  {
+    "id": "en_q_128",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "How many months are there in a year?"
+  },
+  {
+    "id": "en_q_134",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "Tell me, which Hindi word starts with the letter Ai?"
+  },
+  {
+    "id": "en_exp_133",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Edi, Heel!"
+  },
+  {
+    "id": "en_q_121",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "What is a baby cat called?"
+  },
+  {
+    "id": "en_exp_125",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Book!"
+  },
+  {
+    "id": "en_exp_132",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Oon, Wool!"
+  },
+  {
+    "id": "en_exp_135",
+    "voice": "Satvik",
+    "lang": "en",
+    "text": "The right answer is Okhli, Mortar!"
+  }
+]

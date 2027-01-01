@@ -1,0 +1,97 @@
+[
+  {
+    "key": "guddi_welcome_1",
+    "text": "सूँड़ उठाओ! मैं गुड्डी हाथी हूँ! चलो खेलते-खेलते सीखें!",
+    "useCarrier": false
+  },
+  {
+    "key": "pick_guddi_hi",
+    "text": "चलो दोस्त! मैं गुड्डी हाथी तुम्हारे साथ खेलूँगी!",
+    "useCarrier": false
+  },
+  {
+    "key": "guddi_farewell_1",
+    "text": "शाबाश दोस्त! आज बहुत मज़ा आया, फिर मिलते हैं!",
+    "useCarrier": false
+  },
+  {
+    "key": "guddi_correct_1",
+    "text": "वाह! सूँड़ उठाकर डांस! बिल्कुल सही जवाब!",
+    "useCarrier": false
+  },
+  {
+    "key": "guddi_correct_2",
+    "text": "शाबाश दोस्त! तुमने तो कमाल कर दिया!",
+    "useCarrier": false
+  },
+  {
+    "key": "guddi_wrong_1",
+    "text": "कोई बात नहीं दोस्त, चलो साथ में फिर से देखें!",
+    "useCarrier": false
+  },
+  {
+    "key": "guddi_wrong_2",
+    "text": "सूँड़ हिलाओ और एक बार फिर कोशिश करो!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_guddi_math_hi",
+    "text": "गुड्डी हाथी के साथ अब गणित का जादू खेलें!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_guddi_english_hi",
+    "text": "आओ गुड्डी हाथी के साथ अंग्रेज़ी के शब्द सीखें!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_guddi_hindi_hi",
+    "text": "चलो गुड्डी हाथी के साथ प्यारी हिंदी पढ़ें!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_guddi_science_hi",
+    "text": "गुड्डी हाथी के साथ आज विज्ञान की खोज करें!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_guddi_colors_hi",
+    "text": "आओ गुड्डी हाथी के साथ रंगों की दुनिया देखें!",
+    "useCarrier": false
+  },
+  {
+    "key": "subintro_guddi_writing_hi",
+    "text": "चलो गुड्डी हाथी के साथ सुलेख लिखना सीखें!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_guddi_start_hi",
+    "text": "आराम से पूरा अक्षर बनाओ, फिर देखते हैं!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_guddi_retry_hi",
+    "text": "कोई बात नहीं, एक बार फिर से ट्राई करो!",
+    "useCarrier": false
+  },
+  {
+    "key": "slate_guddi_good_hi",
+    "text": "शाबाश! बहुत सुंदर लिखा!",
+    "useCarrier": false
+  },
+  {
+    "key": "touch_guddi_nose_hi",
+    "text": "हाहा! मेरी सूँड़ पर गुदगुदी हो गई! चलो सवाल खेलें!",
+    "useCarrier": false
+  },
+  {
+    "key": "touch_guddi_head_hi",
+    "text": "अरे वाह! मेरे सिर की पत्तियाँ हिलने लगीं! शाबाश दोस्त!",
+    "useCarrier": false
+  },
+  {
+    "key": "touch_guddi_body_hi",
+    "text": "हिही! मुझे बहुत हँसी आ रही है! अब सही जवाब ढूँढो!",
+    "useCarrier": false
+  }
+]

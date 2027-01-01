@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nanhe Guru</string>
+    <string name="title_activity_main">Nanhe Guru</string>
+    <string name="package_name">com.nanheguru.app</string>
+    <string name="custom_url_scheme">com.nanheguru.app</string>
+</resources>

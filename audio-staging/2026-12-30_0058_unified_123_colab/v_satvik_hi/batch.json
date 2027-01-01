@@ -1,0 +1,242 @@
+{
+  "batchId": "v_satvik_hi",
+  "speaker": "satvik",
+  "lang": "hi",
+  "ttsVoice": "satvik",
+  "pitchSemitones": 0,
+  "clips": [
+    {
+      "key": "count_29",
+      "text": "उनतीस",
+      "file": "count_29.mp3",
+      "sha256": "e2a7c99e56f0c7a1548c0146c115ad4fba33334a2cf33cf6d7434f23f71aee65",
+      "duration": 0.76,
+      "replace": false
+    },
+    {
+      "key": "count_49",
+      "text": "उनचास",
+      "file": "count_49.mp3",
+      "sha256": "6ecdb572e90556817c978d35de2dfc16e1337613dac7a91118af99bf6dac11aa",
+      "duration": 0.696,
+      "replace": false
+    },
+    {
+      "key": "subintro_scientist_math_hi",
+      "text": "वैज्ञानिक अंकल के साथ अब गणित का जादू खेलें!",
+      "file": "subintro_scientist_math_hi.mp3",
+      "sha256": "cab110e3692cfc16555a4999bcf5e64c8d9762f17af22ce15183e9b01703a491",
+      "duration": 2.939,
+      "replace": false
+    },
+    {
+      "key": "subintro_scientist_english_hi",
+      "text": "आओ वैज्ञानिक अंकल के साथ अंग्रेज़ी के शब्द सीखें!",
+      "file": "subintro_scientist_english_hi.mp3",
+      "sha256": "79f8ed8944f2187b80a2c1fbcc4a945fcd8737ccea0a75a48bc908f83efe37e0",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_scientist_hindi_hi",
+      "text": "चलो वैज्ञानिक अंकल के साथ प्यारी हिंदी पढ़ें!",
+      "file": "subintro_scientist_hindi_hi.mp3",
+      "sha256": "811e2830e5d81594e1f129141fbab422b1cc35cbd72ff4d54cae635a0cd84696",
+      "duration": 2.64,
+      "replace": false
+    },
+    {
+      "key": "subintro_scientist_science_hi",
+      "text": "वैज्ञानिक अंकल के साथ आज विज्ञान की खोज करें!",
+      "file": "subintro_scientist_science_hi.mp3",
+      "sha256": "24301c7692cf4d9ca106f04bfaf3702039ebfa4d06af7179b3ddadfb8d47bbd0",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_scientist_colors_hi",
+      "text": "आओ वैज्ञानिक अंकल के साथ रंगों की दुनिया देखें!",
+      "file": "subintro_scientist_colors_hi.mp3",
+      "sha256": "e3c1d8a4550641286c27ae977d638c25ff5d61fed007b25a8ad424598f0245f7",
+      "duration": 2.72,
+      "replace": false
+    },
+    {
+      "key": "subintro_scientist_writing_hi",
+      "text": "चलो वैज्ञानिक अंकल के साथ सुलेख लिखना सीखें!",
+      "file": "subintro_scientist_writing_hi.mp3",
+      "sha256": "79eca0c1017f942e8762da387523d0d482e7edcd43871735a54fc11f1f78aacf",
+      "duration": 3.04,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_math_hi",
+      "text": "आर्यभट्ट जी के साथ अब गणित का जादू खेलें!",
+      "file": "subintro_aryabhata_math_hi.mp3",
+      "sha256": "257ff5af20af01227dfb44e4495067f893a2fa86896f760cc035b9d78144f49b",
+      "duration": 2.72,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_english_hi",
+      "text": "आओ आर्यभट्ट जी के साथ अंग्रेज़ी के शब्द सीखें!",
+      "file": "subintro_aryabhata_english_hi.mp3",
+      "sha256": "5816d6f8369d1c57d7ed59c2c9dcc6b60db4d5dc4fe59ced3aa3008c6af61a70",
+      "duration": 2.88,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_hindi_hi",
+      "text": "चलो आर्यभट्ट जी के साथ प्यारी हिंदी पढ़ें!",
+      "file": "subintro_aryabhata_hindi_hi.mp3",
+      "sha256": "fd4b34675471fd982234170eac10cf33b71268c32ef9aa8586e4981ccf9e8da6",
+      "duration": 2.72,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_science_hi",
+      "text": "आर्यभट्ट जी के साथ आज विज्ञान की खोज करें!",
+      "file": "subintro_aryabhata_science_hi.mp3",
+      "sha256": "e3d50519d1c8e2c300baf84f2e16931ed7cd646883de27d185f613688077a980",
+      "duration": 2.469,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_colors_hi",
+      "text": "आओ आर्यभट्ट जी के साथ रंगों की दुनिया देखें!",
+      "file": "subintro_aryabhata_colors_hi.mp3",
+      "sha256": "9ef3b14505f4e46f25132dbaf81d2524e927e93e261fc1aaef05b8e222aaab54",
+      "duration": 2.832,
+      "replace": false
+    },
+    {
+      "key": "subintro_aryabhata_writing_hi",
+      "text": "चलो आर्यभट्ट जी के साथ सुलेख लिखना सीखें!",
+      "file": "subintro_aryabhata_writing_hi.mp3",
+      "sha256": "6f4f5c4fc129334a89e17de86d2e3d072992be5d24204cb80452e8e2160cb38b",
+      "duration": 2.72,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_math_hi",
+      "text": "जादू सर के साथ अब गणित का जादू खेलें!",
+      "file": "subintro_danda_sir_math_hi.mp3",
+      "sha256": "3c15c4712130d573988fe244e04a7315ae8cd406aa252855e3626e93dc6c994e",
+      "duration": 2.192,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_english_hi",
+      "text": "आओ जादू सर के साथ अंग्रेज़ी के शब्द सीखें!",
+      "file": "subintro_danda_sir_english_hi.mp3",
+      "sha256": "3f0bb8bcb9a3d58d00d80e9c5da490a6593902f090e8c6dc165712d618a4106c",
+      "duration": 2.8,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_hindi_hi",
+      "text": "चलो जादू सर के साथ प्यारी हिंदी पढ़ें!",
+      "file": "subintro_danda_sir_hindi_hi.mp3",
+      "sha256": "6fbea636d5e311c3612959e16cb544a5b1f2cf239075897d2140e12dedd73be3",
+      "duration": 2.56,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_science_hi",
+      "text": "जादू सर के साथ आज विज्ञान की खोज करें!",
+      "file": "subintro_danda_sir_science_hi.mp3",
+      "sha256": "fd3c721564b70b6e2c85b0ef59af1749ac7808e54546cb58cf4c22607da499c2",
+      "duration": 2.512,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_colors_hi",
+      "text": "आओ जादू सर के साथ रंगों की दुनिया देखें!",
+      "file": "subintro_danda_sir_colors_hi.mp3",
+      "sha256": "03026f067627b6e79c0c8e48a8586f9e8e872c7612f44376669c9bd382b8f835",
+      "duration": 2.56,
+      "replace": false
+    },
+    {
+      "key": "subintro_danda_sir_writing_hi",
+      "text": "चलो जादू सर के साथ सुलेख लिखना सीखें!",
+      "file": "subintro_danda_sir_writing_hi.mp3",
+      "sha256": "bbce2e6289ab7f9fa5ed839b93ceb9df12c5befad566d8c029cf227e86fc802b",
+      "duration": 2.8,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_math_hi",
+      "text": "गप्पू रोबोट के साथ अब गणित का जादू खेलें!",
+      "file": "subintro_gappu_robot_math_hi.mp3",
+      "sha256": "bc69ab2ad808cf2c0c3d5fa444ed60796c71b36ef663e96649ceacf99fec210f",
+      "duration": 2.48,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_english_hi",
+      "text": "आओ गप्पू रोबोट के साथ अंग्रेज़ी के शब्द सीखें!",
+      "file": "subintro_gappu_robot_english_hi.mp3",
+      "sha256": "fb9ce93cf44d843f9695140546de7d6202124f03f690d49b8712e0bf62f6c30d",
+      "duration": 2.939,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_hindi_hi",
+      "text": "चलो गप्पू रोबोट के साथ प्यारी हिंदी पढ़ें!",
+      "file": "subintro_gappu_robot_hindi_hi.mp3",
+      "sha256": "81497f83e5d8f229529b626088401c0a4ddba1628caf643cfdc9127fae7b8133",
+      "duration": 2.56,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_science_hi",
+      "text": "गप्पू रोबोट के साथ आज विज्ञान की खोज करें!",
+      "file": "subintro_gappu_robot_science_hi.mp3",
+      "sha256": "669f5acee873b76c5359e048af9cf9258f4f0979609721e51433148da704d942",
+      "duration": 2.88,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_colors_hi",
+      "text": "आओ गप्पू रोबोट के साथ रंगों की दुनिया देखें!",
+      "file": "subintro_gappu_robot_colors_hi.mp3",
+      "sha256": "ccf58290422f4bf30b8af78d546dde3aece649774555432e9bc8fe9f68e236a2",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_gappu_robot_writing_hi",
+      "text": "चलो गप्पू रोबोट के साथ सुलेख लिखना सीखें!",
+      "file": "subintro_gappu_robot_writing_hi.mp3",
+      "sha256": "8ac6dd217d6ff6fcbe9de1032c42e0daf7c4d96e0b504bc226fb5a8f798b8601",
+      "duration": 2.747,
+      "replace": false
+    },
+    {
+      "key": "slate_satvik_start_hi",
+      "text": "आराम से पूरा अक्षर बनाओ, फिर देखते हैं!",
+      "file": "slate_satvik_start_hi.mp3",
+      "sha256": "49ad6c916bcf9c56896dc15f699b8c5bc23fcc70a49f80f0ee5008f10ef34ee1",
+      "duration": 2.32,
+      "replace": false
+    },
+    {
+      "key": "slate_satvik_retry_hi",
+      "text": "कोई बात नहीं, एक बार फिर से ट्राई करो!",
+      "file": "slate_satvik_retry_hi.mp3",
+      "sha256": "eb1f4b2083b902de1d842975a31792e3642a1870094cf2d983ede3159e5ca5cf",
+      "duration": 2.24,
+      "replace": false
+    },
+    {
+      "key": "slate_satvik_good_hi",
+      "text": "शाबाश! बहुत सुंदर लिखा!",
+      "file": "slate_satvik_good_hi.mp3",
+      "sha256": "d2fc1e679654c607741bc235df4176b90d1e12e909561c9fe5a430986e97102e",
+      "duration": 2.32,
+      "replace": false
+    }
+  ],
+  "manualReview": []
+}

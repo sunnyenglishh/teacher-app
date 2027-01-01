@@ -1,0 +1,90 @@
+{
+  "batchId": "v_meethi_en",
+  "speaker": "meethi",
+  "lang": "en",
+  "ttsVoice": "ahana",
+  "pitchSemitones": 0,
+  "clips": [
+    {
+      "key": "en_mcount_11",
+      "text": "eleven",
+      "file": "en_mcount_11.mp3",
+      "sha256": "29089d2b76e25a3ffe404197a25d1e9af9898aeb67bb144e0126c27a445cfced",
+      "duration": 0.696,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_math_en",
+      "text": "Let us play fun math with Sweet Madam!",
+      "file": "subintro_meethi_madam_math_en.mp3",
+      "sha256": "98ae8e323c76a726b178b121144bfd4dcdada40c18baeb10e2e35f055ee79c86",
+      "duration": 2.56,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_english_en",
+      "text": "Let us learn fun English words with Sweet Madam!",
+      "file": "subintro_meethi_madam_english_en.mp3",
+      "sha256": "d5bf9973554ead4d71883b40c0166e7f7ad6347608c31eb7a8674c042031f6c4",
+      "duration": 3.067,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_hindi_en",
+      "text": "Let us learn cheerful Hindi with Sweet Madam!",
+      "file": "subintro_meethi_madam_hindi_en.mp3",
+      "sha256": "5b53011b35f1b97f09f24b092a0be5e51cec29737a499eec0e8b2b53b0840133",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_science_en",
+      "text": "Let us explore science together with Sweet Madam!",
+      "file": "subintro_meethi_madam_science_en.mp3",
+      "sha256": "e7a6f8cf266aab8396e33c159770d87833b1319a24161b2d3f4dcba09d9af540",
+      "duration": 2.683,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_colors_en",
+      "text": "Let us explore colorful worlds with Sweet Madam!",
+      "file": "subintro_meethi_madam_colors_en.mp3",
+      "sha256": "5efd180934fa0d882f03a0acbacbaf3ce6a1f694bc743e9c35362d1f54e044af",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "subintro_meethi_madam_writing_en",
+      "text": "Let us trace and write together with Sweet Madam!",
+      "file": "subintro_meethi_madam_writing_en.mp3",
+      "sha256": "cc7b167b319766031f939cb678189bb1acd651c7be591158e9ef593c8a748cba",
+      "duration": 2.96,
+      "replace": false
+    },
+    {
+      "key": "slate_meethi_start_en",
+      "text": "Take your time and draw the whole letter!",
+      "file": "slate_meethi_start_en.mp3",
+      "sha256": "1dbed626709fcd6eb4792be841ff2f04b1deb46b9580e649b64566c8169cc497",
+      "duration": 2.4,
+      "replace": false
+    },
+    {
+      "key": "slate_meethi_retry_en",
+      "text": "No worries, try that stroke one more time!",
+      "file": "slate_meethi_retry_en.mp3",
+      "sha256": "46ca5cd1c1312f903e831ce530fe8d98cb93b5dc4f8ded67a427445452920436",
+      "duration": 2.747,
+      "replace": false
+    },
+    {
+      "key": "slate_meethi_good_en",
+      "text": "Awesome! Beautifully traced!",
+      "file": "slate_meethi_good_en.mp3",
+      "sha256": "067ffe80010d4dd3988fc3a08d758b1f27f808a4363b988bf4611beaaa5bbc81",
+      "duration": 2.48,
+      "replace": false
+    }
+  ],
+  "manualReview": []
+}
