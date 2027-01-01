@@ -233,6 +233,21 @@ const TEACHER_META = {
 } as const;
 
 export default function VaigyanikUnclePage() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [splashProgress, setSplashProgress] = useState(0.2);
+
+  useEffect(() => {
+    // Claude's first-open Nanhe Guru reveal: smooth 0->1 progress over 0.85s, zero flash, plays once on load
+    const t1 = window.setTimeout(() => setSplashProgress(0.58), 220);
+    const t2 = window.setTimeout(() => setSplashProgress(0.92), 520);
+    const t3 = window.setTimeout(() => setSplashProgress(1), 780);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, []);
+
   const {
     started,
     characterId,
@@ -826,6 +841,14 @@ export default function VaigyanikUnclePage() {
           canResume={canResume}
           onResume={handleResume}
         />
+        {showSplash && (
+          <NanheGuruLoader
+            progress={splashProgress}
+            ready={splashProgress >= 1}
+            onDone={() => setShowSplash(false)}
+            onRetry={() => window.location.reload()}
+          />
+        )}
         {renderSharedModals()}
       </>
     );

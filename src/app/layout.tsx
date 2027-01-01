@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import { Baloo_2, Mukta } from "next/font/google";
 import { CapacitorBridge } from "@/components/CapacitorBridge";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-display",
-  subsets: ["latin"],
+const baloo2 = Baloo_2({
+  variable: "--font-baloo",
+  subsets: ["devanagari", "latin"],
   weight: ["500", "600", "700", "800"],
 });
 
-const notoDevanagari = Noto_Sans_Devanagari({
-  variable: "--font-devanagari",
+const mukta = Mukta({
+  variable: "--font-mukta",
   subsets: ["devanagari", "latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const viewport: Viewport = {
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="hi"
-      className={`${plusJakarta.variable} ${notoDevanagari.variable} h-full antialiased`}
+      className={`${baloo2.variable} ${mukta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <CapacitorBridge />

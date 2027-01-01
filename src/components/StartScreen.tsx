@@ -725,9 +725,26 @@ export function StartScreen({
             </div>
           </div>
 
-          {/* Heading: Choose Teacher */}
-          <div className="my-0.5 text-center">
-            <h1 className="text-base sm:text-lg font-black tracking-tight text-amber-400">
+          {/* Compact Nanhe Guru Brand Strip + Heading */}
+          <div className="my-0.5 flex flex-col items-center justify-center gap-0.5 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-[#1F4D3A]/65 px-2.5 py-0.5 shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icons/icon-192.png"
+                alt={lang === "hi" ? "नन्हे गुरु" : "Nanhe Guru"}
+                className="h-6 w-6 rounded-lg object-cover ring-1 ring-amber-300/60"
+              />
+              <span
+                className="text-sm sm:text-base font-extrabold tracking-tight text-amber-300 leading-none"
+                style={{ fontFamily: "var(--font-baloo), system-ui, sans-serif" }}
+              >
+                {lang === "hi" ? "नन्हे गुरु" : "Nanhe Guru"}
+              </span>
+              <span className="hidden sm:inline text-[11px] font-semibold text-amber-50/85 leading-none">
+                · {lang === "hi" ? "खेल-खेल में सीखो" : "Learn through play"}
+              </span>
+            </div>
+            <h1 className="text-sm sm:text-base font-black tracking-tight text-amber-100/95">
               {lang === "hi" ? "अपना टीचर चुनें" : "Choose Your Teacher"}
             </h1>
           </div>
@@ -735,7 +752,7 @@ export function StartScreen({
           {/* All 7 Teacher Cards: clean responsive grid on mobile (3-col) & desktop (7-col) */}
           <div className="space-y-2 lg:space-y-0" role="group" aria-label={lang === "hi" ? "टीचर चुनें" : "Choose teacher"}>
             <div className="grid grid-cols-3 gap-2 lg:grid-cols-7 lg:gap-2.5">
-              {TEACHER_ORDER.map((id) => {
+              {TEACHER_ORDER.map((id, idx) => {
                 const info = TEACHER_INFO[id];
                 const selected = characterId === id;
                 return (
@@ -745,10 +762,11 @@ export function StartScreen({
                     aria-pressed={selected}
                     onPointerDown={() => audioEngine.unlockAudio()}
                     onClick={() => handleTeacherTap(id)}
+                    style={selected ? undefined : { animationDelay: `${(idx * 0.45 + 0.4).toFixed(2)}s` }}
                     className={`flex flex-col items-center justify-center gap-0.5 lg:gap-1.5 rounded-2xl border-2 px-1.5 py-2 lg:px-2 lg:py-3 text-center transition cursor-pointer ${
                       selected
                         ? "border-amber-400 bg-amber-400/12 shadow-[0_0_20px_rgba(251,191,36,0.22)]"
-                        : "border-slate-700/75 bg-[#172038] hover:border-slate-500"
+                        : "ng-welcome-glow border-slate-700/75 bg-[#172038] hover:border-slate-500"
                     }`}
                   >
                     <TeacherAvatar id={id} />
