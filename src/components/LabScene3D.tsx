@@ -700,15 +700,16 @@ function CharacterGLB({
               : clip === "counting"
                 ? 0.16 - countProgress * 0.32
                 : gazeTargetRef.current.x * 0.035 +
-                  (activeGaze ? activeGaze.x * bCfg.maxYawRad * 0.65 : pointerGazeRef.current.x * 0.025) +
+                  (activeGaze ? activeGaze.x * bCfg.maxYawRad * 0.55 : pointerGazeRef.current.x * 0.025) +
                   Math.sin(t * 0.7) * 0.012,
             -bCfg.maxYawRad,
             bCfg.maxYawRad
           );
+      // Note: screen +Y is DOWN, and in Three.js +rotation.x pitches a +Z-facing character DOWN toward the finger!
       const targetRotX = THREE.MathUtils.clamp(
         charFx === "dizzy"
           ? Math.cos(t * 5.2) * 0.06
-          : (activeGaze ? -activeGaze.y * bCfg.maxPitchRad * 0.5 : -gazeTargetRef.current.y * 0.018) + Math.sin(t * 1.1) * 0.010,
+          : (activeGaze ? activeGaze.y * bCfg.maxPitchRad * 0.45 : -gazeTargetRef.current.y * 0.018) + Math.sin(t * 1.1) * 0.010,
         -bCfg.maxPitchRad,
         bCfg.maxPitchRad
       );
@@ -795,16 +796,22 @@ function CharacterGLB({
           !activeStickPos || (tally.activeStickIndex != null && tally.activeStickIndex % 3 === 0);
       }
       const glanceAtChild = glanceAtChildRef.current;
+      const bCfgHead = behaviorController.getConfig(characterId);
+      const activeGazeHead = behaviorController.getActivePointerGaze();
       const desiredYaw =
         activeStickPos && !glanceAtChild
           ? THREE.MathUtils.clamp((activeStickPos[0] + 0.84) * 0.26, 0.08, 0.42)
-          : 0;
+          : activeGazeHead
+            ? THREE.MathUtils.clamp(activeGazeHead.x * bCfgHead.maxYawRad, -bCfgHead.maxYawRad, bCfgHead.maxYawRad)
+            : 0;
       const desiredPitch =
         activeStickPos && !glanceAtChild
           ? THREE.MathUtils.clamp((activeStickPos[1] - 1.65) * 0.22, -0.14, 0.16)
-          : 0;
-      ikHeadYawRef.current = THREE.MathUtils.damp(ikHeadYawRef.current, desiredYaw, 8, delta);
-      ikHeadPitchRef.current = THREE.MathUtils.damp(ikHeadPitchRef.current, desiredPitch, 8, delta);
+          : activeGazeHead
+            ? THREE.MathUtils.clamp(-activeGazeHead.y * bCfgHead.maxPitchRad, -bCfgHead.maxPitchRad, bCfgHead.maxPitchRad)
+            : 0;
+      ikHeadYawRef.current = THREE.MathUtils.damp(ikHeadYawRef.current, desiredYaw, bCfgHead.gazeSpeed, delta);
+      ikHeadPitchRef.current = THREE.MathUtils.damp(ikHeadPitchRef.current, desiredPitch, bCfgHead.gazeSpeed, delta);
       if (Math.abs(ikHeadYawRef.current) > 0.002 || Math.abs(ikHeadPitchRef.current) > 0.002) {
         headB.rotation.y += ikHeadYawRef.current;
         headB.rotation.x -= ikHeadPitchRef.current;
@@ -2096,6 +2103,40 @@ export function LabScene3D() {
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
+
+  // Global passive touch/pointer gaze listener so mobile taps & drags ANYWHERE (including over option buttons!)
+  // visibly turn the teacher's Head bone toward the child's finger (zero cursor required).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const track = (clientX: number, clientY: number, holdMs: number) => {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      const nx = THREE.MathUtils.clamp((clientX / w) * 2 - 1, -1, 1);
+      const ny = THREE.MathUtils.clamp((clientY / h) * 2 - 1, -1, 1);
+      pointerGazeRef.current.x = nx;
+      pointerGazeRef.current.y = ny;
+      behaviorController.setTeacher(characterId);
+      behaviorController.onPointerTrack(nx, ny, holdMs);
+    };
+    const onDown = (e: PointerEvent) => track(e.clientX, e.clientY, 2400);
+    const onMove = (e: PointerEvent) => {
+      if (e.buttons > 0 || e.pointerType === "touch" || e.pointerType === "mouse") {
+        track(e.clientX, e.clientY, e.pointerType === "touch" ? 2000 : 1200);
+      }
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (touch) track(touch.clientX, touch.clientY, 2400);
+    };
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("touchstart", onTouchStart);
+    };
+  }, [characterId]);
 
   useEffect(() => {
     const ok = isWebGLAvailable();

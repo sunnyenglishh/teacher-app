@@ -37,6 +37,7 @@ import { BugReportModal } from "@/components/BugReportModal";
 import { ParentReportCard } from "@/components/ParentReportCard";
 import { StartScreen } from "@/components/StartScreen";
 import { WritingSlateModal } from "@/components/WritingSlateModal";
+import NanheGuruLoader from "@/components/NanheGuruLoader";
 import { ACHIEVEMENTS, buildAchievementContext } from "@/lib/achievements";
 import {
   getLocalDayNumber,
@@ -67,12 +68,14 @@ const LabScene3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-b from-sky-200 via-amber-100 to-amber-200 text-slate-900 px-4 text-center">
-        <div className="h-[clamp(32px,6cqi,46px)] w-[clamp(32px,6cqi,46px)] animate-spin rounded-full border-[3px] border-amber-600 border-t-transparent" />
-        <p className="text-[clamp(0.82rem,2.4cqi,1.08rem)] font-bold tracking-tight">
-          3D दुनिया तैयार हो रही है...
-        </p>
-      </div>
+      <NanheGuruLoader
+        progress={0.45}
+        ready={false}
+        onDone={() => {}}
+        onRetry={() => {
+          if (typeof window !== "undefined") window.location.reload();
+        }}
+      />
     ),
   }
 );
