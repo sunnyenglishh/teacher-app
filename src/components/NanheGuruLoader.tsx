@@ -256,6 +256,8 @@ function StoryArt({ label }: { label: string }) {
 
       <g className="ng-child">
         <ellipse cx="188" cy="418" rx="92" ry="10" fill="#050814" opacity=".28" />
+        <path d="M168 292h40v50q-20 10-40 0Z" fill="#C98658" />
+        <path d="M168 300q20 12 40 0v-8h-40Z" fill="#B0714A" opacity=".55" />
         <path d="M116 418c4-52 32-86 72-86s68 34 72 86Z" fill="url(#ng-shirt)" />
         <path d="M162 338q26 22 52 0" fill="none" stroke="#E0F4FF" strokeWidth="5" strokeLinecap="round" opacity=".85" />
 
@@ -298,7 +300,7 @@ function StoryArt({ label }: { label: string }) {
             <path d="M158 244q10-8 22-2M196 242q12-6 22 2" stroke="#3A2B3E" strokeWidth="2.8" strokeLinecap="round" fill="none" />
             <path d="M170 284q18 22 36 0Z" fill="#7A2838" />
             <path d="M175 285.5q13 5 26 0l-1 3.4q-12 4.4-24 0Z" fill="#fff" />
-            <ellipse cx="188" cy="298" rx="8" ry="4.2" fill="#FF8C9A" />
+            <ellipse cx="188" cy="297" rx="6" ry="3" fill="#F4A3AE" />
             <ellipse cx="154" cy="278" rx="10" ry="6" fill="#FF7A8A" opacity=".4" />
             <ellipse cx="222" cy="278" rx="10" ry="6" fill="#FF7A8A" opacity=".4" />
           </g>
