@@ -230,7 +230,7 @@ function StoryArt({ label }: { label: string }) {
           <stop offset="1" stopColor="#FFB800" stopOpacity="0" />
         </radialGradient>
         <clipPath id="ng-phone-clip">
-          <rect x="171" y="338" width="34" height="52" rx="4" />
+          <rect x="171" y="354" width="34" height="52" rx="4" />
         </clipPath>
       </defs>
 
@@ -256,10 +256,10 @@ function StoryArt({ label }: { label: string }) {
 
       <g className="ng-child">
         <ellipse cx="188" cy="418" rx="92" ry="10" fill="#050814" opacity=".28" />
-        <path d="M168 292h40v50q-20 10-40 0Z" fill="#C98658" />
-        <path d="M168 300q20 12 40 0v-8h-40Z" fill="#B0714A" opacity=".55" />
-        <path d="M116 418c4-52 32-86 72-86s68 34 72 86Z" fill="url(#ng-shirt)" />
-        <path d="M162 338q26 22 52 0" fill="none" stroke="#E0F4FF" strokeWidth="5" strokeLinecap="round" opacity=".85" />
+        <path d="M116 418c4-58 32-94 72-94s68 36 72 94Z" fill="url(#ng-shirt)" />
+        <path d="M160 332q28 22 56 0" fill="none" stroke="#E0F4FF" strokeWidth="5" strokeLinecap="round" opacity=".85" />
+        <rect className="ng-neck" x="170" y="284" width="36" height="64" rx="16" fill="url(#ng-skin)" />
+        <rect className="ng-shade" x="170" y="284" width="36" height="64" rx="16" fill="#1A2238" fillOpacity=".28" />
 
         <g className="ng-head">
           <ellipse cx="136" cy="268" rx="11" ry="16" fill="#C98658" />
@@ -304,30 +304,28 @@ function StoryArt({ label }: { label: string }) {
             <ellipse cx="154" cy="278" rx="10" ry="6" fill="#FF7A8A" opacity=".4" />
             <ellipse cx="222" cy="278" rx="10" ry="6" fill="#FF7A8A" opacity=".4" />
           </g>
+          <circle className="ng-shade" cx="188" cy="258" r="54" fill="#1A2238" fillOpacity=".28" />
         </g>
 
-        <g className="ng-shade" aria-hidden="true">
-          <circle cx="188" cy="258" r="54" fill="#1A2238" opacity=".28" />
-          <path d="M116 418c4-52 32-86 72-86s68 34 72 86Z" fill="#1A2238" opacity=".28" />
-        </g>
+        <path className="ng-shade" d="M116 418c4-58 32-94 72-94s68 36 72 94Z" fill="#1A2238" fillOpacity=".28" aria-hidden="true" />
 
         <g className="ng-phone">
-          <path d="M136 372q8 28 36 20" stroke="#2B9BE0" strokeWidth="20" strokeLinecap="round" fill="none" />
-          <path d="M240 372q-8 28-36 20" stroke="#2B9BE0" strokeWidth="20" strokeLinecap="round" fill="none" />
-          <rect x="166" y="330" width="44" height="66" rx="9" fill="#1C2230" stroke="#3A4458" strokeWidth="2" />
-          <rect x="171" y="338" width="34" height="52" rx="4" fill="#2B3C5C" />
+          <path d="M136 388q8 28 36 20" stroke="#2B9BE0" strokeWidth="20" strokeLinecap="round" fill="none" />
+          <path d="M240 388q-8 28-36 20" stroke="#2B9BE0" strokeWidth="20" strokeLinecap="round" fill="none" />
+          <rect x="166" y="346" width="44" height="66" rx="9" fill="#1C2230" stroke="#3A4458" strokeWidth="2" />
+          <rect x="171" y="354" width="34" height="52" rx="4" fill="#2B3C5C" />
           <g clipPath="url(#ng-phone-clip)">
             <g className="ng-feed">
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <g key={i}>
-                  <rect x="174" y={340 + i * 18} width="28" height="14" rx="3" fill={['#5B6B8C', '#6B5B7E', '#4F7A7A'][i % 3]} />
-                  <path d={`M184 ${343.5 + i * 18}l6 3.5-6 3.5Z`} fill="#E5E7EB" opacity=".85" />
+                  <rect x="174" y={356 + i * 18} width="28" height="14" rx="3" fill={['#5B6B8C', '#6B5B7E', '#4F7A7A'][i % 3]} />
+                  <path d={`M184 ${359.5 + i * 18}l6 3.5-6 3.5Z`} fill="#E5E7EB" opacity=".85" />
                 </g>
               ))}
             </g>
           </g>
-          <circle cx="172" cy="388" r="9" fill="#D49A6D" />
-          <circle cx="204" cy="388" r="9" fill="#D49A6D" />
+          <circle cx="172" cy="404" r="9" fill="#D49A6D" />
+          <circle cx="204" cy="404" r="9" fill="#D49A6D" />
         </g>
 
         <g className="ng-book">
@@ -562,7 +560,7 @@ const css = `
 .ng-bright,.ng-book,.ng-guru,.ng-sun,.ng-sparkles,.ng-face-happy,.ng-face-wow{opacity:0}
 .ng-calm .ng-fog,.ng-calm .ng-stream,.ng-calm .ng-swoosh,.ng-calm .ng-shade,.ng-calm .ng-phone,.ng-calm .ng-face-tired,.ng-calm .ng-face-wow,.ng-calm .ng-bg-dull{opacity:0}
 .ng-calm .ng-bright,.ng-calm .ng-book,.ng-calm .ng-guru,.ng-calm .ng-sun,.ng-calm .ng-sparkles,.ng-calm .ng-face-happy{opacity:1}
-.ng-calm .ng-head{transform:translateY(-6px)}
+.ng-calm .ng-head{transform:translateY(-1px)}
 
 .ng-feed{animation:ng-scroll 1.45s linear infinite}
 .ng-drop{opacity:0}
@@ -574,7 +572,7 @@ const css = `
 .ng-play .ng-drop-5{animation-delay:.88s}
 .ng-j{animation:ng-junk-bob 2.2s ease-in-out infinite}
 .ng-j2{animation-delay:.2s}.ng-j3{animation-delay:.35s}.ng-j4{animation-delay:.5s}.ng-j5{animation-delay:.65s}
-.ng-play .ng-head{transform:translateY(8px) rotate(8deg)}
+.ng-play .ng-head{transform:translateY(1px) rotate(6deg)}
 
 .ng-play .ng-bg-dull{animation:ng-fade-out .8s ease 2.15s both}
 .ng-play .ng-sun{animation:ng-fade-in .8s ease 2.15s both}
@@ -651,7 +649,7 @@ html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-story-title::befor
 @keyframes ng-junk-out{from{opacity:1;transform:none}to{opacity:0;transform:translate(70px,-36px) rotate(28deg) scale(.4)}}
 @keyframes ng-fog-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(48px) scale(1.08)}}
 @keyframes ng-swoosh{0%{opacity:0;transform:translateX(-40px) scaleX(.35)}30%{opacity:1}100%{opacity:0;transform:translateX(28px) scaleX(1.05)}}
-@keyframes ng-head-story{0%,44%{transform:translateY(8px) rotate(8deg)}56%,100%{transform:translateY(-6px) rotate(0)}}
+@keyframes ng-head-story{0%,44%{transform:translateY(1px) rotate(6deg)}56%,100%{transform:translateY(-1px) rotate(0)}}
 @keyframes ng-story-bob{0%,100%{transform:translateY(0)}22%{transform:translateY(3px)}44%{transform:translateY(0)}72%{transform:translateY(-4px)}}
 @keyframes ng-phone-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(22px) scale(.7)}}
 @keyframes ng-guru-arrive{0%{opacity:0;transform:translate(-90px,-70px) scale(.35) rotate(-18deg)}62%{opacity:1;transform:translate(4px,6px) scale(1.06) rotate(3deg)}100%{opacity:1;transform:none}}
@@ -673,6 +671,6 @@ html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-story-title::befor
   .ng-story *{animation:none!important;transition-duration:.15s!important}
   .ng-fog,.ng-stream,.ng-swoosh,.ng-shade,.ng-phone,.ng-face-tired,.ng-face-wow,.ng-bg-dull{opacity:0!important}
   .ng-bright,.ng-book,.ng-guru,.ng-sun,.ng-sparkles,.ng-face-happy,.ng-learn{opacity:1!important}
-  .ng-head{transform:translateY(-6px)!important}
+  .ng-head{transform:translateY(-1px)!important}
 }
 `;
