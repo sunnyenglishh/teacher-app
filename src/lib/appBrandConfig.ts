@@ -3,8 +3,8 @@
  * Swap app name, logo data URL, or footer tagline in one line here later.
  */
 
-export const APP_NAME_HI = "3D टीचर";
-export const APP_NAME_EN = "3D Teacher";
+export const APP_NAME_HI = "नन्हे गुरु";
+export const APP_NAME_EN = "Nanhe Guru";
 
 /**
  * Optional logo image as a data URL (e.g. "data:image/png;base64,...").
@@ -12,5 +12,5 @@ export const APP_NAME_EN = "3D Teacher";
  */
 export const APP_LOGO_DATA_URL: string | null = null;
 
-export const SHARE_FOOTER_HI = "सीखते रहो, मुस्कुराते रहो!";
-export const SHARE_FOOTER_EN = "Keep learning, keep smiling!";
+export const SHARE_FOOTER_HI = "खेल-खेल में सीखो!";
+export const SHARE_FOOTER_EN = "Learn through play!";

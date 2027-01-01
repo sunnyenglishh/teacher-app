@@ -27,6 +27,7 @@ import {
   recordMissedQuestion,
   tickReviewRound,
 } from "@/lib/spacedReview";
+import { behaviorController } from "@/lib/behaviorController";
 
 export type TouchZone = "nose" | "head" | "body";
 interface TouchReactionSpec {
@@ -467,6 +468,70 @@ function resolveCountClip(charId: CharacterId, n: number, lang: "hi" | "en"): st
       ? [`en_${charId}_count_${n}`, `en_count_${n}`]
       : [`${charId}_count_${n}`, `count_${n}`];
   return candidates.find((id) => Boolean(audioEngine.getEntry(id))) ?? candidates[candidates.length - 1];
+}
+
+function resolveBehaviorClip(
+  charId: CharacterId,
+  lang: "hi" | "en",
+  keys: string[]
+): { id: string; text: string } | null {
+  for (const k of keys) {
+    const id = `beh_${charId}_${lang}_${k}`;
+    const entry = audioEngine.getEntry(id);
+    if (entry) return { id, text: entry.text || "" };
+  }
+  return null;
+}
+
+function parseLeadingNumber(raw: string): number {
+  const m = String(raw).match(/-?\d+/);
+  return m ? Number(m[0]) : NaN;
+}
+
+function startBehaviorWaitingForQuestion(
+  myToken: number,
+  getState: () => GameState,
+  setState: (partial: Partial<GameState>) => void
+): void {
+  const cur = getState();
+  behaviorController.setTeacher(cur.characterId);
+  behaviorController.resetTurn("WAITING");
+  behaviorController.startHesitationLadder({
+    onPose: () => {
+      if (timelineToken !== myToken) return;
+      const st = getState();
+      if (!st.started || st.isFinished || st.isBusy || st.isExplaining || st.phase === "solved") return;
+      setState({ faceMood: "thinking" });
+    },
+    onHint: () => {
+      if (timelineToken !== myToken) return;
+      const st = getState();
+      if (!st.started || st.isFinished || st.isBusy || st.isExplaining || st.phase === "solved") return;
+      const pick = resolveBehaviorClip(st.characterId, st.lang, ["hint_look_1", "hint_look_2"]);
+      if (pick) {
+        setState({ clip: "talking", faceMood: "thinking", subtitle: pick.text });
+        void audioEngine.playClip(pick.id).finally(() => {
+          if (timelineToken === myToken && !getState().isBusy) {
+            setState({ clip: "idle", faceMood: "happy" });
+          }
+        });
+      }
+    },
+    onTogether: () => {
+      if (timelineToken !== myToken) return;
+      const st = getState();
+      if (!st.started || st.isFinished || st.isBusy || st.isExplaining || st.phase === "solved") return;
+      const pick = resolveBehaviorClip(st.characterId, st.lang, ["hint_together_1", "hint_together_2"]);
+      if (pick) {
+        setState({ clip: "talking", faceMood: "happy", subtitle: pick.text });
+        void audioEngine.playClip(pick.id).finally(() => {
+          if (timelineToken === myToken && !getState().isBusy) {
+            setState({ clip: "idle", faceMood: "happy" });
+          }
+        });
+      }
+    },
+  });
 }
 
 function resolveIntroClip(charId: CharacterId, lang: "hi" | "en"): string {
@@ -1719,9 +1784,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
     const myToken = startNewTimeline();
     set({ highlightedOptionIdx: null });
+    behaviorController.setTeacher(state.characterId);
 
     // ==================== CORRECT ANSWER FLOW ====================
     if (value === q.answer) {
+      const { isMemoryWin } = behaviorController.onAnswer(String(q.id), true);
       const firstTry = !state.hadWrongOnCurrent;
       if (firstTry) {
         recordMasteredQuestion(q.id);
@@ -1795,11 +1862,17 @@ export const useGameStore = create<GameState>((set, get) => ({
         Boolean(personalNameClip) &&
         Boolean(audioEngine.getEntry(personalNameClip)) &&
         (nextScore % 2 === 1 || isSuperStreak);
-      const clipId = usePersonalName
-        ? personalNameClip
-        : state.lang === "en" && audioEngine.getEntry(enClipCandidate)
-          ? enClipCandidate
-          : hiClipId;
+      const memWinBeh =
+        !usePersonalName && isMemoryWin && !isSuperStreak
+          ? resolveBehaviorClip(state.characterId, state.lang, ["memory_win_1", "memory_win_2"])
+          : null;
+      const clipId = memWinBeh
+        ? memWinBeh.id
+        : usePersonalName
+          ? personalNameClip
+          : state.lang === "en" && audioEngine.getEntry(enClipCandidate)
+            ? enClipCandidate
+            : hiClipId;
       const entry = audioEngine.getEntry(clipId);
 
       const dandaRight = dandaSirData.states.correct[0];
@@ -1958,6 +2031,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         revealedOptionCount: nextQ.options.length,
         subtitle: nextQDisplay,
       });
+      startBehaviorWaitingForQuestion(myToken, get, set);
       return;
     }
 
@@ -2083,12 +2157,30 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (timelineToken === myToken) set({ screenShake: false });
     }, 800);
 
+    const chosenNum = parseLeadingNumber(value);
+    const ansNum = typeof q.a === "number" && typeof q.b === "number" ? q.a + q.b : parseLeadingNumber(q.answer);
+    const { mistake: behMistake } = behaviorController.onAnswer(
+      String(q.id),
+      false,
+      Number.isFinite(chosenNum) && Number.isFinite(ansNum)
+        ? { chosen: chosenNum, answer: ansNum }
+        : undefined
+    );
+    const offByOneBeh =
+      behMistake.kind === "one_extra" || behMistake.kind === "one_short"
+        ? resolveBehaviorClip(state.characterId, state.lang, [behMistake.kind])
+        : null;
+
     const enWrongRaw = `en_${state.characterId}_no_${(nextConsecutiveWrongs % 3) + 1}`;
     const enWrongCandidate = audioEngine.getEntry(enWrongRaw) ? enWrongRaw : `en_${state.characterId}_wrong_1`;
-    const resolvedAngryId =
-      state.lang === "en" && audioEngine.getEntry(enWrongCandidate)
+    const resolvedAngryId = offByOneBeh
+      ? offByOneBeh.id
+      : state.lang === "en" && audioEngine.getEntry(enWrongCandidate)
         ? enWrongCandidate
         : angryId;
+    if (offByOneBeh) {
+      set({ subtitle: offByOneBeh.text });
+    }
     await audioEngine.playClip(resolvedAngryId);
     if (timelineToken !== myToken) return;
     if (meethiNonMathWrong) {

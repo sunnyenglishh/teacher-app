@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Privacy Policy — 3D टीचर",
-  description: "Privacy Policy for 3D Teacher Kids Learning App (COPPA, DPDP & Google Play Families).",
+  title: "Privacy Policy — नन्हे गुरु (Nanhe Guru)",
+  description: "Privacy Policy for Nanhe Guru Kids 3D Learning App (COPPA, DPDP & Google Play Families).",
 };
 
 export default function PrivacyPolicyPage() {
@@ -21,24 +21,27 @@ export default function PrivacyPolicyPage() {
           </Link>
         </div>
 
-        <p className="text-sm text-slate-400">Updated: December 28, 2026</p>
+        <p className="text-sm text-slate-400">Updated: January 1, 2027</p>
 
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-white">1. Children&apos;s Privacy (COPPA, DPDP &amp; Google Play Families)</h2>
           <p className="text-slate-300 leading-relaxed">
-            <strong>3D टीचर (3D Teacher Kids Learning App)</strong> is designed for children and families.
+            <strong>नन्हे गुरु (Nanhe Guru — com.nanheguru.app)</strong> is designed for children ages 3–10 and families.
             We do <strong>not</strong> sell or share personal information, and we do not collect email addresses,
             phone numbers, photos, or precise location data.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">2. Local Display Name &amp; Progress</h2>
+          <h2 className="text-lg font-bold text-white">2. Local Display Name, Progress &amp; Writing Slate</h2>
           <p className="text-slate-300 leading-relaxed">
             If a parent enters a child&apos;s display name in Parent Settings, it is stored{" "}
-            <strong>only locally</strong> in browser <code>localStorage</code> and is{" "}
-            <strong>never sent</strong> to our servers. When our optional backend is connected, only an
-            anonymous random device ID (<code>kid_...</code>) and quiz scores/categories are synced.
+            <strong>only locally</strong> in browser/app <code>localStorage</code> and is{" "}
+            <strong>never sent</strong> to our servers. Writing Slate mastery stages (
+            <code>nanhe.slate.v1</code>) and missed-question retry memory also stay{" "}
+            <strong>100% on-device</strong> with zero names, IDs, or stroke coordinates uploaded. When our
+            optional backend is connected, only an anonymous random device ID (<code>kid_...</code>) and
+            quiz scores/categories are synced.
           </p>
         </section>
 
@@ -63,9 +66,20 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-white">5. Contact Us</h2>
+          <h2 className="text-lg font-bold text-white">5. Optional Bug Reports &amp; Data Deletion</h2>
           <p className="text-slate-300 leading-relaxed">
-            If you have any questions about this Privacy Policy, please contact us at{" "}
+            Parents can optionally send a bug report from Parent Settings; it contains only the typed note
+            and basic app/device info (no child name or audio). You can clear all local progress anytime by
+            clearing app storage/uninstalling. To request deletion of any synced anonymous device record,
+            email us at the address below with your app session/device note.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-white">6. Contact Us</h2>
+          <p className="text-slate-300 leading-relaxed">
+            For any privacy or India DPDP grievance inquiry regarding{" "}
+            <strong>nanheguru.in</strong>, please contact us at{" "}
             <a href="mailto:sunnyenglish.live@gmail.com" className="text-amber-300 underline">
               sunnyenglish.live@gmail.com
             </a>

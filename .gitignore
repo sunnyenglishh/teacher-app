@@ -49,3 +49,11 @@ tools/rhubarb/
 /maya2_casting_test/
 /tools/_*.json
 /tools/_*.txt
+
+# Android release signing secrets & local outputs (NEVER commit!)
+*.keystore
+*.jks
+key.properties
+android/local.properties
+*.apk
+*.aab
