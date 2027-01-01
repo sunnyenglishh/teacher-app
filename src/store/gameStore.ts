@@ -1252,6 +1252,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const ok = await audioEngine.playSequence(seqSteps, { initialLeadSec: 0.04 });
     if (!ok || timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
+    startBehaviorWaitingForQuestion(myToken, get, set);
   },
 
   startLevel: async (level: LevelDef) => {
@@ -1364,9 +1365,11 @@ export const useGameStore = create<GameState>((set, get) => ({
     const ok = await audioEngine.playSequence(seqSteps, { initialLeadSec: 0.04 });
     if (!ok || timelineToken !== myToken || myEpoch !== sessionEpoch) return;
     set({ clip: "idle", faceMood: "happy", highlightedOptionIdx: null, subtitle: qText });
+    startBehaviorWaitingForQuestion(myToken, get, set);
   },
 
   exitToMenu: () => {
+    behaviorController.onExit();
     sessionEpoch++;
     clearManagedTimers();
     ++timelineToken;
