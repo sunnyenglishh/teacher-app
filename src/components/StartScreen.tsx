@@ -357,12 +357,18 @@ export function StartScreen({
     setHoldProgress(0);
   };
 
-  const startHold = () => {
+  const startHold = (e?: React.PointerEvent<HTMLButtonElement>) => {
+    try {
+      if (e && typeof e.currentTarget.setPointerCapture === "function") {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+    } catch {}
     cancelHold();
     setHoldHint(false);
     holdStartRef.current = performance.now();
+    const HOLD_MS = 900;
     const tick = () => {
-      const pct = Math.min(1, (performance.now() - holdStartRef.current) / 1100);
+      const pct = Math.min(1, (performance.now() - holdStartRef.current) / HOLD_MS);
       setHoldProgress(pct);
       if (pct < 1) holdRafRef.current = window.requestAnimationFrame(tick);
     };
@@ -370,7 +376,7 @@ export function StartScreen({
     holdTimerRef.current = window.setTimeout(() => {
       cancelHold();
       setParentOpen(true);
-    }, 1100);
+    }, HOLD_MS);
   };
 
   useEffect(() => () => cancelHold(), []);
@@ -426,6 +432,7 @@ export function StartScreen({
     window.setTimeout(() => {
       const url = getCharacterProfile(id).originalModelUrl;
       void sharedAssetManager.preloadAndParse(url);
+      void audioEngine.loadShard(id, lang);
     }, 0);
   };
 
@@ -692,10 +699,11 @@ export function StartScreen({
                     ? "अभिभावक सेटिंग्स (1 सेकंड दबाकर रखें)"
                     : "Parent settings (press and hold 1 second)"
                 }
-                onPointerDown={startHold}
+                onPointerDown={(e) => startHold(e)}
                 onPointerUp={cancelHold}
-                onPointerLeave={cancelHold}
                 onPointerCancel={cancelHold}
+                onContextMenu={(e) => e.preventDefault()}
+                style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none", touchAction: "none" }}
                 onClick={() => {
                   if (!parentOpen) {
                     setHoldHint(true);
@@ -705,7 +713,7 @@ export function StartScreen({
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") setParentOpen(true);
                 }}
-                className="relative flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-[#172038] text-slate-200 hover:border-amber-400/60 cursor-pointer overflow-hidden"
+                className="relative flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-[#172038] text-slate-200 hover:border-amber-400/60 cursor-pointer overflow-hidden touch-none select-none"
               >
                 {holdProgress > 0 && (
                   <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 44 44" aria-hidden="true">

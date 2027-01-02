@@ -534,13 +534,25 @@ export default function VaigyanikUnclePage() {
               : characterId === "meethi_madam" || characterId === "guddi"
                 ? lang === "en" ? "en_meethi_madam_welcome" : "meethi_welcome_1"
                 : lang === "en" ? "en_scientist_welcome" : "intro";
+    const coreReactionIds =
+      characterId === "sheru"
+        ? lang === "en"
+          ? [introId, "en_sheru_happy_1", "en_sheru_wrong_1"]
+          : [introId, "sheru_happy_1", "sheru_wrong_1"]
+        : characterId === "meethi_madam" || characterId === "guddi"
+          ? lang === "en"
+            ? [introId, "en_meethi_madam_ok_1", "en_meethi_madam_wrong_1"]
+            : [introId, "meethi_correct_1", "meethi_wrong_1"]
+          : lang === "en"
+            ? [introId, "en_scientist_ok_1", "en_scientist_wrong_1"]
+            : [introId, "happy_1", "happy_2", "angry_1"];
     const prof = detectDeviceProfile();
     const tid = window.setTimeout(() => {
       void sharedAssetManager.preloadAndParse(activeUrl);
       if (!prof.saveData) {
         void import("@/components/LabScene3D");
         void audioEngine.loadShard(characterId, lang).then(() => {
-          void audioEngine.prefetchClipIds([introId]);
+          void audioEngine.prefetchClipIds(coreReactionIds);
         });
         if (characterId === "scientist") {
           void sharedAssetManager.preloadAndParse("/models/lab.glb");

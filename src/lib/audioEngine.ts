@@ -592,7 +592,7 @@ class LabAudioEngine {
       this.trimCache.set(buf, full);
       return full;
     }
-    const threshold = 0.004;
+    const threshold = 0.0015;
     let first = 0;
     let last = ch.length - 1;
     while (first < ch.length && Math.abs(ch[first]) < threshold) first++;
@@ -603,9 +603,9 @@ class LabAudioEngine {
       return full;
     }
     const sr = buf.sampleRate;
-    // Keep ~30 ms lead-in and ~60 ms tail so consonant attacks & ends never clip
-    const startSec = Math.max(0, first / sr - 0.03);
-    const endSec = Math.min(buf.duration, last / sr + 0.06);
+    // Keep ~60 ms lead-in and ~90 ms tail so soft initial consonants (स/छ/फ) & ends NEVER clip
+    const startSec = Math.max(0, first / sr - 0.06);
+    const endSec = Math.min(buf.duration, last / sr + 0.09);
     const bounds = { offset: startSec, dur: Math.max(0.05, endSec - startSec) };
     this.trimCache.set(buf, bounds);
     return bounds;

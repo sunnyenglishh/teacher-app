@@ -411,11 +411,11 @@ export default function DhamaalPage() {
       setMicNote(
         perm === "unsupported"
           ? lang === "hi"
-            ? "🔒 इस ब्राउज़र/डिवाइस में माइक या स्पीच रिकग्निशन उपलब्ध नहीं है। 1 2 3 धमाल Chrome / Android माइक के साथ ही खुलेगा।"
-            : "🔒 Microphone or Speech Recognition is not supported on this browser/device. 1 2 3 Dhamaal requires a working mic."
+            ? "🔒 इस डिवाइस पर माइक या वॉइस पहचान उपलब्ध नहीं है। 1 2 3 धमाल के लिए माइक ज़रूरी है।"
+            : "🔒 Microphone or voice recognition is not available on this device. 1 2 3 Dhamaal requires a working mic."
           : lang === "hi"
-            ? "🔒 1 2 3 धमाल खोलने के लिए माइक की अनुमति ज़रूरी है। कृपया ब्राउज़र में माइक Allow करें और दोबारा दबाएँ।"
-            : "🔒 Microphone permission is required to open 1 2 3 Dhamaal. Please allow mic access and tap again."
+            ? "🔒 1 2 3 धमाल खोलने के लिए माइक की अनुमति ज़रूरी है। कृपया ऐप सेटिंग्स में माइक Allow करें और दोबारा दबाएँ।"
+            : "🔒 Microphone permission is required to open 1 2 3 Dhamaal. Please allow mic access in app settings and tap again."
       );
       return;
     }
