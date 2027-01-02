@@ -771,7 +771,10 @@ class LabAudioEngine {
     }
 
     if (ctx.state !== "running") {
-      await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+      await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 1200))]);
+      if (ctx.state !== "running") {
+        await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
+      }
     }
     if (this.voiceToken !== myToken) return;
     if (ctx.state !== "running") {
@@ -922,7 +925,10 @@ class LabAudioEngine {
     const ctx = this.ensureContext();
     if (!ctx || !this.voiceGain) return false;
     if (ctx.state !== "running") {
-      await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+      await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 1200))]);
+      if (ctx.state !== "running") {
+        await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
+      }
     }
     if (!this.channelLock.isActive(myToken) || this.voiceToken !== myToken) return false;
     if (ctx.state !== "running") {
