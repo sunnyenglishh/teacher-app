@@ -52366,10 +52366,10 @@
   "nanhe_guru_sting": {
     "file": "/audio/nanhe_guru_sting.mp3",
     "text": "नन्हे गुरु!",
-    "duration": 1.2,
+    "duration": 8.5,
     "lang": "hi",
-    "voice": "Ahana",
-    "model": "maya2-native",
-    "engine": "maya2-native"
+    "voice": "ChildJingle",
+    "model": "custom-jingle",
+    "engine": "custom-jingle"
   }
 }
