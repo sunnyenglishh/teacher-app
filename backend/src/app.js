@@ -36,40 +36,66 @@ import {
   renderLoginHtml,
 } from "./admin/auth.js";
 
+import {
+  checkRateLimit,
+  getSecurityHeaders,
+  isValidChildId,
+  resolveCorsOrigin,
+} from "./middleware/security.js";
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let raw = "";
+    let tooLarge = false;
     req.on("data", (chunk) => {
+      if (tooLarge) return;
       raw += chunk;
-      if (raw.length > 256_000) reject(new Error("Payload too large"));
+      if (raw.length > ENV.MAX_BODY_BYTES) {
+        tooLarge = true;
+        const err = new Error("Payload too large");
+        err.statusCode = 413;
+        reject(err);
+      }
     });
     req.on("end", () => {
+      if (tooLarge) return;
       if (!raw) return resolve({});
       try {
         resolve(JSON.parse(raw));
       } catch {
-        reject(new Error("Invalid JSON body"));
+        const err = new Error("Invalid JSON body");
+        err.statusCode = 400;
+        reject(err);
       }
     });
     req.on("error", reject);
   });
 }
 
-function sendJson(res, status, payload) {
-  res.writeHead(status, {
+function sendJson(res, status, payload, req = null, extraHeaders = {}) {
+  const allowOrigin = req ? resolveCorsOrigin(req, ENV.ALLOWED_ORIGINS) : "";
+  const headers = {
     "Content-Type": "application/json; charset=utf-8",
-    "Access-Control-Allow-Origin": ENV.CORS_ORIGIN,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
     "Cache-Control": "no-store",
-  });
+    ...getSecurityHeaders(),
+    ...(allowOrigin ? { "Access-Control-Allow-Origin": allowOrigin, Vary: "Origin" } : {}),
+    ...extraHeaders,
+  };
+  res.writeHead(status, headers);
   res.end(JSON.stringify(payload));
 }
 
 export async function handleRequest(req, res) {
-    if (req.method === "OPTIONS") {
-    res.writeHead(204, {
-      "Access-Control-Allow-Origin": ENV.CORS_ORIGIN,
+  // Enforce request timeout to guard against slowloris/hung requests
+  if (typeof req.setTimeout === "function") {
+    req.setTimeout(ENV.REQUEST_TIMEOUT_MS);
+  }
+  const allowOrigin = resolveCorsOrigin(req, ENV.ALLOWED_ORIGINS);
+
+  if (req.method === "OPTIONS") {
+    res.writeHead(allowOrigin || !req.headers?.origin ? 204 : 403, {
+      ...getSecurityHeaders(),
+      ...(allowOrigin ? { "Access-Control-Allow-Origin": allowOrigin, Vary: "Origin" } : {}),
       "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     });
@@ -79,6 +105,26 @@ export async function handleRequest(req, res) {
 
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const p = url.pathname.replace(/\/+$/, "") || "/";
+
+  // Tiered rate limiting (returns 429 + Retry-After)
+  const tier =
+    p === "/api/admin/login"
+      ? "login"
+      : p.startsWith("/api/admin/") || p === "/admin"
+        ? "admin"
+        : req.method === "POST" || req.method === "DELETE"
+          ? "write"
+          : "read";
+  const rl = checkRateLimit(req, tier);
+  if (!rl.allowed) {
+    return sendJson(
+      res,
+      429,
+      { ok: false, error: "Too many requests. Please slow down." },
+      req,
+      { "Retry-After": String(rl.retryAfterSec) }
+    );
+  }
 
   try {
     if (req.method === "POST" && p === "/api/admin/login") {
@@ -314,7 +360,8 @@ export async function handleRequest(req, res) {
       res.writeHead(200, {
         "Content-Type": "audio/mpeg",
         "Content-Length": buf.length,
-        "Access-Control-Allow-Origin": ENV.CORS_ORIGIN,
+        ...getSecurityHeaders(),
+        ...(allowOrigin ? { "Access-Control-Allow-Origin": allowOrigin, Vary: "Origin" } : {}),
         "X-Sample-File": path.basename(abs),
         "Cache-Control": "no-store",
       });
@@ -343,24 +390,36 @@ export async function handleRequest(req, res) {
 
     if (req.method === "GET" && p.startsWith("/api/progress/")) {
       const childId = decodeURIComponent(p.slice("/api/progress/".length));
+      if (!isValidChildId(childId)) {
+        return sendJson(res, 400, { ok: false, error: "Invalid childId format" }, req);
+      }
       const r = await handleGetProgress(childId);
-      return sendJson(res, r.status, r.body);
+      return sendJson(res, r.status, r.body, req);
     }
 
     if (req.method === "POST" && p === "/api/progress") {
       const body = await readBody(req);
+      if (!body || typeof body !== "object" || !isValidChildId(body.childId)) {
+        return sendJson(res, 400, { ok: false, error: "Invalid progress payload or childId" }, req);
+      }
       const r = await handlePostProgress(body);
-      return sendJson(res, r.status, r.body);
+      return sendJson(res, r.status, r.body, req);
     }
 
     if (req.method === "POST" && p === "/api/reports") {
       const body = await readBody(req);
       const r = handlePostBugReport(body, req);
-      return sendJson(res, r.status, r.body);
+      return sendJson(res, r.status, r.body, req);
     }
 
-    return sendJson(res, 404, { ok: false, error: `Route not found: ${req.method} ${p}` });
+    return sendJson(res, 404, { ok: false, error: "Route not found" }, req);
   } catch (err) {
-    return sendJson(res, 500, { ok: false, error: err?.message || "Internal server error" });
+    const code = Number(err?.statusCode);
+    if (code === 400 || code === 413) {
+      return sendJson(res, code, { ok: false, error: code === 413 ? "Payload too large" : "Invalid request body" }, req);
+    }
+    // Never leak stack traces, raw DB errors, or child PII to clients
+    console.error("[backend_error]", req.method, p, err?.name || "Error");
+    return sendJson(res, 500, { ok: false, error: "Internal server error" }, req);
   }
 }
