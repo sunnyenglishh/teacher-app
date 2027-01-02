@@ -57,3 +57,6 @@ key.properties
 android/local.properties
 *.apk
 *.aab
+
+__pycache__/
+*.pyc
