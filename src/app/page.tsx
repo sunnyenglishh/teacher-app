@@ -1439,7 +1439,6 @@ export default function VaigyanikUnclePage() {
                           disabled={
                             !isRevealed ||
                             !allSpoken ||
-                            isBusy ||
                             selectedOption === currentQ.answer ||
                             phase === "solved" ||
                             phase === "explaining" ||
