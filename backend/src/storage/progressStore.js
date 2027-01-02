@@ -24,10 +24,14 @@ class ProgressStore {
   }
 
   _write() {
-    fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
-    const tmp = `${this.filePath}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(this.db, null, 2), "utf-8");
-    fs.renameSync(tmp, this.filePath);
+    try {
+      fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
+      const tmp = `${this.filePath}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(this.db, null, 2), "utf-8");
+      fs.renameSync(tmp, this.filePath);
+    } catch {
+      // Keep the in-memory record if the JSON file cannot be written.
+    }
   }
 
   _empty(childId) {

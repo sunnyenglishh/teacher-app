@@ -38,7 +38,11 @@ export class BugReportStore {
     } catch {
       // Fall through to safe initialization
     }
-    this._writeData([]);
+    try {
+      this._writeData([]);
+    } catch {
+      // Read-only host: keep an empty in-memory list instead of crashing import.
+    }
     return [];
   }
 
@@ -50,7 +54,11 @@ export class BugReportStore {
   }
 
   _write() {
-    this._writeData(this.reports);
+    try {
+      this._writeData(this.reports);
+    } catch {
+      // Keep the in-memory list if the JSON file cannot be written.
+    }
   }
 
   listAll({ status = "", category = "" } = {}) {
