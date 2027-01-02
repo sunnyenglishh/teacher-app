@@ -350,7 +350,14 @@ export function renderAdminHtml() {
               <h2 class="text-sm font-bold text-white">Active Users, Installs &amp; Child Progress</h2>
               <p id="pSummaryMeta" class="text-[11px] text-slate-400">Loading user stats...</p>
             </div>
-            <button onclick="loadProgress()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800">Refresh</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200">
+                <input id="pOnlyEngaged" type="checkbox" onchange="pPage=1;renderProgressPage()" class="accent-emerald-400" />
+                <span>Hide 0-Answer Bots</span>
+              </label>
+              <button id="pAutoBtn" onclick="toggleProgressAuto()" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300">🟢 Live 10s: ON</button>
+              <button onclick="loadProgress()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800">Refresh</button>
+            </div>
           </div>
 
 
@@ -371,6 +378,13 @@ export function renderAdminHtml() {
                 </thead>
                 <tbody id="pBody" class="divide-y divide-slate-800/70"></tbody>
               </table>
+            </div>
+            <div id="pPager" class="flex items-center justify-between border-t border-slate-800 bg-slate-950/40 px-4 py-2.5 text-xs text-slate-300">
+              <span id="pPageInfo">Page 1 / 1</span>
+              <div class="flex items-center gap-2">
+                <button id="pPrevBtn" onclick="if(pPage>1){pPage--;renderProgressPage()}" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 font-semibold hover:bg-slate-800 disabled:opacity-40">← Prev</button>
+                <button id="pNextBtn" onclick="pPage++;renderProgressPage()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 font-semibold hover:bg-slate-800 disabled:opacity-40">Next →</button>
+              </div>
             </div>
           </div>
         </section>
@@ -858,29 +872,69 @@ export function renderAdminHtml() {
       showToast('Colab sync command copied for ' + teacherId + ' (' + voice + ')!');
     }
 
-    async function loadProgress() {
-      const res = await fetch('/api/admin/progress');
-      const data = await res.json();
-      const list = data.children || [];
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const activeToday = list.filter(c => String(c.lastSeenAt || c.updatedAt || '').slice(0, 10) === todayIso).length;
-      const androidCount = list.filter(c => c.platform === 'android').length;
-      const webCount = list.length - androidCount;
-      const metaEl = document.getElementById('pSummaryMeta');
-      if (metaEl) {
-        metaEl.textContent = 'Total Users: ' + list.length + ' · Active Today: ' + activeToday + ' · Android: ' + androidCount + ' · Web: ' + webCount;
+    let pAllChildren = [];
+    let pPage = 1;
+    const P_PAGE_SIZE = 15;
+    let pAutoEnabled = true;
+    let pAutoTimer = null;
+
+    function toggleProgressAuto() {
+      pAutoEnabled = !pAutoEnabled;
+      const btn = document.getElementById('pAutoBtn');
+      if (btn) {
+        btn.textContent = pAutoEnabled ? '🟢 Live 10s: ON' : '⚪ Live 10s: OFF';
+        btn.className = pAutoEnabled
+          ? 'rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300'
+          : 'rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-slate-400';
       }
-      document.getElementById('pBody').innerHTML = list.length
-        ? list.map(c => {
+      if (!pAutoEnabled && pAutoTimer) { clearInterval(pAutoTimer); pAutoTimer = null; }
+      if (pAutoEnabled) ensureProgressAutoTimer();
+    }
+
+    function ensureProgressAutoTimer() {
+      if (pAutoTimer || !pAutoEnabled) return;
+      pAutoTimer = setInterval(() => {
+        const panel = document.getElementById('tab-progress');
+        if (panel && !panel.classList.contains('hidden')) {
+          void loadProgress(true);
+        }
+      }, 10000);
+    }
+
+    function renderProgressPage() {
+      const onlyEngaged = Boolean(document.getElementById('pOnlyEngaged')?.checked);
+      const filtered = onlyEngaged
+        ? pAllChildren.filter(c => (c.totalAnswered || 0) > 0 || Boolean(c.displayName) || c.platform === 'android')
+        : pAllChildren;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / P_PAGE_SIZE));
+      if (pPage > totalPages) pPage = totalPages;
+      const start = (pPage - 1) * P_PAGE_SIZE;
+      const slice = filtered.slice(start, start + P_PAGE_SIZE);
+      const nowMs = Date.now();
+
+      const infoEl = document.getElementById('pPageInfo');
+      if (infoEl) infoEl.textContent = 'Page ' + pPage + ' / ' + totalPages + ' (' + filtered.length + ' shown)';
+      const prevBtn = document.getElementById('pPrevBtn');
+      const nextBtn = document.getElementById('pNextBtn');
+      if (prevBtn) prevBtn.disabled = pPage <= 1;
+      if (nextBtn) nextBtn.disabled = pPage >= totalPages;
+
+      document.getElementById('pBody').innerHTML = slice.length
+        ? slice.map(c => {
             const loc = [c.city, c.region, c.country].filter(Boolean).join(', ') || '—';
+            const ts = Date.parse(c.lastSeenAt || c.updatedAt || '');
+            const isLive = Number.isFinite(ts) && (nowMs - ts) <= 5 * 60 * 1000;
+            const liveBadge = isLive
+              ? '<span class="ml-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>LIVE</span>'
+              : '';
             const label = c.displayName
-              ? '<div class="font-bold text-white">' + escHtml(c.displayName) + '</div><div class="text-[10px] font-mono text-slate-400">' + escHtml(c.childId) + '</div>'
-              : '<div class="font-bold text-white">' + escHtml(c.childId) + '</div>';
+              ? '<div class="font-bold text-white">' + escHtml(c.displayName) + liveBadge + '</div><div class="text-[10px] font-mono text-slate-400">' + escHtml(c.childId) + '</div>'
+              : '<div class="font-bold text-white">' + escHtml(c.childId) + liveBadge + '</div>';
             const plat = c.platform === 'android'
               ? '<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">Android</span>'
               : '<span class="rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">' + escHtml(c.platform || 'web') + '</span>';
-            const seen = c.lastSeenAt || c.updatedAt ? new Date(c.lastSeenAt || c.updatedAt).toLocaleString() : '—';
-            return '<tr class="hover:bg-slate-800/40">' +
+            const seen = Number.isFinite(ts) ? new Date(ts).toLocaleString() : '—';
+            return '<tr class="hover:bg-slate-800/40' + (isLive ? ' bg-emerald-950/20' : '') + '">' +
               '<td class="px-4 py-3">' + label + '</td>' +
               '<td class="px-4 py-3 text-slate-300">' + escHtml(loc) + '</td>' +
               '<td class="px-4 py-3">' + plat + '</td>' +
@@ -892,6 +946,30 @@ export function renderAdminHtml() {
             '</tr>';
           }).join('')
         : '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No child names or progress recorded yet.</td></tr>';
+    }
+
+    async function loadProgress(silent) {
+      ensureProgressAutoTimer();
+      const res = await fetch('/api/admin/progress');
+      const data = await res.json();
+      const list = (data.children || []).slice().sort((a, b) =>
+        String(b.lastSeenAt || b.updatedAt || '').localeCompare(String(a.lastSeenAt || a.updatedAt || ''))
+      );
+      pAllChildren = list;
+      const nowMs = Date.now();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const liveNow = list.filter(c => {
+        const ts = Date.parse(c.lastSeenAt || c.updatedAt || '');
+        return Number.isFinite(ts) && (nowMs - ts) <= 5 * 60 * 1000;
+      }).length;
+      const activeToday = list.filter(c => String(c.lastSeenAt || c.updatedAt || '').slice(0, 10) === todayIso).length;
+      const androidCount = list.filter(c => c.platform === 'android').length;
+      const webCount = list.length - androidCount;
+      const metaEl = document.getElementById('pSummaryMeta');
+      if (metaEl) {
+        metaEl.textContent = '🟢 Live (5m): ' + liveNow + ' · Total Users: ' + list.length + ' · Active Today: ' + activeToday + ' · Android: ' + androidCount + ' · Web: ' + webCount;
+      }
+      renderProgressPage();
     }
 
     function copyNameAudioPrompt(name) {

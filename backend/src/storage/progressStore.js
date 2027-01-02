@@ -232,7 +232,7 @@ class ProgressStore {
     return this._persistRecord(rec);
   }
 
-  async listAllChildren(limit = 50) {
+  async listAllChildren(limit = 200) {
     const pool = await ensureProgressAndReportsTables();
     if (pool) {
       const { rows } = await pool.query(

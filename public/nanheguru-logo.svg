@@ -9,6 +9,12 @@
     <linearGradient id="ng-logo-skin" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#EDB27D"/><stop offset="1" stop-color="#CC8655"/>
     </linearGradient>
+    <radialGradient id="ng-logo-glow">
+      <stop offset="0" stop-color="#FFF9E8"/><stop offset=".5" stop-color="#F3E9B8" stop-opacity=".85"/><stop offset="1" stop-color="#F3E9B8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ng-logo-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#059669"/>
+    </linearGradient>
   </defs>
 
   <g id="bg"><rect width="512" height="512" fill="url(#ng-logo-night)"/></g>
@@ -16,6 +22,9 @@
   <g id="fg">
     <!-- sun -->
     <circle cx="256" cy="220" r="150" fill="url(#ng-logo-sun)"/>
+
+    <!-- shoulders -->
+    <path fill="#2B9BE0" d="M144 416Q152 316 256 310Q360 316 368 416Q256 440 144 416Z"/>
 
     <!-- head -->
     <circle cx="160" cy="236" r="20" fill="#CC8655"/>
@@ -25,22 +34,27 @@
     <path fill="#1D1426" d="M236 126C228 90 262 68 300 82C276 90 270 106 284 124Z"/>
 
     <!-- face -->
-    <ellipse cx="220" cy="232" rx="15" ry="19" fill="#1D1426"/>
-    <ellipse cx="292" cy="232" rx="15" ry="19" fill="#1D1426"/>
-    <circle cx="226" cy="225" r="6" fill="#FFF"/>
-    <circle cx="298" cy="225" r="6" fill="#FFF"/>
+    <ellipse cx="220" cy="236" rx="15" ry="19" fill="#1D1426"/>
+    <ellipse cx="292" cy="236" rx="15" ry="19" fill="#1D1426"/>
+    <circle cx="226" cy="233" r="6" fill="#FFF"/>
+    <circle cx="298" cy="233" r="6" fill="#FFF"/>
     <circle cx="192" cy="262" r="15" fill="#F07C6C" opacity=".55"/>
     <circle cx="320" cy="262" r="15" fill="#F07C6C" opacity=".55"/>
     <path fill="#7A2233" d="M226 262Q256 270 286 262Q280 296 256 296Q232 296 226 262Z"/>
 
-    <!-- book -->
-    <path fill="#10B981" stroke="#10B981" stroke-width="16" stroke-linejoin="round" d="M112 310Q188 282 256 322Q324 282 400 310V386Q324 368 256 414Q188 368 112 386Z"/>
-    <path fill="#FFF9E8" d="M128 308Q192 290 250 326V390Q192 354 128 368Z"/>
-    <path fill="#F3E9B8" d="M384 308Q320 290 262 326V390Q320 354 384 368Z"/>
+    <!-- phone and glow -->
+    <ellipse cx="256" cy="362" rx="112" ry="100" fill="url(#ng-logo-glow)"/>
+    <rect x="196" y="306" width="120" height="136" rx="24" fill="url(#ng-logo-screen)" stroke="#0C1220" stroke-width="14"/>
+    <path fill="#FFCB33" stroke="#FFF9E8" stroke-width="7" stroke-linejoin="round" d="M256 330L269 358L299 361L277 382L283 412L256 397L229 412L235 382L213 361L243 358Z"/>
 
     <!-- hands -->
-    <circle cx="116" cy="350" r="22" fill="#E0A06D"/>
-    <circle cx="396" cy="350" r="22" fill="#E0A06D"/>
+    <circle cx="190" cy="392" r="23" fill="#E0A06D"/>
+    <circle cx="322" cy="392" r="23" fill="#E0A06D"/>
+
+    <!-- learning sparks rising from the phone -->
+    <circle cx="352" cy="326" r="10" fill="#FFB800"/>
+    <circle cx="380" cy="290" r="14" fill="#FFCB33"/>
+    <path fill="#FFF9E8" stroke="#0C1220" stroke-width="7" stroke-linejoin="round" d="M402 206Q409 234 434 241Q409 248 402 276Q395 248 370 241Q395 234 402 206Z"/>
 
     <!-- spark of curiosity -->
     <path fill="#FFF9E8" stroke="#0C1220" stroke-width="8" stroke-linejoin="round" d="M374 96Q382 128 414 136Q382 144 374 176Q366 144 334 136Q366 128 374 96Z"/>
