@@ -260,23 +260,23 @@ export function handleAdminActivateDialogue(body) {
   };
 }
 
-export function handleAdminListReports(url) {
+export async function handleAdminListReports(url) {
   const status = url?.searchParams?.get("status") || "";
   const category = url?.searchParams?.get("category") || "";
-  const reports = bugReportStore.listAll({ status, category });
+  const reports = await bugReportStore.listAll({ status, category });
   return {
     status: 200,
     body: {
       ok: true,
       count: reports.length,
-      openCount: bugReportStore.countOpen(),
+      openCount: await bugReportStore.countOpen(),
       reports,
     },
   };
 }
 
-export function handleAdminResolveReport(body) {
-  const result = bugReportStore.resolveReport(body?.id, body?.status || "resolved");
+export async function handleAdminResolveReport(body) {
+  const result = await bugReportStore.resolveReport(body?.id, body?.status || "resolved");
   if (!result.ok) {
     return { status: result.status || 400, body: { ok: false, error: result.error } };
   }
@@ -285,7 +285,7 @@ export function handleAdminResolveReport(body) {
     body: {
       ok: true,
       report: result.report,
-      openCount: bugReportStore.countOpen(),
+      openCount: await bugReportStore.countOpen(),
     },
   };
 }

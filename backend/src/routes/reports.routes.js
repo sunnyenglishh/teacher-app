@@ -28,7 +28,7 @@ function checkRateLimit(req) {
   return true;
 }
 
-export function handlePostBugReport(body, req) {
+export async function handlePostBugReport(body, req) {
   if (!checkRateLimit(req)) {
     return {
       status: 429,
@@ -84,7 +84,7 @@ export function handlePostBugReport(body, req) {
   const country = typeof rawCountry === "string" ? rawCountry.trim().slice(0, 16) : null;
 
   // Strictly allowlist non-PII technical + coarse geo fields only
-  const result = bugReportStore.createReport({
+  const result = await bugReportStore.createReport({
     category,
     message: trimmedMsg,
     teacher: body.teacher,

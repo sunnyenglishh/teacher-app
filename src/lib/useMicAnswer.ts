@@ -313,7 +313,7 @@ export function useMicAnswer() {
       }
 
       try {
-        // 1) Only probe backend Sarvam proxy when NEXT_PUBLIC_BACKEND_URL is configured (or localhost dev)!
+        // 1) Probe backend Sarvam proxy via the shared backend URL helper.
         const backendBase = getBackendBaseUrl();
         let useBackendStt = false;
         if (backendBase) {

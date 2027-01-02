@@ -1,19 +1,30 @@
 /**
  * Lightweight Frontend <-> Supabase Backend API client.
- * - Uses NEXT_PUBLIC_BACKEND_URL when configured (or http://localhost:4000 on local dev).
+ * - Uses NEXT_PUBLIC_BACKEND_URL when configured.
+ * - Local dev falls back to http://localhost:4000.
+ * - Production falls back to the live backend so reports/progress still sync
+ *   when the frontend was built without NEXT_PUBLIC_BACKEND_URL.
  * - Always fails gracefully so offline PWA playback & local JSON fallback NEVER break.
  * - Uses an anonymous device-local childId (zero PII — COPPA & Play Store Families compliant).
  */
 
 const DEFAULT_LOCAL_BACKEND = "http://localhost:4000";
+const DEFAULT_PROD_BACKEND = "https://teacher-app-backend-omega.vercel.app";
 
-export function getBackendBaseUrl(): string | null {
+function isLocalDevHost(): boolean {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1";
+}
+
+/** Single resolver for every frontend call to the Node backend. */
+export function getBackendBaseUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_BACKEND_URL?.trim();
   if (envUrl) return envUrl.replace(/\/+$/, "");
-  if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+  if (process.env.NODE_ENV === "development" || isLocalDevHost()) {
     return DEFAULT_LOCAL_BACKEND;
   }
-  return null;
+  return DEFAULT_PROD_BACKEND;
 }
 
 export function getSavedChildName(): string {
