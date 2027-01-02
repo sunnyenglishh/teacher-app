@@ -75,7 +75,15 @@ export function handlePostBugReport(body, req) {
     };
   }
 
-  // Strictly allowlist non-PII technical fields only (COPPA / Play Store Families safe)
+  // Extract coarse non-PII geo headers provided by Vercel edge (never store raw IP).
+  const rawCity = req?.headers?.["x-vercel-ip-city"];
+  const rawRegion = req?.headers?.["x-vercel-ip-country-region"];
+  const rawCountry = req?.headers?.["x-vercel-ip-country"];
+  const city = typeof rawCity === "string" ? decodeURIComponent(rawCity).trim().slice(0, 64) : null;
+  const region = typeof rawRegion === "string" ? rawRegion.trim().slice(0, 32) : null;
+  const country = typeof rawCountry === "string" ? rawCountry.trim().slice(0, 16) : null;
+
+  // Strictly allowlist non-PII technical + coarse geo fields only
   const result = bugReportStore.createReport({
     category,
     message: trimmedMsg,
@@ -84,6 +92,9 @@ export function handlePostBugReport(body, req) {
     questionId: body.questionId,
     screen: body.screen,
     appVersion: body.appVersion,
+    city: city || null,
+    region: region || null,
+    country: country || null,
   });
 
   if (!result.ok) {

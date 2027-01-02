@@ -70,3 +70,23 @@ create table if not exists public.rate_limits (
 create index if not exists idx_rate_limits_reset_at on public.rate_limits (reset_at);
 
 alter table public.rate_limits enable row level security;
+
+create table if not exists public.bug_reports (
+  id text primary key,
+  created_at timestamptz not null default now(),
+  category text not null,
+  message text not null,
+  teacher text default 'unknown',
+  lang text default 'hi',
+  question_id text,
+  screen text default 'unknown',
+  app_version text default '0.1.0',
+  city text,
+  region text,
+  country text,
+  status text not null default 'open' check (status in ('open', 'resolved'))
+);
+
+create index if not exists idx_bug_reports_created_at on public.bug_reports (created_at desc);
+
+alter table public.bug_reports enable row level security;

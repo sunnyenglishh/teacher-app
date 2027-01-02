@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { ENV } from "../config/env.js";
+import { getSupabaseClient } from "../config/supabase.js";
 
 export const VALID_REPORT_CATEGORIES = new Set(["audio", "3d", "question", "slate", "other"]);
 export const VALID_REPORT_STATUSES = new Set(["open", "resolved"]);
@@ -102,6 +103,10 @@ export class BugReportStore {
     const screen = cleanText(payload.screen, 40) || "unknown";
     const appVersion = cleanText(payload.appVersion, 32) || "0.1.0";
 
+    const city = cleanText(payload.city, 64) || null;
+    const region = cleanText(payload.region, 32) || null;
+    const country = cleanText(payload.country, 16) || null;
+
     const record = {
       id: makeReportId(),
       createdAt: new Date().toISOString(),
@@ -112,6 +117,9 @@ export class BugReportStore {
       questionId,
       screen,
       appVersion,
+      city,
+      region,
+      country,
       status: "open",
     };
 
@@ -120,6 +128,30 @@ export class BugReportStore {
       this.reports = this.reports.slice(0, MAX_STORED_REPORTS);
     }
     this._write();
+
+    // Best-effort sync to Supabase PostgreSQL so mobile & web reports share one DB
+    const sb = getSupabaseClient();
+    if (sb) {
+      sb.from("bug_reports")
+        .upsert({
+          id: record.id,
+          created_at: record.createdAt,
+          category: record.category,
+          message: record.message,
+          teacher: record.teacher,
+          lang: record.lang,
+          question_id: record.questionId,
+          screen: record.screen,
+          app_version: record.appVersion,
+          city: record.city,
+          region: record.region,
+          country: record.country,
+          status: record.status,
+        })
+        .then(() => {})
+        .catch(() => {});
+    }
+
     return { ok: true, report: record };
   }
 
