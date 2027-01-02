@@ -69,8 +69,8 @@ export default function NanheGuruLoader({
       };
     }
 
-    const fade = window.setTimeout(() => setLeaving(true), 1500);
-    const end = window.setTimeout(() => done.current?.(), 1800);
+    const fade = window.setTimeout(() => setLeaving(true), 350);
+    const end = window.setTimeout(() => done.current?.(), 650);
     return () => {
       clearTimeout(fade);
       clearTimeout(end);
@@ -81,7 +81,7 @@ export default function NanheGuruLoader({
     const tick = () => {
       const started = bornAt.current ?? performance.now();
       const elapsed = Math.max(0, performance.now() - started);
-      const elapsedFloor = firstLaunch ? Math.min(1, elapsed / 5000) : 0;
+      const elapsedFloor = firstLaunch ? Math.min(1, elapsed / 2600) : 0;
       const realTarget = ready ? 1 : Math.min(0.99, Math.max(0, progress));
       const target = ready
         ? 1
@@ -91,7 +91,8 @@ export default function NanheGuruLoader({
 
       setDisplayedProgress((current) => {
         if (target <= current) return current;
-        const next = current + (target - current) * 0.045;
+        if (target - current <= 0.015) return target;
+        const next = current + (target - current) * 0.18;
         return Math.min(target, Math.max(current, next));
       });
     };
