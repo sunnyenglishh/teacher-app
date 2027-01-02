@@ -209,6 +209,10 @@ function WritingSlateInner({
       const clipId = `slate_${speaker}_${kind}_${lang}`;
       audioEngine.unlockAudio();
       audioEngine.stopVoice();
+      if (audioEngine.getEntry(clipId)) {
+        void audioEngine.playClip(clipId).catch(() => {});
+        return;
+      }
       void audioEngine
         .loadShard(characterId, lang)
         .then(() => {
@@ -221,6 +225,23 @@ function WritingSlateInner({
     },
     [characterId, lang]
   );
+
+  // Immediately prefetch all 3 slate voice clips on mount so feedback plays with 0ms network lag
+  useEffect(() => {
+    const speaker =
+      characterId === "guddi"
+        ? "guddi"
+        : characterId === "sheru"
+          ? "sheru"
+          : characterId === "meethi_madam"
+            ? "meethi"
+            : "satvik";
+    const ids = ["start", "good", "retry"].map((k) => `slate_${speaker}_${k}_${lang}`);
+    void audioEngine
+      .loadShard(characterId, lang)
+      .then(() => audioEngine.prefetchClipIds(ids))
+      .catch(() => {});
+  }, [characterId, lang]);
   const [eraseFlash, setEraseFlash] = useState(false);
   const [teacherCheer, setTeacherCheer] = useState(false);
   const [demoRunning, setDemoRunning] = useState(false);
@@ -722,10 +743,10 @@ function WritingSlateInner({
   const scheduleEvaluation = useCallback(
     (strokesNow: Pt[][]) => {
       cancelEvalTimer();
-      const baseMs = ageBand === "3-4" ? 2500 : 1800;
+      const baseMs = ageBand === "3-4" ? 1100 : 850;
       const waitMs =
         glyph.strokes.length > 1 && strokesNow.length < glyph.strokes.length
-          ? Math.max(baseMs, 4000)
+          ? Math.max(baseMs, 2200)
           : baseMs;
       evalTimerRef.current = setTimeout(() => {
         evalTimerRef.current = null;

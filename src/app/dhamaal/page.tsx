@@ -873,31 +873,19 @@ export default function DhamaalPage() {
               </div>
             ) : (
               <div className="flex w-full flex-col items-center gap-2">
-                {/* Active Mic Visual Indicator OR Friendly Fallback Button */}
-                {showFallbackButton ? (
-                  <button
-                    type="button"
-                    onClick={handleManualConfirm}
-                    className="toy-btn inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl [--toy-shadow:#b45309] bg-amber-400 px-5 py-3 text-base sm:text-lg font-black text-slate-950 shadow-xl cursor-pointer"
-                  >
-                    <Check className="h-6 w-6 stroke-[3]" aria-hidden="true" />
-                    <span>
-                      {lang === "hi" ? "मैंने बोल दिया ✓" : "I Said It ✓"}
-                    </span>
-                  </button>
-                ) : (
-                  <div
-                    className={`flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl border-2 px-4 py-2.5 text-sm sm:text-base font-black transition-all ${
-                      phase === "listening"
-                        ? "border-emerald-400 bg-emerald-500/20 text-emerald-100 shadow-[0_0_24px_rgba(52,211,153,0.3)]"
-                        : phase === "celebrating"
-                          ? "border-amber-400 bg-amber-400/20 text-amber-100"
-                          : "border-slate-700 bg-[#172038] text-slate-200"
-                    }`}
-                  >
-                    <Mic
-                      className={`h-5 w-5 ${
-                        phase === "listening" ? "text-emerald-300 animate-pulse" : "text-slate-400"
+                {/* Strictly mic-only: no manual skip/bypass button */}
+                <div
+                  className={`flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl border-2 px-4 py-2.5 text-sm sm:text-base font-black transition-all ${
+                    phase === "listening"
+                      ? "border-emerald-400 bg-emerald-500/20 text-emerald-100 shadow-[0_0_24px_rgba(52,211,153,0.3)]"
+                      : phase === "celebrating"
+                        ? "border-amber-400 bg-amber-400/20 text-amber-100"
+                        : "border-slate-700 bg-[#172038] text-slate-200"
+                  }`}
+                >
+                  <Mic
+                    className={`h-5 w-5 ${
+                      phase === "listening" ? "text-emerald-300 animate-pulse" : "text-slate-400"
                       }`}
                       aria-hidden="true"
                     />
@@ -919,7 +907,6 @@ export default function DhamaalPage() {
                               : "Let's try once more..."}
                     </span>
                   </div>
-                )}
 
                 {/* Secondary row: Replay current number */}
                 <button
