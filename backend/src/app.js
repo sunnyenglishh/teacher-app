@@ -91,6 +91,12 @@ export async function handleRequest(req, res) {
     req.setTimeout(ENV.REQUEST_TIMEOUT_MS);
   }
   const allowOrigin = resolveCorsOrigin(req, ENV.ALLOWED_ORIGINS);
+  // Apply CORS once so every later writeHead/sendJson path inherits ACAO,
+  // including routes that forget to pass req into sendJson.
+  if (allowOrigin) {
+    res.setHeader("Access-Control-Allow-Origin", allowOrigin);
+    res.setHeader("Vary", "Origin");
+  }
 
   if (req.method === "OPTIONS") {
     res.writeHead(allowOrigin || !req.headers?.origin ? 204 : 403, {
