@@ -92,6 +92,7 @@ export function LevelMap({
   const [chapterNum, setChapterNum] = useState<number>(() => initialChapter ?? 1);
   const [progress, setProgress] = useState(() => loadWorldProgress());
   const [wiggleLevel, setWiggleLevel] = useState<number | null>(null);
+  const [lockedToast, setLockedToast] = useState<string | null>(null);
   const [badgesOpen, setBadgesOpen] = useState(false);
   const currentRef = useRef<HTMLDivElement | null>(null);
 
@@ -144,9 +145,18 @@ export function LevelMap({
 
   const handleLockedTap = (globalNum: number) => {
     setWiggleLevel(globalNum);
+    const prevNum = Math.max(1, globalNum - 1);
+    const msg =
+      lang === "hi"
+        ? `🔒 पहले लेवल ${prevNum} पूरा करें!`
+        : `🔒 Complete Level ${prevNum} first!`;
+    setLockedToast(msg);
     window.setTimeout(() => {
       setWiggleLevel((prev) => (prev === globalNum ? null : prev));
     }, 420);
+    window.setTimeout(() => {
+      setLockedToast((prev) => (prev === msg ? null : prev));
+    }, 2200);
   };
 
   // Gentle world-themed ambient gradient (pure CSS, zero image/3D RAM overhead!)
@@ -488,6 +498,16 @@ export function LevelMap({
           })}
         </div>
       </div>
+
+      {lockedToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-amber-400/50 bg-slate-900/95 px-4 py-2 text-xs font-black text-amber-200 shadow-2xl backdrop-blur-sm whitespace-nowrap"
+        >
+          {lockedToast}
+        </div>
+      )}
 
       {/* Achievements / Badges Drawer (Good Kid, Super Star, Champion, etc.) */}
       {badgesOpen && (
