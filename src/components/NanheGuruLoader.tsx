@@ -88,15 +88,26 @@ export default function NanheGuruLoader({
   const isFinal = percentage >= 90;
   const stingPlayedRef = useRef(false);
 
-  // Play "नन्हे गुरु!" voice sting once as the bulb lights up (gracefully ignores web autoplay block)
+  // Play "नन्हे गुरु!" voice sting once as the bulb lights up; if Chrome blocks autoplay, play on first tap
   useEffect(() => {
     if (stage !== 'after' || stingPlayedRef.current || storyFinished) return;
     stingPlayedRef.current = true;
-    try {
-      const a = new Audio('/audio/nanhe_guru_sting.mp3');
-      a.volume = 0.9;
-      void a.play().catch(() => {});
-    } catch {}
+    const playSting = () => {
+      try {
+        const a = new Audio('/audio/nanhe_guru_sting.mp3');
+        a.volume = 0.9;
+        return a.play();
+      } catch {
+        return Promise.reject();
+      }
+    };
+    void playSting().catch(() => {
+      const unlockAndPlay = () => {
+        window.removeEventListener('pointerdown', unlockAndPlay);
+        void playSting().catch(() => {});
+      };
+      window.addEventListener('pointerdown', unlockAndPlay, { once: true });
+    });
   }, [stage]);
   const copy = COPY[lang];
 
