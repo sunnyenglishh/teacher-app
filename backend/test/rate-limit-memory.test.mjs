@@ -17,10 +17,14 @@ after(async () => {
   await app.close();
 });
 
-test("getClientIp prefers x-real-ip, then the first x-forwarded-for hop", () => {
+test("getClientIp prefers x-vercel-forwarded-for, then x-forwarded-for, then x-real-ip", () => {
   assert.equal(
     getClientIp({
-      headers: { "x-real-ip": "203.0.113.10", "x-forwarded-for": "198.51.100.1, 192.0.2.1" },
+      headers: {
+        "x-vercel-forwarded-for": "203.0.113.10",
+        "x-real-ip": "198.51.100.9",
+        "x-forwarded-for": "198.51.100.1, 192.0.2.1",
+      },
       socket: { remoteAddress: "127.0.0.1" },
     }),
     "203.0.113.10"

@@ -48,7 +48,7 @@ test("Postgres limiter shares counts across in-memory resets and returns 429 + R
     assert.notEqual(res.status, 429, `request ${i + 1} should be allowed`);
   }
 
-  const row = await pool.query("SELECT count, reset_at FROM public.rate_limits WHERE key = $1", [`login:${ip}`]);
+  const row = await pool.query("SELECT count, reset_at FROM public.rate_limits WHERE key = $1", ["login:203.0.0.0/16"]);
   assert.equal(row.rows[0]?.count, max);
 
   // Simulate a second serverless instance with empty memory; Postgres must still block.

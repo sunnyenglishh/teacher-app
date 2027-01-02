@@ -55,17 +55,38 @@ function firstHeaderValue(value) {
 }
 
 export function getClientIp(req) {
-  // Vercel sets x-real-ip to the connecting client. Fall back to the first
-  // x-forwarded-for hop, then the socket address.
-  const realIp = firstHeaderValue(req.headers?.["x-real-ip"]);
-  if (realIp) return realIp.slice(0, 128);
+  // Vercel overwrites these with the connecting public IP. Prefer the
+  // preserved Vercel header, then x-forwarded-for, then x-real-ip.
+  const vercelFwd = firstHeaderValue(req.headers?.["x-vercel-forwarded-for"]);
+  if (vercelFwd) return vercelFwd.split(",")[0].trim().slice(0, 128);
   const fwd = firstHeaderValue(req.headers?.["x-forwarded-for"]);
   if (fwd) {
     const first = fwd.split(",")[0].trim();
     if (first) return first.slice(0, 128);
   }
+  const realIp = firstHeaderValue(req.headers?.["x-real-ip"]);
+  if (realIp) return realIp.slice(0, 128);
   const sock = req.socket?.remoteAddress;
   return sock ? String(sock).slice(0, 128) : "unknown";
+}
+
+function ipv4Octets(ip) {
+  const m = String(ip || "").match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return null;
+  const oct = m.slice(1).map(Number);
+  if (oct.some((n) => n > 255)) return null;
+  return oct;
+}
+
+// Login clients on WARP / rotating NAT change address between requests
+// (prod keys were 104.28.201.x vs 104.28.233.x). Scope login to IPv4 /16
+// so the 5/15m budget still applies. Other tiers stay on the exact IP.
+export function rateLimitClientId(req, tierName = "read") {
+  const ip = getClientIp(req);
+  if (tierName !== "login") return ip;
+  const oct = ipv4Octets(ip);
+  if (!oct) return ip;
+  return `${oct[0]}.${oct[1]}.0.0/16`;
 }
 
 // Sliding-window buckets keyed by "<bucket>:<ip>"
@@ -119,10 +140,17 @@ export function resetRateLimitMemory() {
   buckets.clear();
 }
 
+let loggedRateLimitDbError = false;
+
+function logRateLimitDbError(err) {
+  if (loggedRateLimitDbError) return;
+  loggedRateLimitDbError = true;
+  console.error("[rate_limit_db]", err?.code || err?.name || "Error");
+}
+
 export function checkRateLimitMemory(req, tierName = "read") {
   const tier = RATE_LIMIT_TIERS[tierName] || RATE_LIMIT_TIERS.read;
-  const ip = getClientIp(req);
-  const key = `${tierName}:${ip}`;
+  const key = `${tierName}:${rateLimitClientId(req, tierName)}`;
   const now = Date.now();
   pruneBuckets(now);
 
@@ -196,8 +224,7 @@ async function checkRateLimitPostgres(req, tierName) {
   if (!pool) return null;
 
   const tier = RATE_LIMIT_TIERS[tierName] || RATE_LIMIT_TIERS.read;
-  const ip = getClientIp(req);
-  const key = `${tierName}:${ip}`;
+  const key = `${tierName}:${rateLimitClientId(req, tierName)}`;
 
   const result = await withTimeout(
     (async () => {
@@ -227,7 +254,8 @@ export async function checkRateLimit(req, tierName = "read") {
   try {
     const pgResult = await checkRateLimitPostgres(req, tierName);
     if (pgResult) return pgResult;
-  } catch {
+  } catch (err) {
+    logRateLimitDbError(err);
     // Fail open to the in-memory limiter so a DB blip cannot take the site down.
   }
   return checkRateLimitMemory(req, tierName);
