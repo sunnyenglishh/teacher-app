@@ -35,73 +35,57 @@ const COPY = {
   },
 };
 
+const DURATION_MS = 4800;
+// Module scope: survives a remount, resets on a real page reload.
+// Written only inside effects, so it stays 0 / false on the server.
+let sharedProgress = 0;
+let storyFinished = false;
+
 export default function NanheGuruLoader({
-  progress,
   ready,
   lang = 'hi',
   failed = false,
-  firstLaunch = true,
   onDone,
   onRetry,
 }: Props) {
-  const [displayedProgress, setDisplayedProgress] = useState(0);
+  const [displayedProgress, setDisplayedProgress] = useState(() => sharedProgress);
   const hydrated = useSyncExternalStore(subscribeNoop, getClientTrue, getServerFalse);
   const [leaving, setLeaving] = useState(false);
-  const bornAt = useRef<number | null>(null);
   const done = useRef(onDone);
+  useEffect(() => { done.current = onDone; }, [onDone]);
 
+  // One clock. Never goes backwards, never jumps.
   useEffect(() => {
-    bornAt.current = performance.now();
-  }, []);
-
-  useEffect(() => {
-    done.current = onDone;
-  }, [onDone]);
-
-  useEffect(() => {
-    if (!ready) return;
-    const minShowMs = firstLaunch ? 4800 : 1200;
-    const elapsed = bornAt.current ? performance.now() - bornAt.current : 0;
-    const waitMs = Math.max(firstLaunch ? 350 : 120, Math.round(minShowMs - elapsed));
-    const fade = window.setTimeout(() => setLeaving(true), waitMs);
-    const end = window.setTimeout(() => done.current?.(), waitMs + 320);
-    return () => {
-      clearTimeout(fade);
-      clearTimeout(end);
+    if (failed || storyFinished) return;
+    const cap = ready ? 1 : 0.95;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.max(0, Math.min(now - last, 100));
+      last = now;
+      sharedProgress = Math.min(cap, sharedProgress + dt / DURATION_MS);
+      setDisplayedProgress(sharedProgress);
+      if (sharedProgress < cap) raf = requestAnimationFrame(tick);
     };
-  }, [ready, firstLaunch]);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [ready, failed]);
 
+  // Leave only after the bar has visibly reached 100%.
+  const complete = ready && !failed && displayedProgress >= 1;
   useEffect(() => {
-    const tick = () => {
-      const started = bornAt.current ?? performance.now();
-      const elapsed = Math.max(0, performance.now() - started);
-      const durationMs = firstLaunch ? 4500 : 1100;
-      const timeProgress = Math.min(1, elapsed / durationMs);
-      const loadProgress = ready ? 1 : Math.min(0.95, Math.max(0, progress));
-      // Smooth monotonic 0% -> 100% climb: never jumps straight to 100% or resets back to 0%
-      const target = ready ? timeProgress : Math.min(timeProgress, Math.max(loadProgress, timeProgress * 0.85));
+    if (storyFinished) { done.current?.(); return; }
+    if (!complete) return;
+    const fade = window.setTimeout(() => setLeaving(true), 350);
+    const end = window.setTimeout(() => { storyFinished = true; done.current?.(); }, 670);
+    return () => { clearTimeout(fade); clearTimeout(end); };
+  }, [complete]);
 
-      setDisplayedProgress((current) => {
-        if (target <= current) return current;
-        if (target - current <= 0.015) return target;
-        const next = current + (target - current) * 0.22;
-        return Math.min(target, Math.max(current, next));
-      });
-    };
-
-    tick();
-    const timer = window.setInterval(tick, 50);
-    return () => window.clearInterval(timer);
-  }, [progress, ready, firstLaunch]);
-
-  const percentage = Math.round(displayedProgress * 100);
-  const stage: 'before' | 'transform' | 'after' = !firstLaunch
-    ? 'after'
-    : percentage < 45
-      ? 'before'
-      : percentage < 55
-        ? 'transform'
-        : 'after';
+  // Floor, so "100%" never shows early.
+  const percentage = Math.floor(displayedProgress * 100);
+  const stage: 'before' | 'transform' | 'after' =
+    percentage < 45 ? 'before' : percentage < 55 ? 'transform' : 'after';
+  const isFinal = percentage >= 90;
   const copy = COPY[lang];
 
   let storyText = copy.before;
@@ -111,12 +95,14 @@ export default function NanheGuruLoader({
   const skip = () => {
     if (!ready) return;
     setLeaving(true);
-    window.setTimeout(() => done.current?.(), 300);
+    window.setTimeout(() => { storyFinished = true; done.current?.(); }, 300);
   };
+
+  if (storyFinished) return null;
 
   return (
     <div
-      className={`ng-story ng-story-${stage}${hydrated ? ' ng-hydrated' : ''}${leaving ? ' ng-leaving' : ''}${firstLaunch ? ' ng-play' : ' ng-calm'}`}
+      className={`ng-story ng-story-${stage}${isFinal ? ' ng-final' : ''}${hydrated ? ' ng-hydrated' : ''}${leaving ? ' ng-leaving' : ''} ng-play`}
       role="status"
       aria-live="polite"
       onPointerDown={ready ? skip : undefined}
@@ -535,10 +521,10 @@ const css = `
 .ng-story-copy{min-height:54px;width:min(92vw,430px);margin:0 auto;display:flex;align-items:center;justify-content:center;color:#F3E9B8;font-size:clamp(18px,4.6vw,21px);line-height:1.25;font-weight:800;text-wrap:balance}
 .ng-story-progress{position:relative;width:min(92vw,430px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:start;gap:10px;padding-top:4px}
 .ng-story-bar{position:relative;height:14px;border-radius:999px;background:rgba(243,233,184,.14);overflow:visible}
-.ng-story-bar-fill{position:absolute;inset:0;border-radius:999px;transform-origin:left center;transition:transform .18s ease-out;background:#94a3b8}
+.ng-story-bar-fill{position:absolute;inset:0;border-radius:999px;transform-origin:left center;background:#94a3b8}
 .ng-story-transform .ng-story-bar-fill{background:linear-gradient(90deg,#94a3b8,#FFB800)}
 .ng-story-after .ng-story-bar-fill{background:linear-gradient(90deg,#FFB800,#10B981)}
-.ng-story-bar-runner{position:absolute;inset:0;pointer-events:none;transition:transform .18s ease-out}
+.ng-story-bar-runner{position:absolute;inset:0;pointer-events:none}
 .ng-story-bar-tip{position:absolute;top:-10px;left:-9px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#94a3b8;color:#182140;font-size:10px}
 .ng-story-transform .ng-story-bar-tip{background:#FFB800}
 .ng-story-after .ng-story-bar-tip{background:#10B981;color:#fff}
@@ -553,9 +539,6 @@ const css = `
 
 .ng-fog,.ng-stream,.ng-swoosh,.ng-shade,.ng-phone,.ng-face-tired,.ng-bg-dull{opacity:1}
 .ng-bright,.ng-book,.ng-guru,.ng-sun,.ng-sparkles,.ng-face-happy,.ng-face-wow{opacity:0}
-.ng-calm .ng-fog,.ng-calm .ng-stream,.ng-calm .ng-swoosh,.ng-calm .ng-shade,.ng-calm .ng-phone,.ng-calm .ng-face-tired,.ng-calm .ng-face-wow,.ng-calm .ng-bg-dull{opacity:0}
-.ng-calm .ng-bright,.ng-calm .ng-book,.ng-calm .ng-guru,.ng-calm .ng-sun,.ng-calm .ng-sparkles,.ng-calm .ng-face-happy{opacity:1}
-.ng-calm .ng-head{transform:translateY(-1px)}
 
 .ng-feed{animation:ng-scroll 1.45s linear infinite}
 .ng-drop{opacity:0}
@@ -599,7 +582,6 @@ const css = `
 .ng-play .ng-child{animation:ng-story-bob 5s ease-in-out both}
 .ng-guru-bob{animation:ng-bob 3s ease-in-out infinite}
 .ng-play .ng-guru-arm{animation:ng-wave .8s ease-in-out 2.45s both, ng-wave-idle 2.8s ease-in-out 3.3s infinite}
-.ng-calm .ng-guru-arm{animation:ng-wave-idle 2.8s ease-in-out infinite}
 .ng-spark{animation:ng-twinkle 2.4s ease-in-out infinite}
 .ng-spark-2{animation-delay:.4s}.ng-spark-3{animation-delay:.8s}.ng-spark-4{animation-delay:1.2s}
 .ng-bulb-rays{animation:ng-spin 12s linear infinite}
@@ -613,25 +595,6 @@ const css = `
 .ng-story[data-lang="en"]:not(.ng-hydrated) .ng-story-copy::before{content:"Hours on the phone... what was learnt?";animation-name:ng-css-story-copy-en}
 .ng-story:not(.ng-hydrated) .ng-story-title::before{content:"नन्हे गुरु";position:absolute;opacity:0;color:#FFB800;font-size:clamp(32px,9vw,48px);line-height:1;font-weight:900;animation:ng-css-title 5s steps(1,end) forwards}
 .ng-story[data-lang="en"]:not(.ng-hydrated) .ng-story-title::before{content:"Nanhe Guru"}
-
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-fog,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-stream,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-swoosh,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-shade,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-phone,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-face-tired,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-face-wow,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-bg-dull{opacity:0;animation:none!important}
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-bright,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-book,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-guru,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-sun,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-sparkles,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-face-happy,
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-learn{opacity:1;animation:none!important}
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-story-copy::before{content:"सोचो, पूछो, सीखो";animation:none}
-html[data-ng-loader-seen="1"] .ng-story[data-lang="en"]:not(.ng-hydrated) .ng-story-copy::before{content:"Think, ask, learn"}
-html[data-ng-loader-seen="1"] .ng-story:not(.ng-hydrated) .ng-story-title::before{opacity:1;animation:none}
 
 @keyframes ng-title-fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes ng-fade-in{from{opacity:0}to{opacity:1}}
