@@ -366,6 +366,7 @@ export function renderAdminHtml() {
               <table class="w-full text-left text-xs">
                 <thead class="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
+                    <th class="px-3 py-3 w-10">#</th>
                     <th class="px-4 py-3">Child Name / ID</th>
                     <th class="px-4 py-3">Location</th>
                     <th class="px-4 py-3">Platform</th>
@@ -920,7 +921,8 @@ export function renderAdminHtml() {
       if (nextBtn) nextBtn.disabled = pPage >= totalPages;
 
       document.getElementById('pBody').innerHTML = slice.length
-        ? slice.map(c => {
+        ? slice.map((c, idx) => {
+            const serial = start + idx + 1;
             const loc = [c.city, c.region, c.country].filter(Boolean).join(', ') || '—';
             const ts = Date.parse(c.lastSeenAt || c.updatedAt || '');
             const isLive = Number.isFinite(ts) && (nowMs - ts) <= 5 * 60 * 1000;
@@ -935,6 +937,7 @@ export function renderAdminHtml() {
               : '<span class="rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">' + escHtml(c.platform || 'web') + '</span>';
             const seen = Number.isFinite(ts) ? new Date(ts).toLocaleString() : '—';
             return '<tr class="hover:bg-slate-800/40' + (isLive ? ' bg-emerald-950/20' : '') + '">' +
+              '<td class="px-3 py-3 font-mono text-[11px] text-slate-400">' + serial + '</td>' +
               '<td class="px-4 py-3">' + label + '</td>' +
               '<td class="px-4 py-3 text-slate-300">' + escHtml(loc) + '</td>' +
               '<td class="px-4 py-3">' + plat + '</td>' +
@@ -945,7 +948,7 @@ export function renderAdminHtml() {
               '<td class="px-4 py-3 text-right"><button data-cname="' + escHtml(c.displayName || c.childId) + '" onclick="copyNameAudioPrompt(this.dataset.cname)" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">Copy Name Audio Prompt</button></td>' +
             '</tr>';
           }).join('')
-        : '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No child names or progress recorded yet.</td></tr>';
+        : '<tr><td colspan="9" class="px-4 py-6 text-center text-slate-500">No child names or progress recorded yet.</td></tr>';
     }
 
     async function loadProgress(silent) {
