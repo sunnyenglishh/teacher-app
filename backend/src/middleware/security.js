@@ -3,9 +3,9 @@
  * Covers: CORS allowlist, security headers, rate limiting (429 + Retry-After),
  * request body limits (100 KB), request timeout, and input validation helpers.
  *
- * Note on serverless scale: The in-memory limiter protects a single warm instance
- * immediately (zero latency). For multi-instance Vercel limits, pair with Upstash Redis
- * or Vercel WAF rate-limit rules (see PR / env docs).
+ * Rate limiting is shared across Vercel instances through Postgres (rate_limits).
+ * If DATABASE_URL is missing or the DB query errors/times out, the limiter
+ * falls back to the in-memory buckets so the site stays up.
  */
 
 export const DEFAULT_ALLOWED_ORIGINS = [
@@ -48,12 +48,24 @@ export function getSecurityHeaders() {
   };
 }
 
+function firstHeaderValue(value) {
+  if (Array.isArray(value)) value = value[0];
+  if (typeof value !== "string") return "";
+  return value.trim();
+}
+
 export function getClientIp(req) {
-  const fwd = req.headers?.["x-forwarded-for"];
-  if (typeof fwd === "string" && fwd.length > 0) {
-    return fwd.split(",")[0].trim();
+  // Vercel sets x-real-ip to the connecting client. Fall back to the first
+  // x-forwarded-for hop, then the socket address.
+  const realIp = firstHeaderValue(req.headers?.["x-real-ip"]);
+  if (realIp) return realIp.slice(0, 128);
+  const fwd = firstHeaderValue(req.headers?.["x-forwarded-for"]);
+  if (fwd) {
+    const first = fwd.split(",")[0].trim();
+    if (first) return first.slice(0, 128);
   }
-  return req.socket?.remoteAddress || "unknown";
+  const sock = req.socket?.remoteAddress;
+  return sock ? String(sock).slice(0, 128) : "unknown";
 }
 
 // Sliding-window buckets keyed by "<bucket>:<ip>"
@@ -73,7 +85,41 @@ export const RATE_LIMIT_TIERS = {
   read: { max: 120, windowMs: 60 * 1000 },     // 120 GET / min
 };
 
-export function checkRateLimit(req, tierName = "read") {
+const RATE_LIMIT_DB_TIMEOUT_MS = 300;
+const RATE_LIMIT_CLEANUP_EVERY_MS = 60_000;
+
+const CREATE_RATE_LIMITS_SQL = `
+CREATE TABLE IF NOT EXISTS public.rate_limits (
+  key text PRIMARY KEY,
+  count integer NOT NULL,
+  reset_at timestamptz NOT NULL
+);
+ALTER TABLE public.rate_limits ENABLE ROW LEVEL SECURITY`;
+
+const UPSERT_RATE_LIMIT_SQL = `
+INSERT INTO public.rate_limits (key, count, reset_at)
+VALUES ($1, 1, NOW() + ($2::double precision * INTERVAL '1 millisecond'))
+ON CONFLICT (key) DO UPDATE SET
+  count = CASE
+    WHEN public.rate_limits.reset_at <= NOW() THEN 1
+    ELSE public.rate_limits.count + 1
+  END,
+  reset_at = CASE
+    WHEN public.rate_limits.reset_at <= NOW()
+      THEN NOW() + ($2::double precision * INTERVAL '1 millisecond')
+    ELSE public.rate_limits.reset_at
+  END
+RETURNING count, reset_at`;
+
+let tableReady = false;
+let tableEnsurePromise = null;
+let lastCleanupAt = 0;
+
+export function resetRateLimitMemory() {
+  buckets.clear();
+}
+
+export function checkRateLimitMemory(req, tierName = "read") {
   const tier = RATE_LIMIT_TIERS[tierName] || RATE_LIMIT_TIERS.read;
   const ip = getClientIp(req);
   const key = `${tierName}:${ip}`;
@@ -92,6 +138,99 @@ export function checkRateLimit(req, tierName = "read") {
     return { allowed: false, retryAfterSec, remaining: 0 };
   }
   return { allowed: true, retryAfterSec: 0, remaining: Math.max(0, tier.max - entry.count) };
+}
+
+function withTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const err = new Error("rate_limit_db_timeout");
+      err.code = "RATE_LIMIT_TIMEOUT";
+      reject(err);
+    }, ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+function isIgnorableDdlError(err) {
+  const code = err?.code;
+  // Concurrent CREATE TABLE IF NOT EXISTS can race on pg_type / pg_class.
+  return code === "42P07" || code === "23505" || code === "42710";
+}
+
+async function getSharedPool() {
+  // Dynamic import avoids a cycle: env.js already imports this module.
+  const { getPgPool } = await import("../config/pgPool.js");
+  return getPgPool();
+}
+
+async function ensureRateLimitsTable(pool) {
+  if (tableReady) return;
+  if (!tableEnsurePromise) {
+    tableEnsurePromise = pool
+      .query(CREATE_RATE_LIMITS_SQL)
+      .then(() => {
+        tableReady = true;
+      })
+      .catch((err) => {
+        tableEnsurePromise = null;
+        if (isIgnorableDdlError(err)) {
+          tableReady = true;
+          return;
+        }
+        throw err;
+      });
+  }
+  await tableEnsurePromise;
+}
+
+function maybeCleanupExpired(pool) {
+  const now = Date.now();
+  if (now - lastCleanupAt < RATE_LIMIT_CLEANUP_EVERY_MS) return;
+  lastCleanupAt = now;
+  pool.query("DELETE FROM public.rate_limits WHERE reset_at < NOW()").catch(() => {});
+}
+
+async function checkRateLimitPostgres(req, tierName) {
+  const pool = await getSharedPool();
+  if (!pool) return null;
+
+  const tier = RATE_LIMIT_TIERS[tierName] || RATE_LIMIT_TIERS.read;
+  const ip = getClientIp(req);
+  const key = `${tierName}:${ip}`;
+
+  const result = await withTimeout(
+    (async () => {
+      await ensureRateLimitsTable(pool);
+      const upsert = await pool.query(UPSERT_RATE_LIMIT_SQL, [key, tier.windowMs]);
+      maybeCleanupExpired(pool);
+      return upsert;
+    })(),
+    RATE_LIMIT_DB_TIMEOUT_MS
+  );
+
+  const row = result?.rows?.[0];
+  if (!row) return null;
+
+  const count = Number(row.count);
+  const resetAt = new Date(row.reset_at).getTime();
+  if (!Number.isFinite(count) || !Number.isFinite(resetAt)) return null;
+
+  if (count > tier.max) {
+    const retryAfterSec = Math.max(1, Math.ceil((resetAt - Date.now()) / 1000));
+    return { allowed: false, retryAfterSec, remaining: 0 };
+  }
+  return { allowed: true, retryAfterSec: 0, remaining: Math.max(0, tier.max - count) };
+}
+
+export async function checkRateLimit(req, tierName = "read") {
+  try {
+    const pgResult = await checkRateLimitPostgres(req, tierName);
+    if (pgResult) return pgResult;
+  } catch {
+    // Fail open to the in-memory limiter so a DB blip cannot take the site down.
+  }
+  return checkRateLimitMemory(req, tierName);
 }
 
 export function isValidChildId(id) {

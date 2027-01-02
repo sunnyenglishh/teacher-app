@@ -58,3 +58,15 @@ create table if not exists public.child_progress (
   stickers jsonb default '[]'::jsonb,
   updated_at timestamptz default now()
 );
+
+-- Shared counters for the backend rate limiter (Vercel serverless instances).
+-- The API also creates this table idempotently on first use.
+create table if not exists public.rate_limits (
+  key text primary key,
+  count integer not null,
+  reset_at timestamptz not null
+);
+
+create index if not exists idx_rate_limits_reset_at on public.rate_limits (reset_at);
+
+alter table public.rate_limits enable row level security;

@@ -115,7 +115,7 @@ export async function handleRequest(req, res) {
         : req.method === "POST" || req.method === "DELETE"
           ? "write"
           : "read";
-  const rl = checkRateLimit(req, tier);
+  const rl = await checkRateLimit(req, tier);
   if (!rl.allowed) {
     return sendJson(
       res,

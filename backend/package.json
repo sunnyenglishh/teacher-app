@@ -9,7 +9,8 @@
     "dev": "node --watch src/server.js",
     "seed": "node src/scripts/seedPg.js",
     "backup": "node src/scripts/backupPg.js",
-    "check": "node --check src/server.js src/app.js src/config/env.js src/config/supabase.js src/services/dataLoader.js src/storage/progressStore.js src/scripts/seedSupabase.js src/admin/adminHtml.js src/routes/questions.routes.js src/routes/audio.routes.js src/routes/teachers.routes.js src/routes/progress.routes.js src/routes/admin.routes.js"
+    "check": "node --check src/server.js src/app.js src/config/env.js src/config/supabase.js src/config/pgPool.js src/middleware/security.js src/services/dataLoader.js src/storage/progressStore.js src/scripts/seedSupabase.js src/admin/adminHtml.js src/admin/auth.js src/routes/questions.routes.js src/routes/audio.routes.js src/routes/teachers.routes.js src/routes/progress.routes.js src/routes/admin.routes.js src/routes/reports.routes.js",
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
