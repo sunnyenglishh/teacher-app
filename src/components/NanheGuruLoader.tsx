@@ -86,6 +86,18 @@ export default function NanheGuruLoader({
   const stage: 'before' | 'transform' | 'after' =
     percentage < 45 ? 'before' : percentage < 55 ? 'transform' : 'after';
   const isFinal = percentage >= 90;
+  const stingPlayedRef = useRef(false);
+
+  // Play "नन्हे गुरु!" voice sting once as the bulb lights up (gracefully ignores web autoplay block)
+  useEffect(() => {
+    if (stage !== 'after' || stingPlayedRef.current || storyFinished) return;
+    stingPlayedRef.current = true;
+    try {
+      const a = new Audio('/audio/nanhe_guru_sting.mp3');
+      a.volume = 0.9;
+      void a.play().catch(() => {});
+    } catch {}
+  }, [stage]);
   const copy = COPY[lang];
 
   let storyText = copy.before;

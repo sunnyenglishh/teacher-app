@@ -321,5 +321,17 @@ test("Audio speaker isolation: versioned public/audio/v/* obeys strict speaker f
   assert.ok(fs.existsSync(path.join(ROOT, "tools/merge_audio_batch.mjs")), "Missing tools/merge_audio_batch.mjs");
 });
 
+// 10. No raw math operator symbols (-, ×, ÷, +) in TTS question scripts (prevents TTS dropping minus/times/divide!)
+test("TTS spoken-math safety: zero raw math operator symbols in question audio scripts", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "public/audio/manifest.json"), "utf-8"));
+  const bad = [];
+  for (const [id, v] of Object.entries(manifest)) {
+    if (!/^(en_)?m?q_\d+$/.test(id)) continue;
+    const t = String(v?.text || "");
+    if (/\d\s*[-−×÷*\/+=]\s*\d/.test(t)) bad.push(`${id}: "${t}"`);
+  }
+  assert.equal(bad.length, 0, `Raw math symbols in TTS text: ${bad.slice(0, 5).join(", ")}`);
+});
+
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);
 if (failed > 0) process.exit(1);
