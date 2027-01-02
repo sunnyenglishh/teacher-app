@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import confetti from "canvas-confetti";
-import { ArrowLeft, Check, Mic, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Mic, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { TeacherAvatar } from "@/components/StartScreen";
 import { audioEngine } from "@/lib/audioEngine";
 import { speechInput, type SpeechLang } from "@/lib/speechInput";
@@ -128,7 +128,8 @@ export default function DhamaalPage() {
   const [mode, setMode] = useState<CountMode>("forward");
   const [stepIdx, setStepIdx] = useState(0);
   const [phase, setPhase] = useState<TurnPhase>("ready");
-  const [tapMode, setTapMode] = useState(false);
+  const [micGranted, setMicGranted] = useState(false);
+  const [micChecking, setMicChecking] = useState(false);
   const [micNote, setMicNote] = useState("");
   const [missesOnCurrent, setMissesOnCurrent] = useState(0);
   const [heardText, setHeardText] = useState("");
@@ -140,7 +141,6 @@ export default function DhamaalPage() {
   const sessionTokenRef = useRef(0);
   const langRef = useRef<AppLang>(lang);
   const charRef = useRef<CharacterId>(characterId);
-  const tapModeRef = useRef(tapMode);
 
   useEffect(() => {
     langRef.current = lang;
@@ -149,10 +149,6 @@ export default function DhamaalPage() {
   useEffect(() => {
     charRef.current = characterId;
   }, [characterId]);
-
-  useEffect(() => {
-    tapModeRef.current = tapMode;
-  }, [tapMode]);
 
   // Hydrate active teacher & language from store/localStorage on mount
   useEffect(() => {
@@ -251,18 +247,7 @@ export default function DhamaalPage() {
       const okAfterPause = await sleepCancelable(300, ctrl.signal);
       if (!okAfterPause || sessionTokenRef.current !== token) return;
 
-      // 3) If Tap Mode is active (mic unavailable/denied), wait for child's friendly tap
-      if (tapModeRef.current) {
-        setPhase("listening");
-        setTeacherSpeech(
-          activeLang === "hi"
-            ? `अब ज़ोर से "${word.hi}" बोलो और नीचे बटन दबाओ!`
-            : `Say "${word.en}" out loud and tap the button below!`
-        );
-        return;
-      }
-
-      // 4) Auto-open mic for 4.5s
+      // 3) Auto-open mic for 5.5s (strictly mic-only — no tap fallback)
       setPhase("listening");
       setTeacherSpeech(
         activeLang === "hi"
@@ -274,7 +259,7 @@ export default function DhamaalPage() {
       const result = await speechInput.listenForNumber({
         lang: speechLang,
         expected: num,
-        timeoutMs: 4500,
+        timeoutMs: 5500,
         signal: ctrl.signal,
         onInterim: (heard) => {
           if (sessionTokenRef.current === token) {
@@ -289,20 +274,40 @@ export default function DhamaalPage() {
       if (sessionTokenRef.current !== token || ctrl.signal.aborted) return;
 
       if (result.status === "denied" || result.status === "unsupported") {
-        tapModeRef.current = true;
-        setTapMode(true);
+        setMicGranted(false);
+        setPhase("ready");
         setMicNote(
           activeLang === "hi"
-            ? "माइक उपलब्ध नहीं है — बोलो और 'मैंने बोल दिया ✓' टैप करो!"
-            : "Mic unavailable — say it aloud and tap 'I Said It ✓'!"
+            ? "🔒 माइक बंद या अनुपलब्ध है — 1 2 3 धमाल बिना माइक के नहीं चल सकता। कृपया माइक Allow करें।"
+            : "🔒 Microphone is blocked or unavailable — 1 2 3 Dhamaal requires a working mic."
         );
-        setPhase("listening");
         return;
       }
 
       if (result.status === "matched") {
+        setMicNote("");
         await celebrateAndAdvance(targetMode, targetIdx, token, ctrl.signal);
         return;
+      }
+
+      if (result.errorCode === "audio-capture") {
+        setMicNote(
+          activeLang === "hi"
+            ? "⚠️ माइक से आवाज़ नहीं आ रही — चेक करें कि माइक म्यूट या किसी और ऐप में व्यस्त तो नहीं है।"
+            : "⚠️ No audio from mic — check if your mic is muted or busy in another app."
+        );
+      } else if (result.errorCode === "network") {
+        setMicNote(
+          activeLang === "hi"
+            ? "⚠️ वॉइस पहचान के लिए इंटरनेट कनेक्शन ज़रूरी है।"
+            : "⚠️ Internet connection is required for speech recognition."
+        );
+      } else if (result.heard) {
+        setMicNote(
+          activeLang === "hi"
+            ? `सुना: "${result.heard}" — ज़ोर से "${word.hi}" बोलो!`
+            : `Heard: "${result.heard}" — say "${word.en}" clearly!`
+        );
       }
 
       // Gentle encouragement (NEVER say "गलत / wrong"!)
@@ -390,43 +395,33 @@ export default function DhamaalPage() {
     [fireCelebrationConfetti, runTurn]
   );
 
-  // One-tap start: unlocks audio + requests mic permission ONCE + starts automatic loop
+  // Strict mic gate: unlocks audio + verifies real mic access BEFORE opening the module
   const handleStartSession = async () => {
     audioEngine.unlockAudio();
     setMicNote("");
     setCompletedCount(0);
+    setMicChecking(true);
 
     const perm = await speechInput.requestPermissionOnce();
+    setMicChecking(false);
+
     if (perm !== "granted") {
-      tapModeRef.current = false;
-      setTapMode(false);
+      setMicGranted(false);
       setPhase("ready");
       setMicNote(
-        lang === "hi"
-          ? "🔒 1 2 3 धमाल शुरू करने के लिए माइक की अनुमति ज़रूरी है। कृपया ब्राउज़र/ऐप सेटिंग में माइक Allow करें और दोबारा दबाएँ।"
-          : "🔒 Microphone permission is required to open 1 2 3 Dhamaal. Please allow microphone access and tap again."
+        perm === "unsupported"
+          ? lang === "hi"
+            ? "🔒 इस ब्राउज़र/डिवाइस में माइक या स्पीच रिकग्निशन उपलब्ध नहीं है। 1 2 3 धमाल Chrome / Android माइक के साथ ही खुलेगा।"
+            : "🔒 Microphone or Speech Recognition is not supported on this browser/device. 1 2 3 Dhamaal requires a working mic."
+          : lang === "hi"
+            ? "🔒 1 2 3 धमाल खोलने के लिए माइक की अनुमति ज़रूरी है। कृपया ब्राउज़र में माइक Allow करें और दोबारा दबाएँ।"
+            : "🔒 Microphone permission is required to open 1 2 3 Dhamaal. Please allow mic access and tap again."
       );
       return;
     }
 
-    tapModeRef.current = false;
-    setTapMode(false);
+    setMicGranted(true);
     void runTurn("forward", 0, 0);
-  };
-
-  // Friendly fallback button: appears after 2 misses OR immediately in Tap Mode
-  const handleManualConfirm = () => {
-    if (phase === "ready" || phase === "completed" || phase === "celebrating" || phase === "mode_switch") {
-      return;
-    }
-    audioEngine.unlockAudio();
-    const token = ++sessionTokenRef.current;
-    abortRef.current?.abort();
-    const ctrl = new AbortController();
-    abortRef.current = ctrl;
-    speechInput.stop();
-    audioEngine.stopVoice();
-    void celebrateAndAdvance(mode, stepIdx, token, ctrl.signal);
   };
 
   const handleReplayCurrent = () => {
@@ -455,13 +450,6 @@ export default function DhamaalPage() {
     setMuted(next);
     audioEngine.setVoiceMuted(next);
   };
-
-  const showFallbackButton =
-    phase !== "ready" &&
-    phase !== "completed" &&
-    phase !== "mode_switch" &&
-    phase !== "celebrating" &&
-    (tapMode || missesOnCurrent >= 2);
 
   // ==================== BESPOKE 1.6s MAGICAL LOADING SCREEN ====================
   if (showSplash) {
@@ -525,6 +513,62 @@ export default function DhamaalPage() {
     );
   }
 
+  // ==================== STRICT MIC PERMISSION GATE (NEVER OPENS WITHOUT MIC) ====================
+  if (!micGranted) {
+    return (
+      <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#0c1428] px-6 text-center text-white select-none">
+        <div className="w-full max-w-md rounded-3xl border border-emerald-400/35 bg-[#131c33] p-6 shadow-2xl">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-emerald-300 bg-emerald-500/20 text-emerald-300 shadow-[0_0_24px_rgba(52,211,153,0.4)]">
+            <Mic className="h-8 w-8" aria-hidden="true" />
+          </div>
+          <h1
+            className="text-2xl font-black text-amber-300"
+            style={{ fontFamily: "var(--font-baloo), system-ui, sans-serif" }}
+          >
+            {lang === "hi" ? "1 2 3 धमाल — माइक ज़रूरी है" : "1 2 3 Dhamaal — Mic Required"}
+          </h1>
+          <p className="mt-2 text-sm font-bold leading-relaxed text-slate-200">
+            {lang === "hi"
+              ? "यह बोलकर गिनती सीखने वाला गेम है। बिना माइक अनुमति के यह मॉड्यूल नहीं खुलेगा।"
+              : "This is a voice-counting game. Microphone permission is required to open this module."}
+          </p>
+          {micNote && (
+            <div className="mt-3 rounded-2xl border border-amber-400/40 bg-amber-500/15 px-3.5 py-2.5 text-xs font-bold text-amber-200">
+              {micNote}
+            </div>
+          )}
+          <div className="mt-5 flex flex-col gap-2.5">
+            <button
+              type="button"
+              disabled={micChecking}
+              onClick={handleStartSession}
+              className="toy-btn inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl [--toy-shadow:#047857] bg-gradient-to-r from-emerald-400 to-teal-400 px-5 py-3 text-base font-black text-slate-950 shadow-xl cursor-pointer disabled:opacity-60"
+            >
+              <Mic className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
+              <span>
+                {micChecking
+                  ? lang === "hi"
+                    ? "माइक जाँच रहे हैं..."
+                    : "Checking microphone..."
+                  : lang === "hi"
+                    ? "🎤 माइक Allow करें और खोलें"
+                    : "🎤 Allow Mic & Open"}
+              </span>
+            </button>
+            <Link
+              href="/"
+              onClick={stopEverything}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl border border-slate-700 bg-[#172038] px-4 py-2 text-sm font-extrabold text-slate-200 hover:border-amber-400/50"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>{lang === "hi" ? "वापस होम जाएँ" : "Back to Home"}</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   // ==================== MAIN DEDICATED /dhamaal EXPERIENCE ====================
   const stateBadge = (() => {
     if (phase === "speaking") {
@@ -535,13 +579,7 @@ export default function DhamaalPage() {
     }
     if (phase === "listening") {
       return {
-        text: tapMode
-          ? lang === "hi"
-            ? "👆 बोलो और नीचे टैप करो!"
-            : "👆 Say it & tap below!"
-          : lang === "hi"
-            ? "🎤 अब तुम बोलो!"
-            : "🎤 Now you say it!",
+        text: lang === "hi" ? "🎤 अब तुम बोलो!" : "🎤 Now you say it!",
         cls: "border-emerald-300/80 bg-emerald-500/25 text-emerald-100 shadow-[0_0_20px_rgba(52,211,153,0.35)]",
       };
     }
@@ -684,7 +722,7 @@ export default function DhamaalPage() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] sm:text-xs font-black transition-all ${stateBadge.cls}`}
             >
-              {phase === "listening" && !tapMode && (
+              {phase === "listening" && (
                 <span className="h-2 w-2 rounded-full bg-emerald-300 animate-ping" />
               )}
               <span>{stateBadge.text}</span>
@@ -797,7 +835,7 @@ export default function DhamaalPage() {
               {phase === "speaking" && (
                 <span className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-amber-400/80 animate-ping" />
               )}
-              {phase === "listening" && !tapMode && (
+              {phase === "listening" && (
                 <span className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-emerald-400/85 animate-pulse" />
               )}
               <div
@@ -818,7 +856,7 @@ export default function DhamaalPage() {
                 <span className="text-xs sm:text-sm font-black text-amber-300">
                   {lang === "hi" ? teacherInfo.hi : teacherInfo.en}
                 </span>
-                {phase === "listening" && !tapMode && (
+                {phase === "listening" && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-black text-emerald-300">
                     <Mic className="h-3 w-3" aria-hidden="true" />
                     {lang === "hi" ? "सुन रहे हैं" : "Listening"}

@@ -22,6 +22,7 @@ export interface ListenResult {
   status: ListenStatus;
   heard: string;
   alternatives: string[];
+  errorCode?: string;
 }
 
 export interface ListenOptions {
@@ -35,7 +36,7 @@ export interface ListenOptions {
 // Comprehensive number vocabulary for 1..10: Arabic digits, Devanagari digits,
 // Hindi words, Hinglish transliterations, English words, and common ASR homophones.
 export const NUMBER_SYNONYMS: Record<number, readonly string[]> = {
-  1: ["1", "१", "एक", "इक", "ek", "eck", "aik", "ik", "one", "won", "wan", "on", "van", "bun"],
+  1: ["1", "१", "एक", "इक", "एक़", "ek", "eck", "aik", "ik", "egg", "ake", "one", "won", "wan", "on", "van", "bun"],
   2: ["2", "२", "दो", "दू", "do", "doh", "doo", "two", "to", "too", "tu", "tue", "tho"],
   3: ["3", "३", "तीन", "तिन", "teen", "tin", "tean", "three", "tree", "free", "thee", "sri", "shree", "tri"],
   4: ["4", "४", "चार", "चौर", "char", "chaar", "chaur", "four", "for", "fore", "foor", "floor", "core", "far"],
@@ -225,7 +226,7 @@ export class SpeechInput {
    * Requests microphone/speech permission ONCE at session start and caches the result.
    */
   async requestPermissionOnce(): Promise<PermissionOutcome> {
-    if (this.permissionState !== "unknown") return this.permissionState;
+    if (this.permissionState === "granted") return "granted";
 
     const backend = detectSpeechBackend();
     if (backend === "none") {
@@ -261,32 +262,32 @@ export class SpeechInput {
       }
     }
 
-    // Web Speech API: warm mic permission once via getUserMedia and immediately release stream
-    // so SpeechRecognition never collides with an active MediaStream.
-    if (typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        stream.getTracks().forEach((track) => track.stop());
-        this.permissionState = "granted";
-        return "granted";
-      } catch (err) {
-        const name = err instanceof Error ? err.name : "";
-        if (name === "NotAllowedError" || name === "PermissionDeniedError") {
-          this.permissionState = "denied";
-          return "denied";
-        }
-        if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-          this.permissionState = "unsupported";
-          return "unsupported";
-        }
-        // Other transient errors: still allow Web Speech API attempt
-        this.permissionState = "granted";
-        return "granted";
-      }
+    // Web Speech API: STRICTLY require a real working microphone via getUserMedia.
+    // Never lie and return "granted" if mediaDevices is missing or throws an error.
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      this.permissionState = "unsupported";
+      return "unsupported";
     }
 
-    this.permissionState = "granted";
-    return "granted";
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const hasTrack = stream.getAudioTracks().some((t) => t.readyState === "live");
+      stream.getTracks().forEach((track) => track.stop());
+      if (!hasTrack) {
+        this.permissionState = "unsupported";
+        return "unsupported";
+      }
+      this.permissionState = "granted";
+      return "granted";
+    } catch (err) {
+      const name = err instanceof Error ? err.name : "";
+      if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        this.permissionState = "unsupported";
+        return "unsupported";
+      }
+      this.permissionState = "denied";
+      return "denied";
+    }
   }
 
   /**
@@ -407,7 +408,7 @@ export class SpeechInput {
       rec.interimResults = true;
       rec.maxAlternatives = 5;
 
-      const cleanupAndResolve = (status: ListenStatus, abortRec: boolean) => {
+      const cleanupAndResolve = (status: ListenStatus, abortRec: boolean, errorCode?: string) => {
         if (settled) return;
         settled = true;
         window.clearTimeout(timer);
@@ -428,6 +429,7 @@ export class SpeechInput {
           status,
           heard: latestHeard,
           alternatives: Array.from(allAlts),
+          errorCode,
         });
       };
 
@@ -465,15 +467,15 @@ export class SpeechInput {
         if (settled) return;
         if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
           this.permissionState = "denied";
-          cleanupAndResolve("denied", true);
+          cleanupAndResolve("denied", true, ev.error);
           return;
         }
         if (ev.error === "aborted") {
-          cleanupAndResolve("aborted", true);
+          cleanupAndResolve("aborted", true, ev.error);
           return;
         }
         const matched = matchSpokenNumber(Array.from(allAlts), expected);
-        cleanupAndResolve(matched ? "matched" : "missed", false);
+        cleanupAndResolve(matched ? "matched" : "missed", false, ev.error);
       };
 
       rec.onend = () => {

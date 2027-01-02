@@ -87,28 +87,82 @@ export default function NanheGuruLoader({
     percentage < 45 ? 'before' : percentage < 55 ? 'transform' : 'after';
   const isFinal = percentage >= 90;
   const stingPlayedRef = useRef(false);
+  const stingAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Play the magical "नन्हे गुरु!" intro jingle right as the loader begins (with first-tap fallback if Chrome blocks autoplay)
+  // Play the cropped 5.05s "नन्हे गुरु!" jingle synced to the 4.8s loader clock.
+  // Cleans up listeners on unmount/finish so it NEVER fires late on the StartScreen.
   useEffect(() => {
     if (stingPlayedRef.current || storyFinished) return;
     stingPlayedRef.current = true;
-    const playSting = () => {
+    let disposed = false;
+    const a = new Audio('/audio/nanhe_guru_sting.mp3?v=3');
+    a.preload = 'auto';
+    a.volume = 0.9;
+    stingAudioRef.current = a;
+
+    const tryPlaySynced = () => {
+      if (disposed || storyFinished) return Promise.resolve();
+      const elapsedSec = sharedProgress * (DURATION_MS / 1000);
+      if (elapsedSec > 4.4) return Promise.resolve();
       try {
-        const a = new Audio('/audio/nanhe_guru_sting.mp3?v=2');
-        a.volume = 0.9;
+        if (elapsedSec > 0.15 && Number.isFinite(a.duration) && elapsedSec < a.duration - 0.3) {
+          a.currentTime = elapsedSec;
+        } else if (elapsedSec > 0.15) {
+          a.currentTime = Math.min(elapsedSec, 4.2);
+        }
         return a.play();
       } catch {
         return Promise.reject();
       }
     };
-    void playSting().catch(() => {
-      const unlockAndPlay = () => {
-        window.removeEventListener('pointerdown', unlockAndPlay);
-        void playSting().catch(() => {});
-      };
-      window.addEventListener('pointerdown', unlockAndPlay, { once: true });
+
+    const unlockAndPlay = () => {
+      window.removeEventListener('pointerdown', unlockAndPlay);
+      window.removeEventListener('keydown', unlockAndPlay);
+      if (!disposed && !storyFinished) {
+        void tryPlaySynced().catch(() => {});
+      }
+    };
+
+    void tryPlaySynced().catch(() => {
+      if (!disposed && !storyFinished) {
+        window.addEventListener('pointerdown', unlockAndPlay, { once: true });
+        window.addEventListener('keydown', unlockAndPlay, { once: true });
+      }
     });
+
+    return () => {
+      disposed = true;
+      window.removeEventListener('pointerdown', unlockAndPlay);
+      window.removeEventListener('keydown', unlockAndPlay);
+      try {
+        a.pause();
+        a.src = '';
+      } catch {
+        // ignore
+      }
+      stingAudioRef.current = null;
+    };
   }, []);
+
+  // Smoothly fade out loader jingle as the loader exits so it never bleeds onto StartScreen
+  useEffect(() => {
+    if (!leaving) return;
+    const a = stingAudioRef.current;
+    if (!a || a.paused) return;
+    const startVol = a.volume;
+    const steps = 6;
+    let i = 0;
+    const id = window.setInterval(() => {
+      i += 1;
+      a.volume = Math.max(0, startVol * (1 - i / steps));
+      if (i >= steps) {
+        window.clearInterval(id);
+        try { a.pause(); } catch {}
+      }
+    }, 45);
+    return () => window.clearInterval(id);
+  }, [leaving]);
   const copy = COPY[lang];
 
   let storyText = copy.before;
