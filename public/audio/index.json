@@ -4,72 +4,72 @@
     "scientist_hi": {
       "path": "/audio/shards/scientist_hi.json",
       "count": 1265,
-      "bytes": 177587
+      "bytes": 177589
     },
     "scientist_en": {
       "path": "/audio/shards/scientist_en.json",
       "count": 1165,
-      "bytes": 118635
+      "bytes": 118638
     },
     "aryabhata_hi": {
       "path": "/audio/shards/aryabhata_hi.json",
       "count": 1262,
-      "bytes": 177558
+      "bytes": 177560
     },
     "aryabhata_en": {
       "path": "/audio/shards/aryabhata_en.json",
       "count": 1156,
-      "bytes": 117321
+      "bytes": 117324
     },
     "danda_sir_hi": {
       "path": "/audio/shards/danda_sir_hi.json",
       "count": 1266,
-      "bytes": 178171
+      "bytes": 178173
     },
     "danda_sir_en": {
       "path": "/audio/shards/danda_sir_en.json",
       "count": 1158,
-      "bytes": 117669
+      "bytes": 117672
     },
     "meethi_madam_hi": {
       "path": "/audio/shards/meethi_madam_hi.json",
       "count": 1732,
-      "bytes": 207193
+      "bytes": 207192
     },
     "meethi_madam_en": {
       "path": "/audio/shards/meethi_madam_en.json",
-      "count": 1644,
-      "bytes": 167627
+      "count": 1646,
+      "bytes": 167927
     },
     "gappu_robot_hi": {
       "path": "/audio/shards/gappu_robot_hi.json",
       "count": 1254,
-      "bytes": 175291
+      "bytes": 175293
     },
     "gappu_robot_en": {
       "path": "/audio/shards/gappu_robot_en.json",
       "count": 1157,
-      "bytes": 117522
+      "bytes": 117525
     },
     "guddi_hi": {
       "path": "/audio/shards/guddi_hi.json",
       "count": 1714,
-      "bytes": 202412
+      "bytes": 202411
     },
     "guddi_en": {
       "path": "/audio/shards/guddi_en.json",
-      "count": 1627,
-      "bytes": 164706
+      "count": 1632,
+      "bytes": 165454
     },
     "sheru_hi": {
       "path": "/audio/shards/sheru_hi.json",
       "count": 1281,
-      "bytes": 180983
+      "bytes": 180985
     },
     "sheru_en": {
       "path": "/audio/shards/sheru_en.json",
-      "count": 1188,
-      "bytes": 122097
+      "count": 1190,
+      "bytes": 122407
     }
   }
 }

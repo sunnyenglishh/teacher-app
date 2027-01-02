@@ -49,79 +49,109 @@
     "duration": 0.56,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "e7f4816dd0693f3d095e47a14116e371f1ae55321f16dbb0750706ce99b7f2d3"
+    "sha256": "e7f4816dd0693f3d095e47a14116e371f1ae55321f16dbb0750706ce99b7f2d3",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_2": {
     "file": "audio/v/satvik/hi/count_2.dfa3e770.mp3",
     "text": "दो",
-    "duration": 0.58,
+    "duration": 0.72,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "dfa3e77045b6e4cb23edac847a9557918822a019755092acf61ddc31a8a35241"
+    "sha256": "dfa3e77045b6e4cb23edac847a9557918822a019755092acf61ddc31a8a35241",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_3": {
     "file": "audio/v/satvik/hi/count_3.e8d49791.mp3",
     "text": "तीन",
-    "duration": 0.53,
+    "duration": 0.56,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "e8d4979114505a2fb6a23de02915ad4203da469eae44ac0bcbe2b6c937ed31bd"
+    "sha256": "e8d4979114505a2fb6a23de02915ad4203da469eae44ac0bcbe2b6c937ed31bd",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_4": {
     "file": "audio/v/satvik/hi/count_4.a467e53b.mp3",
     "text": "चार",
-    "duration": 0.62,
+    "duration": 0.8,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "a467e53b20c8ba6b0420079e706f2b343e72ff4a11cf8be07c6db3aae3bf5823"
+    "sha256": "a467e53b20c8ba6b0420079e706f2b343e72ff4a11cf8be07c6db3aae3bf5823",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_5": {
     "file": "audio/v/satvik/hi/count_5.f26d10bc.mp3",
     "text": "पाँच",
-    "duration": 0.6,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "f26d10bc4a56fcf3e4405b1890f2e4a28976f71c6edb54c77605d3a20426b646"
+    "sha256": "f26d10bc4a56fcf3e4405b1890f2e4a28976f71c6edb54c77605d3a20426b646",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_6": {
     "file": "audio/v/satvik/hi/count_6.73eb3d5e.mp3",
     "text": "छह",
-    "duration": 0.86,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "73eb3d5e86dfcec980c40e43f7edcd35e72d9c83c4bd0c863dd86564e9f23ba4"
+    "sha256": "73eb3d5e86dfcec980c40e43f7edcd35e72d9c83c4bd0c863dd86564e9f23ba4",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_7": {
     "file": "audio/v/satvik/hi/count_7.1d2e093d.mp3",
     "text": "सात",
-    "duration": 0.72,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "1d2e093d5ac33ee66a0cfee94a4c751d7d8e54d29bf20d302cf7a21c9432a423"
+    "sha256": "1d2e093d5ac33ee66a0cfee94a4c751d7d8e54d29bf20d302cf7a21c9432a423",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_8": {
     "file": "audio/v/satvik/hi/count_8.0e0b9a69.mp3",
     "text": "आठ",
-    "duration": 0.7,
+    "duration": 0.56,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "0e0b9a690d888b4be3502335b2b5ae308b1cfc35259f9a7e916aa2196bdf66d7"
+    "sha256": "0e0b9a690d888b4be3502335b2b5ae308b1cfc35259f9a7e916aa2196bdf66d7",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_9": {
     "file": "audio/v/satvik/hi/count_9.88caf94c.mp3",
     "text": "नौ",
-    "duration": 0.58,
+    "duration": 0.56,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "88caf94cb9e08a855f19ab95bb6694c41ad655ad1abccb43e6c271c2030b5f46"
+    "sha256": "88caf94cb9e08a855f19ab95bb6694c41ad655ad1abccb43e6c271c2030b5f46",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "count_10": {
     "file": "audio/v/satvik/hi/count_10.51770a02.mp3",
     "text": "दस",
-    "duration": 0.7,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "51770a02d67c5e6298555a2bc8583ac49ddc4d14d3ca07c48b42885b29fdc522"
+    "sha256": "51770a02d67c5e6298555a2bc8583ac49ddc4d14d3ca07c48b42885b29fdc522",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "angry_1": {
     "file": "audio/angry_1.mp3",
@@ -9762,18 +9792,24 @@
   "q_215": {
     "file": "audio/v/satvik/hi/q_215.353833d4.mp3",
     "text": "बताओ, ताज़े दूध और रुई का रंग कौन सा होता है?",
-    "duration": 3.19,
+    "duration": 3.44,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "353833d41b1491b5366ace2395796bcefe97198295beea6ced6b2b90f6779277"
+    "sha256": "353833d41b1491b5366ace2395796bcefe97198295beea6ced6b2b90f6779277",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "exp_215": {
     "file": "audio/v/satvik/hi/exp_215.02b16c19.mp3",
     "text": "सही जवाब है सफ़ेद, यानी व्हाइट। दूध और रुई सफ़ेद होते हैं।",
-    "duration": 5.04,
+    "duration": 4.64,
     "speaker": "satvik",
     "lang": "hi",
-    "sha256": "02b16c19dc776cae4d0dc955878b087a38f1aebbdd5d6ccf517bf26d4108dff7"
+    "sha256": "02b16c19dc776cae4d0dc955878b087a38f1aebbdd5d6ccf517bf26d4108dff7",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "q_216": {
     "file": "audio/q_216.mp3",
@@ -12330,10 +12366,13 @@
   "mq_215": {
     "file": "audio/v/meethi/hi/mq_215.89187ac7.mp3",
     "text": "बताओ, ताज़े दूध और रुई का रंग कौन सा होता है?",
-    "duration": 3.46,
+    "duration": 3.28,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "89187ac7a2317d10f78edea22e4ea9c7361ee76513601971a30ff88bb34e601b"
+    "sha256": "89187ac7a2317d10f78edea22e4ea9c7361ee76513601971a30ff88bb34e601b",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mq_212": {
     "file": "audio/mq_212.mp3",
@@ -12800,18 +12839,24 @@
   "en_count_5": {
     "file": "audio/v/satvik/en/en_count_5.c687ef5c.mp3",
     "text": "five",
-    "duration": 0.7,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "c687ef5c3df3cdecc833cf283aca53ea0f2ebdb0ed03fad8a987f803453f858d"
+    "sha256": "c687ef5c3df3cdecc833cf283aca53ea0f2ebdb0ed03fad8a987f803453f858d",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_count_3": {
     "file": "audio/v/satvik/en/en_count_3.ebd4e031.mp3",
     "text": "three",
-    "duration": 0.53,
+    "duration": 0.72,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "ebd4e0316a0d8ad65c5445f84f3e4b8f9c04ffac8eb364639c607ada0411a621"
+    "sha256": "ebd4e0316a0d8ad65c5445f84f3e4b8f9c04ffac8eb364639c607ada0411a621",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_count_10": {
     "file": "audio/v/satvik/en/en_count_10.72e88187.mp3",
@@ -12824,10 +12869,13 @@
   "en_count_6": {
     "file": "audio/v/satvik/en/en_count_6.0ebe6612.mp3",
     "text": "six",
-    "duration": 0.7,
+    "duration": 0.8,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "0ebe6612f49d7d515ef54cd71785f2ee127b56be887b23e7d4ed2d544a234fc4"
+    "sha256": "0ebe6612f49d7d515ef54cd71785f2ee127b56be887b23e7d4ed2d544a234fc4",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_danda_sir_no_1": {
     "file": "audio/en_danda_sir_no_1.mp3",
@@ -12854,10 +12902,13 @@
   "en_count_1": {
     "file": "audio/v/satvik/en/en_count_1.cb37e6a9.mp3",
     "text": "one",
-    "duration": 0.77,
+    "duration": 0.56,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "cb37e6a9e8658609276f7feb02e1092fc3e28038586aa1cd51b70d842e9cb148"
+    "sha256": "cb37e6a9e8658609276f7feb02e1092fc3e28038586aa1cd51b70d842e9cb148",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mexp_1": {
     "file": "audio/en_mexp_1.mp3",
@@ -12906,10 +12957,13 @@
   "en_count_2": {
     "file": "audio/v/satvik/en/en_count_2.ee5db26e.mp3",
     "text": "two",
-    "duration": 0.43,
+    "duration": 0.56,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "ee5db26e53c8b3abf7a31f7ea0ebd85f7580319fe6eb9263d6488fd8231fcbb5"
+    "sha256": "ee5db26e53c8b3abf7a31f7ea0ebd85f7580319fe6eb9263d6488fd8231fcbb5",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_scientist_no_1": {
     "file": "audio/en_scientist_no_1.mp3",
@@ -12947,18 +13001,24 @@
   "en_count_8": {
     "file": "audio/v/satvik/en/en_count_8.2ca44f4a.mp3",
     "text": "eight",
-    "duration": 0.58,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "2ca44f4a44dd1ec3a8ecdc3cd6cb85613f2fc395da9022decf40487ea05293dd"
+    "sha256": "2ca44f4a44dd1ec3a8ecdc3cd6cb85613f2fc395da9022decf40487ea05293dd",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_count_9": {
     "file": "audio/v/satvik/en/en_count_9.4456816a.mp3",
     "text": "nine",
-    "duration": 0.65,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "4456816aa363f13a228b65e560eec753cdf0c0f71768532436aed66d5d3f50bf"
+    "sha256": "4456816aa363f13a228b65e560eec753cdf0c0f71768532436aed66d5d3f50bf",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mq_4": {
     "file": "audio/en_mq_4.mp3",
@@ -13216,10 +13276,13 @@
   "en_count_7": {
     "file": "audio/v/satvik/en/en_count_7.e47c8204.mp3",
     "text": "seven",
-    "duration": 0.84,
+    "duration": 0.72,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "e47c82047cd31f76748e7515395f9f3badf33fa4b0a782410a02c8204840b9e0"
+    "sha256": "e47c82047cd31f76748e7515395f9f3badf33fa4b0a782410a02c8204840b9e0",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mq_10": {
     "file": "audio/en_mq_10.mp3",
@@ -13950,10 +14013,13 @@
   "en_count_4": {
     "file": "audio/v/satvik/en/en_count_4.6bda35ed.mp3",
     "text": "four",
-    "duration": 0.7,
+    "duration": 0.64,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "6bda35ed15c8eab761609e5f095b7973ab625c3411dd1f95f05913e088ab10d4"
+    "sha256": "6bda35ed15c8eab761609e5f095b7973ab625c3411dd1f95f05913e088ab10d4",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_q_27": {
     "file": "audio/en_q_27.mp3",
@@ -18182,10 +18248,13 @@
   "en_mq_124": {
     "file": "audio/v/meethi/en/en_mq_124.b2fcdfa5.mp3",
     "text": "Which one can fly in the sky?",
-    "duration": 1.99,
+    "duration": 2,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "b2fcdfa5b54ccf09c0d38ab519ac823aed53eabac1d8151c4167722179874c31"
+    "sha256": "b2fcdfa5b54ccf09c0d38ab519ac823aed53eabac1d8151c4167722179874c31",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_exp_115": {
     "file": "audio/en_exp_115.mp3",
@@ -18333,10 +18402,13 @@
   "en_q_124": {
     "file": "audio/v/satvik/en/en_q_124.3ba1d156.mp3",
     "text": "Which one can fly in the sky?",
-    "duration": 1.75,
+    "duration": 1.68,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "3ba1d1566deeee54cdef99597f92413c57d4a5b311a0c424bf10da13aa87d8b1"
+    "sha256": "3ba1d1566deeee54cdef99597f92413c57d4a5b311a0c424bf10da13aa87d8b1",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_exp_120": {
     "file": "audio/en_exp_120.mp3",
@@ -22070,10 +22142,13 @@
   "en_mq_211": {
     "file": "audio/v/meethi/en/en_mq_211.835d2300.mp3",
     "text": "Pick the color of a ripe tomato.",
-    "duration": 2.23,
+    "duration": 2.16,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "835d23005b331acd61f569d829d0e260477a0326ed729e5d06cc19e3bee9ac0d"
+    "sha256": "835d23005b331acd61f569d829d0e260477a0326ed729e5d06cc19e3bee9ac0d",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_exp_211": {
     "file": "audio/en_exp_211.mp3",
@@ -22155,10 +22230,13 @@
   "en_mq_213": {
     "file": "audio/v/meethi/en/en_mq_213.c4639854.mp3",
     "text": "Pick the color of garden grass.",
-    "duration": 2.11,
+    "duration": 2.24,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "c4639854ce6b575ad10d04a53a2bf0e127b62f22cd1c1d090a3c77661d0c1eb7"
+    "sha256": "c4639854ce6b575ad10d04a53a2bf0e127b62f22cd1c1d090a3c77661d0c1eb7",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_exp_214": {
     "file": "audio/en_exp_214.mp3",
@@ -22196,26 +22274,35 @@
   "en_exp_215": {
     "file": "audio/v/satvik/en/en_exp_215.e1d407e1.mp3",
     "text": "The right answer is White. Milk is white.",
-    "duration": 3.1,
+    "duration": 2.88,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "e1d407e1ce40672d78514b0726513da40d89eb3f24f04cffeacdcd342eb1156d"
+    "sha256": "e1d407e1ce40672d78514b0726513da40d89eb3f24f04cffeacdcd342eb1156d",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mq_215": {
     "file": "audio/v/meethi/en/en_mq_215.db20aab9.mp3",
     "text": "Pick the color of fresh milk.",
-    "duration": 1.78,
+    "duration": 2.32,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "db20aab93e683b4fa404acd6b182f24afa05968abaea08a04430a4e4082c3183"
+    "sha256": "db20aab93e683b4fa404acd6b182f24afa05968abaea08a04430a4e4082c3183",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mexp_215": {
     "file": "audio/v/meethi/en/en_mexp_215.06f84ff7.mp3",
     "text": "The right answer is White. Milk is white.",
-    "duration": 3.5,
+    "duration": 3.68,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "06f84ff76b4f3060ac559b767822fb24800756b47463633f778e432972cd8306"
+    "sha256": "06f84ff76b4f3060ac559b767822fb24800756b47463633f778e432972cd8306",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_q_212": {
     "file": "audio/en_q_212.mp3",
@@ -22253,18 +22340,24 @@
   "en_mexp_216": {
     "file": "audio/v/meethi/en/en_mexp_216.8a3eb279.mp3",
     "text": "The right answer is Orange. Carrots are orange.",
-    "duration": 3.53,
+    "duration": 4,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "8a3eb279f652d41840fac7ef8c45e5d4cd8f372aa63d60d201444e4caeb7fa8c"
+    "sha256": "8a3eb279f652d41840fac7ef8c45e5d4cd8f372aa63d60d201444e4caeb7fa8c",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mq_216": {
     "file": "audio/v/meethi/en/en_mq_216.739eaae7.mp3",
     "text": "Pick the color of a ripe carrot.",
-    "duration": 1.94,
+    "duration": 2.16,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "739eaae7b3b41ba1fa12ac3ecbc09eeb473e7607f2d71545980949746aee9e4d"
+    "sha256": "739eaae7b3b41ba1fa12ac3ecbc09eeb473e7607f2d71545980949746aee9e4d",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mq_217": {
     "file": "audio/en_mq_217.mp3",
@@ -22302,10 +22395,13 @@
   "en_q_211": {
     "file": "audio/v/satvik/en/en_q_211.384b7a98.mp3",
     "text": "Which animal says meow?",
-    "duration": 1.85,
+    "duration": 1.68,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "384b7a9813adeaf30b748ae09049752afb245b1a484f4074aeb9275cd33fde0f"
+    "sha256": "384b7a9813adeaf30b748ae09049752afb245b1a484f4074aeb9275cd33fde0f",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mexp_218": {
     "file": "audio/en_mexp_218.mp3",
@@ -22332,18 +22428,24 @@
   "en_q_216": {
     "file": "audio/v/satvik/en/en_q_216.3334f6ce.mp3",
     "text": "Pick the color of a ripe carrot.",
-    "duration": 1.92,
+    "duration": 1.84,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "3334f6ce15b60c2892206ba869e6e36abcabbec269b4d8231778d8ce5c47a239"
+    "sha256": "3334f6ce15b60c2892206ba869e6e36abcabbec269b4d8231778d8ce5c47a239",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_q_213": {
     "file": "audio/v/satvik/en/en_q_213.270bce68.mp3",
     "text": "Pick the color of garden grass.",
-    "duration": 1.94,
+    "duration": 1.92,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "270bce681800769b897a06ddfc1387bed3bf67cccec6e3a6da1764854bbafaf7"
+    "sha256": "270bce681800769b897a06ddfc1387bed3bf67cccec6e3a6da1764854bbafaf7",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mexp_219": {
     "file": "audio/en_mexp_219.mp3",
@@ -22458,10 +22560,13 @@
   "en_q_215": {
     "file": "audio/v/satvik/en/en_q_215.4875e914.mp3",
     "text": "Pick the color of fresh milk.",
-    "duration": 1.75,
+    "duration": 1.68,
     "speaker": "satvik",
     "lang": "en",
-    "sha256": "4875e9141ab147fc72015d28020bb33faa091a96436545099e6e59c2086745e8"
+    "sha256": "4875e9141ab147fc72015d28020bb33faa091a96436545099e6e59c2086745e8",
+    "voice": "Satvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_exp_219": {
     "file": "audio/en_exp_219.mp3",
@@ -41220,10 +41325,13 @@
   "mexp_215": {
     "file": "audio/v/meethi/hi/mexp_215.64744f7b.mp3",
     "text": "सही जवाब है सफ़ेद, यानी व्हाइट। दूध और रुई सफ़ेद होते हैं।",
-    "duration": 5.21,
+    "duration": 5.12,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "64744f7bcb752ac01258afee2613567e1133880cd0580d599c469db3749ae527"
+    "sha256": "64744f7bcb752ac01258afee2613567e1133880cd0580d599c469db3749ae527",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mexp_216": {
     "file": "/audio/mexp_216.mp3",
@@ -41597,138 +41705,189 @@
   "mcount_1": {
     "file": "audio/mcount_1.mp3",
     "text": "एक",
-    "duration": 0.83,
+    "duration": 0.64,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "d1d35e223f60da8012694ebdc1ab019d18eeef8cfe048773d90cfd7edb1904c1"
+    "sha256": "d1d35e223f60da8012694ebdc1ab019d18eeef8cfe048773d90cfd7edb1904c1",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_1": {
     "file": "audio/v/meethi/en/en_mcount_1.afd9eabb.mp3",
     "text": "one",
-    "duration": 0.62,
+    "duration": 0.72,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "afd9eabb234c809c217f8236147ea6718a9424efca5fc8062bc7d67e3d9a1610"
+    "sha256": "afd9eabb234c809c217f8236147ea6718a9424efca5fc8062bc7d67e3d9a1610",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_2": {
     "file": "audio/v/meethi/hi/mcount_2.ce49ce30.mp3",
     "text": "दो",
-    "duration": 0.5,
+    "duration": 0.8,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "ce49ce309aca83cd86acca45fab526eda4be841927b37b010839ca05360e7391"
+    "sha256": "ce49ce309aca83cd86acca45fab526eda4be841927b37b010839ca05360e7391",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_2": {
     "file": "audio/v/meethi/en/en_mcount_2.b09c0a20.mp3",
     "text": "two",
-    "duration": 0.53,
+    "duration": 0.56,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "b09c0a20bc90c7804a3f6fa8cd2784dcc32744a7e48984cd43c9b56475157de9"
+    "sha256": "b09c0a20bc90c7804a3f6fa8cd2784dcc32744a7e48984cd43c9b56475157de9",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_3": {
     "file": "audio/v/meethi/hi/mcount_3.43269da2.mp3",
     "text": "तीन",
-    "duration": 0.72,
+    "duration": 0.64,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "43269da2d35547947a8e14a6bcdc7695615d2495ac27a7d0b562850ae6025e7f"
+    "sha256": "43269da2d35547947a8e14a6bcdc7695615d2495ac27a7d0b562850ae6025e7f",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_3": {
     "file": "audio/v/meethi/en/en_mcount_3.b3b1654e.mp3",
     "text": "three",
-    "duration": 0.65,
+    "duration": 0.56,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "b3b1654e1e9a925ed71936cc95a0258f18daa68997e0df6f9f2955c3e39842db"
+    "sha256": "b3b1654e1e9a925ed71936cc95a0258f18daa68997e0df6f9f2955c3e39842db",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_4": {
     "file": "audio/v/meethi/hi/mcount_4.d97dd29e.mp3",
     "text": "चार",
-    "duration": 0.67,
+    "duration": 0.72,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "d97dd29ee8a679d997e13c51dee5a1b6cdb8478407372e7ef6b7700b871fafa7"
+    "sha256": "d97dd29ee8a679d997e13c51dee5a1b6cdb8478407372e7ef6b7700b871fafa7",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_4": {
     "file": "audio/v/meethi/en/en_mcount_4.8f58960a.mp3",
     "text": "four",
-    "duration": 0.67,
+    "duration": 0.56,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "8f58960abea5443c0a77797d0f8fe6bf53907468684d9583d709f2e39192bd49"
+    "sha256": "8f58960abea5443c0a77797d0f8fe6bf53907468684d9583d709f2e39192bd49",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_5": {
     "file": "audio/v/meethi/hi/mcount_5.7c4ee841.mp3",
     "text": "पाँच",
-    "duration": 0.53,
+    "duration": 0.72,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "7c4ee841e5848f5352b68a617e1452c3de1f860bbceaf1f93c2655179038c098"
+    "sha256": "7c4ee841e5848f5352b68a617e1452c3de1f860bbceaf1f93c2655179038c098",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_5": {
     "file": "audio/v/meethi/en/en_mcount_5.a8738dec.mp3",
     "text": "five",
-    "duration": 0.86,
+    "duration": 0.8,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "a8738dece968c5fb74e1a100871a9e2752e0dcaf78cde6c01fa10ce1d6b76468"
+    "sha256": "a8738dece968c5fb74e1a100871a9e2752e0dcaf78cde6c01fa10ce1d6b76468",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_6": {
     "file": "audio/v/meethi/hi/mcount_6.a0064c79.mp3",
     "text": "छह",
-    "duration": 0.67,
+    "duration": 0.56,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "a0064c79f89a8b99437df2811c3658bdfe1fd32505b930df85e7dff40c4f4725"
+    "sha256": "a0064c79f89a8b99437df2811c3658bdfe1fd32505b930df85e7dff40c4f4725",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_6": {
     "file": "audio/v/meethi/en/en_mcount_6.c81a0b7c.mp3",
     "text": "six",
-    "duration": 0.48,
+    "duration": 0.8,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "c81a0b7ccecce9a4feb416c0d065d249fd53b5dfb0ccf59be0500d882d03546a"
+    "sha256": "c81a0b7ccecce9a4feb416c0d065d249fd53b5dfb0ccf59be0500d882d03546a",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_7": {
     "file": "audio/v/meethi/hi/mcount_7.23fd9271.mp3",
     "text": "सात",
-    "duration": 0.38,
+    "duration": 0.72,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "23fd9271d495d6dc87375e6c71b2902c1a806c28f069d6c4b2b14501d883735e"
+    "sha256": "23fd9271d495d6dc87375e6c71b2902c1a806c28f069d6c4b2b14501d883735e",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_7": {
     "file": "audio/v/meethi/en/en_mcount_7.1ec2c0bc.mp3",
     "text": "seven",
-    "duration": 0.65,
+    "duration": 0.72,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "1ec2c0bceb48ea467ed851c518075d678317fb0bb5e1a5eade27e3186cf16f52"
+    "sha256": "1ec2c0bceb48ea467ed851c518075d678317fb0bb5e1a5eade27e3186cf16f52",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_8": {
     "file": "audio/v/meethi/hi/mcount_8.1648abac.mp3",
     "text": "आठ",
-    "duration": 0.62,
+    "duration": 0.64,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "1648abacc0dd48139a79b88375c0fa6bcdb156cea39174f2ae2aa1934bfd02d4"
+    "sha256": "1648abacc0dd48139a79b88375c0fa6bcdb156cea39174f2ae2aa1934bfd02d4",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_8": {
     "file": "audio/v/meethi/en/en_mcount_8.37c9aa97.mp3",
     "text": "eight",
-    "duration": 0.67,
+    "duration": 0.64,
     "speaker": "meethi",
     "lang": "en",
-    "sha256": "37c9aa97cb7bd7af7e1099e8605f58bf513501b915b2a7a7d4a8279f79ed09aa"
+    "sha256": "37c9aa97cb7bd7af7e1099e8605f58bf513501b915b2a7a7d4a8279f79ed09aa",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "mcount_9": {
     "file": "audio/v/meethi/hi/mcount_9.fa5b76b3.mp3",
     "text": "नौ",
-    "duration": 0.91,
+    "duration": 0.64,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "fa5b76b362e33c906d415c5cc9b4919738e47536033dc707e8769370d25d5585"
+    "sha256": "fa5b76b362e33c906d415c5cc9b4919738e47536033dc707e8769370d25d5585",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_9": {
     "file": "audio/v/meethi/en/en_mcount_9.0ee68f1d.mp3",
@@ -41741,10 +41900,13 @@
   "mcount_10": {
     "file": "audio/v/meethi/hi/mcount_10.9942a716.mp3",
     "text": "दस",
-    "duration": 0.74,
+    "duration": 0.8,
     "speaker": "meethi",
     "lang": "hi",
-    "sha256": "9942a7164dd73749e3625647b8cb477e9b0091df39f5905580d607eef6946d31"
+    "sha256": "9942a7164dd73749e3625647b8cb477e9b0091df39f5905580d607eef6946d31",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   },
   "en_mcount_10": {
     "file": "audio/v/meethi/en/en_mcount_10.e013af04.mp3",
@@ -51496,7 +51658,7 @@
   "beh_sheru_en_hint_together_1": {
     "file": "audio/behavior/sheru/en/hint_together_1.mp3",
     "text": "Let's think about this one together.",
-    "duration": 2.0,
+    "duration": 2,
     "lang": "en",
     "voice": "Ritvik",
     "engine": "maya2",
@@ -51859,7 +52021,7 @@
   "beh_scientist_hi_hint_together_1": {
     "file": "audio/behavior/scientist/hi/hint_together_1.mp3",
     "text": "चलो, मिलकर एक प्रयोग करते हैं!",
-    "duration": 2.0,
+    "duration": 2,
     "lang": "hi",
     "voice": "Satvik",
     "engine": "maya2",
@@ -52141,5 +52303,55 @@
     "model": "maya2-native",
     "lufs": -14,
     "sha256": "664bc0f8eb4f6441a5072f612c16c8d245e28948a086c3d357955d1295422718"
+  },
+  "en_guddi_intro": {
+    "file": "/audio/v/guddi/en/en_guddi_intro.mp3",
+    "text": "Hello friends! I am Guddi Elephant. Let us play and learn together!",
+    "duration": 4,
+    "lang": "en",
+    "teacher": "guddi",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
+  },
+  "en_guddi_happy_1": {
+    "file": "/audio/v/guddi/en/en_guddi_happy_1.mp3",
+    "text": "Trumpet hooray! That is the right answer! Well done!",
+    "duration": 3.68,
+    "lang": "en",
+    "teacher": "guddi",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
+  },
+  "en_guddi_wrong_1": {
+    "file": "/audio/v/guddi/en/en_guddi_wrong_1.mp3",
+    "text": "Oops, not quite! Let us try one more time together!",
+    "duration": 4.08,
+    "lang": "en",
+    "teacher": "guddi",
+    "voice": "Ahana",
+    "model": "maya2-native",
+    "engine": "maya2-native"
+  },
+  "en_sheru_intro": {
+    "file": "/audio/v/sheru/en/en_sheru_intro.mp3",
+    "text": "Roar! Hello little champ! I am Sheru Sir, ready for a fun learning adventure!",
+    "duration": 4.72,
+    "lang": "en",
+    "teacher": "sheru",
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
+  },
+  "en_sheru_happy_1": {
+    "file": "/audio/v/sheru/en/en_sheru_happy_1.mp3",
+    "text": "Roar-some! Brilliant answer, little champion!",
+    "duration": 2.8,
+    "lang": "en",
+    "teacher": "sheru",
+    "voice": "Ritvik",
+    "model": "maya2-native",
+    "engine": "maya2-native"
   }
 }
