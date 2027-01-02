@@ -21,6 +21,13 @@ function toIso(value) {
 function mapProgressRow(d) {
   return {
     childId: d.child_id,
+    displayName: d.display_name || null,
+    city: d.city || null,
+    region: d.region || null,
+    country: d.country || null,
+    platform: d.platform || null,
+    firstSeenAt: toIso(d.first_seen_at),
+    lastSeenAt: toIso(d.last_seen_at || d.updated_at),
     totalAnswered: d.total_answered ?? 0,
     totalCorrect: d.total_correct ?? 0,
     bestStreak: d.best_streak ?? 0,
@@ -66,6 +73,13 @@ class ProgressStore {
   _empty(childId) {
     return {
       childId,
+      displayName: null,
+      city: null,
+      region: null,
+      country: null,
+      platform: null,
+      firstSeenAt: null,
+      lastSeenAt: null,
       totalAnswered: 0,
       totalCorrect: 0,
       bestStreak: 0,
@@ -97,32 +111,21 @@ class ProgressStore {
     return this.db.children[childId] ?? this._empty(childId);
   }
 
-  async recordAttempt(childId, { category, correct, streak = 0, sticker = null }) {
-    const rec = await this.getChild(childId);
-    const today = new Date().toISOString().slice(0, 10);
-
-    rec.totalAnswered += 1;
-    if (correct) rec.totalCorrect += 1;
-    if (streak > rec.bestStreak) rec.bestStreak = streak;
-    if (!rec.daysPlayed.includes(today)) rec.daysPlayed.push(today);
-
-    const cat = category || "general";
-    if (!rec.byCategory[cat]) rec.byCategory[cat] = { answered: 0, correct: 0 };
-    rec.byCategory[cat].answered += 1;
-    if (correct) rec.byCategory[cat].correct += 1;
-
-    if (sticker && !rec.stickers.includes(sticker)) {
-      rec.stickers.push(sticker);
-    }
-    rec.updatedAt = new Date().toISOString();
-
+  async _persistRecord(rec) {
     const pool = await ensureProgressAndReportsTables();
     if (pool) {
       await pool.query(
         `insert into public.child_progress
-           (child_id, total_answered, total_correct, best_streak, days_played, by_category, stickers, updated_at)
-         values ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7::jsonb,$8)
+           (child_id, display_name, city, region, country, platform, first_seen_at, last_seen_at,
+            total_answered, total_correct, best_streak, days_played, by_category, stickers, updated_at)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,$14::jsonb,$15)
          on conflict (child_id) do update set
+           display_name = coalesce(excluded.display_name, public.child_progress.display_name),
+           city = coalesce(excluded.city, public.child_progress.city),
+           region = coalesce(excluded.region, public.child_progress.region),
+           country = coalesce(excluded.country, public.child_progress.country),
+           platform = coalesce(excluded.platform, public.child_progress.platform),
+           last_seen_at = excluded.last_seen_at,
            total_answered = excluded.total_answered,
            total_correct = excluded.total_correct,
            best_streak = excluded.best_streak,
@@ -132,6 +135,13 @@ class ProgressStore {
            updated_at = excluded.updated_at`,
         [
           rec.childId,
+          rec.displayName ?? null,
+          rec.city ?? null,
+          rec.region ?? null,
+          rec.country ?? null,
+          rec.platform ?? null,
+          rec.firstSeenAt || rec.updatedAt,
+          rec.lastSeenAt || rec.updatedAt,
           rec.totalAnswered,
           rec.totalCorrect,
           rec.bestStreak,
@@ -149,6 +159,13 @@ class ProgressStore {
       await sb.from("child_progress").upsert(
         {
           child_id: rec.childId,
+          display_name: rec.displayName ?? null,
+          city: rec.city ?? null,
+          region: rec.region ?? null,
+          country: rec.country ?? null,
+          platform: rec.platform ?? null,
+          first_seen_at: rec.firstSeenAt || rec.updatedAt,
+          last_seen_at: rec.lastSeenAt || rec.updatedAt,
           total_answered: rec.totalAnswered,
           total_correct: rec.totalCorrect,
           best_streak: rec.bestStreak,
@@ -162,9 +179,57 @@ class ProgressStore {
       return rec;
     }
 
-    this.db.children[childId] = rec;
+    this.db.children[rec.childId] = rec;
     this._write();
     return rec;
+  }
+
+  async touchChild(childId, { displayName = null, city = null, region = null, country = null, platform = null } = {}) {
+    const rec = await this.getChild(childId);
+    const now = new Date().toISOString();
+    if (displayName) rec.displayName = displayName;
+    if (city) rec.city = city;
+    if (region) rec.region = region;
+    if (country) rec.country = country;
+    if (platform) rec.platform = platform;
+    if (!rec.firstSeenAt) rec.firstSeenAt = now;
+    rec.lastSeenAt = now;
+    rec.updatedAt = now;
+    return this._persistRecord(rec);
+  }
+
+  async recordAttempt(
+    childId,
+    { category, correct, streak = 0, sticker = null, displayName = null, city = null, region = null, country = null, platform = null }
+  ) {
+    const rec = await this.getChild(childId);
+    const now = new Date().toISOString();
+    const today = now.slice(0, 10);
+
+    if (displayName) rec.displayName = displayName;
+    if (city) rec.city = city;
+    if (region) rec.region = region;
+    if (country) rec.country = country;
+    if (platform) rec.platform = platform;
+    if (!rec.firstSeenAt) rec.firstSeenAt = now;
+    rec.lastSeenAt = now;
+
+    rec.totalAnswered += 1;
+    if (correct) rec.totalCorrect += 1;
+    if (streak > rec.bestStreak) rec.bestStreak = streak;
+    if (!rec.daysPlayed.includes(today)) rec.daysPlayed.push(today);
+
+    const cat = category || "general";
+    if (!rec.byCategory[cat]) rec.byCategory[cat] = { answered: 0, correct: 0 };
+    rec.byCategory[cat].answered += 1;
+    if (correct) rec.byCategory[cat].correct += 1;
+
+    if (sticker && !rec.stickers.includes(sticker)) {
+      rec.stickers.push(sticker);
+    }
+    rec.updatedAt = now;
+
+    return this._persistRecord(rec);
   }
 
   async listAllChildren(limit = 50) {

@@ -50,6 +50,13 @@ create index if not exists idx_audio_teacher_lang on public.audio_clips (teacher
 
 create table if not exists public.child_progress (
   child_id text primary key,
+  display_name text,
+  city text,
+  region text,
+  country text,
+  platform text,
+  first_seen_at timestamptz default now(),
+  last_seen_at timestamptz default now(),
   total_answered integer default 0,
   total_correct integer default 0,
   best_streak integer default 0,

@@ -3,6 +3,13 @@ import { getPgPool } from "./pgPool.js";
 const CREATE_CHILD_PROGRESS_SQL = `
 CREATE TABLE IF NOT EXISTS public.child_progress (
   child_id text PRIMARY KEY,
+  display_name text,
+  city text,
+  region text,
+  country text,
+  platform text,
+  first_seen_at timestamptz DEFAULT now(),
+  last_seen_at timestamptz DEFAULT now(),
   total_answered integer DEFAULT 0,
   total_correct integer DEFAULT 0,
   best_streak integer DEFAULT 0,
@@ -10,7 +17,14 @@ CREATE TABLE IF NOT EXISTS public.child_progress (
   by_category jsonb DEFAULT '{}'::jsonb,
   stickers jsonb DEFAULT '[]'::jsonb,
   updated_at timestamptz DEFAULT now()
-)`;
+);
+ALTER TABLE public.child_progress ADD COLUMN IF NOT EXISTS display_name text;
+ALTER TABLE public.child_progress ADD COLUMN IF NOT EXISTS city text;
+ALTER TABLE public.child_progress ADD COLUMN IF NOT EXISTS region text;
+ALTER TABLE public.child_progress ADD COLUMN IF NOT EXISTS country text;
+ALTER TABLE public.child_progress ADD COLUMN IF NOT EXISTS platform text;
+ALTER TABLE public.child_progress ADD COLUMN IF NOT EXISTS first_seen_at timestamptz DEFAULT now();
+ALTER TABLE public.child_progress ADD COLUMN IF NOT EXISTS last_seen_at timestamptz DEFAULT now()`;
 
 const CREATE_BUG_REPORTS_SQL = `
 CREATE TABLE IF NOT EXISTS public.bug_reports (

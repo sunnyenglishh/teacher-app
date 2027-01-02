@@ -345,26 +345,33 @@ export function renderAdminHtml() {
 
         <!-- PROGRESS TAB -->
         <section id="tab-progress" class="tab-panel hidden space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-white">Recorded Child Progress &amp; 7-Day Streaks</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-white">Active Users, Installs &amp; Child Progress</h2>
+              <p id="pSummaryMeta" class="text-[11px] text-slate-400">Loading user stats...</p>
+            </div>
             <button onclick="loadProgress()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800">Refresh</button>
           </div>
 
 
           <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
-            <table class="w-full text-left text-xs">
-              <thead class="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
-                <tr>
-                  <th class="px-4 py-3">Child Name / ID</th>
-                  <th class="px-4 py-3">Answered</th>
-                  <th class="px-4 py-3">Correct</th>
-                  <th class="px-4 py-3">Best Streak</th>
-                  <th class="px-4 py-3">Days Played</th>
-                  <th class="px-4 py-3 text-right">Name Audio Prompt</th>
-                </tr>
-              </thead>
-              <tbody id="pBody" class="divide-y divide-slate-800/70"></tbody>
-            </table>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
+                  <tr>
+                    <th class="px-4 py-3">Child Name / ID</th>
+                    <th class="px-4 py-3">Location</th>
+                    <th class="px-4 py-3">Platform</th>
+                    <th class="px-4 py-3">Answered</th>
+                    <th class="px-4 py-3">Correct</th>
+                    <th class="px-4 py-3">Best Streak</th>
+                    <th class="px-4 py-3">Last Active</th>
+                    <th class="px-4 py-3 text-right">Name Audio Prompt</th>
+                  </tr>
+                </thead>
+                <tbody id="pBody" class="divide-y divide-slate-800/70"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -854,18 +861,37 @@ export function renderAdminHtml() {
     async function loadProgress() {
       const res = await fetch('/api/admin/progress');
       const data = await res.json();
-      document.getElementById('pBody').innerHTML = (data.children || []).length
-        ? data.children.map(c =>
-            '<tr class="hover:bg-slate-800/40">' +
-              '<td class="px-4 py-3 font-bold text-white">' + c.childId + '</td>' +
+      const list = data.children || [];
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const activeToday = list.filter(c => String(c.lastSeenAt || c.updatedAt || '').slice(0, 10) === todayIso).length;
+      const androidCount = list.filter(c => c.platform === 'android').length;
+      const webCount = list.length - androidCount;
+      const metaEl = document.getElementById('pSummaryMeta');
+      if (metaEl) {
+        metaEl.textContent = 'Total Users: ' + list.length + ' · Active Today: ' + activeToday + ' · Android: ' + androidCount + ' · Web: ' + webCount;
+      }
+      document.getElementById('pBody').innerHTML = list.length
+        ? list.map(c => {
+            const loc = [c.city, c.region, c.country].filter(Boolean).join(', ') || '—';
+            const label = c.displayName
+              ? '<div class="font-bold text-white">' + escHtml(c.displayName) + '</div><div class="text-[10px] font-mono text-slate-400">' + escHtml(c.childId) + '</div>'
+              : '<div class="font-bold text-white">' + escHtml(c.childId) + '</div>';
+            const plat = c.platform === 'android'
+              ? '<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">Android</span>'
+              : '<span class="rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">' + escHtml(c.platform || 'web') + '</span>';
+            const seen = c.lastSeenAt || c.updatedAt ? new Date(c.lastSeenAt || c.updatedAt).toLocaleString() : '—';
+            return '<tr class="hover:bg-slate-800/40">' +
+              '<td class="px-4 py-3">' + label + '</td>' +
+              '<td class="px-4 py-3 text-slate-300">' + escHtml(loc) + '</td>' +
+              '<td class="px-4 py-3">' + plat + '</td>' +
               '<td class="px-4 py-3">' + c.totalAnswered + '</td>' +
               '<td class="px-4 py-3 text-emerald-400 font-bold">' + c.totalCorrect + '</td>' +
               '<td class="px-4 py-3 text-amber-400 font-bold">' + c.bestStreak + '</td>' +
-              '<td class="px-4 py-3">' + (c.daysPlayed?.length || 0) + '</td>' +
-              '<td class="px-4 py-3 text-right"><button data-cname="' + c.childId + '" onclick="copyNameAudioPrompt(this.dataset.cname)" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">Copy Name Audio Prompt</button></td>' +
-            '</tr>'
-          ).join('')
-        : '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No child names or progress recorded yet.</td></tr>';
+              '<td class="px-4 py-3 text-[11px] text-slate-400">' + escHtml(seen) + '</td>' +
+              '<td class="px-4 py-3 text-right"><button data-cname="' + escHtml(c.displayName || c.childId) + '" onclick="copyNameAudioPrompt(this.dataset.cname)" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20">Copy Name Audio Prompt</button></td>' +
+            '</tr>';
+          }).join('')
+        : '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No child names or progress recorded yet.</td></tr>';
     }
 
     function copyNameAudioPrompt(name) {

@@ -5,7 +5,7 @@ import { ArrowLeft, Check, Mic, Play, Star, User, FlaskConical, Wrench } from "l
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { getCharacterProfile } from "@/character/config/profiles";
 import { audioEngine } from "@/lib/audioEngine";
-import { saveChildName } from "@/lib/backendClient";
+import { pingChildSessionToBackend, saveChildName } from "@/lib/backendClient";
 import type { CharacterId, DifficultyLevel, SubjectCategory } from "@/store/gameStore";
 
 type AppLanguage = "hi" | "en";
@@ -394,6 +394,11 @@ export function StartScreen({
       : id === "sheru"
         ? `/audio/v/sheru/${l}/pick_sheru_${l}.mp3`
         : `/audio/pick_${id}_${l}.mp3`;
+
+  // Register active install/session on app open so admin console sees active testers & city/platform
+  useEffect(() => {
+    pingChildSessionToBackend();
+  }, []);
 
   // Immediately warm legacy teacher pick_* voices without waiting for manifest.json, and preload Guddi's shard
   useEffect(() => {

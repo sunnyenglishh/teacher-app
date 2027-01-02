@@ -32,12 +32,39 @@ export function getSavedChildName(): string {
   return window.localStorage.getItem("teacher_app_child_name") || "";
 }
 
+function detectClientPlatform(): string {
+  if (typeof window === "undefined") return "web";
+  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } }).Capacitor;
+  if (cap?.isNativePlatform?.()) return cap.getPlatform?.() || "android";
+  if (window.location.protocol === "capacitor:") return "android";
+  return /Android/i.test(navigator.userAgent || "") ? "android-web" : "web";
+}
+
+export function pingChildSessionToBackend(explicitName?: string): void {
+  if (typeof window === "undefined") return;
+  const base = getBackendBaseUrl();
+  if (!base) return;
+  const displayName = (explicitName ?? getSavedChildName()).trim().slice(0, 32) || undefined;
+  const body = JSON.stringify({
+    childId: getAnonymousChildId(),
+    event: "ping",
+    displayName,
+    platform: detectClientPlatform(),
+  });
+  void fetch(`${base}/api/progress`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => {});
+}
+
 export function saveChildName(name: string): string {
   const clean = name.trim().slice(0, 24);
   if (typeof window !== "undefined") {
-    // Kept strictly local on this device — NEVER transmitted as childId/PII to backend!
     if (clean) window.localStorage.setItem("teacher_app_child_name", clean);
     else window.localStorage.removeItem("teacher_app_child_name");
+    if (clean) pingChildSessionToBackend(clean);
   }
   return clean;
 }
@@ -166,6 +193,8 @@ export function syncChildProgressToBackend(payload: {
   if (!base) return;
   const body = JSON.stringify({
     childId: getAnonymousChildId(),
+    displayName: getSavedChildName() || undefined,
+    platform: detectClientPlatform(),
     category: payload.category,
     correct: payload.correct,
     streak: payload.streak,

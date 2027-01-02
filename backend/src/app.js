@@ -408,7 +408,7 @@ export async function handleRequest(req, res) {
       if (!body || typeof body !== "object" || !isValidChildId(body.childId)) {
         return sendJson(res, 400, { ok: false, error: "Invalid progress payload or childId" }, req);
       }
-      const r = await handlePostProgress(body);
+      const r = await handlePostProgress(body, req);
       return sendJson(res, r.status, r.body, req);
     }
 
