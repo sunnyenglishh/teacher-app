@@ -1914,12 +1914,20 @@ export const useGameStore = create<GameState>((set, get) => ({
         origin: { y: 0.65 },
       });
 
+      // Immediately prefetch the next question's audio + options while praise plays (zero wait!)
+      const upcomingQ = state.roundQuestions[state.currentIdx + 1];
+      if (upcomingQ) {
+        preloadQuestionAudio(state.characterId, upcomingQ, state.lang, sessionEpoch);
+        const upcomingExpId = resolveExpClip(state.characterId, upcomingQ.id, state.lang);
+        if (upcomingExpId) void audioEngine.prefetchClipIds([upcomingExpId]);
+      }
+
       const praiseCapMs = Math.max(4500, Math.round((entry?.duration ?? 5.5) * 1000) + 1500);
       await Promise.race([audioEngine.playClip(clipId), sleep(praiseCapMs)]);
       if (timelineToken !== myToken) return;
 
       set({ clip: "celebrate" });
-      await sleep(750);
+      await sleep(220);
       if (timelineToken !== myToken) return;
 
       // Advance to next question or finish round
