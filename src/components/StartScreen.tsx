@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, Check, Mic, Play, Star, User, FlaskConical, Wrench } from "lucide-react";
 import { sharedAssetManager } from "@/character/core/assetManager";
 import { getCharacterProfile } from "@/character/config/profiles";
@@ -845,6 +846,26 @@ export function StartScreen({
               </span>
             </button>
           )}
+          <Link
+            href="/dhamaal"
+            className="mt-1.5 flex min-h-[50px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-amber-400/55 bg-amber-500/12 px-4 py-1.5 text-left transition hover:bg-amber-500/20"
+            style={{
+              backgroundColor: "rgba(245, 158, 11, 0.14)",
+              borderColor: "rgba(251, 191, 36, 0.55)",
+            }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="text-xl leading-none" aria-hidden="true">🎤</span>
+              <div className="min-w-0">
+                <div className="text-sm font-black text-amber-100 leading-tight truncate">
+                  {lang === "hi" ? "1 2 3 धमाल — बोलकर गिनती (1→10→1)" : "1 2 3 Dhamaal — Voice Counting (1→10→1)"}
+                </div>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full bg-amber-400 px-3 py-1 text-[11px] font-black text-slate-950">
+              {lang === "hi" ? "खोलो →" : "Open →"}
+            </span>
+          </Link>
         </div>
 
         {/* Pinned Bottom Area: Current level text + Large Play ("खेलो") CTA */}

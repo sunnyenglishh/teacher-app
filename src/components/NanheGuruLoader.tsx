@@ -75,18 +75,16 @@ export default function NanheGuruLoader({
     const tick = () => {
       const started = bornAt.current ?? performance.now();
       const elapsed = Math.max(0, performance.now() - started);
-      const elapsedFloor = firstLaunch ? Math.min(1, elapsed / 4600) : Math.min(1, elapsed / 1100);
-      const realTarget = ready ? 1 : Math.min(0.99, Math.max(0, progress));
-      const target = firstLaunch
-        ? Math.min(realTarget, elapsedFloor)
-        : ready
-          ? 1
-          : Math.max(realTarget, elapsedFloor);
+      const durationMs = firstLaunch ? 4500 : 1100;
+      const timeProgress = Math.min(1, elapsed / durationMs);
+      const loadProgress = ready ? 1 : Math.min(0.95, Math.max(0, progress));
+      // Smooth monotonic 0% -> 100% climb: never jumps straight to 100% or resets back to 0%
+      const target = ready ? timeProgress : Math.min(timeProgress, Math.max(loadProgress, timeProgress * 0.85));
 
       setDisplayedProgress((current) => {
         if (target <= current) return current;
         if (target - current <= 0.015) return target;
-        const next = current + (target - current) * 0.18;
+        const next = current + (target - current) * 0.22;
         return Math.min(target, Math.max(current, next));
       });
     };
@@ -96,7 +94,7 @@ export default function NanheGuruLoader({
     return () => window.clearInterval(timer);
   }, [progress, ready, firstLaunch]);
 
-  const percentage = ready ? 100 : Math.round(displayedProgress * 100);
+  const percentage = Math.round(displayedProgress * 100);
   const stage: 'before' | 'transform' | 'after' = !firstLaunch
     ? 'after'
     : percentage < 45
