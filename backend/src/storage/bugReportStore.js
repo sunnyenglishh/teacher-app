@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { ENV } from "../config/env.js";
-import { getSupabaseClient } from "../config/supabase.js";
+import { getSupabase } from "../config/supabase.js";
 
 export const VALID_REPORT_CATEGORIES = new Set(["audio", "3d", "question", "slate", "other"]);
 export const VALID_REPORT_STATUSES = new Set(["open", "resolved"]);
@@ -130,7 +130,7 @@ export class BugReportStore {
     this._write();
 
     // Best-effort sync to Supabase PostgreSQL so mobile & web reports share one DB
-    const sb = getSupabaseClient();
+    const sb = getSupabase();
     if (sb) {
       sb.from("bug_reports")
         .upsert({
