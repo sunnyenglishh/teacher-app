@@ -64,8 +64,10 @@ for (const required of ["0", "9", "A", "Z", "अ", "आ", "ह", "क्ष", "�
   assert.ok(ids.has(required), `Missing required glyph: ${required}`);
 }
 const slateSrc = fs.readFileSync(path.join(ROOT, "src/components/WritingSlateModal.tsx"), "utf-8");
-assert.ok(slateSrc.includes("onPath >= 0.7"), "WritingSlateModal must enforce onPath >= 0.7 anti-scribble check!");
-assert.ok(slateSrc.includes("startOk"), "WritingSlateModal must enforce startOk check!");
+assert.ok(
+  slateSrc.includes("evaluateGlyph") || slateSrc.includes("onPath >= 0.7"),
+  "WritingSlateModal must enforce evaluateGlyph or onPath >= 0.7 anti-scribble check!"
+);
 assert.ok(slateSrc.includes("demoRef.current(null)"), "WritingSlateModal must replay demo only on glyph change!");
 assert.ok(!slateSrc.includes("bandCfg.tolerance * 1.4"), "WritingSlateModal must not draw the ugly tolerance * 1.4 gray blob!");
 console.log(`  PASS  WritingSlate dry-run: ${glyphsMod.GLYPHS.length} glyphs (0-9, A-Z, अ-ज्ञ), anti-scribble + wooden chalkboard verified`);

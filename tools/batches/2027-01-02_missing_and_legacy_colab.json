@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 2,
+  "batchId": "2027-01-02_missing_and_legacy_colab",
+  "targetPlatform": "google_colab_t4",
+  "model": "maya-research/maya2-native",
+  "zipName": "2027-01-02_missing_and_legacy.zip",
+  "counts": {
+    "total": 59,
+    "missing": 5,
+    "legacy": 54
+  },
+  "clips": [
+    {
+      "id": "en_guddi_intro",
+      "teacher": "guddi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "missing/en_guddi_intro.mp3",
+      "text": "Hello friends! I am Guddi Elephant. Let us play and learn together!",
+      "set": "A_missing",
+      "synthesisMode": "direct"
+    },
+    {
+      "id": "en_guddi_happy_1",
+      "teacher": "guddi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "missing/en_guddi_happy_1.mp3",
+      "text": "Trumpet hooray! That is the right answer! Well done!",
+      "set": "A_missing",
+      "synthesisMode": "direct"
+    },
+    {
+      "id": "en_guddi_wrong_1",
+      "teacher": "guddi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "missing/en_guddi_wrong_1.mp3",
+      "text": "Oops, not quite! Let us try one more time together!",
+      "set": "A_missing",
+      "synthesisMode": "direct"
+    },
+    {
+      "id": "en_sheru_intro",
+      "teacher": "sheru",
+      "voice": "Ritvik",
+      "lang": "en",
+      "outFile": "missing/en_sheru_intro.mp3",
+      "text": "Roar! Hello little champ! I am Sheru Sir, ready for a fun learning adventure!",
+      "set": "A_missing",
+      "synthesisMode": "direct"
+    },
+    {
+      "id": "en_sheru_happy_1",
+      "teacher": "sheru",
+      "voice": "Ritvik",
+      "lang": "en",
+      "outFile": "missing/en_sheru_happy_1.mp3",
+      "text": "Roar-some! Brilliant answer, little champion!",
+      "set": "A_missing",
+      "synthesisMode": "direct"
+    },
+    {
+      "id": "mq_215",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mq_215.89187ac7.mp3",
+      "synthesisMode": "direct",
+      "text": "बताओ, ताज़े दूध और रुई का रंग कौन सा होता है?"
+    },
+    {
+      "id": "mexp_215",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mexp_215.64744f7b.mp3",
+      "synthesisMode": "direct",
+      "text": "सही जवाब है सफ़ेद, यानी व्हाइट। दूध और रुई सफ़ेद होते हैं।"
+    },
+    {
+      "id": "mcount_1",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/mcount_1.mp3",
+      "synthesisMode": "direct",
+      "text": "एक"
+    },
+    {
+      "id": "mcount_2",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_2.ce49ce30.mp3",
+      "synthesisMode": "direct",
+      "text": "दो"
+    },
+    {
+      "id": "mcount_3",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_3.43269da2.mp3",
+      "synthesisMode": "direct",
+      "text": "तीन"
+    },
+    {
+      "id": "mcount_4",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_4.d97dd29e.mp3",
+      "synthesisMode": "direct",
+      "text": "चार"
+    },
+    {
+      "id": "mcount_5",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_5.7c4ee841.mp3",
+      "synthesisMode": "direct",
+      "text": "पाँच"
+    },
+    {
+      "id": "mcount_6",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_6.a0064c79.mp3",
+      "synthesisMode": "direct",
+      "text": "छह"
+    },
+    {
+      "id": "mcount_7",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_7.23fd9271.mp3",
+      "synthesisMode": "direct",
+      "text": "सात"
+    },
+    {
+      "id": "mcount_8",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_8.1648abac.mp3",
+      "synthesisMode": "direct",
+      "text": "आठ"
+    },
+    {
+      "id": "mcount_9",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_9.fa5b76b3.mp3",
+      "synthesisMode": "direct",
+      "text": "नौ"
+    },
+    {
+      "id": "mcount_10",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/meethi/hi/mcount_10.9942a716.mp3",
+      "synthesisMode": "direct",
+      "text": "दस"
+    },
+    {
+      "id": "en_mq_124",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mq_124.b2fcdfa5.mp3",
+      "synthesisMode": "direct",
+      "text": "Which one can fly in the sky?"
+    },
+    {
+      "id": "en_mq_211",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mq_211.835d2300.mp3",
+      "synthesisMode": "direct",
+      "text": "Pick the color of a ripe tomato."
+    },
+    {
+      "id": "en_mq_213",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mq_213.c4639854.mp3",
+      "synthesisMode": "direct",
+      "text": "Pick the color of garden grass."
+    },
+    {
+      "id": "en_mq_215",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mq_215.db20aab9.mp3",
+      "synthesisMode": "direct",
+      "text": "Pick the color of fresh milk."
+    },
+    {
+      "id": "en_mq_216",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mq_216.739eaae7.mp3",
+      "synthesisMode": "direct",
+      "text": "Pick the color of a ripe carrot."
+    },
+    {
+      "id": "en_mexp_215",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mexp_215.06f84ff7.mp3",
+      "synthesisMode": "direct",
+      "text": "The right answer is White. Milk is white."
+    },
+    {
+      "id": "en_mexp_216",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mexp_216.8a3eb279.mp3",
+      "synthesisMode": "direct",
+      "text": "The right answer is Orange. Carrots are orange."
+    },
+    {
+      "id": "en_mcount_1",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_1.afd9eabb.mp3",
+      "synthesisMode": "direct",
+      "text": "one"
+    },
+    {
+      "id": "en_mcount_2",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_2.b09c0a20.mp3",
+      "synthesisMode": "direct",
+      "text": "two"
+    },
+    {
+      "id": "en_mcount_3",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_3.b3b1654e.mp3",
+      "synthesisMode": "direct",
+      "text": "three"
+    },
+    {
+      "id": "en_mcount_4",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_4.8f58960a.mp3",
+      "synthesisMode": "direct",
+      "text": "four"
+    },
+    {
+      "id": "en_mcount_5",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_5.a8738dec.mp3",
+      "synthesisMode": "direct",
+      "text": "five"
+    },
+    {
+      "id": "en_mcount_6",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_6.c81a0b7c.mp3",
+      "synthesisMode": "direct",
+      "text": "six"
+    },
+    {
+      "id": "en_mcount_7",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_7.1ec2c0bc.mp3",
+      "synthesisMode": "direct",
+      "text": "seven"
+    },
+    {
+      "id": "en_mcount_8",
+      "set": "B_legacy",
+      "teacher": "meethi",
+      "voice": "Ahana",
+      "lang": "en",
+      "outFile": "legacy/audio/v/meethi/en/en_mcount_8.37c9aa97.mp3",
+      "synthesisMode": "direct",
+      "text": "eight"
+    },
+    {
+      "id": "count_3",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_3.e8d49791.mp3",
+      "synthesisMode": "direct",
+      "text": "तीन"
+    },
+    {
+      "id": "count_4",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_4.a467e53b.mp3",
+      "synthesisMode": "direct",
+      "text": "चार"
+    },
+    {
+      "id": "count_5",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_5.f26d10bc.mp3",
+      "synthesisMode": "direct",
+      "text": "पाँच"
+    },
+    {
+      "id": "count_6",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_6.73eb3d5e.mp3",
+      "synthesisMode": "direct",
+      "text": "छह"
+    },
+    {
+      "id": "count_2",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_2.dfa3e770.mp3",
+      "synthesisMode": "direct",
+      "text": "दो"
+    },
+    {
+      "id": "count_7",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_7.1d2e093d.mp3",
+      "synthesisMode": "direct",
+      "text": "सात"
+    },
+    {
+      "id": "count_8",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_8.0e0b9a69.mp3",
+      "synthesisMode": "direct",
+      "text": "आठ"
+    },
+    {
+      "id": "count_9",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_9.88caf94c.mp3",
+      "synthesisMode": "direct",
+      "text": "नौ"
+    },
+    {
+      "id": "count_10",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/count_10.51770a02.mp3",
+      "synthesisMode": "direct",
+      "text": "दस"
+    },
+    {
+      "id": "count_1",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/count_1.mp3",
+      "synthesisMode": "direct",
+      "text": "एक"
+    },
+    {
+      "id": "q_215",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/q_215.353833d4.mp3",
+      "synthesisMode": "direct",
+      "text": "बताओ, ताज़े दूध और रुई का रंग कौन सा होता है?"
+    },
+    {
+      "id": "exp_215",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "hi",
+      "outFile": "legacy/audio/v/satvik/hi/exp_215.02b16c19.mp3",
+      "synthesisMode": "direct",
+      "text": "सही जवाब है सफ़ेद, यानी व्हाइट। दूध और रुई सफ़ेद होते हैं।"
+    },
+    {
+      "id": "en_q_124",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_q_124.3ba1d156.mp3",
+      "synthesisMode": "direct",
+      "text": "Which one can fly in the sky?"
+    },
+    {
+      "id": "en_q_211",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_q_211.384b7a98.mp3",
+      "synthesisMode": "direct",
+      "text": "Which animal says meow?"
+    },
+    {
+      "id": "en_q_213",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_q_213.270bce68.mp3",
+      "synthesisMode": "direct",
+      "text": "Pick the color of garden grass."
+    },
+    {
+      "id": "en_q_215",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_q_215.4875e914.mp3",
+      "synthesisMode": "direct",
+      "text": "Pick the color of fresh milk."
+    },
+    {
+      "id": "en_q_216",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_q_216.3334f6ce.mp3",
+      "synthesisMode": "direct",
+      "text": "Pick the color of a ripe carrot."
+    },
+    {
+      "id": "en_exp_215",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_exp_215.e1d407e1.mp3",
+      "synthesisMode": "direct",
+      "text": "The right answer is White. Milk is white."
+    },
+    {
+      "id": "en_count_1",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_1.cb37e6a9.mp3",
+      "synthesisMode": "direct",
+      "text": "one"
+    },
+    {
+      "id": "en_count_2",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_2.ee5db26e.mp3",
+      "synthesisMode": "direct",
+      "text": "two"
+    },
+    {
+      "id": "en_count_3",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_3.ebd4e031.mp3",
+      "synthesisMode": "direct",
+      "text": "three"
+    },
+    {
+      "id": "en_count_4",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_4.6bda35ed.mp3",
+      "synthesisMode": "direct",
+      "text": "four"
+    },
+    {
+      "id": "en_count_5",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_5.c687ef5c.mp3",
+      "synthesisMode": "direct",
+      "text": "five"
+    },
+    {
+      "id": "en_count_6",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_6.0ebe6612.mp3",
+      "synthesisMode": "direct",
+      "text": "six"
+    },
+    {
+      "id": "en_count_7",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_7.e47c8204.mp3",
+      "synthesisMode": "direct",
+      "text": "seven"
+    },
+    {
+      "id": "en_count_8",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_8.2ca44f4a.mp3",
+      "synthesisMode": "direct",
+      "text": "eight"
+    },
+    {
+      "id": "en_count_9",
+      "set": "B_legacy",
+      "teacher": "satvik",
+      "voice": "Satvik",
+      "lang": "en",
+      "outFile": "legacy/audio/v/satvik/en/en_count_9.4456816a.mp3",
+      "synthesisMode": "direct",
+      "text": "nine"
+    }
+  ]
+}
