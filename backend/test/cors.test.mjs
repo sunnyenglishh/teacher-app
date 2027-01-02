@@ -7,6 +7,8 @@ delete process.env.DATABASE_URL;
 const { handleRequest } = await import("../src/app.js");
 
 const ALLOWED = "https://nanheguru.in";
+const ALLOWED_WWW = "https://www.nanheguru.in";
+const ALLOWED_LILAC = "https://teacher-app-lilac.vercel.app";
 const BLOCKED = "https://evil.example";
 
 let app;
@@ -54,6 +56,14 @@ test("allowed Origin gets ACAO on health, 404, audio, and error responses", asyn
   assert.equal(limited.status, 429);
   assert.equal(limited.headers.get("access-control-allow-origin"), ALLOWED);
   assert.ok(limited.headers.get("retry-after"));
+});
+
+test("production site origins get ACAO", async () => {
+  for (const origin of [ALLOWED, ALLOWED_WWW, ALLOWED_LILAC]) {
+    const health = await get("/api/health", origin);
+    assert.equal(health.status, 200);
+    assert.equal(health.headers.get("access-control-allow-origin"), origin);
+  }
 });
 
 test("disallowed Origin does not get ACAO", async () => {

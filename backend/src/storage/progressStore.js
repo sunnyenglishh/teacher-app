@@ -1,12 +1,41 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ENV } from "../config/env.js";
+import { ensureProgressAndReportsTables } from "../config/ensureTables.js";
 import { getSupabase } from "../config/supabase.js";
 
+function asArray(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+function asObject(value) {
+  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+}
+
+function toIso(value) {
+  if (!value) return null;
+  if (value instanceof Date) return value.toISOString();
+  return String(value);
+}
+
+function mapProgressRow(d) {
+  return {
+    childId: d.child_id,
+    totalAnswered: d.total_answered ?? 0,
+    totalCorrect: d.total_correct ?? 0,
+    bestStreak: d.best_streak ?? 0,
+    daysPlayed: asArray(d.days_played),
+    byCategory: asObject(d.by_category),
+    stickers: asArray(d.stickers),
+    updatedAt: toIso(d.updated_at),
+  };
+}
+
 /**
- * Dual-mode Progress Repository:
- * - Uses Supabase PostgreSQL (`public.child_progress`) when SUPABASE_URL + key are set.
- * - Falls back cleanly to local JSON (`backend/storage/progress_db.json`) for offline dev.
+ * Progress repository:
+ * - Uses Postgres via DATABASE_URL when set (same pool as questions).
+ * - Uses Supabase JS when SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY are set.
+ * - Falls back to local JSON for offline dev.
  */
 class ProgressStore {
   constructor(filePath) {
@@ -48,6 +77,13 @@ class ProgressStore {
   }
 
   async getChild(childId) {
+    const pool = await ensureProgressAndReportsTables();
+    if (pool) {
+      const { rows } = await pool.query("select * from public.child_progress where child_id = $1", [childId]);
+      if (rows[0]) return mapProgressRow(rows[0]);
+      return this._empty(childId);
+    }
+
     const sb = getSupabase();
     if (sb) {
       const { data } = await sb
@@ -55,18 +91,7 @@ class ProgressStore {
         .select("*")
         .eq("child_id", childId)
         .maybeSingle();
-      if (data) {
-        return {
-          childId: data.child_id,
-          totalAnswered: data.total_answered ?? 0,
-          totalCorrect: data.total_correct ?? 0,
-          bestStreak: data.best_streak ?? 0,
-          daysPlayed: data.days_played ?? [],
-          byCategory: data.by_category ?? {},
-          stickers: data.stickers ?? [],
-          updatedAt: data.updated_at ?? null,
-        };
-      }
+      if (data) return mapProgressRow(data);
       return this._empty(childId);
     }
     return this.db.children[childId] ?? this._empty(childId);
@@ -90,6 +115,34 @@ class ProgressStore {
       rec.stickers.push(sticker);
     }
     rec.updatedAt = new Date().toISOString();
+
+    const pool = await ensureProgressAndReportsTables();
+    if (pool) {
+      await pool.query(
+        `insert into public.child_progress
+           (child_id, total_answered, total_correct, best_streak, days_played, by_category, stickers, updated_at)
+         values ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7::jsonb,$8)
+         on conflict (child_id) do update set
+           total_answered = excluded.total_answered,
+           total_correct = excluded.total_correct,
+           best_streak = excluded.best_streak,
+           days_played = excluded.days_played,
+           by_category = excluded.by_category,
+           stickers = excluded.stickers,
+           updated_at = excluded.updated_at`,
+        [
+          rec.childId,
+          rec.totalAnswered,
+          rec.totalCorrect,
+          rec.bestStreak,
+          JSON.stringify(rec.daysPlayed),
+          JSON.stringify(rec.byCategory),
+          JSON.stringify(rec.stickers),
+          rec.updatedAt,
+        ]
+      );
+      return rec;
+    }
 
     const sb = getSupabase();
     if (sb) {
@@ -115,6 +168,15 @@ class ProgressStore {
   }
 
   async listAllChildren(limit = 50) {
+    const pool = await ensureProgressAndReportsTables();
+    if (pool) {
+      const { rows } = await pool.query(
+        "select * from public.child_progress order by updated_at desc nulls last limit $1",
+        [limit]
+      );
+      return rows.map(mapProgressRow);
+    }
+
     const sb = getSupabase();
     if (sb) {
       const { data } = await sb
@@ -122,16 +184,7 @@ class ProgressStore {
         .select("*")
         .order("updated_at", { ascending: false })
         .limit(limit);
-      return (data || []).map((d) => ({
-        childId: d.child_id,
-        totalAnswered: d.total_answered ?? 0,
-        totalCorrect: d.total_correct ?? 0,
-        bestStreak: d.best_streak ?? 0,
-        daysPlayed: d.days_played ?? [],
-        byCategory: d.by_category ?? {},
-        stickers: d.stickers ?? [],
-        updatedAt: d.updated_at ?? null,
-      }));
+      return (data || []).map(mapProgressRow);
     }
     return Object.values(this.db.children)
       .sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")))

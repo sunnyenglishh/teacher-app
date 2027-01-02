@@ -192,13 +192,13 @@ export async function handleRequest(req, res) {
     }
 
     if (req.method === "GET" && p === "/api/admin/reports") {
-      const r = handleAdminListReports(url);
+      const r = await handleAdminListReports(url);
       return sendJson(res, r.status, r.body);
     }
 
     if (req.method === "POST" && p === "/api/admin/reports/resolve") {
       const body = await readBody(req);
-      const r = handleAdminResolveReport(body);
+      const r = await handleAdminResolveReport(body);
       return sendJson(res, r.status, r.body);
     }
 
@@ -414,7 +414,7 @@ export async function handleRequest(req, res) {
 
     if (req.method === "POST" && p === "/api/reports") {
       const body = await readBody(req);
-      const r = handlePostBugReport(body, req);
+      const r = await handlePostBugReport(body, req);
       return sendJson(res, r.status, r.body, req);
     }
 
