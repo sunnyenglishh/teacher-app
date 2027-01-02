@@ -296,7 +296,7 @@ test("Meethi Madam isolation (no male fallback, no explanation loop, no beep, cl
 // 9. Per-Speaker Audio Isolation Gate (zero cross-speaker hashes or disallowed voice mixing)
 test("Audio speaker isolation: versioned public/audio/v/* obeys strict speaker folders & unique hashes", () => {
   const versionedDir = path.join(ROOT, "public/audio/v");
-  const allowedSpeakers = new Set(["satvik", "meethi", "guddi", "gappu", "scientist", "aryabhata", "danda_sir"]);
+  const allowedSpeakers = new Set(["satvik", "meethi", "guddi", "gappu", "scientist", "aryabhata", "danda_sir", "sheru"]);
   if (fs.existsSync(versionedDir)) {
     const hashOwner = new Map();
     for (const speaker of fs.readdirSync(versionedDir)) {
