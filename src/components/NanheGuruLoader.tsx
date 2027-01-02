@@ -60,17 +60,11 @@ export default function NanheGuruLoader({
 
   useEffect(() => {
     if (!ready) return;
-    if (!firstLaunch) {
-      const fade = window.setTimeout(() => setLeaving(true), 120);
-      const end = window.setTimeout(() => done.current?.(), 420);
-      return () => {
-        clearTimeout(fade);
-        clearTimeout(end);
-      };
-    }
-
-    const fade = window.setTimeout(() => setLeaving(true), 350);
-    const end = window.setTimeout(() => done.current?.(), 650);
+    const minShowMs = firstLaunch ? 4800 : 1200;
+    const elapsed = bornAt.current ? performance.now() - bornAt.current : 0;
+    const waitMs = Math.max(firstLaunch ? 350 : 120, Math.round(minShowMs - elapsed));
+    const fade = window.setTimeout(() => setLeaving(true), waitMs);
+    const end = window.setTimeout(() => done.current?.(), waitMs + 320);
     return () => {
       clearTimeout(fade);
       clearTimeout(end);
@@ -81,13 +75,13 @@ export default function NanheGuruLoader({
     const tick = () => {
       const started = bornAt.current ?? performance.now();
       const elapsed = Math.max(0, performance.now() - started);
-      const elapsedFloor = firstLaunch ? Math.min(1, elapsed / 2600) : 0;
+      const elapsedFloor = firstLaunch ? Math.min(1, elapsed / 4600) : Math.min(1, elapsed / 1100);
       const realTarget = ready ? 1 : Math.min(0.99, Math.max(0, progress));
-      const target = ready
-        ? 1
-        : firstLaunch
-          ? Math.max(realTarget, elapsedFloor)
-          : realTarget;
+      const target = firstLaunch
+        ? Math.min(realTarget, elapsedFloor)
+        : ready
+          ? 1
+          : Math.max(realTarget, elapsedFloor);
 
       setDisplayedProgress((current) => {
         if (target <= current) return current;

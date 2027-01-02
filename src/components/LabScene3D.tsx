@@ -1545,7 +1545,7 @@ function ForestGurukulProps({ shadowsEnabled }: { shadowsEnabled: boolean }) {
           <boxGeometry args={[3.6, 2.1, 0.14]} />
           <meshStandardMaterial color="#fde68a" roughness={0.85} />
         </mesh>
-        <mesh position={[0, 2.65, 0]} rotation={[0, Math.PI / 4, 0]} castShadow={shadowsEnabled}>
+        <mesh position={[0, 3.22, 0]} rotation={[0, Math.PI / 4, 0]} castShadow={shadowsEnabled}>
           <coneGeometry args={[2.85, 1.15, 4]} />
           <meshStandardMaterial color="#b45309" roughness={0.9} />
         </mesh>
