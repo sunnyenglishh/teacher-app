@@ -18,7 +18,7 @@ const getServerFalse = () => false;
 
 const COPY = {
   hi: {
-    before: 'घंटों फ़ोन... पर सीखा क्या?',
+    before: 'सिर्फ़ देखना नहीं, करके सीखें',
     transform: 'अब आया नन्हे गुरु!',
     after: 'सोचो, पूछो, सीखो',
     final: 'सिर्फ़ फ़ोन मत दीजिए, सीखने की वजह दीजिए।',
@@ -26,7 +26,7 @@ const COPY = {
     retryText: 'लोड होने में थोड़ा समय लग रहा है।',
   },
   en: {
-    before: 'Hours on the phone... what was learnt?',
+    before: "Don't just watch — learn by doing",
     transform: 'Here comes Nanhe Guru!',
     after: 'Think, ask, learn',
     final: "Don't just give your child a phone. Give them a reason to learn.",
@@ -137,11 +137,7 @@ export default function NanheGuruLoader({
       <div className="ng-bg ng-bg-dull" aria-hidden="true" />
 
       <header className="ng-story-title" lang={lang === 'hi' ? 'hi' : 'en'}>
-        {stage === 'before' ? (
-          <span aria-hidden="true" />
-        ) : (
-          <h1>{lang === 'hi' ? 'नन्हे गुरु' : 'Nanhe Guru'}</h1>
-        )}
+        <h1>{lang === 'hi' ? 'नन्हे गुरु' : 'Nanhe Guru'}</h1>
       </header>
 
       <main className="ng-story-stage">
@@ -233,6 +229,9 @@ function StoryArt({ label }: { label: string }) {
         <clipPath id="ng-phone-clip">
           <rect x="171" y="354" width="34" height="52" rx="4" />
         </clipPath>
+        <clipPath id="ng-mouth-clip">
+          <path d="M170 284q18 22 36 0Z" />
+        </clipPath>
       </defs>
 
       <g className="ng-sun" aria-hidden="true">
@@ -257,10 +256,11 @@ function StoryArt({ label }: { label: string }) {
 
       <g className="ng-child">
         <ellipse cx="188" cy="418" rx="92" ry="10" fill="#050814" opacity=".28" />
-        <path d="M116 418c4-58 32-94 72-94s68 36 72 94Z" fill="url(#ng-shirt)" />
+        {/* Solid neck drawn BEHIND torso & head so it never detaches in any stage */}
+        <rect className="ng-neck" x="172" y="290" width="32" height="58" rx="14" fill="#C98B5C" />
+        <ellipse cx="188" cy="312" rx="16" ry="5" fill="#A96F47" opacity=".45" />
+        <path d="M112 418c4-58 34-94 76-94s72 36 76 94Z" fill="url(#ng-shirt)" />
         <path d="M160 332q28 22 56 0" fill="none" stroke="#E0F4FF" strokeWidth="5" strokeLinecap="round" opacity=".85" />
-        <rect className="ng-neck" x="170" y="284" width="36" height="64" rx="16" fill="url(#ng-skin)" />
-        <rect className="ng-shade" x="170" y="284" width="36" height="64" rx="16" fill="#1A2238" fillOpacity=".28" />
 
         <g className="ng-head">
           <ellipse cx="136" cy="268" rx="11" ry="16" fill="#C98658" />
@@ -300,8 +300,10 @@ function StoryArt({ label }: { label: string }) {
             <circle cx="209" cy="256" r="3.2" fill="#fff" />
             <path d="M158 244q10-8 22-2M196 242q12-6 22 2" stroke="#3A2B3E" strokeWidth="2.8" strokeLinecap="round" fill="none" />
             <path d="M170 284q18 22 36 0Z" fill="#7A2838" />
-            <path d="M175 285.5q13 5 26 0l-1 3.4q-12 4.4-24 0Z" fill="#fff" />
-            <ellipse cx="188" cy="297" rx="6" ry="3" fill="#F4A3AE" />
+            <g clipPath="url(#ng-mouth-clip)">
+              <path d="M175 285.5q13 5 26 0l-1 3.4q-12 4.4-24 0Z" fill="#fff" />
+              <ellipse cx="188" cy="296" rx="7" ry="4" fill="#FF8A9A" />
+            </g>
             <ellipse cx="154" cy="278" rx="10" ry="6" fill="#FF7A8A" opacity=".4" />
             <ellipse cx="222" cy="278" rx="10" ry="6" fill="#FF7A8A" opacity=".4" />
           </g>
