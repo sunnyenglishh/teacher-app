@@ -77,8 +77,11 @@ async function main() {
 
   try {
     console.log(`=== Real-Browser Playwright E2E (${BASE_URL}, 390x844 mobile) ===`);
+    await page.addInitScript(() => {
+      try { window.localStorage.setItem("nanhe_guru_story_loader_seen_v1", "1"); } catch {}
+    });
     await page.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 25000 });
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(2500);
 
     await page.screenshot({ path: path.join(SHOTS_DIR, "01_start_mobile.png") });
     const title = await page.title();
@@ -91,12 +94,19 @@ async function main() {
 
     if (sheruVisible) {
       await sheruBtn.click();
-      await page.waitForTimeout(1000);
-      const startBtn = page.getByRole("button", { name: /शुरू करें|चलो सीखें|Start|Play|खेलें/i }).first();
+      await page.waitForTimeout(800);
+      const startBtn = page.getByRole("button", { name: /फ्री प्ले|Free Play|शुरू करें|चलो सीखें|Start|Play|खेलें/i }).first();
       if (await startBtn.isVisible().catch(() => false)) {
         await startBtn.click().catch(() => {});
       }
-      await page.waitForTimeout(4500);
+      await page.waitForTimeout(1500);
+      // If LevelMap opens, click Level 1 to enter the 3D classroom
+      const lvl1Btn = page.getByRole("button", { name: /लेवल 1|Level 1/i }).first();
+      if (await lvl1Btn.isVisible().catch(() => false)) {
+        await lvl1Btn.click().catch(() => {});
+      }
+      await page.waitForFunction(() => Boolean(window.__qa), { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
       await page.screenshot({ path: path.join(SHOTS_DIR, "02_sheru_room_mobile.png") });
 
       const qaState = await page.evaluate(() => window.__qa || null);

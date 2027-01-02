@@ -37,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="hi"
+      suppressHydrationWarning
       className={`${baloo2.variable} ${mukta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
