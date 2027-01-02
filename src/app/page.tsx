@@ -68,15 +68,7 @@ const LabScene3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <NanheGuruLoader
-        progress={0.45}
-        ready={false}
-        firstLaunch={false}
-        onDone={() => {}}
-        onRetry={() => {
-          if (typeof window !== "undefined") window.location.reload();
-        }}
-      />
+      <div className="flex h-full w-full items-center justify-center bg-[#0c1220]" aria-hidden="true" />
     ),
   }
 );
@@ -776,17 +768,9 @@ export default function VaigyanikUnclePage() {
   const starCount = accuracyPct >= 80 ? 3 : accuracyPct >= 50 ? 2 : 1;
   const activeTeacher = TEACHER_META[characterId];
 
-  // Server-rendered splash until localStorage hydration is complete.
+  // Wait for client hydration with a clean matching backdrop so only ONE NanheGuruLoader ever mounts.
   if (!hydrated) {
-    return (
-      <NanheGuruLoader
-        progress={0}
-        ready={false}
-        lang={lang}
-        failed={false}
-        firstLaunch={isFirstLoaderLaunch}
-      />
-    );
+    return <div className="fixed inset-0 bg-[#0c1220]" aria-hidden="true" />;
   }
 
   const renderSharedModals = () => {

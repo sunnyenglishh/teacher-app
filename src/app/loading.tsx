@@ -1,13 +1,3 @@
-import NanheGuruLoader from "@/components/NanheGuruLoader";
-
 export default function Loading() {
-  return (
-    <NanheGuruLoader
-      progress={0}
-      ready={false}
-      lang="hi"
-      failed={false}
-      firstLaunch={true}
-    />
-  );
+  return <div className="fixed inset-0 bg-[#0c1220]" aria-hidden="true" />;
 }

@@ -397,23 +397,20 @@ export default function DhamaalPage() {
     setCompletedCount(0);
 
     const perm = await speechInput.requestPermissionOnce();
-    if (perm === "granted") {
+    if (perm !== "granted") {
       tapModeRef.current = false;
       setTapMode(false);
-    } else {
-      tapModeRef.current = true;
-      setTapMode(true);
+      setPhase("ready");
       setMicNote(
         lang === "hi"
-          ? perm === "denied"
-            ? "माइक की अनुमति नहीं मिली — बोलो और 'मैंने बोल दिया ✓' टैप करो!"
-            : "इस ब्राउज़र में टैप मोड चालू है — बोलो और 'मैंने बोल दिया ✓' दबाओ!"
-          : perm === "denied"
-            ? "Mic permission off — say it aloud and tap 'I Said It ✓'!"
-            : "Tap Mode active — say it aloud and tap 'I Said It ✓'!"
+          ? "🔒 1 2 3 धमाल शुरू करने के लिए माइक की अनुमति ज़रूरी है। कृपया ब्राउज़र/ऐप सेटिंग में माइक Allow करें और दोबारा दबाएँ।"
+          : "🔒 Microphone permission is required to open 1 2 3 Dhamaal. Please allow microphone access and tap again."
       );
+      return;
     }
 
+    tapModeRef.current = false;
+    setTapMode(false);
     void runTurn("forward", 0, 0);
   };
 
