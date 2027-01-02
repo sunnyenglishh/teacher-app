@@ -3,8 +3,8 @@
 // - Network-first for HTML navigation (saves offline fallback for '/')
 // - Never intercepts HTTP Range requests or .json manifests/shards
 // - Cache-first for immutable audio binaries & 3D models & Next static chunks
-const ASSETS = "assets-v2";
-const PAGES = "pages-v2";
+const ASSETS = "assets-v14";
+const PAGES = "pages-v14";
 
 self.addEventListener("install", (event) => {
   if (self.location.hostname === "localhost" || self.location.hostname === "127.0.0.1") {

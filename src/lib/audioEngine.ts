@@ -50,7 +50,7 @@ export interface AudioStatusSnapshot {
 
 type StatusListener = (snapshot: AudioStatusSnapshot) => void;
 
-const AUDIO_CACHE_NAME = "assets-v1";
+const AUDIO_CACHE_NAME = "assets-v14";
 // Optional external ₹0 CDN (e.g. Cloudflare Pages or R2 custom domain). Empty = local /audio/*
 const AUDIO_BASE_URL = (process.env.NEXT_PUBLIC_AUDIO_BASE_URL ?? "").trim().replace(/\/+$/, "");
 
@@ -193,7 +193,7 @@ class LabAudioEngine {
     totalBytesPrefetched: 0,
   };
 
-  private static readonly ASSET_VERSION = "13";
+  private static readonly ASSET_VERSION = "14";
   private static readonly FETCH_TIMEOUT_MS = 5000;
   private static readonly MAX_BUFFERS = 48;
 
@@ -772,7 +772,7 @@ class LabAudioEngine {
 
     if (ctx.state !== "running") {
       await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 1200))]);
-      if (ctx.state !== "running") {
+      if ((ctx.state as AudioContextState) !== "running") {
         await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
       }
     }
@@ -926,7 +926,7 @@ class LabAudioEngine {
     if (!ctx || !this.voiceGain) return false;
     if (ctx.state !== "running") {
       await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 1200))]);
-      if (ctx.state !== "running") {
+      if ((ctx.state as AudioContextState) !== "running") {
         await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
       }
     }
