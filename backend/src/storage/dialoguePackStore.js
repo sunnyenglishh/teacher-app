@@ -344,7 +344,11 @@ export class DialoguePackStore {
       // Fall through to safe initialization
     }
     const initial = { packs: buildDefaultPacks() };
-    this._writeData(initial);
+    try {
+      this._writeData(initial);
+    } catch {
+      // Read-only host: serve default packs from memory instead of crashing import.
+    }
     return initial;
   }
 
@@ -356,7 +360,11 @@ export class DialoguePackStore {
   }
 
   _write() {
-    this._writeData(this.db);
+    try {
+      this._writeData(this.db);
+    } catch {
+      // Keep in-memory packs if the JSON file cannot be written.
+    }
   }
 
   listAll({ teacher = "", lang = "" } = {}) {
