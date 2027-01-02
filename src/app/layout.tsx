@@ -28,7 +28,10 @@ export const metadata: Metadata = {
     "7 एनिमेटेड 3D हिंदी और इंग्लिश टीचर्स के साथ बच्चों (3–10) के लिए मज़ेदार गणित, हिंदी, इंग्लिश, विज्ञान और स्लेट लेखन का विज्ञापन-मुक्त सुरक्षित खेल।",
   manifest: "/manifest.json",
   icons: {
-    icon: "/icons/icon-192.png",
+    icon: [
+      { url: "/nanheguru-logo.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
     apple: "/icons/icon-192.png",
   },
 };
